@@ -1,15 +1,15 @@
-Build 10 vervangt de vorige builds. Hij verhelpt wat bij build 8 naar voren kwam; voor Early Access-testers is hij gelijk aan build 9. Je favorieten en instellingen blijven bewaard.
+Build 11 verhelpt wat een controle van build 10 aan het licht bracht. Je favorieten en instellingen blijven bewaard.
 
 Test graag:
-- Eerste verbinding: voordat LocSim zijn vpn-configuratie voor het eerst toevoegt, legt het die uit en vraagt het of je doorgaat (LS-209). Je ziet dit alleen als de vpn-configuratie van LocSim nog niet bestaat. Wil je het zien, verwijder dan de configuratie in de iOS-instellingen onder VPN voordat je met build 10 voor het eerst een locatie instelt.
-- Verwijderen vraagt eerst: een favoriet met de ster verwijderen, de recente locaties wissen, ‘Recente locaties’ uitzetten, de DDI-bestanden verwijderen en het koppelingsbestand verwijderen of vervangen.
-- Koppelingsbestand: ‘Controleer koppelingsbestand’ controleert het bestand grondiger. Een oud lockdown-koppelingsbestand wordt gemeld als verkeerd bestand (LS-102), en een volle iPhone als ‘Niet genoeg opslag’ (LS-901).
-- Herstellen: wordt een herstel niet afgerond, dan tonen de live-activiteit, de widget en de snelle acties de plaats nog, en kun je opnieuw op ‘Herstel’ tikken.
-- Vragen: als LocSim vraagt naar een andere vpn of de DDI-download, stellen ‘Ga door’ en ‘Download’ de plaats in die de vraag stelde. Tik op de statusregel om de vraag opnieuw te zien.
-- Verbinden: de statusregel meldt wanneer de DDI wordt gedownload of geïnstalleerd, en een stap die blijft hangen meldt zijn eigen code in plaats van LS-204.
-- Plakken: meer formaten, bijvoorbeeld ‘Lng / Lat: 2.35, 48.85’, routelinks van OpenStreetMap en links van ul.waze.com.
-- Opdrachten: een locatie die een opdracht instelt, blijft verbinden, ook als Opdrachten niet meer wacht.
-- Live-activiteit: terwijl LocSim open is, wordt een live-activiteit die ouder is dan zes uur vervangen door een nieuwe voordat iOS hem beëindigt.
-- VoiceOver: meldingen noemen de plaats, en sommige knoppen hebben een groter tikvlak.
+- VPN-melding: LocSim legt zijn VPN-configuratie uit (LS-209) telkens als die ontbreekt, ook nadat je die hebt verwijderd of de vraag van iOS hebt geweigerd. ‘Ga door’ leidt naar de vraag van iOS. Wil je het zien, verwijder dan de configuratie van LocSim in de iOS-instellingen onder VPN en stel daarna een locatie in.
+- Vragen: ‘Herstel’ beëindigt een open vraag. Tik je op de statusregel, dan zie je de vraag alleen zolang die open is, anders de foutdetails met ‘Kopieer details’. Een opdracht die een antwoord nodig heeft, meldt dat.
+- Koppelingsbestand: een oude kopie in Bestanden, ook met een andere naam, vervangt het huidige koppelingsbestand niet meer, en LocSim raadt niet meer aan het bestand te verwijderen dat het script net heeft gemaakt.
+- Herstellen: wordt een herstel niet afgerond, dan tonen de live-activiteit en de widget de plaats na ongeveer twee minuten als verouderd. Een nieuwe locatie maakt ze weer actueel.
+- Verbinden: een poort die werkte, blijft na een mislukte poging bewaard. De tips na een mislukte verbinding staan ook in Instellingen en in Opdrachten. LS-202 noemt voor Windows de Apple Apparaten-app.
+- DDI: voor een download worden images voor andere iOS-versies verwijderd. ‘Verwijder DDI-bestanden’ en ‘Download’ zijn uitgeschakeld zolang een download loopt.
+- Plakken: namen met een schuine streep in links (‘Karlova 186/25’), links tussen typografische aanhalingstekens, ‘Lat. 48.85’, ‘GPS-Koordinaten:’ en ‘48.13 / 11.57’.
+- Favorieten: een lange veeg verwijdert een favoriet niet meer zonder te vragen, en bij het bewerken staat er maar één ‘Gereed’. Hernoem je de gesimuleerde favoriet, dan verandert de naam ook in de live-activiteit en de widget.
+- Tijdzone: ‘Verberg tot de volgende locatie’ stopt zodra je een plaats in een andere tijdzone instelt.
+- ‘Kopieer details’ bevat nu ook de iOS-build, de poortinstelling en ‘Automatisch activeren’.
 
 Als iets misgaat, tik op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback.

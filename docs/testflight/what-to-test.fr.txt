@@ -1,15 +1,15 @@
-Le build 10 remplace les builds précédents. Il corrige ce qui est apparu avec le build 8 ; pour les testeurs Early Access, il est identique au build 9. Vos favoris et réglages sont conservés.
+Le build 11 corrige ce qu’une revue du build 10 a trouvé. Vos favoris et réglages sont conservés.
 
 À tester :
-- Première connexion : avant d’ajouter sa configuration VPN pour la première fois, LocSim l’explique et vous demande de continuer (LS-209). Vous ne le voyez que si la configuration VPN de LocSim n’existe pas encore. Pour le voir, supprimez la configuration dans les réglages d’iOS, sous VPN, avant de définir une position pour la première fois avec le build 10.
-- Supprimer demande d’abord confirmation : retirer un favori avec l’étoile, effacer les lieux récents, désactiver « Lieux récents », supprimer les fichiers DDI, et supprimer ou remplacer le fichier de jumelage.
-- Fichier de jumelage : « Vérifier le fichier de jumelage » contrôle le fichier plus en détail. Un ancien fichier de jumelage lockdown est signalé comme mauvais fichier (LS-102), et un iPhone plein comme « Stockage insuffisant » (LS-901).
-- Réinitialiser : si une réinitialisation n’aboutit pas, l’activité en direct, le widget et les actions rapides continuent d’afficher le lieu, et « Réinitialiser » peut être touché de nouveau.
-- Questions : quand LocSim pose une question sur un autre VPN ou le téléchargement du DDI, « Continuer » et « Télécharger » définissent le lieu qui l’a posée. Toucher la ligne d’état affiche de nouveau la question.
-- Connexion : la ligne d’état indique quand le DDI est téléchargé ou installé, et une étape bloquée signale son propre code au lieu de LS-204.
-- Coller : plus de formats, par exemple « Lng / Lat: 2.35, 48.85 », les liens d’itinéraire OpenStreetMap et les liens ul.waze.com.
-- Raccourcis : une position définie depuis un raccourci continue de se connecter même si Raccourcis n’attend plus.
-- Activité en direct : quand LocSim est ouvert, une activité en direct de plus de six heures est remplacée par une nouvelle avant qu’iOS n’y mette fin.
-- VoiceOver : les annonces nomment le lieu, et certains boutons ont une zone de toucher plus grande.
+- Avis VPN : LocSim explique sa configuration VPN (LS-209) chaque fois qu’elle manque, y compris si vous l’avez supprimée ou avez refusé la demande d’iOS. « Continuer » mène à la demande d’iOS. Pour le voir, supprimez la configuration de LocSim dans les réglages d’iOS, sous VPN, puis définissez une position.
+- Questions : « Réinitialiser » met fin à une question ouverte. Toucher la ligne d’état n’affiche la question que tant qu’elle est ouverte, sinon les détails de l’erreur avec « Copier les détails ». Un raccourci qui attend une réponse le signale.
+- Fichier de jumelage : une ancienne copie dans Fichiers, même renommée, ne remplace plus le fichier de jumelage actuel, et LocSim ne propose plus de supprimer le fichier que le script vient de créer.
+- Réinitialiser : si une réinitialisation n’aboutit pas, l’activité en direct et le widget affichent le lieu comme obsolète après environ deux minutes. Une nouvelle position les remet à jour.
+- Connexion : un port qui a fonctionné est conservé après un échec. Les conseils après une connexion échouée s’affichent aussi dans Réglages et dans Raccourcis. LS-202 nomme l’app Appareils Apple pour Windows.
+- DDI : avant un téléchargement, les images pour d’autres versions d’iOS sont supprimées. « Supprimer les fichiers DDI » et « Télécharger » sont désactivés pendant un téléchargement.
+- Coller : noms avec une barre oblique dans les liens (« Karlova 186/25 »), liens entre guillemets typographiques, « Lat. 48.85 », « GPS-Koordinaten: » et « 48.13 / 11.57 ».
+- Favoris : un balayage complet ne retire plus un favori sans demander, et la modification n’affiche qu’un seul « OK ». Renommer le favori simulé le renomme aussi dans l’activité en direct et le widget.
+- Fuseau horaire : « Masquer jusqu’à la prochaine position » prend fin quand vous définissez un lieu dans un autre fuseau horaire.
+- « Copier les détails » inclut maintenant le build d’iOS, le réglage du port et « Monter automatiquement ».
 
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-les avec votre retour.

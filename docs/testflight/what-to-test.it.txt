@@ -1,15 +1,15 @@
-La build 10 sostituisce le build precedenti. Corregge ciò che è emerso con la build 8; per i tester Early Access è uguale alla build 9. Preferiti e impostazioni restano.
+La build 11 corregge ciò che ha trovato una revisione della build 10. Preferiti e impostazioni restano.
 
 Da provare:
-- Prima connessione: prima di aggiungere la sua configurazione VPN per la prima volta, LocSim la spiega e ti chiede di continuare (LS-209). Lo vedi solo se la configurazione VPN di LocSim non esiste ancora. Per vederlo, elimina la configurazione nelle impostazioni di iOS, alla voce VPN, prima di impostare per la prima volta una posizione con la build 10.
-- Eliminare chiede prima conferma: rimuovere un preferito con la stella, svuotare le posizioni recenti, disattivare “Posizioni recenti”, eliminare i file DDI e rimuovere o sostituire il file di abbinamento.
-- File di abbinamento: “Verifica file di abbinamento” controlla il file più a fondo. Un vecchio file di abbinamento lockdown viene segnalato come file errato (LS-102), e un iPhone pieno come “Spazio insufficiente” (LS-901).
-- Ripristino: se un ripristino non si conclude, l’attività in tempo reale, il widget e le azioni rapide continuano a mostrare il luogo, e “Ripristina” si può toccare di nuovo.
-- Domande: quando LocSim chiede di un’altra VPN o del download del DDI, “Continua” e “Scarica” impostano il luogo che ha chiesto. Toccando la riga di stato la domanda ricompare.
-- Connessione: la riga di stato indica quando il DDI viene scaricato o installato, e un passaggio bloccato segnala il proprio codice invece di LS-204.
-- Incollare: più formati, per esempio “Lng / Lat: 2.35, 48.85”, link di percorso di OpenStreetMap e link di ul.waze.com.
-- Comandi rapidi: una posizione impostata da un comando rapido continua a connettersi anche se Comandi non aspetta più.
-- Attività in tempo reale: con LocSim aperto, un’attività in tempo reale più vecchia di sei ore viene sostituita da una nuova prima che iOS la termini.
-- VoiceOver: gli annunci nominano il luogo, e alcuni pulsanti hanno un’area di tocco più grande.
+- Avviso VPN: LocSim spiega la sua configurazione VPN (LS-209) ogni volta che manca, anche dopo che l’hai eliminata o hai rifiutato la richiesta di iOS. “Continua” porta alla richiesta di iOS. Per vederlo, elimina la configurazione di LocSim nelle impostazioni di iOS, alla voce VPN, poi imposta una posizione.
+- Domande: “Ripristina” chiude una domanda aperta. Toccando la riga di stato la domanda compare solo finché è aperta, altrimenti compaiono i dettagli dell’errore con “Copia dettagli”. Un comando rapido che ha bisogno di una risposta lo dice.
+- File di abbinamento: una vecchia copia in File, anche rinominata, non sostituisce più il file di abbinamento attuale, e LocSim non suggerisce più di eliminare il file appena creato dallo script.
+- Ripristino: se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti. Una nuova posizione li aggiorna di nuovo.
+- Connessione: una porta che ha funzionato resta salvata dopo un tentativo fallito. I suggerimenti dopo una connessione fallita compaiono anche in Impostazioni e in Comandi. LS-202 nomina l’app Dispositivi Apple per Windows.
+- DDI: prima di un download vengono rimosse le immagini per altre versioni di iOS. “Elimina file DDI” e “Scarica” sono disattivati mentre è in corso un download.
+- Incollare: nomi con barra nei link (“Karlova 186/25”), link tra virgolette tipografiche, “Lat. 48.85”, “GPS-Koordinaten:” e “48.13 / 11.57”.
+- Preferiti: uno scorrimento completo non rimuove più un preferito senza chiedere, e durante la modifica c’è un solo “Fine”. Se rinomini il preferito simulato, il nome cambia anche nell’attività in tempo reale e nel widget.
+- Fuso orario: “Nascondi fino alla prossima posizione” termina quando imposti un luogo in un altro fuso orario.
+- “Copia dettagli” ora include la build di iOS, l’impostazione della porta e “Monta automaticamente”.
 
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e inviali con il tuo feedback.

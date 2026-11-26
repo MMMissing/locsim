@@ -1,15 +1,15 @@
-A build 10 substitui as builds anteriores. Ela corrige o que apareceu na build 8; para quem testa no Early Access, é igual à build 9. Seus favoritos e ajustes são mantidos.
+A build 11 corrige o que uma revisão da build 10 encontrou. Seus favoritos e ajustes são mantidos.
 
 Teste:
-- Primeira conexão: antes de adicionar a configuração de VPN pela primeira vez, o LocSim a explica e pede para você continuar (LS-209). Você só vê isso se a configuração de VPN do LocSim ainda não existir. Para ver, apague a configuração nos ajustes do iOS, em VPN, antes de definir uma localização pela primeira vez com a build 10.
-- Apagar pergunta antes: remover um favorito com a estrela, limpar os locais recentes, desativar “Locais Recentes”, apagar os arquivos DDI e remover ou substituir o arquivo de emparelhamento.
-- Arquivo de emparelhamento: “Verificar Arquivo de Emparelhamento” confere o arquivo com mais cuidado. Um arquivo de emparelhamento lockdown antigo é informado como arquivo incorreto (LS-102), e um iPhone cheio como “Armazenamento insuficiente” (LS-901).
-- Redefinir: se uma redefinição não terminar, a Atividade ao Vivo, o widget e as ações rápidas continuam mostrando o lugar, e dá para tocar em “Redefinir” de novo.
-- Perguntas: quando o LocSim pergunta sobre outra VPN ou sobre o download do DDI, “Continuar” e “Baixar” definem o lugar que perguntou. Tocar na linha de status mostra a pergunta de novo.
-- Conexão: a linha de status avisa quando o DDI está sendo baixado ou instalado, e uma etapa travada informa o próprio código em vez de LS-204.
-- Colar: mais formatos, por exemplo “Lng / Lat: 2.35, 48.85”, links de rota do OpenStreetMap e links de ul.waze.com.
-- Atalhos: uma localização definida por um atalho continua conectando mesmo se o app Atalhos parar de esperar.
-- Atividade ao Vivo: com o LocSim aberto, uma Atividade ao Vivo com mais de seis horas é substituída por uma nova antes que o iOS a encerre.
-- VoiceOver: os avisos dizem o nome do lugar, e alguns botões têm uma área de toque maior.
+- Aviso de VPN: o LocSim explica a configuração de VPN (LS-209) sempre que ela não existe, também depois que você a apagou ou recusou o pedido do iOS. “Continuar” leva ao pedido do iOS. Para ver, apague a configuração do LocSim nos ajustes do iOS, em VPN, e depois defina uma localização.
+- Perguntas: “Redefinir” encerra uma pergunta aberta. Tocar na linha de status mostra a pergunta só enquanto ela está aberta; caso contrário, mostra os detalhes do erro com “Copiar Detalhes”. Um atalho que precisa de uma resposta avisa isso.
+- Arquivo de emparelhamento: uma cópia antiga no app Arquivos, mesmo renomeada, não substitui mais o arquivo de emparelhamento atual, e o LocSim não sugere mais apagar o arquivo que o script acabou de criar.
+- Redefinir: se uma redefinição não terminar, a Atividade ao Vivo e o widget mostram o lugar como desatualizado depois de uns dois minutos. Uma nova localização os deixa atualizados de novo.
+- Conexão: uma porta que funcionou continua salva depois de uma tentativa que falhou. As dicas depois de uma conexão que falhou também aparecem em Ajustes e no app Atalhos. O LS-202 cita o app Dispositivos Apple para Windows.
+- DDI: antes de um download, as imagens de outras versões do iOS são removidas. “Apagar Arquivos DDI” e “Baixar” ficam desativados enquanto um download está em andamento.
+- Colar: nomes com barra em links (“Karlova 186/25”), links entre aspas tipográficas, “Lat. 48.85”, “GPS-Koordinaten:” e “48.13 / 11.57”.
+- Favoritos: deslizar até o fim não remove mais um favorito sem perguntar, e ao editar só aparece um “OK”. Renomear o favorito simulado também muda o nome na Atividade ao Vivo e no widget.
+- Fuso horário: “Ocultar até a Próxima Localização” termina quando você define um lugar em outro fuso horário.
+- “Copiar Detalhes” agora inclui a build do iOS, o ajuste da porta e “Montar Automaticamente”.
 
 Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback.

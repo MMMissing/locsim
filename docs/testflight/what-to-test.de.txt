@@ -1,15 +1,15 @@
-Build 10 ersetzt die bisherigen Builds. Er behebt, was bei Build 8 aufgefallen ist; für Early-Access-Tester ist er derselbe wie Build 9. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 11 behebt, was eine Durchsicht von Build 10 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
 
 Bitte teste:
-- Erste Verbindung: Bevor LocSim seine VPN-Konfiguration zum ersten Mal anlegt, erklärt es sie und fragt, ob du fortfahren willst (LS-209). Das siehst du nur, wenn es die VPN-Konfiguration von LocSim noch nicht gibt. Um den Hinweis zu sehen, lösche die Konfiguration in den iOS-Einstellungen unter VPN, bevor du mit Build 10 zum ersten Mal einen Standort setzt.
-- Löschen fragt vorher nach: Favorit mit dem Stern entfernen, letzte Orte leeren, „Letzte Orte“ ausschalten, DDI-Dateien löschen sowie die Pairing-Datei entfernen oder ersetzen.
-- Pairing-Datei: „Pairing-Datei prüfen“ prüft die Datei gründlicher. Eine alte Lockdown-Pairing-Datei wird als falsche Datei gemeldet (LS-102), ein volles iPhone als „Nicht genug Speicher“ (LS-901).
-- Zurücksetzen: Wird ein Zurücksetzen nicht fertig, zeigen Live-Aktivität, Widget und Schnellaktionen weiter den Ort, und „Zurücksetzen“ lässt sich erneut tippen.
-- Rückfragen: Fragt LocSim nach einem anderen VPN oder dem DDI-Download, setzen „Fortfahren“ und „Herunterladen“ den Ort, der gefragt hat. Ein Tipp auf die Statuszeile zeigt die Frage erneut.
-- Verbinden: Die Statuszeile sagt, wann das DDI geladen oder installiert wird, und ein hängender Schritt meldet seinen eigenen Code statt LS-204.
-- Einfügen: mehr Formate, zum Beispiel „Lng / Lat: 2.35, 48.85“, Routenlinks von OpenStreetMap und Links von ul.waze.com.
-- Kurzbefehle: Ein Setzen aus einem Kurzbefehl verbindet weiter, auch wenn Kurzbefehle nicht mehr wartet.
-- Live-Aktivität: Ist LocSim geöffnet, wird eine Live-Aktivität, die älter als sechs Stunden ist, durch eine neue ersetzt, bevor iOS sie beendet.
-- VoiceOver: Ansagen nennen den Ort, und einige Tasten haben größere Tippflächen.
+- VPN-Hinweis: LocSim erklärt seine VPN-Konfiguration (LS-209) immer dann, wenn sie fehlt, auch nachdem du sie gelöscht oder die Abfrage von iOS abgelehnt hast. „Fortfahren“ führt zur Abfrage von iOS. Um den Hinweis zu sehen, lösche die Konfiguration von LocSim in den iOS-Einstellungen unter VPN und setze dann einen Standort.
+- Rückfragen: „Zurücksetzen“ beendet eine offene Frage. Ein Tipp auf die Statuszeile zeigt die Frage nur, solange sie offen ist, sonst die Fehlerdetails mit „Details kopieren“. Ein Kurzbefehl, der eine Antwort braucht, sagt das.
+- Pairing-Datei: Eine alte Kopie in „Dateien“, auch umbenannt, ersetzt die aktuelle Pairing-Datei nicht mehr, und LocSim rät nicht mehr dazu, die gerade vom Skript erstellte Datei zu löschen.
+- Zurücksetzen: Wird ein Zurücksetzen nicht fertig, zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet. Ein neuer Standort macht sie wieder aktuell.
+- Verbinden: Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch gespeichert. Die Hinweise nach einer fehlgeschlagenen Verbindung stehen auch in den Einstellungen und in Kurzbefehlen. LS-202 nennt für Windows die App „Apple Geräte“.
+- DDI: Vor einem Download werden Images für andere iOS-Versionen entfernt. „DDI-Dateien löschen“ und „Herunterladen“ sind gesperrt, solange ein Download läuft.
+- Einfügen: Namen mit Schrägstrich in Links („Karlova 186/25“), Links in typografischen Anführungszeichen, „Lat. 48.85“, „GPS-Koordinaten:“ und „48.13 / 11.57“.
+- Favoriten: Langes Wischen entfernt keinen Favoriten mehr ohne Nachfrage, und beim Bearbeiten gibt es nur ein „Fertig“. Wird der simulierte Favorit umbenannt, ändert sich der Name auch in Live-Aktivität und Widget.
+- Zeitzone: „Bis zum nächsten Ort ausblenden“ endet, sobald du einen Ort in einer anderen Zeitzone setzt.
+- „Details kopieren“ enthält jetzt auch den iOS-Build, die Port-Einstellung und „Automatisch einbinden“.
 
 Wenn etwas nicht klappt, tippe auf die Statuszeile, wähle „Details kopieren“ und schick sie mit deinem Feedback.

@@ -2,6 +2,30 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (11), 26 November 2026
+
+Fixes from a review of build 10:
+
+- The notice before LocSim adds its VPN configuration (LS-209) comes whenever the
+  configuration is missing, also after it was deleted or the iOS prompt was declined
+- Clear ends an open question; the status line offers the question only while it is
+  open, otherwise the error details. A Shortcut that needs an answer says so
+- An old copy of the pairing file in Files, even renamed, no longer replaces the current
+  one, and the file the setup script just made is no longer offered for deletion
+- After a Clear that did not finish, the Live Activity and the widget show the place as
+  outdated after about two minutes
+- A port that worked is kept after a failed attempt; the hints after a failed connection
+  also show in Settings and Shortcuts; LS-202 names the Apple Devices app for Windows
+- DDI images for other iOS versions are removed before a download; Delete DDI Files and
+  Download are off while a download runs
+- Pasting: names with a slash in links, links in typographic quotes, "Lat. 48.85",
+  "GPS-Koordinaten:" and "48.13 / 11.57"
+- A long swipe no longer removes a favorite without asking, editing favorites shows one
+  Done, and renaming the simulated favorite renames it in the Live Activity and the widget
+- "Hide Until Next Location" ends when a place in another time zone is set
+- Copy Details adds the iOS build, the port setting and Mount Automatically
+- Accessibility and wording fixes in all languages
+
 ## 1.0 (10), 26 November 2026
 
 Same as build 9, for all testers. Build 9 went to Early Access only.
