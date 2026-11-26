@@ -64,7 +64,7 @@
 <p>Ohne diese Einstellung bietet das Gerät das Pairing im Netzwerk nicht an.</p>
 <ul>
 <li><strong>Mac:</strong> Gerät im Finder auswählen und <em>Bei verfügbarem WLAN dieses iPhone anzeigen</em> einschalten.</li>
-<li><strong>Windows:</strong> dieselbe Option in der App „Apple-Geräte“ unter „Allgemein“.</li>
+<li><strong>Windows:</strong> dieselbe Option in der App „Apple Geräte“ unter „Allgemein“.</li>
 <li><strong>Linux:</strong> <code>pymobiledevice3 lockdown wifi-connections on</code></li>
 </ul>
 <h2>3. Pairing-Datei erstellen</h2>
@@ -75,14 +75,14 @@
 <pre><code>bash make-pairing.sh</code></pre>
 <p>Linux braucht zusätzlich einen x86_64-Computer, <code>usbmuxd</code> und glibc 2.38 oder neuer: Debian 13, Ubuntu 24.04, Fedora 39 oder später.</p>
 <h3>Windows</h3>
-<p>Braucht 64-Bit-Windows (auf ARM Windows 11) und die App „Apple-Geräte“ oder iTunes. In der PowerShell:</p>
+<p>Braucht 64-Bit-Windows (auf ARM Windows 11) und die App „Apple Geräte“ oder iTunes. In der PowerShell:</p>
 <pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/73c5e3aca8ce8ad5805fcc8de70ef7e42824e422/tools/make-pairing.ps1</code></pre>
 <p class="checksum">Optional prüfen: <code>Get-FileHash make-pairing.ps1</code> muss zeigen: <code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
 <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
 <h2>4. Datei in LocSim importieren</h2>
 <ol>
 <li>Ist LocSim installiert, kopiert das Skript die Datei direkt in die App und löscht sie vom Computer. Öffne LocSim; unter Einstellungen &gt; Pairing ist die Datei als importiert markiert.</li>
-<li>Sonst kopiere <code>rppairing.plist</code> in den LocSim-Ordner im Tab „Dateien“ von Finder oder „Apple-Geräte“; LocSim übernimmt sie beim Öffnen von selbst. Oder schicke sie per AirDrop aufs Gerät und importiere sie unter LocSim &gt; Einstellungen &gt; Pairing. Vermeide Cloud-Speicher und lösche die Datei danach vom Computer, denn sie gewährt Zugriff auf das Gerät.</li>
+<li>Sonst kopiere <code>rppairing.plist</code> in den LocSim-Ordner im Tab „Dateien“ von Finder oder „Apple Geräte“; LocSim übernimmt sie beim Öffnen von selbst. Oder schicke sie per AirDrop aufs Gerät und importiere sie unter LocSim &gt; Einstellungen &gt; Pairing. Vermeide Cloud-Speicher und lösche die Datei danach vom Computer, denn sie gewährt Zugriff auf das Gerät.</li>
 </ol>
 <h2>5. Ersten Standort setzen</h2>
 <ol>
