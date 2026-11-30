@@ -1745,18 +1745,21 @@ private struct MovingDot: View {
     let proxy: MapProxy
     let hidden: Bool
 
+    private static let space = "movingDot"
+
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
+            // Converted straight into this layer's own space, so the map's insets cannot shift it.
             if let current = route.route, let point = current.path.point(at: route.traveled),
-               let spot = proxy.convert(point.coordinate, to: .local) {
+               let spot = proxy.convert(point.coordinate, to: .named(Self.space)) {
                 ActiveDot()
                     .position(spot)
             }
         }
+        .coordinateSpace(.named(Self.space))
         .opacity(hidden ? 0 : 1)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-        // The whole map, as the proxy measures it, not the part inside the safe area.
         .ignoresSafeArea()
     }
 }
