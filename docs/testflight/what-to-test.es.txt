@@ -1,17 +1,23 @@
-La build 11 corrige lo que encontró una revisión de la build 10. Tus favoritos y ajustes se conservan.
+La build 11 es una build de prueba para Early Access y Development. Trae una primera versión de rutas y corrige lo que encontró una revisión de la build 10. Tus favoritos y ajustes se conservan.
 
-Prueba:
-- Aviso de VPN: LocSim explica su configuración VPN (LS-209) siempre que falta, también después de que la elimines o rechaces la solicitud de iOS. “Continuar” lleva a la solicitud de iOS. Para verlo, elimina la configuración de LocSim en los ajustes de iOS, en VPN, y luego establece una ubicación.
-- Preguntas: “Restablecer” termina una pregunta abierta. Al tocar la línea de estado, la pregunta solo aparece mientras está abierta; si no, aparecen los detalles del error con “Copiar detalles”. Un atajo que necesita una respuesta lo indica.
-- Archivo de emparejamiento: una copia antigua en Archivos, aunque tenga otro nombre, ya no sustituye al archivo de emparejamiento actual, y LocSim ya no sugiere eliminar el archivo que acaba de crear el script.
-- Restablecer: si un restablecimiento no termina, la actividad en directo y el widget muestran el lugar como desactualizado después de unos dos minutos. Una nueva ubicación los vuelve a actualizar.
-- Conexión: un puerto que funcionó se conserva tras un intento fallido. Las indicaciones tras una conexión fallida también aparecen en Ajustes y en Atajos. LS-202 nombra la app Dispositivos Apple para Windows.
-- DDI: antes de una descarga se eliminan las imágenes de otras versiones de iOS. “Eliminar archivos DDI” y “Descargar” están desactivados mientras hay una descarga en curso.
-- Pegar: nombres con barra en enlaces (“Karlova 186/25”), enlaces entre comillas tipográficas, “Lat. 48.85”, “GPS-Koordinaten:” y “48.13 / 11.57”.
-- Favoritos: deslizar del todo ya no quita un favorito sin preguntar, y al editar solo hay un “OK”. Si cambias el nombre del favorito simulado, también cambia en la actividad en directo y en el widget.
-- Zona horaria: “Ocultar hasta la próxima ubicación” termina cuando estableces un lugar en otra zona horaria.
-- “Copiar detalles” ahora incluye la build de iOS, el ajuste del puerto y “Montar automáticamente”.
+Novedades, prueba:
+- Mover aquí: establece una ubicación, marca otro lugar en el mapa y toca “Mover aquí”. Elige “Línea recta”, “En coche” o “A pie” y una velocidad. “Automático” (en coche) se guía por las carreteras: 120 km/h en autopistas, 80 en otras carreteras numeradas y 50 en el resto; puede equivocarse. El mapa sigue el punto en movimiento; el botón de ubicación lo activa y desactiva, el botón del lugar marcado muestra el destino. “Pausar”, “Velocidad” y “Terminar ruta” están en la barra de abajo. Hasta 100 km y 200 km/h; tras una hora de movimiento hace falta una pausa. “Mantener la ubicación en segundo plano” debe estar activado, y una ruta gasta más batería.
+- La actividad en directo muestra el progreso, la llegada, la distancia restante y la velocidad.
+- Las apps que pruebas ven moverse la ubicación, pero iOS no les da velocidad ni rumbo con ubicaciones simuladas, igual que con Xcode.
+- “Exportar favoritos” comparte todos los favoritos como archivo GPX; “Compartir…” en el menú de un favorito comparte uno.
+- Ajustes: “Unidades” (kilómetros o millas) y “Preguntas e ideas” (GitHub Discussions).
+- Información de depuración: toca “Commit” en Ajustes siete veces seguidas. Cópiala en tus comentarios sobre rutas.
 
-Nuevo: “Preguntas e ideas” en Ajustes abre GitHub Discussions. Allí puedes preguntar en cualquier idioma.
+Corregido:
+- El aviso de VPN (LS-209) aparece siempre que falta la configuración de LocSim, también después de eliminarla o rechazar la solicitud de iOS.
+- “Restablecer” termina una pregunta abierta; la línea de estado solo ofrece la pregunta mientras está abierta.
+- Una copia antigua del archivo de emparejamiento en Archivos, aunque tenga otro nombre, ya no sustituye al actual.
+- Si un restablecimiento no termina, la actividad en directo y el widget muestran el lugar como desactualizado después de unos dos minutos.
+- Un puerto que funcionó se conserva tras un intento fallido; las indicaciones también aparecen en Ajustes y en Atajos.
+- Antes de una descarga del DDI se eliminan las imágenes de otras versiones de iOS.
+- Pegar: nombres con barra en enlaces, comillas tipográficas, “Lat. 48.85” y “48.13 / 11.57”.
+- Deslizar del todo ya no quita un favorito sin preguntar.
+- “Ocultar hasta la próxima ubicación” termina con un lugar en otra zona horaria.
+- “Copiar detalles” incluye la build de iOS, el ajuste del puerto y “Montar automáticamente”.
 
 Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios.

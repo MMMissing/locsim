@@ -1,17 +1,23 @@
-Le build 11 corrige ce qu’une revue du build 10 a trouvé. Vos favoris et réglages sont conservés.
+Le build 11 est un build de test pour Early Access et Development. Il apporte une première version des itinéraires et corrige ce qu’une revue du build 10 a trouvé. Vos favoris et réglages sont conservés.
 
-À tester :
-- Avis VPN : LocSim explique sa configuration VPN (LS-209) chaque fois qu’elle manque, y compris si vous l’avez supprimée ou avez refusé la demande d’iOS. « Continuer » mène à la demande d’iOS. Pour le voir, supprimez la configuration de LocSim dans les réglages d’iOS, sous VPN, puis définissez une position.
-- Questions : « Réinitialiser » met fin à une question ouverte. Toucher la ligne d’état n’affiche la question que tant qu’elle est ouverte, sinon les détails de l’erreur avec « Copier les détails ». Un raccourci qui attend une réponse le signale.
-- Fichier de jumelage : une ancienne copie dans Fichiers, même renommée, ne remplace plus le fichier de jumelage actuel, et LocSim ne propose plus de supprimer le fichier que le script vient de créer.
-- Réinitialiser : si une réinitialisation n’aboutit pas, l’activité en direct et le widget affichent le lieu comme obsolète après environ deux minutes. Une nouvelle position les remet à jour.
-- Connexion : un port qui a fonctionné est conservé après un échec. Les conseils après une connexion échouée s’affichent aussi dans Réglages et dans Raccourcis. LS-202 nomme l’app Appareils Apple pour Windows.
-- DDI : avant un téléchargement, les images pour d’autres versions d’iOS sont supprimées. « Supprimer les fichiers DDI » et « Télécharger » sont désactivés pendant un téléchargement.
-- Coller : noms avec une barre oblique dans les liens (« Karlova 186/25 »), liens entre guillemets typographiques, « Lat. 48.85 », « GPS-Koordinaten: » et « 48.13 / 11.57 ».
-- Favoris : un balayage complet ne retire plus un favori sans demander, et la modification n’affiche qu’un seul « OK ». Renommer le favori simulé le renomme aussi dans l’activité en direct et le widget.
-- Fuseau horaire : « Masquer jusqu’à la prochaine position » prend fin quand vous définissez un lieu dans un autre fuseau horaire.
-- « Copier les détails » inclut maintenant le build d’iOS, le réglage du port et « Monter automatiquement ».
+Nouveau, à tester :
+- Se déplacer ici : définissez une position, marquez un autre lieu sur la carte et touchez « Se déplacer ici ». Choisissez « Ligne droite », « En voiture » ou « À pied » et une vitesse. « Automatique » (en voiture) suit les routes : 120 km/h sur autoroute, 80 sur les autres routes numérotées, 50 ailleurs ; il peut se tromper. La carte suit le point en mouvement ; le bouton de position active ou désactive ce suivi, le bouton du lieu marqué montre la destination. « Pause », « Vitesse » et « Terminer l’itinéraire » sont dans la barre en bas. Jusqu’à 100 km et 200 km/h ; après une heure de déplacement, une pause est nécessaire. « Garder la position en arrière-plan » doit être activé, et un itinéraire consomme plus de batterie.
+- L’activité en direct affiche la progression, l’arrivée, la distance restante et la vitesse.
+- Les apps testées voient la position se déplacer, mais iOS ne leur donne ni vitesse ni cap pour une position simulée, comme avec Xcode.
+- « Exporter les favoris » partage tous les favoris en fichier GPX ; « Partager… » dans le menu d’un favori en partage un.
+- Réglages : « Unités » (kilomètres ou miles) et « Questions et idées » (GitHub Discussions).
+- Infos de débogage : touchez sept fois rapidement « Commit » dans les Réglages. Copiez-les dans vos retours sur les itinéraires.
 
-Nouveau : « Questions et idées » dans les Réglages ouvre GitHub Discussions. Vous pouvez y poser vos questions dans n’importe quelle langue.
+Corrigé :
+- L’avis VPN (LS-209) s’affiche chaque fois que la configuration de LocSim manque, y compris après l’avoir supprimée ou avoir refusé la demande d’iOS.
+- « Réinitialiser » met fin à une question ouverte ; la ligne d’état ne propose la question que tant qu’elle est ouverte.
+- Une ancienne copie du fichier de jumelage dans Fichiers, même renommée, ne remplace plus l’actuel.
+- Si une réinitialisation n’aboutit pas, l’activité en direct et le widget affichent le lieu comme obsolète après environ deux minutes.
+- Un port qui a fonctionné est conservé après un échec ; les conseils s’affichent aussi dans Réglages et dans Raccourcis.
+- Avant un téléchargement du DDI, les images pour d’autres versions d’iOS sont supprimées.
+- Coller : noms avec une barre oblique dans les liens, guillemets typographiques, « Lat. 48.85 » et « 48.13 / 11.57 ».
+- Un balayage complet ne retire plus un favori sans demander.
+- « Masquer jusqu’à la prochaine position » prend fin avec un lieu dans un autre fuseau horaire.
+- « Copier les détails » inclut le build d’iOS, le réglage du port et « Monter automatiquement ».
 
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-les avec votre retour.

@@ -1,17 +1,23 @@
-Build 11 behebt, was eine Durchsicht von Build 10 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 11 ist ein Test-Build für Early Access und Development. Er bringt eine erste Version von Routen und behebt, was eine Prüfung von Build 10 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
 
-Bitte teste:
-- VPN-Hinweis: LocSim erklärt seine VPN-Konfiguration (LS-209) immer dann, wenn sie fehlt, auch nachdem du sie gelöscht oder die Abfrage von iOS abgelehnt hast. „Fortfahren“ führt zur Abfrage von iOS. Um den Hinweis zu sehen, lösche die Konfiguration von LocSim in den iOS-Einstellungen unter VPN und setze dann einen Standort.
-- Rückfragen: „Zurücksetzen“ beendet eine offene Frage. Ein Tipp auf die Statuszeile zeigt die Frage nur, solange sie offen ist, sonst die Fehlerdetails mit „Details kopieren“. Ein Kurzbefehl, der eine Antwort braucht, sagt das.
-- Pairing-Datei: Eine alte Kopie in „Dateien“, auch umbenannt, ersetzt die aktuelle Pairing-Datei nicht mehr, und LocSim rät nicht mehr dazu, die gerade vom Skript erstellte Datei zu löschen.
-- Zurücksetzen: Wird ein Zurücksetzen nicht fertig, zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet. Ein neuer Standort macht sie wieder aktuell.
-- Verbinden: Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch gespeichert. Die Hinweise nach einer fehlgeschlagenen Verbindung stehen auch in den Einstellungen und in Kurzbefehlen. LS-202 nennt für Windows die App „Apple Geräte“.
-- DDI: Vor einem Download werden Images für andere iOS-Versionen entfernt. „DDI-Dateien löschen“ und „Herunterladen“ sind gesperrt, solange ein Download läuft.
-- Einfügen: Namen mit Schrägstrich in Links („Karlova 186/25“), Links in typografischen Anführungszeichen, „Lat. 48.85“, „GPS-Koordinaten:“ und „48.13 / 11.57“.
-- Favoriten: Langes Wischen entfernt keinen Favoriten mehr ohne Nachfrage, und beim Bearbeiten gibt es nur ein „Fertig“. Wird der simulierte Favorit umbenannt, ändert sich der Name auch in Live-Aktivität und Widget.
-- Zeitzone: „Bis zum nächsten Ort ausblenden“ endet, sobald du einen Ort in einer anderen Zeitzone setzt.
-- „Details kopieren“ enthält jetzt auch den iOS-Build, die Port-Einstellung und „Automatisch einbinden“.
+Neu, bitte testen:
+- Hierhin bewegen: Ort setzen, die Markierung woanders hinsetzen und „Hierhin bewegen“ tippen. „Gerade Linie“, „Mit dem Auto“ oder „Zu Fuß“ und ein Tempo wählen. „Automatisch“ (mit dem Auto) richtet sich nach den Straßen: 120 km/h auf Autobahnen, 80 auf anderen nummerierten Straßen, sonst 50; es kann sich irren. Die Karte folgt dem wandernden Punkt; der Standortknopf schaltet das aus und ein, der Markierungsknopf zeigt das Ziel. „Pausieren“, „Tempo“ und „Route beenden“ stehen in der Leiste unten. Bis 100 km und 200 km/h; nach einer Stunde Bewegung ist eine Pause nötig. „Standort im Hintergrund halten“ muss an sein, und eine Route braucht mehr Akku.
+- Die Live-Aktivität zeigt Fortschritt, Ankunft, Reststrecke und Tempo.
+- Getestete Apps sehen den Ort wandern, aber iOS gibt ihnen bei simulierten Orten kein Tempo und keine Richtung, wie bei Xcode.
+- „Favoriten exportieren“ teilt alle Favoriten als GPX-Datei, „Teilen …“ im Menü eines Favoriten einen.
+- Einstellungen: „Einheiten“ (Kilometer oder Meilen) und „Fragen & Ideen“ (GitHub Discussions).
+- Debug-Infos: in den Einstellungen siebenmal schnell auf „Commit“ tippen. Bitte bei Feedback zu Routen hineinkopieren.
 
-Neu: „Fragen & Ideen“ in den Einstellungen öffnet die GitHub Discussions. Dort kannst du in jeder Sprache fragen.
+Behoben:
+- Der VPN-Hinweis (LS-209) kommt immer, wenn die Konfiguration von LocSim fehlt, auch nachdem du sie gelöscht oder die iOS-Abfrage abgelehnt hast.
+- „Zurücksetzen“ beendet eine offene Rückfrage; die Statuszeile bietet die Rückfrage nur an, solange sie offen ist.
+- Eine alte Kopie der Pairing-Datei in Dateien, auch umbenannt, ersetzt die aktuelle nicht mehr.
+- Nach einem nicht abgeschlossenen Zurücksetzen zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet.
+- Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch erhalten; die Hinweise stehen auch in den Einstellungen und Kurzbefehlen.
+- Vor einem DDI-Download werden Images für andere iOS-Versionen entfernt.
+- Einfügen: Namen mit Schrägstrich in Links, typografische Anführungszeichen, „Lat. 48.85“ und „48.13 / 11.57“.
+- Langes Wischen entfernt einen Favoriten nicht mehr ohne Rückfrage.
+- „Bis zum nächsten Ort ausblenden“ endet bei einem Ort in einer anderen Zeitzone.
+- „Details kopieren“ enthält den iOS-Build, die Port-Einstellung und „Automatisch einbinden“.
 
 Wenn etwas nicht klappt, tippe auf die Statuszeile, wähle „Details kopieren“ und schick sie mit deinem Feedback.

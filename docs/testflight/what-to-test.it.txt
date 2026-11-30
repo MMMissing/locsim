@@ -1,17 +1,23 @@
-La build 11 corregge ciò che ha trovato una revisione della build 10. Preferiti e impostazioni restano.
+La build 11 è una build di prova per Early Access e Development. Porta una prima versione dei percorsi e corregge ciò che ha trovato una revisione della build 10. Preferiti e impostazioni restano.
 
-Da provare:
-- Avviso VPN: LocSim spiega la sua configurazione VPN (LS-209) ogni volta che manca, anche dopo che l’hai eliminata o hai rifiutato la richiesta di iOS. “Continua” porta alla richiesta di iOS. Per vederlo, elimina la configurazione di LocSim nelle impostazioni di iOS, alla voce VPN, poi imposta una posizione.
-- Domande: “Ripristina” chiude una domanda aperta. Toccando la riga di stato la domanda compare solo finché è aperta, altrimenti compaiono i dettagli dell’errore con “Copia dettagli”. Un comando rapido che ha bisogno di una risposta lo dice.
-- File di abbinamento: una vecchia copia in File, anche rinominata, non sostituisce più il file di abbinamento attuale, e LocSim non suggerisce più di eliminare il file appena creato dallo script.
-- Ripristino: se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti. Una nuova posizione li aggiorna di nuovo.
-- Connessione: una porta che ha funzionato resta salvata dopo un tentativo fallito. I suggerimenti dopo una connessione fallita compaiono anche in Impostazioni e in Comandi. LS-202 nomina l’app Dispositivi Apple per Windows.
-- DDI: prima di un download vengono rimosse le immagini per altre versioni di iOS. “Elimina file DDI” e “Scarica” sono disattivati mentre è in corso un download.
-- Incollare: nomi con barra nei link (“Karlova 186/25”), link tra virgolette tipografiche, “Lat. 48.85”, “GPS-Koordinaten:” e “48.13 / 11.57”.
-- Preferiti: uno scorrimento completo non rimuove più un preferito senza chiedere, e durante la modifica c’è un solo “Fine”. Se rinomini il preferito simulato, il nome cambia anche nell’attività in tempo reale e nel widget.
-- Fuso orario: “Nascondi fino alla prossima posizione” termina quando imposti un luogo in un altro fuso orario.
-- “Copia dettagli” ora include la build di iOS, l’impostazione della porta e “Monta automaticamente”.
+Novità da provare:
+- Spostati qui: imposta una posizione, metti il segnaposto altrove e tocca “Spostati qui”. Scegli “Linea retta”, “In auto” o “A piedi” e una velocità. “Automatico” (in auto) segue le strade: 120 km/h in autostrada, 80 sulle altre strade numerate, 50 altrove; può sbagliare. La mappa segue il punto in movimento; il pulsante della posizione lo attiva e disattiva, il pulsante del segnaposto mostra la destinazione. “Pausa”, “Velocità” e “Termina percorso” sono nella barra in basso. Fino a 100 km e 200 km/h; dopo un’ora di movimento serve una pausa. “Mantieni la posizione in background” deve essere attivo, e un percorso consuma più batteria.
+- L’attività in tempo reale mostra avanzamento, arrivo, distanza rimanente e velocità.
+- Le app che testi vedono la posizione muoversi, ma iOS non dà loro velocità né direzione per le posizioni simulate, come con Xcode.
+- “Esporta preferiti” condivide tutti i preferiti come file GPX; “Condividi…” nel menu di un preferito ne condivide uno.
+- Impostazioni: “Unità” (chilometri o miglia) e “Domande e idee” (GitHub Discussions).
+- Info di debug: tocca sette volte di seguito “Commit” in Impostazioni. Copiale nel feedback sui percorsi.
 
-Novità: “Domande e idee” in Impostazioni apre GitHub Discussions. Lì puoi chiedere in qualsiasi lingua.
+Corretto:
+- L’avviso VPN (LS-209) compare ogni volta che manca la configurazione di LocSim, anche dopo averla eliminata o aver rifiutato la richiesta di iOS.
+- “Ripristina” chiude una domanda aperta; la riga di stato offre la domanda solo finché è aperta.
+- Una vecchia copia del file di abbinamento in File, anche rinominata, non sostituisce più quello attuale.
+- Se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti.
+- Una porta che ha funzionato resta salvata dopo un tentativo fallito; i suggerimenti compaiono anche in Impostazioni e in Comandi.
+- Prima di un download del DDI vengono rimosse le immagini per altre versioni di iOS.
+- Incollare: nomi con barra nei link, virgolette tipografiche, “Lat. 48.85” e “48.13 / 11.57”.
+- Uno scorrimento completo non rimuove più un preferito senza chiedere.
+- “Nascondi fino alla prossima posizione” termina con un luogo in un altro fuso orario.
+- “Copia dettagli” include la build di iOS, l’impostazione della porta e “Monta automaticamente”.
 
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e inviali con il tuo feedback.

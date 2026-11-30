@@ -1,17 +1,23 @@
-Build 11 verhelpt wat een controle van build 10 aan het licht bracht. Je favorieten en instellingen blijven bewaard.
+Build 11 is een testbuild voor Early Access en Development. Hij brengt een eerste versie van routes en verhelpt wat een controle van build 10 aan het licht bracht. Je favorieten en instellingen blijven bewaard.
 
-Test graag:
-- VPN-melding: LocSim legt zijn VPN-configuratie uit (LS-209) telkens als die ontbreekt, ook nadat je die hebt verwijderd of de vraag van iOS hebt geweigerd. ‘Ga door’ leidt naar de vraag van iOS. Wil je het zien, verwijder dan de configuratie van LocSim in de iOS-instellingen onder VPN en stel daarna een locatie in.
-- Vragen: ‘Herstel’ beëindigt een open vraag. Tik je op de statusregel, dan zie je de vraag alleen zolang die open is, anders de foutdetails met ‘Kopieer details’. Een opdracht die een antwoord nodig heeft, meldt dat.
-- Koppelingsbestand: een oude kopie in Bestanden, ook met een andere naam, vervangt het huidige koppelingsbestand niet meer, en LocSim raadt niet meer aan het bestand te verwijderen dat het script net heeft gemaakt.
-- Herstellen: wordt een herstel niet afgerond, dan tonen de live-activiteit en de widget de plaats na ongeveer twee minuten als verouderd. Een nieuwe locatie maakt ze weer actueel.
-- Verbinden: een poort die werkte, blijft na een mislukte poging bewaard. De tips na een mislukte verbinding staan ook in Instellingen en in Opdrachten. LS-202 noemt voor Windows de Apple Apparaten-app.
-- DDI: voor een download worden images voor andere iOS-versies verwijderd. ‘Verwijder DDI-bestanden’ en ‘Download’ zijn uitgeschakeld zolang een download loopt.
-- Plakken: namen met een schuine streep in links (‘Karlova 186/25’), links tussen typografische aanhalingstekens, ‘Lat. 48.85’, ‘GPS-Koordinaten:’ en ‘48.13 / 11.57’.
-- Favorieten: een lange veeg verwijdert een favoriet niet meer zonder te vragen, en bij het bewerken staat er maar één ‘Gereed’. Hernoem je de gesimuleerde favoriet, dan verandert de naam ook in de live-activiteit en de widget.
-- Tijdzone: ‘Verberg tot de volgende locatie’ stopt zodra je een plaats in een andere tijdzone instelt.
-- ‘Kopieer details’ bevat nu ook de iOS-build, de poortinstelling en ‘Automatisch activeren’.
+Nieuw, test graag:
+- Beweeg hierheen: stel een locatie in, markeer een andere plek op de kaart en tik op ‘Beweeg hierheen’. Kies ‘Rechte lijn’, ‘Met de auto’ of ‘Te voet’ en een snelheid. ‘Automatisch’ (met de auto) volgt de wegen: 120 km/u op snelwegen, 80 op andere genummerde wegen, elders 50; het kan zich vergissen. De kaart volgt het bewegende punt; de locatieknop zet dat aan en uit, de markeringsknop toont de bestemming. ‘Pauzeer’, ‘Snelheid’ en ‘Beëindig route’ staan in de balk onderaan. Tot 100 km en 200 km/u; na een uur bewegen is een pauze nodig. ‘Locatie op achtergrond behouden’ moet aan staan, en een route verbruikt meer batterij.
+- De live-activiteit toont de voortgang, de aankomst, de resterende afstand en de snelheid.
+- Geteste apps zien de locatie bewegen, maar iOS geeft ze bij gesimuleerde locaties geen snelheid of richting, net als bij Xcode.
+- ‘Exporteer favorieten’ deelt alle favorieten als GPX-bestand; ‘Deel…’ in het menu van een favoriet deelt er één.
+- Instellingen: ‘Eenheden’ (kilometers of mijlen) en ‘Vragen en ideeën’ (GitHub Discussions).
+- Debuginfo: tik in Instellingen zeven keer snel op ‘Commit’. Kopieer die in je feedback over routes.
 
-Nieuw: ‘Vragen en ideeën’ in Instellingen opent GitHub Discussions. Daar kun je in elke taal vragen stellen.
+Opgelost:
+- De VPN-melding (LS-209) verschijnt telkens als de configuratie van LocSim ontbreekt, ook nadat je die hebt verwijderd of de vraag van iOS hebt geweigerd.
+- ‘Herstel’ beëindigt een open vraag; de statusregel biedt de vraag alleen aan zolang die open is.
+- Een oude kopie van het koppelingsbestand in Bestanden, ook met een andere naam, vervangt het huidige niet meer.
+- Wordt een herstel niet afgerond, dan tonen de live-activiteit en de widget de plaats na ongeveer twee minuten als verouderd.
+- Een poort die werkte, blijft na een mislukte poging bewaard; de tips staan ook in Instellingen en in Opdrachten.
+- Voor een DDI-download worden images voor andere iOS-versies verwijderd.
+- Plakken: namen met een schuine streep in links, typografische aanhalingstekens, ‘Lat. 48.85’ en ‘48.13 / 11.57’.
+- Een lange veeg verwijdert een favoriet niet meer zonder te vragen.
+- ‘Verberg tot de volgende locatie’ stopt bij een plaats in een andere tijdzone.
+- ‘Kopieer details’ bevat de iOS-build, de poortinstelling en ‘Automatisch activeren’.
 
 Als iets misgaat, tik op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback.

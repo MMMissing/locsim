@@ -1,17 +1,23 @@
-Build 11 fixes what a review of build 10 found. Your favorites and settings are kept.
+Build 11 is a test build for Early Access and Development. It brings a first version of routes and fixes what a review of build 10 found. Your favorites and settings are kept.
 
-Please test:
-- VPN notice: LocSim explains its VPN configuration (LS-209) whenever the configuration is missing, also after you deleted it or declined the iOS prompt. Continue leads to the iOS prompt. To see it, delete LocSim's configuration in the iOS settings under VPN, then set a location.
-- Questions: Clear ends an open question. Tapping the status line shows the question only while it is open, otherwise the error details with Copy Details. A Shortcut that needs an answer says so.
-- Pairing file: an old copy in Files, even renamed, no longer replaces the current pairing file, and LocSim no longer suggests deleting the file the setup script just made.
-- Clear: if a Clear does not finish, the Live Activity and the widget show the place as outdated after about two minutes. A new location makes them current again.
-- Connecting: a port that worked is kept after a failed attempt. The hints after a failed connection also show in Settings and in Shortcuts. LS-202 names the Apple Devices app for Windows.
-- DDI: before a download, images for other iOS versions are removed. Delete DDI Files and Download are off while a download runs.
-- Pasting: names with a slash in links ("Karlova 186/25"), links in typographic quotes, "Lat. 48.85", "GPS-Koordinaten:" and "48.13 / 11.57".
-- Favorites: a long swipe no longer removes a favorite without asking, and editing shows only one Done. Renaming the simulated favorite renames it in the Live Activity and the widget too.
-- Time zone: "Hide Until Next Location" ends when you set a place in another time zone.
-- Copy Details now includes the iOS build, the port setting and Mount Automatically.
+New, please test:
+- Move Here: set a location, put the pin elsewhere and tap Move Here. Choose Straight Line, By Car or On Foot and a speed. Automatic (by car) follows the roads: 120 km/h on motorways, 80 on other numbered roads, 50 elsewhere; it can be wrong. The map follows the moving point; the location button turns that off and on, the pin button shows the destination. Pause, Speed and End Route are in the bar below. Up to 100 km and 200 km/h; after an hour of movement a break is needed. Keep Location in Background has to be on, and a route uses more battery.
+- The Live Activity shows progress, arrival, distance left and speed.
+- Apps under test see the location move, but iOS gives them no speed or course for simulated locations, as with Xcode.
+- Export Favorites shares all favorites as a GPX file; Share… in a favorite's menu shares one.
+- Settings: Units (kilometers or miles) and Questions & Ideas (GitHub Discussions).
+- Debug Info: tap Commit in Settings seven times quickly. Please copy it into feedback about routes.
 
-New: Questions & Ideas in Settings opens GitHub Discussions. You can ask there in any language.
+Fixed:
+- The VPN notice (LS-209) appears whenever LocSim's configuration is missing, also after deleting it or declining the iOS prompt.
+- Clear ends an open question; the status line offers the question only while it is open.
+- An old copy of the pairing file in Files, even renamed, no longer replaces the current one.
+- After a Clear that did not finish, the Live Activity and the widget turn outdated after about two minutes.
+- A port that worked is kept after a failed attempt; the hints also show in Settings and Shortcuts.
+- Before a DDI download, images for other iOS versions are removed.
+- Pasting: names with a slash in links, typographic quotes, "Lat. 48.85" and "48.13 / 11.57".
+- A long swipe no longer removes a favorite without asking.
+- "Hide Until Next Location" ends with a place in another time zone.
+- Copy Details adds the iOS build, the port setting and Mount Automatically.
 
 If something fails, tap the status line, choose Copy Details and send it with your feedback.
