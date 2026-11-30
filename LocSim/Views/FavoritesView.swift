@@ -18,7 +18,7 @@ struct FavoritesView: View, Equatable {
 
     var body: some View {
         NavigationStack {
-            Group {
+            withToolbar(Group {
                 if favorites.items.isEmpty {
                     ContentUnavailableView(
                         "No Favorites",
@@ -27,30 +27,9 @@ struct FavoritesView: View, Equatable {
                 } else {
                     list
                 }
-            }
+            })
             .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                if !favorites.items.isEmpty {
-                    ToolbarItem(placement: .topBarLeading) { EditButton() }
-                }
-                // EditButton shows "Done" while editing; a second "Done" would close the sheet.
-                if !editMode.isEditing {
-                    if !favorites.items.isEmpty {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button {
-                                share { try FavoriteExport.all(favorites.items) }
-                            } label: {
-                                Label("Export Favorites", systemImage: "square.and.arrow.up")
-                            }
-                        }
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Done") { dismiss() }
-                            .fontWeight(.semibold)
-                    }
-                }
-            }
             .onChange(of: favorites.items.isEmpty) { _, empty in
                 if empty { editMode = .inactive }
             }
@@ -69,6 +48,62 @@ struct FavoritesView: View, Equatable {
         .ignoresSafeArea(.keyboard)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+    }
+
+    // On iOS 26 the bar puts neighbouring buttons on one piece of glass; a spacer gives Export its own.
+    @ViewBuilder
+    private func withToolbar(_ content: some View) -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) {
+            content.toolbar {
+                editItem
+                // EditButton shows "Done" while editing; a second "Done" would close the sheet.
+                if !editMode.isEditing {
+                    if !favorites.items.isEmpty {
+                        ToolbarItem(placement: .topBarTrailing) { exportButton }
+                        ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                    }
+                    ToolbarItem(placement: .topBarTrailing) { doneButton }
+                }
+            }
+        } else {
+            content.toolbar { toolbarItems }
+        }
+        #else
+        content.toolbar { toolbarItems }
+        #endif
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarItems: some ToolbarContent {
+        editItem
+        // EditButton shows "Done" while editing; a second "Done" would close the sheet.
+        if !editMode.isEditing {
+            if !favorites.items.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) { exportButton }
+            }
+            ToolbarItem(placement: .topBarTrailing) { doneButton }
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var editItem: some ToolbarContent {
+        if !favorites.items.isEmpty {
+            ToolbarItem(placement: .topBarLeading) { EditButton() }
+        }
+    }
+
+    private var exportButton: some View {
+        Button {
+            share { try FavoriteExport.all(favorites.items) }
+        } label: {
+            Label("Export Favorites", systemImage: "square.and.arrow.up")
+        }
+    }
+
+    private var doneButton: some View {
+        Button("Done") { dismiss() }
+            .fontWeight(.semibold)
     }
 
     private var list: some View {

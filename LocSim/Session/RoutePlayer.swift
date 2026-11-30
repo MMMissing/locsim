@@ -1,8 +1,10 @@
 import CoreLocation
 import Foundation
 import LocSimCore
+import SwiftUI
+import UIKit
 
-/// Moves the simulated location along a route in steps of about 5 m, like a GPX file in Xcode.
+/// Moves the simulated location along a route in steps of about 3 m, like a GPX file in Xcode.
 /// Separate from the session, so each step only redraws what shows the route.
 @MainActor
 final class RoutePlayer: ObservableObject {
@@ -90,12 +92,13 @@ final class RoutePlayer: ObservableObject {
     private var sentDistance: Double = 0
     private var durations: [Double] = []
 
-    /// Meters between two points. Fast routes send more often, so apps do not see the location jump.
-    private static let stepDistance = 5.0
+    /// Meters between two points. Fast routes send more often, so apps do not see the location jump;
+    /// a point takes the device a few milliseconds.
+    private static let stepDistance = 3.0
 
-    /// Seconds between two points: about 5 m apart, at most four points a second, at least one.
+    /// Seconds between two points: about 3 m apart, at most ten points a second, at least one.
     var stepInterval: Double {
-        min(1, max(0.25, Self.stepDistance / max(currentSpeed, 0.1)))
+        min(1, max(0.1, Self.stepDistance / max(currentSpeed, 0.1)))
     }
 
     private init() {}
@@ -211,7 +214,12 @@ final class RoutePlayer: ObservableObject {
             position = point.coordinate
             let clock = now
             if clock - shownAt >= 0.9 || phase != .moving {
-                shownPosition = position
+                // The map glides to the new point over the second until the next one.
+                if UIAccessibility.isReduceMotionEnabled {
+                    shownPosition = position
+                } else {
+                    withAnimation(.linear(duration: 1)) { shownPosition = position }
+                }
                 shownAt = clock
             }
             // Paused while it was on its way: the route stands where the device is.

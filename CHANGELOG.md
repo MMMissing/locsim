@@ -7,7 +7,7 @@ What changed in each version that testers received through TestFlight.
 New:
 
 - Move Here (first test, Early Access and Development only): moves the location from the
-  simulated place to the pin in steps of about 5 m, in a straight line or along roads by
+  simulated place to the pin in steps of about 3 m, in a straight line or along roads by
   car or on foot, at a preset or own speed. By car, Automatic takes the speed from the
   road numbers (motorway 120, other numbered roads 80, other roads 50 km/h). Pause, a new
   speed and End Route on the way; the location button lets the map follow the moving
