@@ -389,6 +389,7 @@ struct SettingsView: View {
             }
             externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
             externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
+            externalLink("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green, AppLinks.discussions)
             externalLink("Website", "safari.fill", .blue, AppLinks.website)
             externalLink("Repository", "chevron.left.forwardslash.chevron.right", .indigo, AppLinks.repository)
         } header: {

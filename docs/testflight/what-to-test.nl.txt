@@ -12,4 +12,6 @@ Test graag:
 - Tijdzone: ‘Verberg tot de volgende locatie’ stopt zodra je een plaats in een andere tijdzone instelt.
 - ‘Kopieer details’ bevat nu ook de iOS-build, de poortinstelling en ‘Automatisch activeren’.
 
+Nieuw: ‘Vragen en ideeën’ in Instellingen opent GitHub Discussions. Daar kun je in elke taal vragen stellen.
+
 Als iets misgaat, tik op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback.

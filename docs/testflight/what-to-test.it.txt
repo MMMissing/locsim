@@ -12,4 +12,6 @@ Da provare:
 - Fuso orario: “Nascondi fino alla prossima posizione” termina quando imposti un luogo in un altro fuso orario.
 - “Copia dettagli” ora include la build di iOS, l’impostazione della porta e “Monta automaticamente”.
 
+Novità: “Domande e idee” in Impostazioni apre GitHub Discussions. Lì puoi chiedere in qualsiasi lingua.
+
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e inviali con il tuo feedback.

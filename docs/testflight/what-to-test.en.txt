@@ -12,4 +12,6 @@ Please test:
 - Time zone: "Hide Until Next Location" ends when you set a place in another time zone.
 - Copy Details now includes the iOS build, the port setting and Mount Automatically.
 
+New: Questions & Ideas in Settings opens GitHub Discussions. You can ask there in any language.
+
 If something fails, tap the status line, choose Copy Details and send it with your feedback.

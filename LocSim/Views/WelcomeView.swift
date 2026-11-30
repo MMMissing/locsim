@@ -74,6 +74,13 @@ struct WelcomeView: View {
                         Text("Explore the map, search and favorites without any setup. The location of this iPhone does not change.")
                     }
                 }
+                Section {
+                    Link(destination: AppLinks.discussions) {
+                        Label("Ask a Question", systemImage: "arrow.up.right")
+                    }
+                } footer: {
+                    Text("Need help? Ask in GitHub Discussions, in any language. Posts there are public.")
+                }
             }
             .navigationTitle(dynamicTypeSize.isAccessibilitySize ? Text(verbatim: "") : Text("Welcome to LocSim"))
             .navigationBarTitleDisplayMode(dynamicTypeSize.isAccessibilitySize ? .inline : .large)
