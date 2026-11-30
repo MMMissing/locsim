@@ -169,6 +169,9 @@ Errors show a code in the status line, for example LS-202. Tap it for details an
 *Copy Details* for a support request; the technical log is under *Settings > Log*.
 All codes and what to do are on the [support page](https://locsim.rockykln.com/support/).
 
+Questions and ideas go to [Discussions](https://github.com/Rockykln/locsim/discussions),
+in any language. Bugs go to [Issues](https://github.com/Rockykln/locsim/issues).
+
 ## Privacy
 
 No account, no analytics, no ads. The pairing file, favorites and recent locations stay

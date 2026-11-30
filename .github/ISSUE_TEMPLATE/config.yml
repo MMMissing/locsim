@@ -3,6 +3,9 @@ contact_links:
   - name: Help with setup or an error code
     url: https://locsim.rockykln.com/support/
     about: The support page explains every error code and has a form that prepares an email.
+  - name: Question or idea
+    url: https://github.com/Rockykln/locsim/discussions
+    about: Ask in Discussions, in any language.
   - name: Security problem
     url: https://github.com/Rockykln/locsim/security/advisories/new
     about: Report it privately, not in a public issue.

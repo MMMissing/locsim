@@ -1,0 +1,20 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in your own language.
+
+        LocSim is a tool for developers and testers of location-based apps. The [roadmap](https://github.com/Rockykln/locsim/blob/main/docs/ROADMAP.md) lists what is planned. Ideas for games or for misleading other people or services are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to test or do?
+      description: Describe the situation, for example the app or feature you are testing.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could LocSim help?
+    validations:
+      required: false

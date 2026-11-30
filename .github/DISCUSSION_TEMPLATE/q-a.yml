@@ -1,0 +1,35 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in your own language. Answers are in English.
+
+        Error codes are explained on the [support page](https://locsim.rockykln.com/support/), common questions in the [FAQ](https://locsim.rockykln.com/faq/).
+
+        Discussions are public. Do not post pairing files, UDIDs, serial numbers or email addresses.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do, and what happens?
+    validations:
+      required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Computer used for setup
+      options:
+        - Mac
+        - Windows
+        - Linux
+        - Not set up yet
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Copied details
+      description: In LocSim, tap the status line and choose Copy Details, then paste the text here.
+      render: text
+    validations:
+      required: false
