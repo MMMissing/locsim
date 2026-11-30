@@ -20,6 +20,11 @@ final class RoutePlayer: ObservableObject {
         let mode: Mode
         /// Speeds by road, for the automatic mode; only on roads by car.
         let automatic: SpeedProfile?
+        /// The path with only the points needed to draw it.
+        let line: [CLLocationCoordinate2D]
+
+        // By identity: comparing paths of thousands of points on every step would cost for nothing.
+        static func == (lhs: Route, rhs: Route) -> Bool { lhs.id == rhs.id }
     }
 
     enum Phase: Equatable {
@@ -43,7 +48,11 @@ final class RoutePlayer: ObservableObject {
         didSet { reportMoving() }
     }
     /// The last point the device confirmed.
-    @Published private(set) var position: CLLocationCoordinate2D?
+    private(set) var position: CLLocationCoordinate2D?
+    /// The point the map shows, about once a second: the device may get up to four points a
+    /// second, and each change here redraws the map.
+    @Published private(set) var shownPosition: CLLocationCoordinate2D?
+    private var shownAt = -Double.infinity
     @Published private(set) var progress = RouteProgress(length: 0, speed: 0)
     /// The map keeps the moving point in the middle and turns with it.
     @Published var follow = false
@@ -93,8 +102,11 @@ final class RoutePlayer: ObservableObject {
 
     func start(_ path: RoutePath, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?) {
         stop()
-        route = Route(path: path, destination: destination, mode: mode, automatic: automatic)
+        route = Route(path: path, destination: destination, mode: mode, automatic: automatic,
+                      line: path.simplified().map(\.coordinate))
         position = path.start.map(\.coordinate)
+        shownPosition = position
+        shownAt = now
         progress = RouteProgress(length: path.length, profile: profile)
         sentDistance = 0
         durations = []
@@ -112,6 +124,7 @@ final class RoutePlayer: ObservableObject {
         let held = position
         route = nil
         position = nil
+        shownPosition = nil
         phase = .moving
         follow = false
         return held
@@ -122,6 +135,7 @@ final class RoutePlayer: ObservableObject {
         task?.cancel()
         task = nil
         progress.hold(at: sentDistance)
+        shownPosition = position
         phase = .paused
         changed?()
     }
@@ -192,9 +206,14 @@ final class RoutePlayer: ObservableObject {
         // Ended or replaced while the point was on its way.
         guard self.route == route else { return false }
         if case .sent = result {
-            durations.append(Self.seconds(ContinuousClock.now - began))
+            if durations.count < 20_000 { durations.append(Self.seconds(ContinuousClock.now - began)) }
             sentDistance = distance
             position = point.coordinate
+            let clock = now
+            if clock - shownAt >= 0.9 || phase != .moving {
+                shownPosition = position
+                shownAt = clock
+            }
             // Paused while it was on its way: the route stands where the device is.
             if phase == .paused { progress.hold(at: distance) }
         }
@@ -210,6 +229,7 @@ final class RoutePlayer: ObservableObject {
             return true
         case .failed:
             progress.hold(at: sentDistance)
+            shownPosition = position
             phase = .waiting
             task = nil
             changed?()
@@ -222,6 +242,7 @@ final class RoutePlayer: ObservableObject {
         task = nil
         self.route = nil
         position = nil
+        shownPosition = nil
         phase = .moving
         follow = false
         arrived?(end.coordinate, route.destination)

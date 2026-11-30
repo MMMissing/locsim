@@ -11,7 +11,10 @@ New:
   car or on foot, at a preset or own speed. By car, Automatic takes the speed from the
   road numbers (motorway 120, other numbered roads 80, other roads 50 km/h). Pause, a new
   speed and End Route on the way; the location button lets the map follow the moving
-  point, the pin button shows the destination; the Live Activity shows the progress
+  point, the pin button shows the destination; the bar shows the time left and the
+  arrival, the Live Activity the progress. Up to 100 km and 200 km/h; after an hour of
+  movement the location has to stand still for 15 minutes or be the real one for 5
+  minutes. iOS gives simulated locations no speed, so apps that read it show 0
 - Settings > Units: kilometers or miles for routes, or by region
 - Favorites as a GPX file: Export Favorites in the favorites list shares all of them,
   Share… in a favorite's menu shares one

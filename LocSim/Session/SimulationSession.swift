@@ -48,6 +48,9 @@ final class SimulationSession: ObservableObject {
             // The preview does not move the device, so its time zone stays.
             if (active == nil) != (oldValue == nil), !isSimulated {
                 if active == nil { TimeZoneWatch.shared.stopped() } else { TimeZoneWatch.shared.started() }
+                // The real location back counts as a rest for routes.
+                if active == nil { limit.realLocation(at: Date()) } else { limit.simulated(at: Date()) }
+                saveLimit()
             }
         }
     }
@@ -88,6 +91,13 @@ final class SimulationSession: ObservableObject {
     let recents = RecentList()
     /// Moves the location along a route from the simulated place to the pin.
     let route = RoutePlayer.shared
+    // How long routes moved since the last rest; LocSim ending counts as the real location back.
+    private var limit: MovementLimit = {
+        guard let data = UserDefaults.standard.data(forKey: SettingsKey.routeLimit),
+              var stored = try? JSONDecoder().decode(MovementLimit.self, from: data) else { return MovementLimit() }
+        stored.resumeAfterLaunch()
+        return stored
+    }()
 
     /// A typed or pasted coordinate that is a favorite or a named recent place gets that name, in the
     /// app and in Shortcuts. Matched to about a meter, so a pin dropped next to it does not count.
@@ -213,7 +223,10 @@ final class SimulationSession: ObservableObject {
         }
         route.arrived = { [weak self] point, name in self?.routeArrived(at: point, name: name) }
         route.changed = { [weak self] in self?.routeChanged() }
-        route.movingChanged = { [weak self] moving in self?.keepAlive.setFine(moving) }
+        route.movingChanged = { [weak self] moving in
+            self?.keepAlive.setFine(moving)
+            self?.routeMovingChanged(moving)
+        }
         keepAlive.onStatus = { [weak self] message in
             Task { @MainActor in self?.write(message) }
         }
@@ -891,15 +904,20 @@ final class SimulationSession: ObservableObject {
         active != nil && state == .active && !isClearing && !setInProgress && !route.isActive && !Demo.isOn
     }
 
+    /// Seconds until a route may move again after an hour of movement; 0 when it may.
+    var routeRestLeft: TimeInterval { isSimulated ? 0 : limit.restLeft(at: Date()) }
+
     /// Without Keep Location in Background the route would stop as soon as the app under test is in front.
     var routeNeedsBackground: Bool {
         !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
     }
 
     func startRoute(
-        _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, to name: String?, mode: RoutePlayer.Mode
+        _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, to name: String?, mode: RoutePlayer.Mode,
+        roads: String?
     ) {
-        guard canStartRoute, !routeNeedsBackground, path.length > 0 else { return }
+        guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
+              routeRestLeft == 0 else { return }
         // The route sends every second; the resends rest meanwhile.
         resendTask?.cancel()
         resendTask = nil
@@ -907,12 +925,16 @@ final class SimulationSession: ObservableObject {
         let speed = profile == automatic
             ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
+        if let roads { write("route roads: \(roads)") }
         syncActivity()
     }
 
     func pauseRoute() { route.pause() }
 
-    func resumeRoute() { route.resume() }
+    func resumeRoute() {
+        guard routeRestLeft == 0 else { return }
+        route.resume()
+    }
 
     /// Meters per second.
     func setRouteSpeed(_ speed: Double) { route.setSpeed(speed) }
@@ -949,6 +971,13 @@ final class SimulationSession: ObservableObject {
             backgroundFailures = 0
             if state != .active, active != nil { state = .active }
             keepActivityFresh()
+            if limit.movingLeft(at: Date()) <= 0 {
+                // A testing tool, not a way to travel: after an hour the location has to rest.
+                write("route paused after an hour of movement")
+                route.pause()
+            } else if Date().timeIntervalSince(limit.savedAt ?? .distantPast) > 30 {
+                saveLimit()
+            }
             return .sent
         } catch {
             guard started == generation else {
@@ -1016,6 +1045,19 @@ final class SimulationSession: ObservableObject {
         write("route fix: \(reported); route \(expected)")
     }
     private var routeFixNoted: Date?
+
+    private func routeMovingChanged(_ moving: Bool) {
+        guard !isSimulated else { return }
+        if moving { limit.startMoving(at: Date()) } else { limit.stopMoving(at: Date()) }
+        saveLimit()
+    }
+
+    private func saveLimit() {
+        limit.savedAt = Date()
+        if let data = try? JSONEncoder().encode(limit) {
+            UserDefaults.standard.set(data, forKey: SettingsKey.routeLimit)
+        }
+    }
 
     private func logRouteTimes() {
         if let times = route.sendTimes { write("route sends: \(times)") }

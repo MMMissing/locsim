@@ -291,6 +291,47 @@
         }
       }
     },
+    "%@ of %@ · %@ left · arrival %@" : {
+      "comment" : "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ · noch %3$@ · Ankunft %4$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@ · quedan %3$@ · llegada %4$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@ · encore %3$@ · arrivée %4$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ di %2$@ · mancano %3$@ · arrivo %4$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ van %2$@ · nog %3$@ · aankomst %4$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@ · faltam %3$@ · chegada %4$@"
+          }
+        }
+      }
+    },
     "%@: %@ (%@)" : {
       "comment" : "Error title, message and error code in one line",
       "localizations" : {
@@ -328,6 +369,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: %@ (%@)"
+          }
+        }
+      }
+    },
+    "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@." : {
+      "comment" : "Routes: after an hour of movement the location has to rest; the time left until it may move again",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach einer Stunde Bewegung ist eine Pause nötig: 15 Minuten Stillstand oder 5 Minuten echter Standort. Wieder möglich in %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras una hora de movimiento hace falta una pausa: 15 minutos parado o 5 minutos en la ubicación real. De nuevo posible en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après une heure de déplacement, une pause est nécessaire : 15 minutes à l’arrêt ou 5 minutes sur la position réelle. De nouveau possible dans %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo un’ora di movimento serve una pausa: 15 minuti fermi o 5 minuti sulla posizione reale. Di nuovo possibile tra %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na een uur bewegen is een pauze nodig: 15 minuten stilstaan of 5 minuten op de echte locatie. Weer mogelijk over %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Após uma hora de movimento, é preciso uma pausa: 15 minutos parado ou 5 minutos na localização real. Possível de novo em %@."
           }
         }
       }
@@ -1424,6 +1506,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quarteirão"
+          }
+        }
+      }
+    },
+    "Break needed" : {
+      "comment" : "Route bar title when the route has to rest after an hour",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause nötig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa necesaria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause nécessaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa necessaria"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauze nodig"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa necessária"
           }
         }
       }
@@ -9635,6 +9758,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A rota aguarda o dispositivo"
+          }
+        }
+      }
+    },
+    "Routes can be up to %@ long." : {
+      "comment" : "Route sheet: the route is longer than allowed, e.g. 100 km",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen können höchstens %@ lang sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas pueden tener como máximo %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un itinéraire peut faire au plus %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I percorsi possono essere lunghi al massimo %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routes mogen hoogstens %@ lang zijn."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As rotas podem ter no máximo %@."
           }
         }
       }

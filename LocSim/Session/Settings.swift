@@ -23,6 +23,8 @@ enum SettingsKey {
     static let liveActivity = "liveActivity"
     /// Kilometers or miles for routes; automatic follows the region.
     static let units = "distanceUnits"
+    /// How long routes moved since the last rest, so the limit holds across launches.
+    static let routeLimit = "routeMovementLimit"
     /// Off unless turned on: favorites shared through the person's iCloud.
     static let iCloudFavorites = "iCloudFavorites"
     /// Whether this device has merged with the list in iCloud since it was turned on.
