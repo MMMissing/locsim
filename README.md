@@ -74,14 +74,14 @@ computer.
   from Apple Maps), at a preset or own speed. By car, Automatic takes the speed from the
   road numbers: motorways 120, other numbered roads 80, other roads 50 km/h; a stretch
   without a number counts by its length (10 km and more as motorway, 4 km and more as main
-  road). Pause, change the speed or end the route on the way; the location button lets the
-  map follow the moving point, turned in the direction of travel; the bar shows the time
-  left and the arrival, the Live Activity the progress. Background location has to be on.
-  Kilometers or miles under Settings > Units. Only in the app, up to 100 km and 200 km/h;
-  after an hour of movement the location has to stand still for 15 minutes or be the real
-  one for 5 minutes. iOS gives simulated locations no speed or course (as with Xcode), so
-  apps that read them see none; apps that work them out from the positions see the
-  movement
+  road). Pause, change the speed or end the route on the way; the map follows the moving
+  point from the start, turned in the direction of travel, and the location button turns
+  that on and off; the bar shows the time left and the arrival, the Live Activity the
+  progress. Background location has to be on. Kilometers or miles under Settings > Units.
+  Only in the app, up to 100 km and 200 km/h; after an hour of movement the location has
+  to stand still for 15 minutes or be the real one for 5 minutes. iOS gives simulated
+  locations no speed or course (as with Xcode), so apps that read them see none; apps that
+  work them out from the positions see the movement
 - Favorites as a GPX file: all of them or one, through the share sheet
 - Clear, or closing LocSim, restores the real location
 

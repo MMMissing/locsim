@@ -918,6 +918,8 @@ final class SimulationSession: ObservableObject {
         resendTask?.cancel()
         resendTask = nil
         route.start(path, destination: name, mode: mode, profile: profile, automatic: automatic)
+        // The map goes to the moving point and follows it; moving the map or the pin button ends that.
+        route.follow = true
         routeSpeedNoted = route.currentSpeed
         let speed = profile == automatic
             ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
