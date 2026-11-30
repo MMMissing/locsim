@@ -127,6 +127,9 @@ Access requests for Early Access and development builds arrive at locsim@rockykl
 - The packet tunnel makes App Review treat LocSim as a possible VPN app (guideline 5.4,
   organization accounts only). The review notes must explain that it only reaches the
   device itself, and China should stay excluded from availability.
+- Move Here (routes): the review notes should say that it is a testing tool like a GPX
+  file in Xcode, only in the app (no Shortcut or link starts it), always shown in the Live
+  Activity, at most 100 km and 200 km/h, with a required rest after an hour of movement.
 - Background location: say it as the review notes do: LocSim uses it only while a location
   is simulated, to notice when iOS resets the simulation and to set it again. Fixes are
   compared with the simulated location and not stored, and it can be turned off (Keep
