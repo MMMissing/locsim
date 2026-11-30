@@ -12,6 +12,10 @@ struct MapScreen: View {
     // Redraws the map once per point while a route runs; the session itself stays quiet meanwhile.
     @ObservedObject private var route = RoutePlayer.shared
     @State private var showRoute = false
+    // The map is taken out a few seconds into the background: MapKit's tiles and renderer take most
+    // of LocSim's memory, and nobody sees the map while the app under test is in front.
+    @State private var mapSuspended = false
+    @State private var suspendTask: Task<Void, Never>?
     // Kept from the last camera change, so following a route keeps the zoom.
     @State private var cameraDistance: Double = 1500
     @State private var camera: MapCameraPosition = .automatic
@@ -162,7 +166,13 @@ struct MapScreen: View {
 
     private var layers: some View {
         ZStack(alignment: usesSidebar || phoneLandscape ? .topLeading : .top) {
-            map
+            Group {
+                if mapSuspended {
+                    Color(.systemBackground)
+                } else {
+                    map
+                }
+            }
                 .ignoresSafeArea()
                 // VoiceOver reads search and panel first, then the map.
                 .accessibilitySortPriority(-1)
@@ -363,6 +373,7 @@ struct MapScreen: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { showsUserLocation = false }
             if phase == .active { showRealPositionIfAllowed() }
+            suspendMapInBackground(phase)
         }
         .onChange(of: session.state) { _, _ in showRealPositionIfAllowed() }
         // A Clear from Control Center or a Shortcut ends an open question; its alert goes with it.
@@ -542,7 +553,9 @@ struct MapScreen: View {
                     .annotationTitles(.hidden)
                 }
                 if mapReady, let current = route.route {
-                    MapPolyline(coordinates: current.line, contourStyle: .geodesic)
+                    // A long straight line follows the earth's curve; a road is drawn as it is.
+                    MapPolyline(coordinates: current.line,
+                                contourStyle: current.mode == .straight ? .geodesic : .straight)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
                 // While a route moves, MovingDot draws it.
@@ -1481,6 +1494,24 @@ struct MapScreen: View {
         .glassCircle()
         .accessibilityLabel(saved == nil ? String(localized: "Save favorite") : String(localized: "Remove favorite"))
         .accessibilityShowsLargeContentViewer()
+    }
+
+    /// After a few seconds, so the App Switcher's snapshot, taken right away, still shows the map.
+    /// Back in front, the map comes back with the same camera.
+    private func suspendMapInBackground(_ phase: ScenePhase) {
+        suspendTask?.cancel()
+        suspendTask = nil
+        if phase == .background {
+            suspendTask = Task {
+                try? await Task.sleep(for: .seconds(5))
+                // Any other phase meanwhile cancelled this task.
+                guard !Task.isCancelled else { return }
+                mapReady = false
+                mapSuspended = true
+            }
+        } else if phase == .active, mapSuspended {
+            mapSuspended = false
+        }
     }
 
     /// A route goes from the simulated place to the pin, so both must be set and apart.
