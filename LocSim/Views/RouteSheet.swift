@@ -130,6 +130,15 @@ struct RouteSheet: View {
                 if session.routeNeedsBackground {
                     backgroundSection
                 }
+                Section {
+                    Label {
+                        Text("A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.")
+                    } icon: {
+                        Image(systemName: "battery.50percent")
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                }
                 if session.routeRestLeft > 0 {
                     Section {
                         // Counts down on its own while the sheet is open.

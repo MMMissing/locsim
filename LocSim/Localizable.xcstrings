@@ -700,6 +700,47 @@
         }
       }
     },
+    "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along." : {
+      "comment" : "Route sheet: battery note before starting a route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Route braucht mehr Akku als ein fester Ort: LocSim sendet laufend neue Punkte, und die Karte fährt mit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ruta gasta más batería que una ubicación fija: LocSim envía puntos nuevos sin parar y el mapa la sigue."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un itinéraire consomme plus de batterie qu’une position fixe : LocSim envoie sans cesse de nouveaux points et la carte suit le déplacement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un percorso consuma più batteria di una posizione fissa: LocSim invia continuamente nuovi punti e la mappa lo segue."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een route verbruikt meer batterij dan een vaste locatie: LocSim stuurt steeds nieuwe punten en de kaart beweegt mee."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma rota gasta mais bateria do que um local fixo: o LocSim envia novos pontos o tempo todo e o mapa acompanha."
+          }
+        }
+      }
+    },
     "A running simulation stops." : {
       "localizations" : {
         "de" : {

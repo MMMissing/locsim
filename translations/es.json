@@ -104,6 +104,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.",
+      "comment": "Route sheet: battery note before starting a route",
+      "translation": "Una ruta gasta más batería que una ubicación fija: LocSim envía puntos nuevos sin parar y el mapa la sigue."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A running simulation stops.",
       "translation": "Se detendrá la simulación en curso."
     },
