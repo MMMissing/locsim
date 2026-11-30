@@ -1771,7 +1771,7 @@ private let longPressDuration = 0.3
 /// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
 /// The moving point of a route. MapKit places the annotation at the position the map last got,
 /// every few seconds, and does not animate it; inside it the dot moves on to where the route is
-/// now, up to 30 times a second. Both points go through the same conversion, so an error the
+/// now, 20 times a second, smooth enough at any speed. Both points go through the same conversion, so an error the
 /// conversion makes (MapKit's insets shifted it by the map's side padding) cancels out.
 private struct MovingDot: View {
     @ObservedObject var route: RoutePlayer
@@ -1779,7 +1779,7 @@ private struct MovingDot: View {
     let anchor: CLLocationCoordinate2D
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
+        TimelineView(.animation(minimumInterval: 1.0 / 20)) { _ in
             ActiveDot()
                 .offset(shift)
         }
