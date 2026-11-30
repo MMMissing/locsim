@@ -34,8 +34,12 @@ final class RoutePlayer: ObservableObject {
         case failed
     }
 
-    @Published private(set) var route: Route?
-    @Published private(set) var phase = Phase.moving
+    @Published private(set) var route: Route? {
+        didSet { reportMoving() }
+    }
+    @Published private(set) var phase = Phase.moving {
+        didSet { reportMoving() }
+    }
     /// The last point the device confirmed.
     @Published private(set) var position: CLLocationCoordinate2D?
     @Published private(set) var progress = RouteProgress(length: 0, speed: 0)
@@ -44,6 +48,9 @@ final class RoutePlayer: ObservableObject {
     var arrived: (@MainActor (CLLocationCoordinate2D, String?) -> Void)?
     /// Paused, resumed, waiting for the device, or a new speed.
     var changed: (@MainActor () -> Void)?
+    /// The route started or stopped moving, for whatever runs only while it moves.
+    var movingChanged: (@MainActor (Bool) -> Void)?
+    private var wasMoving = false
 
     var isActive: Bool { route != nil }
     var isMoving: Bool { route != nil && phase == .moving }
@@ -53,6 +60,9 @@ final class RoutePlayer: ObservableObject {
 
     /// How far along the route, in meters.
     var traveled: Double { progress.distance(at: now) }
+
+    /// Direction of travel now, in degrees clockwise from north.
+    var heading: Double? { route?.path.bearing(at: traveled) }
 
     private let origin = ContinuousClock.now
     private var task: Task<Void, Never>?
@@ -188,6 +198,12 @@ final class RoutePlayer: ObservableObject {
         position = nil
         phase = .moving
         arrived?(end.coordinate, route.destination)
+    }
+
+    private func reportMoving() {
+        guard isMoving != wasMoving else { return }
+        wasMoving = isMoving
+        movingChanged?(isMoving)
     }
 
     private static func seconds(_ duration: Duration) -> Double {

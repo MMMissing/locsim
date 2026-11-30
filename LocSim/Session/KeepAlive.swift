@@ -44,6 +44,13 @@ final class KeepAlive: NSObject, CLLocationManagerDelegate {
         }
     }
 
+    /// Fine updates while a route moves, so the log can show what iOS reports to apps then
+    /// (course and speed); coarse otherwise, which is enough to notice a reset.
+    func setFine(_ fine: Bool) {
+        manager.desiredAccuracy = fine ? kCLLocationAccuracyBest : kCLLocationAccuracyThreeKilometers
+        manager.distanceFilter = fine ? kCLDistanceFilterNone : Self.jump
+    }
+
     func requestPermission() {
         if manager.authorizationStatus == .notDetermined {
             manager.requestWhenInUseAuthorization()

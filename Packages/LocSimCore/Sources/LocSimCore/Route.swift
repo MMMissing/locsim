@@ -38,6 +38,16 @@ public enum RouteMath {
         return GeoPoint(latitude: degrees(atan2(z, sqrt(x * x + y * y))), longitude: degrees(atan2(y, x)))
     }
 
+    /// Direction from `a` toward `b` where it starts, in degrees clockwise from north (0..<360).
+    public static func bearing(_ a: GeoPoint, _ b: GeoPoint) -> Double {
+        let lat1 = radians(a.latitude), lat2 = radians(b.latitude)
+        let dLon = radians(b.longitude - a.longitude)
+        let y = sin(dLon) * cos(lat2)
+        let x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon)
+        let value = degrees(atan2(y, x)).truncatingRemainder(dividingBy: 360)
+        return value < 0 ? value + 360 : value
+    }
+
     private static func radians(_ value: Double) -> Double { value * .pi / 180 }
     private static func degrees(_ value: Double) -> Double { value * 180 / .pi }
 }
@@ -75,14 +85,30 @@ public struct RoutePath: Equatable, Sendable {
         guard let first = points.first, let last = points.last else { return nil }
         guard distance > 0 else { return first }
         guard distance < length else { return last }
-        // The last offset not after `distance`.
+        let (low, high) = segment(at: distance)
+        let span = offsets[high] - offsets[low]
+        return RouteMath.interpolate(points[low], points[high], fraction: (distance - offsets[low]) / span)
+    }
+
+    /// The direction of travel `distance` meters from the start; at the end, that of the last segment.
+    public func bearing(at distance: Double) -> Double? {
+        guard points.count > 1, let here = point(at: distance) else { return nil }
+        let (low, high) = segment(at: min(max(distance, 0), length))
+        // On a great circle the direction changes along the way, so it is taken from here.
+        if RouteMath.distance(here, points[high]) < 0.01 {
+            return RouteMath.bearing(points[low], points[high])
+        }
+        return RouteMath.bearing(here, points[high])
+    }
+
+    /// Indices of the segment that holds `distance`; the last one for the end of the path.
+    private func segment(at distance: Double) -> (low: Int, high: Int) {
         var low = 0, high = offsets.count - 1
         while high - low > 1 {
             let middle = (low + high) / 2
             if offsets[middle] <= distance { low = middle } else { high = middle }
         }
-        let segment = offsets[high] - offsets[low]
-        return RouteMath.interpolate(points[low], points[high], fraction: (distance - offsets[low]) / segment)
+        return (low, high)
     }
 }
 
