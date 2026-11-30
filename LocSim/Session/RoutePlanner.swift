@@ -7,6 +7,8 @@ enum RoutePlanner {
         let path: RoutePath
         /// Speeds by road for the automatic mode; only for routes by car.
         let automatic: SpeedProfile?
+        /// What the road numbers gave, for the log.
+        var roads: String?
     }
 
     /// The way from `start` to `destination`. On roads Apple Maps calculates it and receives both points.
@@ -40,7 +42,31 @@ enum RoutePlanner {
         let made = RoutePlan.make(start: GeoPoint(start), legs: legs, end: GeoPoint(destination)) { road in
             RouteSpeed.automatic(road, unit)
         }
-        return Plan(path: made.path, automatic: mode == .driving ? made.profile : nil)
+        return Plan(path: made.path, automatic: mode == .driving ? made.profile : nil,
+                    roads: summary(route.steps, country: country))
+    }
+
+    /// Meters per road class, the road numbers found, and long steps without one, e.g.
+    /// "motorway 12.3 km, numbered 4.1 km, other 2.0 km, country DE; numbers A 9, B 2".
+    private static func summary(_ steps: [MKRoute.Step], country: String?) -> String {
+        func km(_ meters: Double) -> String { String(format: "%.1f km", meters / 1000) }
+        var meters: [RoadClass: Double] = [:]
+        var numbers: [String] = []
+        var unnumbered: [String] = []
+        for step in steps {
+            let text = step.instructions.replacingOccurrences(of: "\n", with: " ")
+            meters[RoadClass.classify(text, countryCode: country), default: 0] += step.distance
+            if let number = RoadClass.roadNumber(in: text) {
+                if !numbers.contains(number) { numbers.append(number) }
+            } else if step.distance >= 2000, unnumbered.count < 3 {
+                unnumbered.append("\"\(text.prefix(60))\" \(km(step.distance))")
+            }
+        }
+        var summary = "motorway \(km(meters[.motorway] ?? 0)), numbered \(km(meters[.major] ?? 0)), "
+            + "other \(km(meters[.other] ?? 0)), country \(country ?? "?")"
+        if !numbers.isEmpty { summary += "; numbers " + numbers.prefix(8).joined(separator: ", ") }
+        if !unnumbered.isEmpty { summary += "; long without number: " + unnumbered.joined(separator: ", ") }
+        return summary
     }
 
     private static func coordinates(of polyline: MKPolyline) -> [CLLocationCoordinate2D] {

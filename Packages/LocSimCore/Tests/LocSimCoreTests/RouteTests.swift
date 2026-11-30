@@ -162,6 +162,15 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(road("Platz der Republik 1"), .other)
         XCTAssertEqual(road(""), .other)
         XCTAssertEqual(road("Take the A 9", nil), .motorway)
+        XCTAssertEqual(road("Auf A\u{00A0}9 Richtung München"), .motorway)
+        XCTAssertEqual(road("Auf A\u{202F}9 bleiben"), .motorway)
+        XCTAssertEqual(road("Weiter auf \u{041C}\u{2011}11", "RU"), .motorway)
+        XCTAssertEqual(road("Weiter auf \u{041C}-4 \u{0414}\u{043E}\u{043D}", "RU"), .motorway)
+        XCTAssertEqual(road("Weiter auf \u{0410}-105", "RU"), .major)
+        XCTAssertEqual(road("Weiter auf \u{0420} 22", "RU"), .major)
+        XCTAssertEqual(road("Weiter auf MKAD 12"), .other)
+        XCTAssertEqual(RoadClass.roadNumber(in: "Turn right onto B2 toward A 99"), "B2")
+        XCTAssertNil(RoadClass.roadNumber(in: "Turn left onto Elm Street"))
     }
 
     func testPlan() {
@@ -180,10 +189,71 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(RouteSpeed.automatic(.motorway, .kilometersPerHour), 120 / 3.6, accuracy: 1e-9)
     }
 
+    func testSimplified() {
+        // A straight road with a point every 10 m keeps only its ends.
+        let straight = RoutePath((0...100).map { p(0, Double($0) * 0.00009) })
+        XCTAssertEqual(straight.simplified().count, 2)
+        // A corner stays.
+        let corner = RoutePath((0...50).map { p(0, Double($0) * 0.0001) } + (1...50).map { p(Double($0) * 0.0001, 0.005) })
+        let kept = corner.simplified()
+        XCTAssertEqual(kept.count, 3)
+        XCTAssertEqual(kept[1].longitude, 0.005, accuracy: 1e-9)
+        XCTAssertEqual(RoutePath([p(0, 0), p(0, 1)]).simplified().count, 2)
+        XCTAssertEqual(RoutePath.offLine(p(0.0001, 0.0005), p(0, 0), p(0, 0.001)), 11.1195, accuracy: 0.01)
+    }
+
+    func testMovementLimit() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        func at(_ minutes: Double) -> Date { start.addingTimeInterval(minutes * 60) }
+        var limit = MovementLimit()
+        XCTAssertEqual(limit.movingLeft(at: start), 3600)
+        limit.startMoving(at: at(0))
+        XCTAssertEqual(limit.movingLeft(at: at(40)), 20 * 60)
+        limit.stopMoving(at: at(40))
+        // Standing 10 minutes is no rest; the next route has 20 minutes.
+        limit.startMoving(at: at(50))
+        XCTAssertEqual(limit.movingLeft(at: at(70)), 0)
+        limit.stopMoving(at: at(70))
+        XCTAssertEqual(limit.restLeft(at: at(70)), 15 * 60)
+        XCTAssertEqual(limit.restLeft(at: at(80)), 5 * 60)
+        // The real location for 5 minutes is a rest too, and comes first here.
+        limit.realLocation(at: at(72))
+        XCTAssertEqual(limit.restLeft(at: at(74)), 3 * 60)
+        XCTAssertEqual(limit.restLeft(at: at(77)), 0)
+        limit.simulated(at: at(78))
+        XCTAssertEqual(limit.movingLeft(at: at(78)), 3600)
+        limit.startMoving(at: at(79))
+        XCTAssertEqual(limit.movingLeft(at: at(89)), 50 * 60)
+    }
+
+    func testMovementLimitStandingRest() {
+        let start = Date(timeIntervalSince1970: 0)
+        var limit = MovementLimit()
+        limit.startMoving(at: start)
+        limit.stopMoving(at: start.addingTimeInterval(3600))
+        XCTAssertGreaterThan(limit.restLeft(at: start.addingTimeInterval(3600 + 14 * 60)), 0)
+        XCTAssertEqual(limit.restLeft(at: start.addingTimeInterval(3600 + 15 * 60)), 0)
+        // Simulated again without a real rest: standing still counted.
+        limit.startMoving(at: start.addingTimeInterval(3600 + 16 * 60))
+        XCTAssertEqual(limit.movingLeft(at: start.addingTimeInterval(3600 + 16 * 60)), 3600)
+    }
+
+    func testMovementLimitAfterLaunch() throws {
+        let start = Date(timeIntervalSince1970: 0)
+        var limit = MovementLimit()
+        limit.startMoving(at: start)
+        limit.savedAt = start.addingTimeInterval(1800)
+        var stored = try JSONDecoder().decode(MovementLimit.self, from: JSONEncoder().encode(limit))
+        stored.resumeAfterLaunch()
+        XCTAssertEqual(stored.movingLeft(at: start.addingTimeInterval(1800 + 60)), 1800)
+        XCTAssertEqual(stored.movingLeft(at: start.addingTimeInterval(1800 + 5 * 60)), 3600)
+    }
+
     func testSpeeds() {
         XCTAssertEqual(RouteSpeed.metersPerSecond(36, .kilometersPerHour), 10, accuracy: 1e-9)
         XCTAssertEqual(RouteSpeed.metersPerSecond(60, .milesPerHour), 26.8224, accuracy: 1e-9)
         XCTAssertEqual(RouteSpeed.presets(.kilometersPerHour), [5, 10, 20, 50, 100])
-        XCTAssertTrue(RouteSpeed.range(.milesPerHour).contains(186))
+        XCTAssertTrue(RouteSpeed.range(.milesPerHour).contains(124))
+        XCTAssertFalse(RouteSpeed.range(.kilometersPerHour).contains(201))
     }
 }

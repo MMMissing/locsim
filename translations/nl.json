@@ -45,9 +45,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ of %@ · %@ left · arrival %@",
+      "comment": "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32",
+      "translation": "%1$@ van %2$@ · nog %3$@ · aankomst %4$@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@: %@ (%@)",
       "comment": "Error title, message and error code in one line",
       "translation": "%@: %@ (%@)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@.",
+      "comment": "Routes: after an hour of movement the location has to rest; the time left until it may move again",
+      "translation": "Na een uur bewegen is een pauze nodig: 15 minuten stilstaan of 5 minuten op de echte locatie. Weer mogelijk over %@."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -123,6 +135,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Adjusts the speed to the roads it recognizes. It can be wrong.",
+      "comment": "Route sheet footer for the automatic speed",
+      "translation": "Past de snelheid aan op de wegen die het herkent. Het kan zich daarbij vergissen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Allow connections over Wi-Fi",
       "translation": "Sta verbindingen via wifi toe"
     },
@@ -193,6 +211,12 @@
       "english": "Block",
       "comment": "Zoom level",
       "translation": "Huizenblok"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break needed",
+      "comment": "Route bar title when the route has to rest after an hour",
+      "translation": "Pauze nodig"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -896,12 +920,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Motorways %@, numbered roads %@, other roads %@, by the road numbers in the route from Apple Maps.",
-      "comment": "Route sheet footer for the automatic speed, e.g. Motorways 120 km/h, numbered roads 80 km/h, other roads 50 km/h",
-      "translation": "Snelwegen %1$@, andere genummerde wegen %2$@, overige wegen %3$@, op basis van de wegnummers in de route van Apple Kaarten."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Mount Automatically",
       "translation": "Automatisch activeren"
     },
@@ -913,9 +931,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Moves the simulated location to the pin, one point per second.",
+      "english": "Moves the simulated location to the pin in small steps.",
       "comment": "Accessibility hint of Move Here",
-      "translation": "Verplaatst de gesimuleerde locatie naar de gemarkeerde locatie, één punt per seconde."
+      "translation": "Verplaatst de gesimuleerde locatie in kleine stappen naar de gemarkeerde locatie."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1305,6 +1323,12 @@
       "english": "Route waits for the device",
       "comment": "Route bar title: a point did not reach the device, LocSim retries",
       "translation": "Route wacht op het apparaat"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes can be up to %@ long.",
+      "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
+      "translation": "Routes mogen hoogstens %@ lang zijn."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

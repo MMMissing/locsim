@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 import LocSimCore
 
-/// Moves the simulated location along a route, one point per second, like a GPX file in Xcode.
+/// Moves the simulated location along a route in steps of about 5 m, like a GPX file in Xcode.
 /// Separate from the session, so each step only redraws what shows the route.
 @MainActor
 final class RoutePlayer: ObservableObject {
@@ -20,6 +20,11 @@ final class RoutePlayer: ObservableObject {
         let mode: Mode
         /// Speeds by road, for the automatic mode; only on roads by car.
         let automatic: SpeedProfile?
+        /// The path with only the points needed to draw it.
+        let line: [CLLocationCoordinate2D]
+
+        // By identity: comparing paths of thousands of points on every step would cost for nothing.
+        static func == (lhs: Route, rhs: Route) -> Bool { lhs.id == rhs.id }
     }
 
     enum Phase: Equatable {
@@ -43,7 +48,11 @@ final class RoutePlayer: ObservableObject {
         didSet { reportMoving() }
     }
     /// The last point the device confirmed.
-    @Published private(set) var position: CLLocationCoordinate2D?
+    private(set) var position: CLLocationCoordinate2D?
+    /// The point the map shows, about once a second: the device may get up to four points a
+    /// second, and each change here redraws the map.
+    @Published private(set) var shownPosition: CLLocationCoordinate2D?
+    private var shownAt = -Double.infinity
     @Published private(set) var progress = RouteProgress(length: 0, speed: 0)
     /// The map keeps the moving point in the middle and turns with it.
     @Published var follow = false
@@ -81,14 +90,23 @@ final class RoutePlayer: ObservableObject {
     private var sentDistance: Double = 0
     private var durations: [Double] = []
 
-    private static let step: Duration = .seconds(1)
+    /// Meters between two points. Fast routes send more often, so apps do not see the location jump.
+    private static let stepDistance = 5.0
+
+    /// Seconds between two points: about 5 m apart, at most four points a second, at least one.
+    var stepInterval: Double {
+        min(1, max(0.25, Self.stepDistance / max(currentSpeed, 0.1)))
+    }
 
     private init() {}
 
     func start(_ path: RoutePath, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?) {
         stop()
-        route = Route(path: path, destination: destination, mode: mode, automatic: automatic)
+        route = Route(path: path, destination: destination, mode: mode, automatic: automatic,
+                      line: path.simplified().map(\.coordinate))
         position = path.start.map(\.coordinate)
+        shownPosition = position
+        shownAt = now
         progress = RouteProgress(length: path.length, profile: profile)
         sentDistance = 0
         durations = []
@@ -106,6 +124,7 @@ final class RoutePlayer: ObservableObject {
         let held = position
         route = nil
         position = nil
+        shownPosition = nil
         phase = .moving
         follow = false
         return held
@@ -116,6 +135,7 @@ final class RoutePlayer: ObservableObject {
         task?.cancel()
         task = nil
         progress.hold(at: sentDistance)
+        shownPosition = position
         phase = .paused
         changed?()
     }
@@ -167,11 +187,11 @@ final class RoutePlayer: ObservableObject {
             var next = ContinuousClock.now
             while !Task.isCancelled {
                 guard let self, await self.advance() else { return }
-                next = next.advanced(by: Self.step)
+                next = next.advanced(by: .seconds(self.stepInterval))
                 let now = ContinuousClock.now
                 // Behind, e.g. after a slow send: the next point comes now, none is sent twice.
                 if next < now { next = now }
-                try? await Task.sleep(until: next, tolerance: .milliseconds(100), clock: .continuous)
+                try? await Task.sleep(until: next, tolerance: .milliseconds(30), clock: .continuous)
             }
         }
     }
@@ -186,9 +206,14 @@ final class RoutePlayer: ObservableObject {
         // Ended or replaced while the point was on its way.
         guard self.route == route else { return false }
         if case .sent = result {
-            durations.append(Self.seconds(ContinuousClock.now - began))
+            if durations.count < 20_000 { durations.append(Self.seconds(ContinuousClock.now - began)) }
             sentDistance = distance
             position = point.coordinate
+            let clock = now
+            if clock - shownAt >= 0.9 || phase != .moving {
+                shownPosition = position
+                shownAt = clock
+            }
             // Paused while it was on its way: the route stands where the device is.
             if phase == .paused { progress.hold(at: distance) }
         }
@@ -204,6 +229,7 @@ final class RoutePlayer: ObservableObject {
             return true
         case .failed:
             progress.hold(at: sentDistance)
+            shownPosition = position
             phase = .waiting
             task = nil
             changed?()
@@ -216,6 +242,7 @@ final class RoutePlayer: ObservableObject {
         task = nil
         self.route = nil
         position = nil
+        shownPosition = nil
         phase = .moving
         follow = false
         arrived?(end.coordinate, route.destination)

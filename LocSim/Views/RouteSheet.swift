@@ -64,6 +64,11 @@ enum RouteText {
             .units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 
+    /// Why a route cannot move now, and for how long.
+    static func restHint(_ seconds: TimeInterval) -> String {
+        String(localized: "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in \(duration(seconds)).")
+    }
+
     /// A typed speed in `unit`, with a dot or a comma.
     static func parse(_ text: String, _ unit: RouteSpeed.Unit) -> Double? {
         let cleaned = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
@@ -77,11 +82,6 @@ enum RouteText {
         return String(localized: "Enter a speed from \(Int(range.lowerBound)) to \(speed(range.upperBound, unit)).")
     }
 
-    /// What the automatic mode does, with the speeds in `unit`.
-    static func automaticHint(_ unit: RouteSpeed.Unit) -> String {
-        let speeds = RouteSpeed.automatic(unit).map { speed($0, unit) }
-        return String(localized: "Motorways \(speeds[0]), numbered roads \(speeds[1]), other roads \(speeds[2]), by the road numbers in the route from Apple Maps.")
-    }
 }
 
 /// Starts a route from the simulated place to the pin.
@@ -106,6 +106,7 @@ struct RouteSheet: View {
     @State private var path: RoutePath?
     /// Speeds by road; only for routes by car.
     @State private var automatic: SpeedProfile?
+    @State private var roads: String?
     @State private var finding = false
     @State private var notFound = false
     private let unit = RouteText.unit
@@ -114,12 +115,11 @@ struct RouteSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Way", selection: $mode) {
-                        Text("Straight Line").tag(RoutePlayer.Mode.straight)
-                        Text("By Car").tag(RoutePlayer.Mode.driving)
-                        Text("On Foot").tag(RoutePlayer.Mode.walking)
-                    }
-                    .pickerStyle(.segmented)
+                    GlassSegments(title: "Way", selection: $mode, options: [
+                        (value: RoutePlayer.Mode.straight, label: "Straight Line"),
+                        (value: RoutePlayer.Mode.driving, label: "By Car"),
+                        (value: RoutePlayer.Mode.walking, label: "On Foot"),
+                    ])
                     summary
                 } footer: {
                     if mode != .straight {
@@ -129,6 +129,15 @@ struct RouteSheet: View {
                 speedSection
                 if session.routeNeedsBackground {
                     backgroundSection
+                }
+                if session.routeRestLeft > 0 {
+                    Section {
+                        // Counts down on its own while the sheet is open.
+                        TimelineView(.periodic(from: .now, by: 15)) { _ in
+                            Label(RouteText.restHint(session.routeRestLeft), systemImage: "hourglass")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
             }
             .navigationTitle("Move Here")
@@ -169,7 +178,10 @@ struct RouteSheet: View {
                 .foregroundStyle(.secondary)
         } else if let path {
             LabeledContent("Distance", value: RouteText.distance(path.length, unit))
-            if let profile {
+            if path.length > MovementLimit.maxLength {
+                Text("Routes can be up to \(RouteText.distance(MovementLimit.maxLength, unit)) long.")
+                    .foregroundStyle(.red)
+            } else if let profile {
                 LabeledContent("Duration", value: RouteText.duration(profile.time(from: 0, to: path.length)))
             }
         }
@@ -212,7 +224,7 @@ struct RouteSheet: View {
             Text("Speed")
         } footer: {
             if choice == .automatic {
-                Text(RouteText.automaticHint(unit))
+                Text("Adjusts the speed to the roads it recognizes. It can be wrong.")
             } else if choice == .custom, profile == nil {
                 Text(RouteText.rangeHint(unit))
             }
@@ -246,12 +258,14 @@ struct RouteSheet: View {
     }
 
     private var canStart: Bool {
-        guard let path, path.length > 0, profile != nil, !finding else { return false }
-        return session.canStartRoute && !session.routeNeedsBackground
+        guard let path, path.length > 0, path.length <= MovementLimit.maxLength, profile != nil, !finding
+        else { return false }
+        return session.canStartRoute && !session.routeNeedsBackground && session.routeRestLeft == 0
     }
 
     private func findPath() async {
         notFound = false
+        roads = nil
         if mode == .straight {
             finding = false
             automatic = nil
@@ -265,6 +279,7 @@ struct RouteSheet: View {
             guard !Task.isCancelled else { return }
             path = plan.path
             automatic = plan.automatic
+            roads = plan.roads
         } catch {
             guard !Task.isCancelled else { return }
             notFound = true
@@ -274,7 +289,7 @@ struct RouteSheet: View {
 
     private func startRoute() {
         guard let path, let profile else { return }
-        session.startRoute(path, profile: profile, automatic: automatic, to: name, mode: mode)
+        session.startRoute(path, profile: profile, automatic: automatic, to: name, mode: mode, roads: roads)
         dismiss()
     }
 }
@@ -289,95 +304,109 @@ struct RouteBar: View {
 
     var body: some View {
         if let current = route.route {
-            let length = current.path.length
-            let traveled = min(route.traveled, length)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(title(current))
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(2)
-                    Spacer(minLength: 8)
-                    Text(speedLabel(current))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-                ProgressView(value: traveled, total: max(length, 1))
-                    .accessibilityLabel(Text(title(current)))
-                Text(detail(traveled: traveled, length: length))
+            // Also redraws now and then while the route stands, for the break countdown.
+            TimelineView(.periodic(from: .now, by: 15)) { _ in
+                bar(current)
+            }
+        }
+    }
+
+    private func bar(_ current: RoutePlayer.Route) -> some View {
+        let length = current.path.length
+        let traveled = min(route.traveled, length)
+        let restLeft = session.routeRestLeft
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title(current))
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(2)
+                Spacer(minLength: 8)
+                Text(speedLabel(current))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
-                HStack(spacing: 10) {
-                    Button {
-                        if route.phase == .paused { session.resumeRoute() } else { session.pauseRoute() }
-                    } label: {
-                        Group {
-                            if route.phase == .paused {
-                                Label("Resume", systemImage: "play.fill")
-                            } else {
-                                Label("Pause", systemImage: "pause.fill")
-                            }
+            }
+            ProgressView(value: traveled, total: max(length, 1))
+                .accessibilityLabel(Text(title(current)))
+            Text(detail(traveled: traveled, length: length))
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+            if restLeft > 0 {
+                Label(RouteText.restHint(restLeft), systemImage: "hourglass")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            HStack(spacing: 10) {
+                Button {
+                    if route.phase == .paused { session.resumeRoute() } else { session.pauseRoute() }
+                } label: {
+                    Group {
+                        if route.phase == .paused {
+                            Label("Resume", systemImage: "play.fill")
+                        } else {
+                            Label("Pause", systemImage: "pause.fill")
                         }
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .secondaryButton()
+                .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0))
+                Menu {
+                    if current.automatic != nil {
+                        Button {
+                            session.setRouteAutomatic()
+                        } label: {
+                            // The second text shows as the subtitle of the menu item.
+                            Text("Automatic")
+                            Text(RouteText.automaticSpeeds(unit))
+                        }
+                    }
+                    ForEach(RouteText.presetNames.indices, id: \.self) { index in
+                        let value = RouteSpeed.presets(unit)[index]
+                        Button {
+                            session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
+                        } label: {
+                            Text(RouteText.presetNames[index])
+                            Text(RouteText.speed(value, unit))
+                        }
+                    }
+                    Button("Custom…") {
+                        speedText = ""
+                        askingSpeed = true
+                    }
+                } label: {
+                    Label("Speed", systemImage: "speedometer")
                         .frame(maxWidth: .infinity)
-                    }
-                    .secondaryButton()
-                    .disabled(route.phase == .waiting)
-                    Menu {
-                        if current.automatic != nil {
-                            Button {
-                                session.setRouteAutomatic()
-                            } label: {
-                                // The second text shows as the subtitle of the menu item.
-                                Text("Automatic")
-                                Text(RouteText.automaticSpeeds(unit))
-                            }
-                        }
-                        ForEach(RouteText.presetNames.indices, id: \.self) { index in
-                            let value = RouteSpeed.presets(unit)[index]
-                            Button {
-                                session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
-                            } label: {
-                                Text(RouteText.presetNames[index])
-                                Text(RouteText.speed(value, unit))
-                            }
-                        }
-                        Button("Custom…") {
-                            speedText = ""
-                            askingSpeed = true
-                        }
-                    } label: {
-                        Label("Speed", systemImage: "speedometer")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .secondaryButton()
-                    Button {
-                        session.endRoute()
-                    } label: {
-                        Label("End Route", systemImage: "stop.fill")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .secondaryButton()
                 }
-                .font(.subheadline)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            }
-            .alert("Speed", isPresented: $askingSpeed) {
-                TextField(RouteText.unitSpeed(unit).symbol, text: $speedText)
-                    .keyboardType(.decimalPad)
-                Button("Save") {
-                    if let value = RouteText.parse(speedText, unit) {
-                        session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
-                    }
+                .secondaryButton()
+                Button {
+                    session.endRoute()
+                } label: {
+                    Label("End Route", systemImage: "stop.fill")
+                        .frame(maxWidth: .infinity)
                 }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text(RouteText.rangeHint(unit))
+                .secondaryButton()
             }
+            .font(.subheadline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+        }
+        .alert("Speed", isPresented: $askingSpeed) {
+            TextField(RouteText.unitSpeed(unit).symbol, text: $speedText)
+                .keyboardType(.decimalPad)
+            Button("Save") {
+                if let value = RouteText.parse(speedText, unit) {
+                    session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(RouteText.rangeHint(unit))
         }
     }
 
     private func title(_ current: RoutePlayer.Route) -> String {
         switch route.phase {
+        case .paused where session.routeRestLeft > 0: return String(localized: "Break needed")
         case .paused: return String(localized: "Route paused")
         case .waiting: return String(localized: "Route waits for the device")
         case .moving:
@@ -393,8 +422,13 @@ struct RouteBar: View {
 
     private func detail(traveled: Double, length: Double) -> String {
         let left = route.progress.remaining(at: route.now)
-        return String(
-            localized: "\(RouteText.distance(traveled, unit)) of \(RouteText.distance(length, unit)) · \(RouteText.duration(left)) left",
-            comment: "Route progress, e.g. 1.2 km of 3.4 km · 4 min left")
+        let done = RouteText.distance(traveled, unit), total = RouteText.distance(length, unit)
+        guard route.phase == .moving, left.isFinite else {
+            return String(localized: "\(done) of \(total) · \(RouteText.duration(left)) left",
+                          comment: "Route progress, e.g. 1.2 km of 3.4 km · 4 min left")
+        }
+        let arrival = Date().addingTimeInterval(left).formatted(date: .omitted, time: .shortened)
+        return String(localized: "\(done) of \(total) · \(RouteText.duration(left)) left · arrival \(arrival)",
+                      comment: "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32")
     }
 }

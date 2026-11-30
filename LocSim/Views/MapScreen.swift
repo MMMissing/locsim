@@ -542,10 +542,10 @@ struct MapScreen: View {
                     .annotationTitles(.hidden)
                 }
                 if mapReady, let current = route.route {
-                    MapPolyline(coordinates: current.path.points.map(\.coordinate), contourStyle: .geodesic)
+                    MapPolyline(coordinates: current.line, contourStyle: .geodesic)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
-                if mapReady, let active = route.position ?? session.active, !activeIsAtPin {
+                if mapReady, let active = route.shownPosition ?? session.active, !activeIsAtPin {
                     Annotation(String(localized: "Active"), coordinate: active) {
                         ActiveDot()
                             .opacity(markersHidden ? 0 : 1)
@@ -591,12 +591,12 @@ struct MapScreen: View {
             .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in
                 if route.follow { route.follow = false }
             })
-            .onReceive(route.$position) { position in
+            .onReceive(route.$shownPosition) { position in
                 guard route.follow, let position else { return }
                 followCamera(to: position)
             }
             .onChange(of: route.follow) { _, follow in
-                if follow, let position = route.position ?? session.active { followCamera(to: position) }
+                if follow, let position = route.shownPosition ?? session.active { followCamera(to: position) }
             }
             .onLongPress { dropPin(at: $0, proxy: proxy) }
             .sensoryFeedback(trigger: droppedPins) { _, _ in haptics ? .impact : nil }
@@ -607,7 +607,7 @@ struct MapScreen: View {
 
     // MapKit picks the order of separate annotations, so at the same spot they are drawn as one.
     private var activeIsAtPin: Bool {
-        guard let active = route.position ?? session.active else { return false }
+        guard let active = route.shownPosition ?? session.active else { return false }
         return abs(active.latitude - session.target.latitude) < 1e-7
             && abs(active.longitude - session.target.longitude) < 1e-7
     }
@@ -1114,6 +1114,7 @@ struct MapScreen: View {
         if reduceMotion {
             camera = target
         } else {
+            // The map gets a point about once a second; gliding that long, the camera does not jump.
             withAnimation(.linear(duration: 1)) { camera = target }
         }
     }
@@ -1348,7 +1349,7 @@ struct MapScreen: View {
                         .padding(.vertical, 4)
                 }
                 .secondaryButton()
-                .accessibilityHint(Text("Moves the simulated location to the pin, one point per second."))
+                .accessibilityHint(Text("Moves the simulated location to the pin in small steps."))
             }
 
             // Side by side; long translations (de, fr) get a smaller font, then no icons. Stacked
