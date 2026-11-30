@@ -61,7 +61,7 @@ final class RoutePlayer: ObservableObject {
     var arrived: (@MainActor (CLLocationCoordinate2D, String?) -> Void)?
     /// Paused, resumed, waiting for the device, or a new speed.
     var changed: (@MainActor () -> Void)?
-    /// The route started or stopped moving, for whatever runs only while it moves.
+    /// The route started or stopped moving, for the limit on how long it may move.
     var movingChanged: (@MainActor (Bool) -> Void)?
     private var wasMoving = false
 
