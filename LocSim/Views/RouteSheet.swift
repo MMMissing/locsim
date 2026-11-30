@@ -31,10 +31,15 @@ enum RouteText {
         Measurement(value: meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
     }
 
+    /// Whole minutes, seconds only under a minute: "33 min", "1 hr, 5 min", "40 sec".
     static func duration(_ seconds: Double) -> String {
         guard seconds.isFinite else { return "–" }
-        return Duration.seconds(max(0, seconds.rounded())).formatted(
-            .units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
+        let rounded = max(0, seconds.rounded())
+        if rounded < 60 {
+            return Duration.seconds(rounded).formatted(.units(allowed: [.seconds], width: .abbreviated))
+        }
+        return Duration.seconds((rounded / 60).rounded() * 60).formatted(
+            .units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 
     /// A typed speed in `unit`, with a dot or a comma.
@@ -100,6 +105,7 @@ struct RouteSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Start") { startRoute() }
                         .fontWeight(.semibold)
+                        .prominentInToolbar()
                         .disabled(!canStart)
                 }
             }
@@ -138,12 +144,21 @@ struct RouteSheet: View {
 
     private var speedSection: some View {
         Section {
-            ForEach(RouteText.presetNames.indices, id: \.self) { index in
-                choice(Text(RouteText.presetNames[index]),
-                       value: RouteText.speed(RouteSpeed.presets(unit)[index], unit),
-                       selected: preset == index) { preset = index }
+            // An inline picker: rows with a checkmark, like other choices in iOS settings.
+            Picker("Speed", selection: $preset) {
+                ForEach(RouteText.presetNames.indices, id: \.self) { index in
+                    LabeledContent {
+                        Text(RouteText.speed(RouteSpeed.presets(unit)[index], unit))
+                    } label: {
+                        Text(RouteText.presetNames[index])
+                    }
+                    .tag(Int?.some(index))
+                }
+                Text("Custom")
+                    .tag(Int?.none)
             }
-            choice(Text("Custom"), value: nil, selected: preset == nil) { preset = nil }
+            .pickerStyle(.inline)
+            .labelsHidden()
             if preset == nil {
                 HStack {
                     TextField("Speed", text: $customText)
@@ -174,25 +189,6 @@ struct RouteSheet: View {
         } footer: {
             Text("A route needs this to go on while the app you test is in front.")
         }
-    }
-
-    private func choice(_ title: Text, value: String?, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                title
-                    .foregroundStyle(.primary)
-                Spacer(minLength: 8)
-                if let value {
-                    Text(value)
-                        .foregroundStyle(.secondary)
-                }
-                Image(systemName: "checkmark")
-                    .foregroundStyle(.tint)
-                    .opacity(selected ? 1 : 0)
-                    .accessibilityHidden(true)
-            }
-        }
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     /// Meters per second.
