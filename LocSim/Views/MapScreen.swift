@@ -1114,7 +1114,8 @@ struct MapScreen: View {
         if reduceMotion {
             camera = target
         } else {
-            withAnimation(.linear(duration: 1)) { camera = target }
+            // As long as the step to the next point, so the camera glides instead of jumping.
+            withAnimation(.linear(duration: route.stepInterval)) { camera = target }
         }
     }
 
@@ -1348,7 +1349,7 @@ struct MapScreen: View {
                         .padding(.vertical, 4)
                 }
                 .secondaryButton()
-                .accessibilityHint(Text("Moves the simulated location to the pin, one point per second."))
+                .accessibilityHint(Text("Moves the simulated location to the pin in small steps."))
             }
 
             // Side by side; long translations (de, fr) get a smaller font, then no icons. Stacked

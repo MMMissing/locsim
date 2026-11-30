@@ -77,11 +77,6 @@ enum RouteText {
         return String(localized: "Enter a speed from \(Int(range.lowerBound)) to \(speed(range.upperBound, unit)).")
     }
 
-    /// What the automatic mode does, with the speeds in `unit`.
-    static func automaticHint(_ unit: RouteSpeed.Unit) -> String {
-        let speeds = RouteSpeed.automatic(unit).map { speed($0, unit) }
-        return String(localized: "Motorways \(speeds[0]), numbered roads \(speeds[1]), other roads \(speeds[2]), by the road numbers in the route from Apple Maps.")
-    }
 }
 
 /// Starts a route from the simulated place to the pin.
@@ -114,12 +109,11 @@ struct RouteSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Way", selection: $mode) {
-                        Text("Straight Line").tag(RoutePlayer.Mode.straight)
-                        Text("By Car").tag(RoutePlayer.Mode.driving)
-                        Text("On Foot").tag(RoutePlayer.Mode.walking)
-                    }
-                    .pickerStyle(.segmented)
+                    GlassSegments(title: "Way", selection: $mode, options: [
+                        (value: RoutePlayer.Mode.straight, label: "Straight Line"),
+                        (value: RoutePlayer.Mode.driving, label: "By Car"),
+                        (value: RoutePlayer.Mode.walking, label: "On Foot"),
+                    ])
                     summary
                 } footer: {
                     if mode != .straight {
@@ -212,7 +206,7 @@ struct RouteSheet: View {
             Text("Speed")
         } footer: {
             if choice == .automatic {
-                Text(RouteText.automaticHint(unit))
+                Text("Adjusts the speed to the roads it recognizes. It can be wrong.")
             } else if choice == .custom, profile == nil {
                 Text(RouteText.rangeHint(unit))
             }

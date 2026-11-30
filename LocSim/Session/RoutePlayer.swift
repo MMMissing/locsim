@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 import LocSimCore
 
-/// Moves the simulated location along a route, one point per second, like a GPX file in Xcode.
+/// Moves the simulated location along a route in steps of about 5 m, like a GPX file in Xcode.
 /// Separate from the session, so each step only redraws what shows the route.
 @MainActor
 final class RoutePlayer: ObservableObject {
@@ -81,7 +81,13 @@ final class RoutePlayer: ObservableObject {
     private var sentDistance: Double = 0
     private var durations: [Double] = []
 
-    private static let step: Duration = .seconds(1)
+    /// Meters between two points. Fast routes send more often, so apps do not see the location jump.
+    private static let stepDistance = 5.0
+
+    /// Seconds between two points: about 5 m apart, at most four points a second, at least one.
+    var stepInterval: Double {
+        min(1, max(0.25, Self.stepDistance / max(currentSpeed, 0.1)))
+    }
 
     private init() {}
 
@@ -167,11 +173,11 @@ final class RoutePlayer: ObservableObject {
             var next = ContinuousClock.now
             while !Task.isCancelled {
                 guard let self, await self.advance() else { return }
-                next = next.advanced(by: Self.step)
+                next = next.advanced(by: .seconds(self.stepInterval))
                 let now = ContinuousClock.now
                 // Behind, e.g. after a slow send: the next point comes now, none is sent twice.
                 if next < now { next = now }
-                try? await Task.sleep(until: next, tolerance: .milliseconds(100), clock: .continuous)
+                try? await Task.sleep(until: next, tolerance: .milliseconds(30), clock: .continuous)
             }
         }
     }

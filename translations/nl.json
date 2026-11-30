@@ -123,6 +123,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Adjusts the speed to the roads it recognizes. It can be wrong.",
+      "comment": "Route sheet footer for the automatic speed",
+      "translation": "Past de snelheid aan op de wegen die het herkent. Het kan zich daarbij vergissen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Allow connections over Wi-Fi",
       "translation": "Sta verbindingen via wifi toe"
     },
@@ -896,12 +902,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Motorways %@, numbered roads %@, other roads %@, by the road numbers in the route from Apple Maps.",
-      "comment": "Route sheet footer for the automatic speed, e.g. Motorways 120 km/h, numbered roads 80 km/h, other roads 50 km/h",
-      "translation": "Snelwegen %1$@, andere genummerde wegen %2$@, overige wegen %3$@, op basis van de wegnummers in de route van Apple Kaarten."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Mount Automatically",
       "translation": "Automatisch activeren"
     },
@@ -913,9 +913,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Moves the simulated location to the pin, one point per second.",
+      "english": "Moves the simulated location to the pin in small steps.",
       "comment": "Accessibility hint of Move Here",
-      "translation": "Verplaatst de gesimuleerde locatie naar de gemarkeerde locatie, één punt per seconde."
+      "translation": "Verplaatst de gesimuleerde locatie in kleine stappen naar de gemarkeerde locatie."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

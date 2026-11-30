@@ -69,8 +69,8 @@ computer.
   Simulated Location
 - A notice, and in the background a notification, when the device's time zone follows
   the simulated place, with the setting that stops it
-- Move Here: moves the location from the simulated place to the pin, one point per
-  second, in a straight line or along roads by car or on foot (route from Apple Maps), at
+- Move Here: moves the location from the simulated place to the pin in steps of about
+  5 m (up to four points a second), in a straight line or along roads by car or on foot (route from Apple Maps), at
   a preset or own speed. By car, Automatic takes the speed from the road numbers:
   motorways 120, other numbered roads 80, other roads 50 km/h. Pause, change the speed or
   end the route on the way; the location button lets the map follow the moving point,
