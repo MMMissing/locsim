@@ -85,6 +85,20 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(RouteProgress(length: 10, speed: 0).remaining(at: 0), .infinity)
     }
 
+    func testHold() {
+        var progress = RouteProgress(length: 100, speed: 10)
+        progress.resume(at: 0)
+        progress.hold(at: 42)
+        XCTAssertFalse(progress.isRunning)
+        XCTAssertEqual(progress.distance(at: 50), 42)
+        progress.resume(at: 50)
+        XCTAssertEqual(progress.distance(at: 51), 52)
+        progress.hold(at: 500)
+        XCTAssertEqual(progress.distance(at: 60), 100)
+        progress.hold(at: -1)
+        XCTAssertEqual(progress.distance(at: 60), 0)
+    }
+
     func testSpeeds() {
         XCTAssertEqual(RouteSpeed.metersPerSecond(36, .kilometersPerHour), 10, accuracy: 1e-9)
         XCTAssertEqual(RouteSpeed.metersPerSecond(60, .milesPerHour), 26.8224, accuracy: 1e-9)

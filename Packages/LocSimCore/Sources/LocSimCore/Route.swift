@@ -124,6 +124,12 @@ public struct RouteProgress: Equatable, Sendable {
         runningSince = nil
     }
 
+    /// Stops at `distance`, e.g. the last point the device confirmed.
+    public mutating func hold(at distance: Double) {
+        traveled = min(max(0, distance), length)
+        runningSince = nil
+    }
+
     public mutating func setSpeed(_ newSpeed: Double, at now: Double) {
         let running = isRunning
         pause(at: now)

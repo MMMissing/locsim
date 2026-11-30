@@ -9,6 +9,9 @@ struct MapScreen: View {
     @EnvironmentObject private var recents: RecentList
     @StateObject private var search = PlaceSearch()
     @ObservedObject private var requests = ExternalRequests.shared
+    // Redraws the map once per point while a route runs; the session itself stays quiet meanwhile.
+    @ObservedObject private var route = RoutePlayer.shared
+    @State private var showRoute = false
     @State private var camera: MapCameraPosition = .automatic
     @State private var showSettings = false
     @State private var showWelcome = false
@@ -398,6 +401,12 @@ struct MapScreen: View {
             WelcomeView().environmentObject(session)
         }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
+        .sheet(isPresented: $showRoute) {
+            if let active = session.active {
+                RouteSheet(start: active, destination: session.target, name: session.targetName)
+                    .environmentObject(session)
+            }
+        }
         .sheet(isPresented: $showSettings, onDismiss: runDeferredRequest) {
             SettingsView()
                 .environmentObject(session)
@@ -530,7 +539,11 @@ struct MapScreen: View {
                     // The panel already shows the name.
                     .annotationTitles(.hidden)
                 }
-                if mapReady, let active = session.active, !activeIsAtPin {
+                if mapReady, let current = route.route {
+                    MapPolyline(coordinates: current.path.points.map(\.coordinate), contourStyle: .geodesic)
+                        .stroke(Color.blue.opacity(0.6), lineWidth: 4)
+                }
+                if mapReady, let active = route.position ?? session.active, !activeIsAtPin {
                     Annotation(String(localized: "Active"), coordinate: active) {
                         ActiveDot()
                             .opacity(markersHidden ? 0 : 1)
@@ -580,7 +593,7 @@ struct MapScreen: View {
 
     // MapKit picks the order of separate annotations, so at the same spot they are drawn as one.
     private var activeIsAtPin: Bool {
-        guard let active = session.active else { return false }
+        guard let active = route.position ?? session.active else { return false }
         return abs(active.latitude - session.target.latitude) < 1e-7
             && abs(active.longitude - session.target.longitude) < 1e-7
     }
@@ -1285,6 +1298,21 @@ struct MapScreen: View {
                 .onAppear { timeZone.askForNotifications() }
             }
 
+            if route.isActive {
+                RouteBar()
+            } else if canMoveHere {
+                Button {
+                    showRoute = true
+                } label: {
+                    Label("Move Here", systemImage: "point.bottomleft.forward.to.point.topright.scurvepath")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+                .secondaryButton()
+                .accessibilityHint(Text("Moves the simulated location to the pin, one point per second."))
+            }
+
             // Side by side; long translations (de, fr) get a smaller font, then no icons. Stacked
             // only when even that does not fit, and at large text sizes. ViewThatFits ignores
             // minimumScaleFactor, so each smaller form is a variant of its own.
@@ -1391,6 +1419,12 @@ struct MapScreen: View {
         .glassCircle()
         .accessibilityLabel(saved == nil ? String(localized: "Save favorite") : String(localized: "Remove favorite"))
         .accessibilityShowsLargeContentViewer()
+    }
+
+    /// A route goes from the simulated place to the pin, so both must be set and apart.
+    private var canMoveHere: Bool {
+        guard session.canStartRoute, let active = session.active else { return false }
+        return active.distance(to: session.target) >= 5
     }
 
     private func copyCoordinates() {

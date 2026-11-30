@@ -66,9 +66,12 @@ final class SimulationSession: ObservableObject {
     @Published private(set) var port: UInt16?
     @Published private(set) var lastSent: Date?
     // Published only in the foreground: each change redraws views nobody sees in the background.
+    // Not on every point of a route either: the map would redraw each second for it.
     private var sentAt: Date? {
         didSet {
-            if sentAt == nil || UIApplication.shared.applicationState != .background { lastSent = sentAt }
+            if sentAt == nil || (UIApplication.shared.applicationState != .background && !route.isMoving) {
+                lastSent = sentAt
+            }
         }
     }
     /// Separate from the session, so a new line only redraws the log, not the map.
@@ -83,6 +86,8 @@ final class SimulationSession: ObservableObject {
     /// Counts successful Sets, so the UI can confirm each one, not only the first.
     @Published private(set) var setCount = 0
     let recents = RecentList()
+    /// Moves the location along a route from the simulated place to the pin.
+    let route = RoutePlayer.shared
 
     /// A typed or pasted coordinate that is a favorite or a named recent place gets that name, in the
     /// app and in Shortcuts. Matched to about a meter, so a pin dropped next to it does not count.
@@ -203,6 +208,11 @@ final class SimulationSession: ObservableObject {
     }()
 
     private init() {
+        route.send = { [weak self] point in
+            await self?.sendRoutePoint(point) ?? .failed
+        }
+        route.arrived = { [weak self] point, name in self?.routeArrived(at: point, name: name) }
+        route.changed = { [weak self] in self?.routeChanged() }
         keepAlive.onStatus = { [weak self] message in
             Task { @MainActor in self?.write(message) }
         }
@@ -249,8 +259,13 @@ final class SimulationSession: ObservableObject {
     /// or clearing. While reconnecting the device still keeps the last location it got.
     var simulatedPlace: (coordinate: CLLocationCoordinate2D, name: String?)? {
         guard !isSimulated, !clearing, let active, state == .active || state.isReconnecting else { return nil }
+        // On a route the device holds a point between two places.
+        if let position = route.position { return (position, nil) }
         return (active, activeName)
     }
+
+    /// The point the device holds: the simulated place, or the last point of a route.
+    private var held: CLLocationCoordinate2D? { route.position ?? active }
     /// The place to announce after a Set, also in the preview, which `simulatedPlace` leaves out.
     var announcedPlace: (coordinate: CLLocationCoordinate2D, name: String?)? {
         guard !clearing, let active, state == .active || state.isReconnecting else { return nil }
@@ -418,6 +433,12 @@ final class SimulationSession: ObservableObject {
         _ coordinate: CLLocationCoordinate2D, name: String?, takeover: Bool = false, request: Int? = nil,
         set: Int? = nil
     ) async {
+        // A new Set ends a route; until it is done, the device holds the last point of the route.
+        if let position = route.stop() {
+            logRouteTimes()
+            moveActive(to: position)
+            write("route ended by a new Set")
+        }
         if isSimulated {
             target = coordinate
             simulate(coordinate)
@@ -528,6 +549,8 @@ final class SimulationSession: ObservableObject {
         defer { backgroundTime.end() }
         generation += 1
         stopResending()
+        let routePosition = route.stop()
+        if routePosition != nil { logRouteTimes() }
         // An open question is about a Set that Clear ends; answering it later would set that place again.
         askedCode = nil
         askedFor = nil
@@ -545,7 +568,9 @@ final class SimulationSession: ObservableObject {
         // Nothing may resend or set while the device clears; a Set made meanwhile runs afterwards.
         clearing = true
         // A second Clear after one that did not finish still concerns the same place.
-        let clearedPlace = active.map { (coordinate: $0, name: activeName) } ?? unclearedPlace
+        let clearedPlace = active.map {
+            (coordinate: routePosition ?? $0, name: routePosition == nil ? activeName : nil)
+        } ?? unclearedPlace
         active = nil
         let finished = await clearLink()
         // The state is written before anything else can run, so a Set made next is not overwritten.
@@ -625,6 +650,7 @@ final class SimulationSession: ObservableObject {
         if isPreview { return endPreview() }
         generation += 1
         stopResending()
+        route.stop()
         active = nil
         // Closing the connection and the tunnel ends any simulation left on the device.
         unclearedPlace = nil
@@ -726,7 +752,8 @@ final class SimulationSession: ObservableObject {
             // Brings back an activity that could not be started or was ended while in the background.
             syncActivity()
         }
-        guard active != nil, !isSimulated, !busy, !clearing else { return }
+        // A moving route sends every second anyway.
+        guard active != nil, !isSimulated, !busy, !clearing, !route.isMoving else { return }
         if let sentAt, Date().timeIntervalSince(sentAt) < Double(Timing.minResend) { return }
         await resend()
     }
@@ -776,6 +803,17 @@ final class SimulationSession: ObservableObject {
         guard !isPreview else { return liveActivity.end() }
         if let active {
             guard state == .active || state.isReconnecting else { return }
+            if let current = route.route, let end = current.path.end {
+                liveActivity.show(
+                    name: current.destination ?? String(localized: "Dropped pin"),
+                    at: end.coordinate,
+                    connecting: false,
+                    reconnecting: state.isReconnecting,
+                    set: activeSet,
+                    startedAt: setAt,
+                    route: activityRoute(current))
+                return
+            }
             liveActivity.show(
                 name: activeName ?? String(localized: "Dropped pin"),
                 at: active,
@@ -835,6 +873,140 @@ final class SimulationSession: ObservableObject {
         // While connecting too: the first Set already started it.
         guard active != nil || state == .connecting, !isSimulated else { return }
         if on { keepAlive.start() } else { keepAlive.stop() }
+        // Without it the route would stop unnoticed in the background and jump ahead on return.
+        if !on { route.pause() }
+    }
+
+    // MARK: - Route
+
+    /// A route starts at the simulated place, toward the pin. The device already holds the start,
+    /// so no new connection is needed.
+    var canStartRoute: Bool {
+        active != nil && state == .active && !isClearing && !setInProgress && !route.isActive && !Demo.isOn
+    }
+
+    /// Without Keep Location in Background the route would stop as soon as the app under test is in front.
+    var routeNeedsBackground: Bool {
+        !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
+    }
+
+    func startRoute(_ path: RoutePath, to name: String?, mode: RoutePlayer.Mode, speed: Double) {
+        guard canStartRoute, !routeNeedsBackground, path.length > 0, speed > 0 else { return }
+        // The route sends every second; the resends rest meanwhile.
+        resendTask?.cancel()
+        resendTask = nil
+        route.start(path, destination: name, mode: mode, speed: speed)
+        write("route \(mode.rawValue), \(Int(path.length.rounded())) m at \(String(format: "%.1f", speed * 3.6)) km/h")
+        syncActivity()
+    }
+
+    func pauseRoute() { route.pause() }
+
+    func resumeRoute() { route.resume() }
+
+    /// Meters per second.
+    func setRouteSpeed(_ speed: Double) { route.setSpeed(speed) }
+
+    /// Ends the route where it is; the device keeps that point, as after a Set.
+    func endRoute() {
+        guard let position = route.stop() else { return }
+        logRouteTimes()
+        moveActive(to: position)
+        write("route ended at \(CoordinateParser.format(position))")
+        lastSent = sentAt
+        if active != nil, !isSimulated, resendTask == nil { startResend() }
+        syncActivity()
+    }
+
+    /// One point of a route: like a resend, but without a log line and without changing the simulated place.
+    private func sendRoutePoint(_ point: CLLocationCoordinate2D) async -> RoutePlayer.SendResult {
+        if isSimulated { return .sent }
+        guard active != nil, !busy, !clearing else { return .skipped }
+        busy = true
+        defer { finishWork() }
+        let started = generation
+        do {
+            try await send(point, started: started)
+            guard started == generation else {
+                await discard()
+                return .skipped
+            }
+            tunnel.beat()
+            if failedResends > 0 { write("reconnected") }
+            failedResends = 0
+            backgroundFailures = 0
+            if state != .active, active != nil { state = .active }
+            keepActivityFresh()
+            return .sent
+        } catch {
+            guard started == generation else {
+                await discard()
+                return .skipped
+            }
+            failedResends += 1
+            let appError = AppError(error)
+            write("route point: \(appError.code) \(appError.detail)")
+            let inBackground = UIApplication.shared.applicationState == .background
+            backgroundFailures = inBackground ? backgroundFailures + 1 : 0
+            if backgroundFailures >= Timing.backgroundRetries {
+                await giveUp(error)
+            } else {
+                ask(appError.code, about: held.map { (coordinate: $0, name: String?.none) })
+                state = .reconnecting(appError)
+            }
+            return .failed
+        }
+    }
+
+    // Paused, resumed, waiting for the device, or a new speed.
+    private func routeChanged() {
+        if route.isMoving {
+            resendTask?.cancel()
+            resendTask = nil
+        } else if route.isActive, active != nil, !isSimulated, resendTask == nil {
+            // Paused or waiting: the resends keep the point, and try it again after a failure.
+            startResend()
+        }
+        if !route.isMoving { lastSent = sentAt }
+        syncActivity()
+    }
+
+    private func routeArrived(at point: CLLocationCoordinate2D, name: String?) {
+        logRouteTimes()
+        // As after a Set of the destination: the Live Activity, the widget and Recents follow.
+        activeName = name
+        active = point
+        setCount += 1
+        if !isSimulated { recents.add(point, name: name) }
+        lastSent = sentAt
+        write("route arrived at \(CoordinateParser.format(point))")
+        if !isSimulated, resendTask == nil { startResend() }
+        syncActivity()
+    }
+
+    /// The device holds another point than the simulated place, e.g. after a route ended midway.
+    private func moveActive(to point: CLLocationCoordinate2D) {
+        guard let active, active.distance(to: point) >= 1 else { return }
+        activeName = nil
+        self.active = point
+    }
+
+    private func logRouteTimes() {
+        if let times = route.sendTimes { write("route sends: \(times)") }
+    }
+
+    /// Progress for the Live Activity, which draws a moving bar from two dates without updates.
+    private func activityRoute(_ current: RoutePlayer.Route) -> SimulationActivityAttributes.ContentState.Route {
+        let length = current.path.length
+        let traveled = route.traveled
+        let done = length > 0 ? min(1, traveled / length) : 1
+        let speed = route.progress.speed
+        guard route.isMoving, speed > 0 else { return .init(start: nil, end: nil, done: done) }
+        let now = Date()
+        return .init(
+            start: now.addingTimeInterval(-traveled / speed),
+            end: now.addingTimeInterval((length - traveled) / speed),
+            done: done)
     }
 
     // Covers Clear or a failed Set that finished after the app went to the background.
@@ -1088,8 +1260,10 @@ final class SimulationSession: ObservableObject {
         resendTask?.cancel()
         resendTask = Task { [weak self] in
             while !Task.isCancelled {
-                let seconds = ResendPolicy.delay(
-                    base: UserDefaults.standard.integer(forKey: SettingsKey.resend), failures: self?.failedResends ?? 0)
+                // A route waiting for the device tries again sooner than the set interval.
+                let base = self?.route.phase == .waiting
+                    ? ResendPolicy.minimum : UserDefaults.standard.integer(forKey: SettingsKey.resend)
+                let seconds = ResendPolicy.delay(base: base, failures: self?.failedResends ?? 0)
                 // A wide tolerance lets iOS bundle the wakeup with others; the heartbeat timeout allows it.
                 try? await Task.sleep(for: .seconds(seconds), tolerance: .seconds(Double(seconds) / 3))
                 guard !Task.isCancelled else { return }
@@ -1103,8 +1277,9 @@ final class SimulationSession: ObservableObject {
     /// right away instead of waiting for the next interval.
     private func checkFix(_ fix: CLLocationCoordinate2D, accuracy: CLLocationAccuracy) {
         // A Set or resend in progress sends anyway.
-        guard let active, !isSimulated, state == .active, !busy, !clearing else { return }
-        let distance = fix.distance(to: active)
+        // A moving route sends every second anyway.
+        guard let held, !isSimulated, state == .active, !busy, !clearing, !route.isMoving else { return }
+        let distance = fix.distance(to: held)
         // A coarse fix that may still be at the simulated place is no reset.
         guard distance - max(0, accuracy) > KeepAlive.jump else { return }
         // A reset that keeps coming back must not turn into a send loop.
@@ -1114,12 +1289,12 @@ final class SimulationSession: ObservableObject {
     }
 
     private func resend() async {
-        guard let active, !busy, !clearing else { return }
+        guard let held, !busy, !clearing else { return }
         busy = true
         defer { finishWork() }
         let started = generation
         do {
-            try await send(active, started: started)
+            try await send(held, started: started)
             guard started == generation else { return await discard() }
             tunnel.beat()
             if failedResends > 0 { write("reconnected") }
@@ -1132,6 +1307,8 @@ final class SimulationSession: ObservableObject {
             // After the state: the Live Activity gets "active" from the state change; an update sent
             // before it could arrive after it and leave "Reconnecting" on screen.
             keepActivityFresh()
+            // A route that waited for the device goes on from where it stood.
+            route.deviceBack()
         } catch {
             guard started == generation else { return await discard() }
             failedResends += 1
@@ -1144,7 +1321,7 @@ final class SimulationSession: ObservableObject {
                 await giveUp(error)
             } else {
                 // The alert shows during reconnecting too; its answer must count, for the active place.
-                ask(appError.code, about: (coordinate: active, name: activeName))
+                ask(appError.code, about: (coordinate: held, name: route.isActive ? nil : activeName))
                 state = .reconnecting(appError)
             }
         }
@@ -1152,7 +1329,11 @@ final class SimulationSession: ObservableObject {
 
     private func giveUp(_ error: Error) async {
         let started = generation
-        let place = active.map { (coordinate: $0, name: activeName) }
+        let routePosition = route.stop()
+        if routePosition != nil { logRouteTimes() }
+        let place = active.map {
+            (coordinate: routePosition ?? $0, name: routePosition == nil ? activeName : nil)
+        }
         stopResending(keepQueued: true)
         active = nil
         if !renewLinkIfStuck() { await link.close() }
@@ -1331,6 +1512,7 @@ final class SimulationSession: ObservableObject {
     }
 
     private func endSimulation() {
+        route.stop()
         active = nil
         state = .idle
         sentAt = nil

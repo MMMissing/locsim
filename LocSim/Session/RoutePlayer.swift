@@ -1,0 +1,207 @@
+import CoreLocation
+import Foundation
+import LocSimCore
+
+/// Moves the simulated location along a route, one point per second, like a GPX file in Xcode.
+/// Separate from the session, so each step only redraws what shows the route.
+@MainActor
+final class RoutePlayer: ObservableObject {
+    static let shared = RoutePlayer()
+
+    enum Mode: String, CaseIterable, Identifiable {
+        case straight, driving, walking
+        var id: Self { self }
+    }
+
+    struct Route: Equatable {
+        let id = UUID()
+        let path: RoutePath
+        let destination: String?
+        let mode: Mode
+    }
+
+    enum Phase: Equatable {
+        case moving
+        case paused
+        /// A point did not reach the device; the route stands until it answers again.
+        case waiting
+    }
+
+    enum SendResult {
+        case sent
+        /// Other work used the connection; the next step tries again.
+        case skipped
+        case failed
+    }
+
+    @Published private(set) var route: Route?
+    @Published private(set) var phase = Phase.moving
+    /// The last point the device confirmed.
+    @Published private(set) var position: CLLocationCoordinate2D?
+    @Published private(set) var progress = RouteProgress(length: 0, speed: 0)
+
+    var send: (@MainActor (CLLocationCoordinate2D) async -> SendResult)?
+    var arrived: (@MainActor (CLLocationCoordinate2D, String?) -> Void)?
+    /// Paused, resumed, waiting for the device, or a new speed.
+    var changed: (@MainActor () -> Void)?
+
+    var isActive: Bool { route != nil }
+    var isMoving: Bool { route != nil && phase == .moving }
+
+    /// Seconds on a clock that keeps running while the device sleeps.
+    var now: Double { Self.seconds(ContinuousClock.now - origin) }
+
+    /// How far along the route, in meters.
+    var traveled: Double { progress.distance(at: now) }
+
+    private let origin = ContinuousClock.now
+    private var task: Task<Void, Never>?
+    private var sentDistance: Double = 0
+    private var durations: [Double] = []
+
+    private static let step: Duration = .seconds(1)
+
+    private init() {}
+
+    func start(_ path: RoutePath, destination: String?, mode: Mode, speed: Double) {
+        stop()
+        route = Route(path: path, destination: destination, mode: mode)
+        position = path.start.map(\.coordinate)
+        progress = RouteProgress(length: path.length, speed: speed)
+        sentDistance = 0
+        durations = []
+        phase = .moving
+        progress.resume(at: now)
+        run()
+    }
+
+    /// Ends the route and returns the point the device holds, if a route ran.
+    @discardableResult
+    func stop() -> CLLocationCoordinate2D? {
+        task?.cancel()
+        task = nil
+        guard route != nil else { return nil }
+        let held = position
+        route = nil
+        position = nil
+        phase = .moving
+        return held
+    }
+
+    func pause() {
+        guard route != nil, phase == .moving else { return }
+        task?.cancel()
+        task = nil
+        progress.hold(at: sentDistance)
+        phase = .paused
+        changed?()
+    }
+
+    func resume() {
+        guard route != nil, phase == .paused else { return }
+        phase = .moving
+        progress.resume(at: now)
+        run()
+        changed?()
+    }
+
+    /// The device answers again after a failed point: the route goes on from the last point it got.
+    func deviceBack() {
+        guard route != nil, phase == .waiting else { return }
+        phase = .moving
+        progress.resume(at: now)
+        run()
+        changed?()
+    }
+
+    /// Meters per second; the position stays, the time left changes.
+    func setSpeed(_ speed: Double) {
+        guard route != nil, speed > 0 else { return }
+        progress.setSpeed(speed, at: now)
+        changed?()
+    }
+
+    /// Median and 95th percentile of the send times of the last route, for the log.
+    var sendTimes: String? {
+        guard !durations.isEmpty else { return nil }
+        let sorted = durations.sorted()
+        let median = sorted[sorted.count / 2]
+        let high = sorted[min(sorted.count - 1, Int(Double(sorted.count) * 0.95))]
+        return String(format: "%ld points, median %.3f s, 95%% %.3f s", sorted.count, median, high)
+    }
+
+    private func run() {
+        task?.cancel()
+        task = Task { [weak self] in
+            // Planned from a fixed start, so the time each send takes does not add up.
+            var next = ContinuousClock.now
+            while !Task.isCancelled {
+                guard let self, await self.advance() else { return }
+                next = next.advanced(by: Self.step)
+                let now = ContinuousClock.now
+                // Behind, e.g. after a slow send: the next point comes now, none is sent twice.
+                if next < now { next = now }
+                try? await Task.sleep(until: next, tolerance: .milliseconds(100), clock: .continuous)
+            }
+        }
+    }
+
+    /// Sends the point for the current time. Returns whether the route goes on.
+    private func advance() async -> Bool {
+        guard let route, phase == .moving, let send else { return false }
+        let distance = progress.distance(at: now)
+        guard let point = route.path.point(at: distance) else { return false }
+        let began = ContinuousClock.now
+        let result = await send(point.coordinate)
+        // Ended or replaced while the point was on its way.
+        guard self.route == route else { return false }
+        if case .sent = result {
+            durations.append(Self.seconds(ContinuousClock.now - began))
+            sentDistance = distance
+            position = point.coordinate
+            // Paused while it was on its way: the route stands where the device is.
+            if phase == .paused { progress.hold(at: distance) }
+        }
+        guard phase == .moving, !Task.isCancelled else { return false }
+        switch result {
+        case .sent:
+            if distance >= route.path.length {
+                finish()
+                return false
+            }
+            return true
+        case .skipped:
+            return true
+        case .failed:
+            progress.hold(at: sentDistance)
+            phase = .waiting
+            task = nil
+            changed?()
+            return false
+        }
+    }
+
+    private func finish() {
+        guard let route, let end = route.path.end else { return }
+        task = nil
+        self.route = nil
+        position = nil
+        phase = .moving
+        arrived?(end.coordinate, route.destination)
+    }
+
+    private static func seconds(_ duration: Duration) -> Double {
+        let parts = duration.components
+        return Double(parts.seconds) + Double(parts.attoseconds) / 1e18
+    }
+}
+
+extension GeoPoint {
+    init(_ coordinate: CLLocationCoordinate2D) {
+        self.init(latitude: coordinate.latitude, longitude: coordinate.longitude)
+    }
+
+    var coordinate: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
+}

@@ -17,15 +17,19 @@ struct LocSimWidgets: WidgetBundle {
 
 /// What the activity says about the simulation; outdated wins over the rest.
 private enum Status {
-    case connecting, active, reconnecting, stale
+    case connecting, active, moving, paused, reconnecting, stale
 
     init(_ context: ActivityViewContext<SimulationActivityAttributes>) {
         if context.isStale {
             self = .stale
         } else if context.state.connecting {
             self = .connecting
+        } else if context.state.reconnecting {
+            self = .reconnecting
+        } else if let route = context.state.route {
+            self = route.end == nil ? .paused : .moving
         } else {
-            self = context.state.reconnecting ? .reconnecting : .active
+            self = .active
         }
     }
 
@@ -33,6 +37,8 @@ private enum Status {
         switch self {
         case .connecting: return "location"
         case .active: return "location.fill"
+        case .moving: return "location.north.fill"
+        case .paused: return "pause.circle.fill"
         case .reconnecting: return "location.slash.fill"
         case .stale: return "location.slash"
         }
@@ -40,14 +46,14 @@ private enum Status {
 
     var color: Color {
         switch self {
-        case .connecting, .active: return .blue
+        case .connecting, .active, .moving, .paused: return .blue
         case .reconnecting: return .orange
         case .stale: return .gray
         }
     }
 
     /// Nothing is set yet while connecting, and an outdated start time says nothing.
-    var showsTime: Bool { self == .active || self == .reconnecting }
+    var showsTime: Bool { self != .connecting && self != .stale }
 
     /// These captions are long in some languages and may take two lines.
     var captionLines: Int { self == .stale || self == .connecting ? 2 : 1 }
@@ -60,6 +66,8 @@ private enum Status {
         switch self {
         case .connecting: return String(localized: "Connecting · Location not set yet")
         case .active: return String(localized: "Simulated location")
+        case .moving: return String(localized: "Simulated location · Moving")
+        case .paused: return String(localized: "Simulated location · Paused")
         case .reconnecting: return String(localized: "Simulated location · Reconnecting")
         case .stale: return String(localized: "Open LocSim to check the location")
         }
@@ -109,17 +117,22 @@ struct SimulationLiveActivity: Widget {
                             .hidden()
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(context.state.name)
+                            Text(placeName(context.state))
                                 .font(.headline)
                                 .lineLimit(1)
-                            Text(context.state.coordinate)
-                                .accessibilityLabel(Text(context.state.spokenCoordinate ?? context.state.coordinate))
-                                .font(.footnote.monospacedDigit().weight(.medium))
-                                // Gray on the black island is too faint for digits.
-                                .foregroundStyle(.primary.opacity(0.8))
-                                .lineLimit(1)
-                                // Shrinks rather than cutting off digits next to a long Clear label.
-                                .minimumScaleFactor(0.7)
+                            if let route = context.state.route {
+                                RouteBar(route: route)
+                                    .padding(.top, 4)
+                            } else {
+                                Text(context.state.coordinate)
+                                    .accessibilityLabel(Text(context.state.spokenCoordinate ?? context.state.coordinate))
+                                    .font(.footnote.monospacedDigit().weight(.medium))
+                                    // Gray on the black island is too faint for digits.
+                                    .foregroundStyle(.primary.opacity(0.8))
+                                    .lineLimit(1)
+                                    // Shrinks rather than cutting off digits next to a long Clear label.
+                                    .minimumScaleFactor(0.7)
+                            }
                         }
                         .padding(.leading, Metrics.islandIndent)
                         .accessibilityElement(children: .combine)
@@ -176,7 +189,7 @@ private struct LockScreenView: View {
                                 .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                         }
                     }
-                    Text(context.state.name)
+                    Text(placeName(context.state))
                         .font(.headline)
                         .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                         .lineLimit(1)
@@ -184,14 +197,18 @@ private struct LockScreenView: View {
                 }
                 .accessibilityElement(children: .combine)
                 HStack(alignment: .center) {
-                    Text(context.state.coordinate)
-                        .accessibilityLabel(Text(context.state.spokenCoordinate ?? context.state.coordinate))
-                        .font(.footnote.monospacedDigit().weight(.medium))
-                        // Not gray: on the clear glass over a dark wallpaper gray digits vanish,
-                        // and in Always On gray fades too much.
-                        .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+                    if let route = context.state.route {
+                        RouteBar(route: route)
+                    } else {
+                        Text(context.state.coordinate)
+                            .accessibilityLabel(Text(context.state.spokenCoordinate ?? context.state.coordinate))
+                            .font(.footnote.monospacedDigit().weight(.medium))
+                            // Not gray: on the clear glass over a dark wallpaper gray digits vanish,
+                            // and in Always On gray fades too much.
+                            .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
                     Spacer(minLength: 8)
                     ClearButton()
                 }
@@ -283,6 +300,34 @@ private struct ClearButton: View {
         .buttonStyle(.bordered)
         .tint(dimmed ? .white : .primary)
         .accessibilityLabel(Text("Clear the simulated location"))
+    }
+}
+
+/// On a route the name is the destination.
+private func placeName(_ state: SimulationActivityAttributes.ContentState) -> String {
+    state.route == nil ? state.name : String(localized: "To \(state.name)", comment: "Destination of a route in the Live Activity")
+}
+
+/// Fills on its own from two dates while moving, so the app needs no update per point.
+private struct RouteBar: View {
+    let route: SimulationActivityAttributes.ContentState.Route
+    @Environment(\.isLuminanceReduced) private var dimmed
+
+    var body: some View {
+        Group {
+            if let start = route.start, let end = route.end, start < end {
+                ProgressView(timerInterval: start...end, countsDown: false) {
+                    EmptyView()
+                } currentValueLabel: {
+                    EmptyView()
+                }
+            } else {
+                ProgressView(value: min(max(route.done, 0), 1))
+            }
+        }
+        .progressViewStyle(.linear)
+        .tint(dimmed ? .white : .blue)
+        .frame(minHeight: 30)
     }
 }
 

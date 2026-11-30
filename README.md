@@ -69,6 +69,11 @@ computer.
   Simulated Location
 - A notice, and in the background a notification, when the device's time zone follows
   the simulated place, with the setting that stops it
+- Move Here: moves the location from the simulated place to the pin, one point per
+  second, in a straight line or along roads by car or on foot (route from Apple Maps), at
+  a preset or own speed; pause, change the speed or end the route on the way, with
+  progress in the Live Activity. Background location has to be on
+- Favorites as a GPX file: all of them or one, through the share sheet
 - Clear, or closing LocSim, restores the real location
 
 **Under the hood**
@@ -180,8 +185,8 @@ on the device, so a widget can list the most used ones or the ones chosen for it
 often each favorite was used is counted on the device only. Only with iCloud Sync turned
 on are the favorites also kept in the user's iCloud, for their other devices; LocSim
 runs no server. Notifications are made on the device. LocSim only talks to Apple Maps
-for map tiles and search, to GitHub when the Developer Disk Image has to be downloaded,
-and to Apple's signing server when it is installed. Details:
+for map tiles, search and routes on roads, to GitHub when the Developer Disk Image has
+to be downloaded, and to Apple's signing server when it is installed. Details:
 [privacy policy](https://locsim.rockykln.com/privacy/).
 
 ## Building

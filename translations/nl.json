@@ -39,6 +39,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ of %@ · %@ left",
+      "comment": "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
+      "translation": "%1$@ van %2$@ · nog %3$@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@: %@ (%@)",
       "comment": "Error title, message and error code in one line",
       "translation": "%@: %@ (%@)"
@@ -71,6 +77,12 @@
       "english": "A place the person saved as a favorite in LocSim",
       "comment": "App Intent parameter description",
       "translation": "Een plaats die de persoon als favoriet in LocSim heeft bewaard"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A route needs this to go on while the app you test is in front.",
+      "comment": "Route sheet footer below Keep Location in Background",
+      "translation": "De route heeft dit nodig om door te gaan terwijl de app die je test op de voorgrond staat."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -121,6 +133,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Allow Location Access",
+      "comment": "Route sheet: opens Settings when location access is denied",
+      "translation": "Sta locatietoegang toe"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Allow location access for LocSim in Settings to show your position.",
       "translation": "Sta locatietoegang toe voor LocSim in Instellingen om je positie te tonen."
     },
@@ -136,6 +154,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Apple Maps finds the route and receives the start and the destination.",
+      "comment": "Route sheet footer for routes on roads",
+      "translation": "Apple Kaarten zoekt de route en ontvangt daarvoor het begin en de bestemming."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Ask a Question",
       "comment": "Setup screen: link to GitHub Discussions",
       "translation": "Stel een vraag"
@@ -148,14 +172,32 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Bike",
+      "comment": "Route speed preset",
+      "translation": "Fiets"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Block",
       "comment": "Zoom level",
       "translation": "Huizenblok"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "By Car",
+      "comment": "Route sheet: the route follows roads for cars",
+      "translation": "Met de auto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Cancel",
       "translation": "Annuleer"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Car",
+      "comment": "Route speed preset",
+      "translation": "Auto"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -355,6 +397,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Custom",
+      "comment": "Route sheet: a speed typed in",
+      "translation": "Aangepast"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Custom…",
+      "comment": "Route speed menu: asks for a speed",
+      "translation": "Aangepast…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Decimal",
       "translation": "Decimaal"
     },
@@ -411,6 +465,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Distance",
+      "comment": "Route sheet: length of the route",
+      "translation": "Afstand"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "District",
       "comment": "Zoom level",
       "translation": "Wijk"
@@ -461,6 +521,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Duration",
+      "comment": "Route sheet: time the route takes at the chosen speed",
+      "translation": "Duur"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Enable Developer Mode",
       "translation": "Schakel ontwikkelaarsmodus in"
     },
@@ -471,8 +537,20 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "End Route",
+      "comment": "Route bar: ends the route, the location stays where it is",
+      "translation": "Beëindig route"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Ends the simulated location and restores the real one.",
       "translation": "Beëindigt de gesimuleerde locatie en herstelt de echte."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Enter a speed from %lld to %@.",
+      "comment": "Route speed: allowed range, e.g. from 1 to 300 km/h",
+      "translation": "Voer een snelheid in van %lld tot %@."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -516,6 +594,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Finding a route…",
+      "comment": "Route sheet: Apple Maps is calculating the route",
+      "translation": "Route zoeken…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "For example 48.8566, 2.3522",
       "translation": "Bijvoorbeeld 48.8566, 2.3522"
     },
@@ -550,6 +634,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hide Until Next Location",
       "translation": "Verberg tot de volgende locatie"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Highway",
+      "comment": "Route speed preset",
+      "translation": "Snelweg"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -781,6 +871,30 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Move Here",
+      "comment": "Map: starts a route from the simulated place to the pin; also the title of its sheet",
+      "translation": "Beweeg hierheen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moves the simulated location to the pin, one point per second.",
+      "comment": "Accessibility hint of Move Here",
+      "translation": "Verplaatst de gesimuleerde locatie naar de gemarkeerde locatie, één punt per seconde."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving to %@",
+      "comment": "Route bar title with the destination name",
+      "translation": "Onderweg naar %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving to the pin",
+      "comment": "Route bar title when the destination has no name",
+      "translation": "Onderweg naar de gemarkeerde locatie"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Name",
       "translation": "Naam"
     },
@@ -827,6 +941,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No route found. Try Straight Line.",
+      "comment": "Route sheet: Apple Maps found no route",
+      "translation": "Geen route gevonden. Probeer ‘Rechte lijn’."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "No suggestions. Tap Search to look it up.",
       "translation": "Geen suggesties. Tik op ‘Zoek’ om ernaar te zoeken."
     },
@@ -851,6 +971,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "OK",
       "translation": "OK"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "On Foot",
+      "comment": "Route sheet: the route follows paths for walking",
+      "translation": "Te voet"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -930,6 +1056,12 @@
       "english": "Paste",
       "comment": "Demo stand-in for the system paste button",
       "translation": "Plak"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pause",
+      "comment": "Route bar: pauses the route",
+      "translation": "Pauzeer"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1110,6 +1242,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Resume",
+      "comment": "Route bar: resumes the route",
+      "translation": "Hervat"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Returns the place LocSim simulates, with its name and coordinates. Fails when no location is simulated.",
       "comment": "Shortcuts action description",
       "translation": "Geeft de plaats terug die LocSim simuleert, met naam en coördinaten. Mislukt als er geen locatie wordt gesimuleerd."
@@ -1119,6 +1257,24 @@
       "english": "Returns true while LocSim simulates a location, otherwise false.",
       "comment": "Shortcuts action description",
       "translation": "Geeft waar terug zolang LocSim een locatie simuleert, anders onwaar."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route paused",
+      "comment": "Route bar title",
+      "translation": "Route gepauzeerd"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route waits for the device",
+      "comment": "Route bar title: a point did not reach the device, LocSim retries",
+      "translation": "Route wacht op het apparaat"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Run",
+      "comment": "Route speed preset",
+      "translation": "Hardlopen"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1305,9 +1461,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Speed",
+      "comment": "Route sheet section, route speed menu and its alert",
+      "translation": "Snelheid"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Standard",
       "comment": "Map style",
       "translation": "Standaard"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start",
+      "comment": "Route sheet: starts the route",
+      "translation": "Start"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1318,6 +1486,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Step %lld, done",
       "translation": "Stap %lld, voltooid"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Straight Line",
+      "comment": "Route sheet: the route goes straight to the pin",
+      "translation": "Rechte lijn"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1480,6 +1654,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Walk",
+      "comment": "Route speed preset",
+      "translation": "Wandelen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Way",
+      "comment": "Route sheet: label of the picker Straight Line, By Car, On Foot",
+      "translation": "Route"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Website",
       "translation": "Website"
     },
@@ -1630,6 +1816,18 @@
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated location · Moving",
+      "comment": "Live Activity caption while a route runs",
+      "translation": "Gesimuleerd · Onderweg"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated location · Paused",
+      "comment": "Live Activity caption while a route is paused",
+      "translation": "Gesimuleerd · Gepauzeerd"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Simulated location · Reconnecting",
       "comment": "Live Activity caption while LocSim reconnects",
       "translation": "Gesimuleerd · Opnieuw verbinden"
@@ -1651,6 +1849,12 @@
       "english": "The real location is in use.",
       "comment": "Widget: below Not simulated",
       "translation": "De echte locatie wordt gebruikt."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "To %@",
+      "comment": "Destination of a route in the Live Activity",
+      "translation": "Bestemming: %@"
     },
     {
       "catalog": "LocSim/InfoPlist.xcstrings",
