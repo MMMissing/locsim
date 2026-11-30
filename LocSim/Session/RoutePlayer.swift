@@ -100,9 +100,10 @@ final class RoutePlayer: ObservableObject {
     private static let stepDistance = 3.0
 
     /// Points a second at most. Each one costs CPU; the debug screen of test builds can change it
-    /// to compare smoothness and load. More than four looked no smoother in other apps.
+    /// to compare smoothness and load. More than four looked no smoother in other apps; two is
+    /// the default, as smooth in testing and lighter.
     static let rates = [1, 2, 4]
-    static let defaultRate = 4
+    static let defaultRate = 2
 
     private var maxRate: Double {
         let stored = UserDefaults.standard.integer(forKey: SettingsKey.routeRate)
