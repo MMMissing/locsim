@@ -12,4 +12,6 @@ Bitte teste:
 - Zeitzone: „Bis zum nächsten Ort ausblenden“ endet, sobald du einen Ort in einer anderen Zeitzone setzt.
 - „Details kopieren“ enthält jetzt auch den iOS-Build, die Port-Einstellung und „Automatisch einbinden“.
 
+Neu: „Fragen & Ideen“ in den Einstellungen öffnet die GitHub Discussions. Dort kannst du in jeder Sprache fragen.
+
 Wenn etwas nicht klappt, tippe auf die Statuszeile, wähle „Details kopieren“ und schick sie mit deinem Feedback.

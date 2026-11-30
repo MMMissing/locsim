@@ -4,6 +4,9 @@ What changed in each version that testers received through TestFlight.
 
 ## 1.0 (11), 26 November 2026
 
+Questions & Ideas in Settings and Ask a Question on the setup screen open GitHub
+Discussions.
+
 Fixes from a review of build 10:
 
 - The notice before LocSim adds its VPN configuration (LS-209) comes whenever the

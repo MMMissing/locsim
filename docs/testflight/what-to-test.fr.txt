@@ -12,4 +12,6 @@ Le build 11 corrige ce qu’une revue du build 10 a trouvé. Vos favoris et rég
 - Fuseau horaire : « Masquer jusqu’à la prochaine position » prend fin quand vous définissez un lieu dans un autre fuseau horaire.
 - « Copier les détails » inclut maintenant le build d’iOS, le réglage du port et « Monter automatiquement ».
 
+Nouveau : « Questions et idées » dans les Réglages ouvre GitHub Discussions. Vous pouvez y poser vos questions dans n’importe quelle langue.
+
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-les avec votre retour.

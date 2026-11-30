@@ -12,4 +12,6 @@ Teste:
 - Fuso horário: “Ocultar até a Próxima Localização” termina quando você define um lugar em outro fuso horário.
 - “Copiar Detalhes” agora inclui a build do iOS, o ajuste da porta e “Montar Automaticamente”.
 
+Novo: “Perguntas e Ideias” em Ajustes abre o GitHub Discussions. Lá você pode perguntar em qualquer idioma.
+
 Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback.

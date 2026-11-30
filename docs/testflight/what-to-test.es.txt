@@ -12,4 +12,6 @@ Prueba:
 - Zona horaria: “Ocultar hasta la próxima ubicación” termina cuando estableces un lugar en otra zona horaria.
 - “Copiar detalles” ahora incluye la build de iOS, el ajuste del puerto y “Montar automáticamente”.
 
+Nuevo: “Preguntas e ideas” en Ajustes abre GitHub Discussions. Allí puedes preguntar en cualquier idioma.
+
 Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios.

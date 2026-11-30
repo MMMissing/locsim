@@ -977,6 +977,47 @@
         }
       }
     },
+    "Ask a Question" : {
+      "comment" : "Setup screen: link to GitHub Discussions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage stellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer una pregunta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poser une question"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai una domanda"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel een vraag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer uma Pergunta"
+          }
+        }
+      }
+    },
     "Auto" : {
       "comment" : "Port field placeholder: the port is found automatically",
       "localizations" : {
@@ -5729,6 +5770,47 @@
         }
       }
     },
+    "Need help? Ask in GitHub Discussions, in any language. Posts there are public." : {
+      "comment" : "Setup screen: footer below Ask a Question",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brauchst du Hilfe? Frag in den GitHub Discussions, in jeder Sprache. Beiträge dort sind öffentlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Necesitas ayuda? Pregunta en GitHub Discussions, en cualquier idioma. Lo que publiques allí es público."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besoin d’aide ? Posez votre question dans GitHub Discussions, dans n’importe quelle langue. Les messages y sont publics."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua. I messaggi lì sono pubblici."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hulp nodig? Stel je vraag in GitHub Discussions, in elke taal. Berichten daar zijn openbaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de ajuda? Pergunte no GitHub Discussions, em qualquer idioma. As publicações lá são públicas."
+          }
+        }
+      }
+    },
     "Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance." : {
       "localizations" : {
         "de" : {
@@ -7256,6 +7338,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Política de Privacidade"
+          }
+        }
+      }
+    },
+    "Questions & Ideas" : {
+      "comment" : "Settings, About: link to GitHub Discussions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragen & Ideen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preguntas e ideas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questions et idées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domande e idee"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vragen en ideeën"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perguntas e Ideias"
           }
         }
       }
