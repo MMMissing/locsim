@@ -12,6 +12,7 @@ struct LocSimApp: App {
 
     init() {
         LocSimShortcuts.updateAppShortcutParameters()
+        FavoriteExport.removeOldFiles()
     }
 
     var body: some Scene {
