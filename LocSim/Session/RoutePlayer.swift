@@ -267,18 +267,18 @@ final class RoutePlayer: ObservableObject {
             sentDistance = distance
             position = point.coordinate
             let clock = now
-            // Not in the background: nobody sees the map, and each change would still move its camera.
-            if clock - shownAt >= 0.9 || phase != .moving, UIApplication.shared.applicationState != .background {
-                // The map glides to the new point over the second until the next one.
-                if UIAccessibility.isReduceMotionEnabled {
-                    shownPosition = position
-                } else {
-                    withAnimation(.linear(duration: 1)) { shownPosition = position }
-                }
-                shownAt = clock
+            // Each change redraws the map screen. The moving point draws itself from the route's
+            // clock, so the map only needs the position for the camera while following, and for the
+            // status line every few seconds. Nothing in the background, where nobody sees it.
+            if UIApplication.shared.applicationState != .background {
                 if clock - statusAt >= Self.statusEvery {
                     statusPosition = position
+                    shownPosition = position
                     statusAt = clock
+                    shownAt = clock
+                } else if follow, clock - shownAt >= 0.9 {
+                    shownPosition = position
+                    shownAt = clock
                 }
             }
             // Paused while it was on its way: the route stands where the device is.

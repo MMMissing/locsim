@@ -545,7 +545,8 @@ struct MapScreen: View {
                     MapPolyline(coordinates: current.line, contourStyle: .geodesic)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
-                if mapReady, let active = route.shownPosition ?? session.active, !activeIsAtPin {
+                // While a route moves, MovingDot draws it.
+                if mapReady, !route.isMoving, let active = route.shownPosition ?? session.active, !activeIsAtPin {
                     Annotation(String(localized: "Active"), coordinate: active) {
                         ActiveDot()
                             .opacity(markersHidden ? 0 : 1)
@@ -553,6 +554,12 @@ struct MapScreen: View {
                     }
                     // The panel already shows the state.
                     .annotationTitles(.hidden)
+                }
+            }
+            // MapKit does not animate annotations; the moving point of a route is drawn over the map.
+            .overlay {
+                if mapReady, route.isMoving {
+                    MovingDot(route: route, proxy: proxy, hidden: markersHidden)
                 }
             }
             .mapStyle(resolvedMapStyle)
@@ -1731,6 +1738,29 @@ private enum Metrics {
 private let longPressDuration = 0.3
 
 /// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
+/// The moving point of a route, over the map and placed from the route's clock on every frame,
+/// so it glides however many points a second the device gets. MapKit does not animate annotations.
+private struct MovingDot: View {
+    @ObservedObject var route: RoutePlayer
+    let proxy: MapProxy
+    let hidden: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
+            if let current = route.route, let point = current.path.point(at: route.traveled),
+               let spot = proxy.convert(point.coordinate, to: .local) {
+                ActiveDot()
+                    .position(spot)
+            }
+        }
+        .opacity(hidden ? 0 : 1)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        // The whole map, as the proxy measures it, not the part inside the safe area.
+        .ignoresSafeArea()
+    }
+}
+
 private struct CappedHeight: Layout {
     let maxHeight: CGFloat
 

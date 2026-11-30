@@ -8,6 +8,7 @@ struct DebugView: View {
     @AppStorage(SettingsKey.haptics) private var haptics = true
     @StateObject private var sampler = ProcessSampler()
     @State private var copied = 0
+    @State private var copiedAt: Date?
 
     var body: some View {
         List {
@@ -32,8 +33,15 @@ struct DebugView: View {
                 Button {
                     Clipboard.copy(lines.joined(separator: "\n"))
                     copied += 1
+                    copiedAt = Date()
+                    AccessibilityNotification.Announcement(String(localized: "Copied")).post()
                 } label: {
-                    Label("Copy", systemImage: "doc.on.doc")
+                    // For two seconds; the sampler redraws the screen every second.
+                    if let copiedAt, Date().timeIntervalSince(copiedAt) < 2 {
+                        Label("Copied", systemImage: "checkmark")
+                    } else {
+                        Label("Copy", systemImage: "doc.on.doc")
+                    }
                 }
             }
         }

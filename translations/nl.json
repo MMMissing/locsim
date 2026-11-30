@@ -404,6 +404,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copied",
+      "comment": "Debug screen: the lines were copied",
+      "translation": "Gekopieerd"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Copy",
       "comment": "Debug screen: copies all lines",
       "translation": "Kopieer"
