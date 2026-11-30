@@ -15,9 +15,19 @@ struct SimulationActivityAttributes: ActivityAttributes {
         var connecting = false
         /// For VoiceOver, which reads degree symbols poorly.
         var spokenCoordinate: String?
+        /// The location moves along a route; name and coordinate are its destination.
+        var route: Route?
 
         enum CodingKeys: String, CodingKey {
-            case name, coordinate, reconnecting, startedAt, connecting, spokenCoordinate
+            case name, coordinate, reconnecting, startedAt, connecting, spokenCoordinate, route
+        }
+
+        struct Route: Codable, Hashable {
+            /// While moving, the bar fills from `start` to `end` on its own; nil while paused.
+            var start: Date?
+            var end: Date?
+            /// Part of the way done, for a route that stands.
+            var done: Double
         }
     }
 }
@@ -34,6 +44,7 @@ extension SimulationActivityAttributes.ContentState {
         startedAt = try c.decodeIfPresent(Date.self, forKey: .startedAt) ?? Date()
         connecting = try c.decodeIfPresent(Bool.self, forKey: .connecting) ?? false
         spokenCoordinate = try c.decodeIfPresent(String.self, forKey: .spokenCoordinate)
+        route = try? c.decodeIfPresent(Route.self, forKey: .route)
     }
 }
 

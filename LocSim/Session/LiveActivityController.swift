@@ -98,7 +98,8 @@ final class LiveActivityController {
 
     /// `set` counts the Sets; an activity the user swiped away only comes back with the next one.
     func show(
-        name: String, at c: CLLocationCoordinate2D, connecting: Bool, reconnecting: Bool, set: Int, startedAt: Date
+        name: String, at c: CLLocationCoordinate2D, connecting: Bool, reconnecting: Bool, set: Int, startedAt: Date,
+        route: SimulationActivityAttributes.ContentState.Route? = nil
     ) {
         guard UserDefaults.standard.bool(forKey: SettingsKey.liveActivity),
               ActivityAuthorizationInfo().areActivitiesEnabled else { return end() }
@@ -108,7 +109,7 @@ final class LiveActivityController {
         let state = SimulationActivityAttributes.ContentState(
             name: String(name.prefix(Self.nameLimit)), coordinate: CoordinateParser.format(c),
             reconnecting: reconnecting, startedAt: startedAt, connecting: connecting,
-            spokenCoordinate: CoordinateParser.spoken(c))
+            spokenCoordinate: CoordinateParser.spoken(c), route: route)
         let renew = isRunning && Date().timeIntervalSince(requestedAt) > Self.renewAfter
             && UIApplication.shared.applicationState == .active
         guard state != shown || !isRunning || renew else { return }

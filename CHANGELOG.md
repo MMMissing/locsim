@@ -6,6 +6,10 @@ What changed in each version that testers received through TestFlight.
 
 New:
 
+- Move Here (first test, Early Access and Development only): moves the location from the
+  simulated place to the pin, one point per second, in a straight line or along roads by
+  car or on foot, at a preset or own speed. Pause, a new speed and End Route on the way;
+  the Live Activity shows the progress
 - Favorites as a GPX file: Export Favorites in the favorites list shares all of them,
   Share… in a favorite's menu shares one
 - Questions & Ideas in Settings and Ask a Question on the setup screen open GitHub
