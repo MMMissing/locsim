@@ -19,6 +19,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.precision) private var precision = 5
     @AppStorage(SettingsKey.coordinateFormat) private var coordinateFormat = CoordinateFormat.decimal.rawValue
     @AppStorage(SettingsKey.zoom) private var zoom = ZoomOption.district.rawValue
+    @AppStorage(SettingsKey.units) private var units = UnitsOption.automatic.rawValue
     @AppStorage(SettingsKey.autoApply) private var autoApply = false
     @AppStorage(SettingsKey.haptics) private var haptics = true
     @AppStorage(SettingsKey.recentsEnabled) private var recentsEnabled = true
@@ -220,6 +221,11 @@ struct SettingsView: View {
                     item("Decimal Places", "number", .teal, value: "\(precision)")
                 }
                 .onChange(of: precision) { _, _ in session.coordinateFormatChanged() }
+            }
+            Picker(selection: $units) {
+                ForEach(UnitsOption.allCases) { Text($0.title).tag($0.rawValue) }
+            } label: {
+                item("Units", "ruler", .teal)
             }
             Toggle(isOn: $autoApply) {
                 item("Set on Selection", "location.fill", .red)

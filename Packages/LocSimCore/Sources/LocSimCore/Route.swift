@@ -112,33 +112,118 @@ public struct RoutePath: Equatable, Sendable {
     }
 }
 
+/// Speed along a path: each piece from its start on, until the next piece starts.
+public struct SpeedProfile: Equatable, Sendable {
+    public struct Piece: Equatable, Sendable {
+        /// Meters from the start of the path.
+        public var start: Double
+        /// Meters per second.
+        public var speed: Double
+
+        public init(start: Double, speed: Double) {
+            self.start = start
+            self.speed = speed
+        }
+    }
+
+    /// Sorted; the first starts at 0. Every speed is at least 0.1 m/s, so time stays finite.
+    public let pieces: [Piece]
+
+    public init(_ pieces: [Piece]) {
+        var result: [Piece] = []
+        for piece in pieces.sorted(by: { $0.start < $1.start }) {
+            let speed = max(piece.speed.isFinite ? piece.speed : 0, 0.1)
+            let start = result.isEmpty ? 0 : max(0, piece.start)
+            if let last = result.last {
+                if last.start == start {
+                    result[result.count - 1].speed = speed
+                    continue
+                }
+                if last.speed == speed { continue }
+            }
+            result.append(Piece(start: start, speed: speed))
+        }
+        self.pieces = result.isEmpty ? [Piece(start: 0, speed: 0.1)] : result
+    }
+
+    public static func constant(_ speed: Double) -> SpeedProfile {
+        SpeedProfile([Piece(start: 0, speed: speed)])
+    }
+
+    public func speed(at distance: Double) -> Double { pieces[index(at: distance)].speed }
+
+    /// Seconds from `a` to `b` meters along the path.
+    public func time(from a: Double, to b: Double) -> Double {
+        guard b > a else { return 0 }
+        var seconds = 0.0, position = a, i = index(at: a)
+        while position < b {
+            let end = i + 1 < pieces.count ? min(pieces[i + 1].start, b) : b
+            seconds += (end - position) / pieces[i].speed
+            position = end
+            i += 1
+        }
+        return seconds
+    }
+
+    /// How far it gets in `seconds` from `a`, at most to `limit`.
+    public func distance(from a: Double, after seconds: Double, limit: Double) -> Double {
+        var position = a, left = max(0, seconds), i = index(at: a)
+        while left > 0, position < limit {
+            let end = i + 1 < pieces.count ? min(pieces[i + 1].start, limit) : limit
+            let needed = (end - position) / pieces[i].speed
+            if left <= needed { return position + left * pieces[i].speed }
+            left -= needed
+            position = end
+            i += 1
+        }
+        return min(position, limit)
+    }
+
+    /// The last piece that starts at or before `distance`.
+    private func index(at distance: Double) -> Int {
+        var low = 0, high = pieces.count - 1
+        while low < high {
+            let middle = (low + high + 1) / 2
+            if pieces[middle].start <= distance { low = middle } else { high = middle - 1 }
+        }
+        return low
+    }
+}
+
 /// How far along a route the simulated location is, from a monotonic clock in seconds.
 /// Pausing, a failed send and a new speed all keep the position.
 public struct RouteProgress: Equatable, Sendable {
     public let length: Double
-    /// Meters per second.
-    public private(set) var speed: Double
+    public private(set) var profile: SpeedProfile
     private var traveled: Double = 0
     private var runningSince: Double?
 
     public init(length: Double, speed: Double) {
+        self.init(length: length, profile: .constant(speed))
+    }
+
+    public init(length: Double, profile: SpeedProfile) {
         self.length = max(0, length)
-        self.speed = max(0, speed)
+        self.profile = profile
     }
 
     public var isRunning: Bool { runningSince != nil }
 
     public func distance(at now: Double) -> Double {
         guard let since = runningSince else { return min(traveled, length) }
-        return min(length, traveled + speed * max(0, now - since))
+        return profile.distance(from: traveled, after: now - since, limit: length)
     }
 
     public func isFinished(at now: Double) -> Bool { distance(at: now) >= length }
 
-    /// Seconds left at the current speed.
-    public func remaining(at now: Double) -> Double {
-        speed > 0 ? (length - distance(at: now)) / speed : .infinity
-    }
+    /// Meters per second where the route is now.
+    public func speed(at now: Double) -> Double { profile.speed(at: distance(at: now)) }
+
+    /// Seconds left at the current speeds.
+    public func remaining(at now: Double) -> Double { profile.time(from: distance(at: now), to: length) }
+
+    /// Seconds the way so far takes at the current speeds.
+    public func elapsed(at now: Double) -> Double { profile.time(from: 0, to: distance(at: now)) }
 
     public mutating func resume(at now: Double) {
         guard runningSince == nil else { return }
@@ -157,10 +242,78 @@ public struct RouteProgress: Equatable, Sendable {
     }
 
     public mutating func setSpeed(_ newSpeed: Double, at now: Double) {
+        setProfile(.constant(newSpeed), at: now)
+    }
+
+    public mutating func setProfile(_ newProfile: SpeedProfile, at now: Double) {
         let running = isRunning
         pause(at: now)
-        speed = max(0, newSpeed)
+        profile = newProfile
         if running { resume(at: now) }
+    }
+}
+
+/// What kind of road a part of a route is on. Apple gives no road class or speed limit, so it
+/// comes from the road number in the turn instruction ("Take the A 9 toward Munich").
+public enum RoadClass: Sendable {
+    case motorway, major, other
+
+    public static func classify(_ instruction: String, countryCode: String?) -> RoadClass {
+        // The first road number names the road turned onto; later ones are usually directions.
+        if let match = instruction.range(of: #"(?<![\p{L}\p{N}])[A-Z]{1,3}[ -]?\d{1,4}(?![\p{N}])"#,
+                                         options: .regularExpression) {
+            let prefix = String(instruction[match].prefix { $0.isLetter })
+            // In Britain A roads are main roads, motorways are M roads.
+            let british = ["GB", "IM", "JE", "GG"].contains(countryCode?.uppercased() ?? "")
+            let motorways: Set<String> = british ? ["M", "E"] : ["A", "AP", "BAB", "E", "I", "M"]
+            return motorways.contains(prefix) ? .motorway : .major
+        }
+        if instruction.range(
+            of: #"\b(autobahn|interstate|motorway|freeway|autoroute|autostrada|autopista|autoestrada|snelweg)\b"#,
+            options: [.regularExpression, .caseInsensitive]) != nil {
+            return .motorway
+        }
+        if instruction.range(of: #"\b(Route|Highway|Hwy)\s\d{1,4}\b"#, options: .regularExpression) != nil {
+            return .major
+        }
+        return .other
+    }
+}
+
+/// A part of a route on one road, as Apple Maps lists it.
+public struct RouteLeg: Sendable {
+    public var points: [GeoPoint]
+    public var road: RoadClass
+
+    public init(points: [GeoPoint], road: RoadClass) {
+        self.points = points
+        self.road = road
+    }
+}
+
+public enum RoutePlan {
+    /// The path from `start` through the legs to `end`, and the speed for each leg's road.
+    /// The way from `start` onto the road counts to the first leg, the way off it to the last.
+    public static func make(
+        start: GeoPoint, legs: [RouteLeg], end: GeoPoint, speed: (RoadClass) -> Double
+    ) -> (path: RoutePath, profile: SpeedProfile) {
+        var points = [start]
+        var pieces: [SpeedProfile.Piece] = []
+        var offset = 0.0
+        var last = start
+        for leg in legs {
+            let valid = leg.points.filter { $0.latitude.isFinite && $0.longitude.isFinite }
+            guard !valid.isEmpty else { continue }
+            pieces.append(SpeedProfile.Piece(start: offset, speed: speed(leg.road)))
+            for point in valid {
+                offset += RouteMath.distance(last, point)
+                last = point
+                points.append(point)
+            }
+        }
+        points.append(end)
+        if pieces.isEmpty { pieces = [SpeedProfile.Piece(start: 0, speed: speed(.other))] }
+        return (RoutePath(points), SpeedProfile(pieces))
     }
 }
 
@@ -181,6 +334,26 @@ public enum RouteSpeed {
         case .kilometersPerHour: 1...300
         case .milesPerHour: 1...186
         }
+    }
+
+    /// Speeds of the automatic mode, in `unit`: motorway, main road, other road.
+    public static func automatic(_ unit: Unit) -> [Double] {
+        switch unit {
+        case .kilometersPerHour: [120, 80, 50]
+        case .milesPerHour: [70, 50, 30]
+        }
+    }
+
+    /// Meters per second for a road in the automatic mode.
+    public static func automatic(_ road: RoadClass, _ unit: Unit) -> Double {
+        let speeds = automatic(unit)
+        let value: Double
+        switch road {
+        case .motorway: value = speeds[0]
+        case .major: value = speeds[1]
+        case .other: value = speeds[2]
+        }
+        return metersPerSecond(value, unit)
     }
 
     public static func metersPerSecond(_ value: Double, _ unit: Unit) -> Double {

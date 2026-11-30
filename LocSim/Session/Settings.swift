@@ -21,6 +21,8 @@ enum SettingsKey {
     static let recents = "recentLocations"
     static let recentsEnabled = "recentsEnabled"
     static let liveActivity = "liveActivity"
+    /// Kilometers or miles for routes; automatic follows the region.
+    static let units = "distanceUnits"
     /// Off unless turned on: favorites shared through the person's iCloud.
     static let iCloudFavorites = "iCloudFavorites"
     /// Whether this device has merged with the list in iCloud since it was turned on.
@@ -281,6 +283,20 @@ enum MapStyleOption: String, CaseIterable, Identifiable {
         case .standard: return String(localized: "Standard")
         case .hybrid: return String(localized: "Hybrid")
         case .imagery: return String(localized: "Satellite")
+        }
+    }
+}
+
+enum UnitsOption: String, CaseIterable, Identifiable {
+    case automatic, metric, imperial
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .automatic: return String(localized: "Automatic")
+        case .metric: return String(localized: "Kilometers")
+        case .imperial: return String(localized: "Miles")
         }
     }
 }

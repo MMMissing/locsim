@@ -12,6 +12,8 @@ struct MapScreen: View {
     // Redraws the map once per point while a route runs; the session itself stays quiet meanwhile.
     @ObservedObject private var route = RoutePlayer.shared
     @State private var showRoute = false
+    // Kept from the last camera change, so following a route keeps the zoom.
+    @State private var cameraDistance: Double = 1500
     @State private var camera: MapCameraPosition = .automatic
     @State private var showSettings = false
     @State private var showWelcome = false
@@ -571,6 +573,7 @@ struct MapScreen: View {
                 if Date() >= flyingUntil { locateTask?.cancel() }
             }
             .onMapCameraChange(frequency: .onEnd) { context in
+                cameraDistance = context.camera.distance
                 search.bias(to: context.region)
                 // The camera centers in the area the panel leaves free; the region covers the whole view.
                 mapCenter = context.camera.centerCoordinate
@@ -584,6 +587,17 @@ struct MapScreen: View {
             }
             // Simultaneous, so MapKit's double tap to zoom still works.
             .simultaneousGesture(TapGesture().onEnded { searchFocused = false })
+            // Moving the map by hand ends following the route, as in Maps.
+            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in
+                if route.follow { route.follow = false }
+            })
+            .onReceive(route.$position) { position in
+                guard route.follow, let position else { return }
+                followCamera(to: position)
+            }
+            .onChange(of: route.follow) { _, follow in
+                if follow, let position = route.position ?? session.active { followCamera(to: position) }
+            }
             .onLongPress { dropPin(at: $0, proxy: proxy) }
             .sensoryFeedback(trigger: droppedPins) { _, _ in haptics ? .impact : nil }
             // Long press has no VoiceOver equivalent.
@@ -1037,6 +1051,8 @@ struct MapScreen: View {
     private var pinButton: some View {
         Button {
             locateTask?.cancel()
+            // On a route the pin is the destination; the map stays there instead of following.
+            route.follow = false
             fly(to: session.target)
         } label: {
             PinGlyph(height: 22)
@@ -1057,6 +1073,11 @@ struct MapScreen: View {
     private var locateButton: some View {
         Button {
             locateTask?.cancel()
+            // On a route: the moving point, which the map then follows; a second tap stops that.
+            if route.isActive {
+                route.follow.toggle()
+                return
+            }
             // After a Clear that did not finish, the device may still be at the simulated place.
             if let active = session.active ?? session.unclearedPlace?.coordinate {
                 fly(to: active)
@@ -1065,7 +1086,7 @@ struct MapScreen: View {
                 locateTask = Task { await flyToRealLocation() }
             }
         } label: {
-            Image(systemName: session.active != nil ? "location.fill" : "location")
+            Image(systemName: route.follow ? "location.north.line.fill" : session.active != nil ? "location.fill" : "location")
                 .font(.system(size: 18, weight: .medium))
                 .foregroundStyle(session.active != nil ? Color.blue : Color.primary)
                 .frame(width: Metrics.control, height: Metrics.control)
@@ -1075,9 +1096,26 @@ struct MapScreen: View {
         .glassCircle()
         // While clearing, the device still reports the simulated place as its own position.
         .disabled(session.isClearing)
-        .accessibilityLabel(
-            session.active != nil ? String(localized: "Show active location") : String(localized: "Show my location"))
+        .accessibilityLabel(locateLabel)
         .accessibilityShowsLargeContentViewer()
+    }
+
+    private var locateLabel: String {
+        if route.isActive {
+            return route.follow ? String(localized: "Stop Following") : String(localized: "Follow Route")
+        }
+        return session.active != nil ? String(localized: "Show active location") : String(localized: "Show my location")
+    }
+
+    /// Keeps the moving point in the middle, turned in the direction of travel.
+    private func followCamera(to point: CLLocationCoordinate2D) {
+        let target = MapCameraPosition.camera(
+            MapCamera(centerCoordinate: point, distance: cameraDistance, heading: route.heading ?? 0, pitch: 0))
+        if reduceMotion {
+            camera = target
+        } else {
+            withAnimation(.linear(duration: 1)) { camera = target }
+        }
     }
 
     // Only read for its authorization status; one instance instead of a new one per state change.

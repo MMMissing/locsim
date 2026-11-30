@@ -172,6 +172,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Automatic",
+      "comment": "Route speed by road; also the Units setting that follows the region",
+      "translation": "Automatique"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Automatic · %@",
+      "comment": "Route bar: speed by road, with the speed now, e.g. Automatic · 80 km/h",
+      "translation": "Automatique · %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Bike",
       "comment": "Route speed preset",
       "translation": "Vélo"
@@ -600,6 +612,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Follow Route",
+      "comment": "Map button during a route: the map follows the moving point",
+      "translation": "Suivre l’itinéraire"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "For example 48.8566, 2.3522",
       "translation": "Par exemple 48.8566, 2.3522"
     },
@@ -720,6 +738,12 @@
       "english": "Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device.",
       "comment": "Settings footer under iCloud Sync",
       "translation": "Garde vos favoris identiques sur tous les appareils de votre compte Apple, via votre iCloud. La fréquence d’utilisation de chaque favori reste sur cet appareil."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Kilometers",
+      "comment": "Settings, Units: km and km/h",
+      "translation": "Kilomètres"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -860,9 +884,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Miles",
+      "comment": "Settings, Units: mi and mph",
+      "translation": "Miles"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Missing",
       "comment": "Pairing file state",
       "translation": "Manquant"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Motorways %@, numbered roads %@, other roads %@, by the road numbers in the route from Apple Maps.",
+      "comment": "Route sheet footer for the automatic speed, e.g. Motorways 120 km/h, numbered roads 80 km/h, other roads 50 km/h",
+      "translation": "Autoroutes %1$@, autres routes numérotées %2$@, autres voies %3$@, d’après les numéros de route de l’itinéraire de Plans d’Apple."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1489,6 +1525,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Stop Following",
+      "comment": "Map button during a route: the map stops following the moving point",
+      "translation": "Ne plus suivre"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Straight Line",
       "comment": "Route sheet: the route goes straight to the pin",
       "translation": "Ligne droite"
@@ -1640,6 +1682,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Unexpected error",
       "translation": "Erreur inattendue"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Units",
+      "comment": "Settings: kilometers or miles for routes",
+      "translation": "Unités"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

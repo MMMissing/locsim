@@ -18,6 +18,8 @@ final class RoutePlayer: ObservableObject {
         let path: RoutePath
         let destination: String?
         let mode: Mode
+        /// Speeds by road, for the automatic mode; only on roads by car.
+        let automatic: SpeedProfile?
     }
 
     enum Phase: Equatable {
@@ -43,6 +45,8 @@ final class RoutePlayer: ObservableObject {
     /// The last point the device confirmed.
     @Published private(set) var position: CLLocationCoordinate2D?
     @Published private(set) var progress = RouteProgress(length: 0, speed: 0)
+    /// The map keeps the moving point in the middle and turns with it.
+    @Published var follow = false
 
     var send: (@MainActor (CLLocationCoordinate2D) async -> SendResult)?
     var arrived: (@MainActor (CLLocationCoordinate2D, String?) -> Void)?
@@ -64,6 +68,14 @@ final class RoutePlayer: ObservableObject {
     /// Direction of travel now, in degrees clockwise from north.
     var heading: Double? { route?.path.bearing(at: traveled) }
 
+    /// Meters per second where the route is now.
+    var currentSpeed: Double { progress.speed(at: now) }
+
+    var isAutomatic: Bool {
+        guard let automatic = route?.automatic else { return false }
+        return progress.profile == automatic
+    }
+
     private let origin = ContinuousClock.now
     private var task: Task<Void, Never>?
     private var sentDistance: Double = 0
@@ -73,11 +85,11 @@ final class RoutePlayer: ObservableObject {
 
     private init() {}
 
-    func start(_ path: RoutePath, destination: String?, mode: Mode, speed: Double) {
+    func start(_ path: RoutePath, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?) {
         stop()
-        route = Route(path: path, destination: destination, mode: mode)
+        route = Route(path: path, destination: destination, mode: mode, automatic: automatic)
         position = path.start.map(\.coordinate)
-        progress = RouteProgress(length: path.length, speed: speed)
+        progress = RouteProgress(length: path.length, profile: profile)
         sentDistance = 0
         durations = []
         phase = .moving
@@ -95,6 +107,7 @@ final class RoutePlayer: ObservableObject {
         route = nil
         position = nil
         phase = .moving
+        follow = false
         return held
     }
 
@@ -128,6 +141,13 @@ final class RoutePlayer: ObservableObject {
     func setSpeed(_ speed: Double) {
         guard route != nil, speed > 0 else { return }
         progress.setSpeed(speed, at: now)
+        changed?()
+    }
+
+    /// Back to the speeds by road, after a fixed speed was chosen on the way.
+    func setAutomatic() {
+        guard let automatic = route?.automatic else { return }
+        progress.setProfile(automatic, at: now)
         changed?()
     }
 
@@ -197,6 +217,7 @@ final class RoutePlayer: ObservableObject {
         self.route = nil
         position = nil
         phase = .moving
+        follow = false
         arrived?(end.coordinate, route.destination)
     }
 
