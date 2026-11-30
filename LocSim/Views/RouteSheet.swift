@@ -13,6 +13,10 @@ enum RouteText {
     }
 
     static let presetNames: [LocalizedStringKey] = ["Walk", "Run", "Bike", "Car", "Highway"]
+    static var presetTitles: [String] {
+        [String(localized: "Walk"), String(localized: "Run"), String(localized: "Bike"), String(localized: "Car"),
+         String(localized: "Highway")]
+    }
 
     static func unitSpeed(_ unit: RouteSpeed.Unit) -> UnitSpeed {
         unit == .kilometersPerHour ? .kilometersPerHour : .milesPerHour
@@ -115,6 +119,15 @@ struct RouteSheet: View {
         NavigationStack {
             Form {
                 Section {
+                    Label {
+                        Text("A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.")
+                    } icon: {
+                        Image(systemName: "battery.50percent")
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                }
+                Section {
                     GlassSegments(title: "Way", selection: $mode, options: [
                         (value: RoutePlayer.Mode.straight, label: "Straight Line"),
                         (value: RoutePlayer.Mode.driving, label: "By Car"),
@@ -129,15 +142,6 @@ struct RouteSheet: View {
                 speedSection
                 if session.routeNeedsBackground {
                     backgroundSection
-                }
-                Section {
-                    Label {
-                        Text("A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.")
-                    } icon: {
-                        Image(systemName: "battery.50percent")
-                    }
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
                 }
                 if session.routeRestLeft > 0 {
                     Section {
@@ -198,29 +202,20 @@ struct RouteSheet: View {
 
     private var speedSection: some View {
         Section {
-            // An inline picker: rows with a checkmark, like other choices in iOS settings.
+            // A menu: one row, with the choice and its speed on the right.
             Picker("Speed", selection: $choice) {
                 if mode == .driving {
-                    LabeledContent {
-                        Text(RouteText.automaticSpeeds(unit))
-                    } label: {
-                        Text("Automatic")
-                    }
-                    .tag(SpeedChoice.automatic)
+                    Text(verbatim: "\(String(localized: "Automatic")) · \(RouteText.automaticSpeeds(unit))")
+                        .tag(SpeedChoice.automatic)
                 }
-                ForEach(RouteText.presetNames.indices, id: \.self) { index in
-                    LabeledContent {
-                        Text(RouteText.speed(RouteSpeed.presets(unit)[index], unit))
-                    } label: {
-                        Text(RouteText.presetNames[index])
-                    }
-                    .tag(SpeedChoice.preset(index))
+                ForEach(RouteText.presetTitles.indices, id: \.self) { index in
+                    Text(verbatim: "\(RouteText.presetTitles[index]) · \(RouteText.speed(RouteSpeed.presets(unit)[index], unit))")
+                        .tag(SpeedChoice.preset(index))
                 }
                 Text("Custom")
                     .tag(SpeedChoice.custom)
             }
-            .pickerStyle(.inline)
-            .labelsHidden()
+            .pickerStyle(.menu)
             if choice == .custom {
                 HStack {
                     TextField("Speed", text: $customText)
@@ -229,8 +224,6 @@ struct RouteSheet: View {
                         .foregroundStyle(.secondary)
                 }
             }
-        } header: {
-            Text("Speed")
         } footer: {
             if choice == .automatic {
                 Text("Adjusts the speed to the roads it recognizes. It can be wrong.")
