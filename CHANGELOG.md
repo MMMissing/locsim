@@ -12,7 +12,7 @@ New:
   road numbers (motorway 120, other numbered roads 80, other roads 50 km/h). Pause, a new
   speed and End Route on the way; the location button lets the map follow the moving
   point, the pin button shows the destination; the bar shows the time left and the
-  arrival, the Live Activity the progress. Up to 100 km and 200 km/h; after an hour of
+  arrival, the Live Activity the progress, the arrival, the distance left and the speed. Up to 100 km and 200 km/h; after an hour of
   movement the location has to stand still for 15 minutes or be the real one for 5
   minutes. iOS gives simulated locations no speed, so apps that read it show 0
 - Settings > Units: kilometers or miles for routes, or by region

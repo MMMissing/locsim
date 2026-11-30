@@ -92,7 +92,15 @@ struct SimulationLiveActivity: Widget {
                 }
                 // Only seen unlocked, where a running timer updates; the Lock Screen shows the start time.
                 DynamicIslandExpandedRegion(.trailing) {
-                    if status.showsTime {
+                    if status == .moving, let end = context.state.route?.end {
+                        Text(end, style: .time)
+                            .font(.headline.monospacedDigit())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .padding(.trailing, 4)
+                            .accessibilityLabel(Text("Arrival \(Text(end, style: .time))",
+                                                     comment: "When a route arrives, e.g. Arrival 3:42 PM"))
+                    } else if status.showsTime {
                         ElapsedTime(since: context.state.startedAt)
                             .font(.headline)
                             .padding(.trailing, 4)
@@ -123,6 +131,13 @@ struct SimulationLiveActivity: Widget {
                             if let route = context.state.route {
                                 RouteBar(route: route)
                                     .padding(.top, 4)
+                                if let detail = route.detail {
+                                    Text(detail)
+                                        .font(.caption.monospacedDigit())
+                                        .foregroundStyle(.primary.opacity(0.8))
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.7)
+                                }
                             } else {
                                 Text(context.state.coordinate)
                                     .accessibilityLabel(Text(context.state.spokenCoordinate ?? context.state.coordinate))
@@ -183,7 +198,11 @@ private struct LockScreenView: View {
                             .lineLimit(status.captionLines)
                             .minimumScaleFactor(0.85)
                         Spacer(minLength: 8)
-                        if status.showsTime {
+                        if status == .moving, let end = context.state.route?.end {
+                            ArrivalTime(at: end)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+                        } else if status.showsTime {
                             StartTime(since: context.state.startedAt)
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
@@ -213,6 +232,13 @@ private struct LockScreenView: View {
                     ClearButton()
                 }
                 .padding(.top, 4)
+                if let detail = context.state.route?.detail {
+                    Text(detail)
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             }
         }
     }
@@ -275,6 +301,18 @@ private struct StartTime: View {
 
     var body: some View {
         Text("Since \(Text(since, style: .time))", comment: "When the simulated location was set, e.g. Since 9:16 AM")
+            .monospacedDigit()
+            .lineLimit(1)
+            .multilineTextAlignment(.trailing)
+    }
+}
+
+/// When a route arrives at the current speed. A fixed time, like the start time, needs no updates.
+private struct ArrivalTime: View {
+    let at: Date
+
+    var body: some View {
+        Text("Arrival \(Text(at, style: .time))", comment: "When a route arrives, e.g. Arrival 3:42 PM")
             .monospacedDigit()
             .lineLimit(1)
             .multilineTextAlignment(.trailing)

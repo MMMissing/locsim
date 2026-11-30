@@ -28,6 +28,8 @@ struct SimulationActivityAttributes: ActivityAttributes {
             var end: Date?
             /// Part of the way done, for a route that stands.
             var done: Double
+            /// Distance left and speed when the app last updated it, e.g. "12.3 km left · 80 km/h".
+            var detail: String?
         }
     }
 }

@@ -965,6 +965,8 @@ final class SimulationSession: ObservableObject {
             if state != .active, active != nil { state = .active }
             keepActivityFresh()
             noteRouteSpeed()
+            // Distance left in the Live Activity every 20 seconds; the bar moves on its own in between.
+            if Date().timeIntervalSince(routeActivityAt) >= 20 { syncActivity() }
             if limit.movingLeft(at: Date()) <= 0 {
                 // A testing tool, not a way to travel: after an hour the location has to rest.
                 write("route paused after an hour of movement")
@@ -1032,6 +1034,8 @@ final class SimulationSession: ObservableObject {
         guard abs(speed - routeSpeedNoted) > 0.05 else { return }
         routeSpeedNoted = speed
         write("route speed \(Int((speed * 3.6).rounded())) km/h\(route.isAutomatic ? " (automatic)" : "")")
+        // The Live Activity shows the speed and the arrival, which both change with it.
+        syncActivity()
     }
     private var routeSpeedNoted = 0.0
 
@@ -1053,18 +1057,26 @@ final class SimulationSession: ObservableObject {
     }
 
     /// Progress for the Live Activity, which draws a moving bar from two dates without updates.
+    /// Distance and speed are text and only change when the app updates them.
     private func activityRoute(_ current: RoutePlayer.Route) -> SimulationActivityAttributes.ContentState.Route {
         let length = current.path.length
         let done = length > 0 ? min(1, route.traveled / length) : 1
-        guard route.isMoving else { return .init(start: nil, end: nil, done: done) }
+        let unit = RouteText.unit
+        let left = RouteText.distance(max(0, length - route.traveled), unit)
+        let speed = RouteText.speed(metersPerSecond: route.currentSpeed, unit)
+        let detail = String(localized: "\(left) left · \(speed)",
+                            comment: "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h")
+        routeActivityAt = Date()
+        guard route.isMoving else { return .init(start: nil, end: nil, done: done, detail: detail) }
         // By time, which with speeds by road differs a little from the share of the way.
         let clock = route.now
         let now = Date()
         return .init(
             start: now.addingTimeInterval(-route.progress.elapsed(at: clock)),
             end: now.addingTimeInterval(route.progress.remaining(at: clock)),
-            done: done)
+            done: done, detail: detail)
     }
+    private var routeActivityAt = Date.distantPast
 
     // Covers Clear or a failed Set that finished after the app went to the background.
     private func releaseIfIdleInBackground() {

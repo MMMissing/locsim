@@ -39,6 +39,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ left · %@",
+      "comment": "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
+      "translation": "Faltam %1$@ · %2$@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ of %@ · %@ left",
       "comment": "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
       "translation": "%1$@ de %2$@ · faltam %3$@"
@@ -1770,6 +1776,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Zoom on Selection",
       "translation": "Zoom ao Selecionar"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Arrival %@",
+      "comment": "When a route arrives, e.g. Arrival 3:42 PM",
+      "translation": "Chegada %@"
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",

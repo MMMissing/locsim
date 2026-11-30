@@ -250,6 +250,47 @@
         }
       }
     },
+    "%@ left · %@" : {
+      "comment" : "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ übrig · %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quedan %1$@ · %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %1$@ · %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mancano %1$@ · %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog %1$@ · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltam %1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@ of %@ · %@ left" : {
       "comment" : "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
       "localizations" : {
