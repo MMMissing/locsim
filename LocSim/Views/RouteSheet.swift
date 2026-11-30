@@ -175,7 +175,7 @@ struct RouteSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.custom(RouteSheetHeight.self), .large])
     }
 
     @ViewBuilder
@@ -293,6 +293,14 @@ struct RouteSheet: View {
         guard let path, let profile else { return }
         session.startRoute(path, profile: profile, automatic: automatic, to: name, mode: mode, roads: roads)
         dismiss()
+    }
+}
+
+/// Tall enough for everything in the sheet at the default text size, also with the background
+/// switch and a speed of one's own, so nothing needs dragging up; small iPhones get the whole height.
+private struct RouteSheetHeight: CustomPresentationDetent {
+    static func height(in context: Context) -> CGFloat? {
+        min(context.maxDetentValue, 660)
     }
 }
 
