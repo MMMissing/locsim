@@ -558,7 +558,9 @@ struct MapScreen: View {
                                 contourStyle: current.mode == .straight ? .geodesic : .straight)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
-                if mapReady, route.isMoving, let anchor = route.shownPosition {
+                // Anchored at the status line's position, which changes every 3 seconds: each new anchor
+                // is a moment MapKit moves the annotation, a chance for a one-frame jump.
+                if mapReady, route.isMoving, let anchor = route.statusPosition ?? route.shownPosition {
                     Annotation(String(localized: "Active"), coordinate: anchor) {
                         MovingDot(route: route, proxy: proxy, anchor: anchor)
                             .opacity(markersHidden ? 0 : 1)
@@ -1777,20 +1779,28 @@ private struct MovingDot: View {
     @ObservedObject var route: RoutePlayer
     let proxy: MapProxy
     let anchor: CLLocationCoordinate2D
+    // MapKit's conversion fails now and then while the camera moves; the dot keeps its last
+    // shift then instead of flicking back to the anchor. A reference, so a frame can update it.
+    @State private var last = LastShift()
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 20)) { _ in
             ActiveDot()
-                .offset(shift)
+                .offset(shift())
         }
     }
 
-    private var shift: CGSize {
+    private func shift() -> CGSize {
         guard let current = route.route, let point = current.path.point(at: route.traveled),
               let here = proxy.convert(point.coordinate, to: .global),
-              let base = proxy.convert(anchor, to: .global) else { return .zero }
-        return CGSize(width: here.x - base.x, height: here.y - base.y)
+              let base = proxy.convert(anchor, to: .global) else { return last.value }
+        last.value = CGSize(width: here.x - base.x, height: here.y - base.y)
+        return last.value
     }
+}
+
+private final class LastShift {
+    var value = CGSize.zero
 }
 
 private struct CappedHeight: Layout {
