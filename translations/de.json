@@ -404,6 +404,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copy",
+      "comment": "Debug screen: copies all lines",
+      "translation": "Kopieren"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Copy Coordinates",
       "translation": "Koordinaten kopieren"
     },
@@ -448,6 +454,12 @@
       "english": "Custom…",
       "comment": "Route speed menu: asks for a speed",
       "translation": "Eigenes …"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Debug Info",
+      "comment": "Settings, About: technical details for testers, only in TestFlight and Xcode builds",
+      "translation": "Debug-Infos"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

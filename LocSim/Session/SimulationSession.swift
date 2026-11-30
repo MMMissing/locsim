@@ -88,6 +88,8 @@ final class SimulationSession: ObservableObject {
     @Published private(set) var linkOpen = false
     /// Counts successful Sets, so the UI can confirm each one, not only the first.
     @Published private(set) var setCount = 0
+    /// The debug screen of test builds, shown after seven taps on Commit until LocSim ends.
+    @Published var debugUnlocked = false
     let recents = RecentList()
     /// Moves the location along a route from the simulated place to the pin.
     let route = RoutePlayer.shared
@@ -756,6 +758,8 @@ final class SimulationSession: ObservableObject {
             returnedFromBackground = false
             WidgetSync.reload()
         }
+        // The map got no points of a route while in the background.
+        route.showCurrent()
         if active != nil {
             // Renewed only when it runs short: every widget change costs a reload.
             liveActivity.keepFresh()
@@ -1052,6 +1056,33 @@ final class SimulationSession: ObservableObject {
         }
     }
 
+    /// Technical state for the debug screen of test builds; no coordinates or names.
+    func debugLines() -> [String] {
+        let stateText: String
+        switch state {
+        case .idle: stateText = "idle"
+        case .connecting: stateText = "connecting"
+        case .active: stateText = "active"
+        case .reconnecting(let error): stateText = "reconnecting \(error.code)"
+        case .failed(let error): stateText = "failed \(error.code)"
+        }
+        let defaults = UserDefaults.standard
+        let hostname = Self.setting(SettingsKey.hostname, default: Defaults.hostname) == Defaults.hostname ? "default" : "custom"
+        let portSetting = Self.setting(SettingsKey.port, default: "").isEmpty ? "auto" : "manual"
+        let now = Date()
+        return [
+            "state \(stateText), port \(port.map { "\($0)" } ?? "-"), link \(linkOpen ? "open" : "closed"), "
+                + "busy \(busy), clearing \(clearing), preview \(isPreview)",
+            "keep-alive \(keepAlive.isRunning ? "on" : "off"), background location \(backgroundDenied ? "denied" : "ok"), "
+                + "last sent \(sentAt.map { "\(Int(now.timeIntervalSince($0))) s ago" } ?? "-"), failed resends \(failedResends)",
+            "settings: resend \(defaults.integer(forKey: SettingsKey.resend)) s, keep alive \(defaults.bool(forKey: SettingsKey.keepAlive)), "
+                + "auto mount \(defaults.bool(forKey: SettingsKey.autoMount)), hostname \(hostname), port \(portSetting), "
+                + "live activity \(defaults.bool(forKey: SettingsKey.liveActivity)), units \(defaults.string(forKey: SettingsKey.units) ?? "automatic")",
+            "route limit: moved \(Int(limit.usedTime(at: now) / 60)) min since the last rest, "
+                + "\(Int(limit.movingLeft(at: now) / 60)) min left, rest left \(Int(limit.restLeft(at: now))) s",
+        ] + route.debugLines()
+    }
+
     private func logRouteTimes() {
         if let times = route.sendTimes { write("route sends: \(times)") }
     }
@@ -1122,7 +1153,8 @@ final class SimulationSession: ObservableObject {
             Task { [weak self] in await self?.resend() }
         }
         runPending()
-        Task { await releaseTunnelIfIdle() }
+        // Not on every point of a route, which would start a task each time for nothing.
+        if active == nil { Task { await releaseTunnelIfIdle() } }
     }
 
     private func releaseTunnelIfIdle() async {

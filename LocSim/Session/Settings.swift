@@ -25,6 +25,8 @@ enum SettingsKey {
     static let units = "distanceUnits"
     /// How long routes moved since the last rest, so the limit holds across launches.
     static let routeLimit = "routeMovementLimit"
+    /// Route points a second at most, set on the debug screen of test builds.
+    static let routeRate = "routePointsPerSecond"
     /// Off unless turned on: favorites shared through the person's iCloud.
     static let iCloudFavorites = "iCloudFavorites"
     /// Whether this device has merged with the list in iCloud since it was turned on.

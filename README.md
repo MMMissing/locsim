@@ -70,7 +70,7 @@ computer.
 - A notice, and in the background a notification, when the device's time zone follows
   the simulated place, with the setting that stops it
 - Move Here: moves the location from the simulated place to the pin in steps of about 3 m
-  (up to ten points a second), in a straight line or along roads by car or on foot (route
+  (up to four points a second), in a straight line or along roads by car or on foot (route
   from Apple Maps), at a preset or own speed. By car, Automatic takes the speed from the
   road numbers: motorways 120, other numbered roads 80, other roads 50 km/h; a stretch
   without a number counts by its length (10 km and more as motorway, 4 km and more as main

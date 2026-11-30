@@ -127,6 +127,9 @@ Access requests for Early Access and development builds arrive at locsim@rockykl
 - The packet tunnel makes App Review treat LocSim as a possible VPN app (guideline 5.4,
   organization accounts only). The review notes must explain that it only reaches the
   device itself, and China should stay excluded from availability.
+- Debug info (seven taps on Commit in Settings) only exists in TestFlight and Xcode builds,
+  not in App Store builds, so no hidden feature reaches the store (guideline 2.3.1). Say so in
+  the TestFlight review notes.
 - Move Here (routes): the review notes should say that it is a testing tool like a GPX
   file in Xcode, only in the app (no Shortcut or link starts it), always shown in the Live
   Activity, at most 100 km and 200 km/h, with a required rest after an hour of movement.

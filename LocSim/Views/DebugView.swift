@@ -1,0 +1,50 @@
+import SwiftUI
+
+/// Technical state for testers, in TestFlight and Xcode builds only: memory, CPU, connection,
+/// route and settings, to copy into a report. No coordinates or place names.
+struct DebugView: View {
+    @EnvironmentObject private var session: SimulationSession
+    @AppStorage(SettingsKey.routeRate) private var routeRate = RoutePlayer.defaultRate
+    @AppStorage(SettingsKey.haptics) private var haptics = true
+    @StateObject private var sampler = ProcessSampler()
+    @State private var copied = 0
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                    Text(verbatim: line)
+                        .font(.footnote.monospaced())
+                }
+            }
+            Section {
+                Picker(selection: $routeRate) {
+                    ForEach([1, 2, 4, 10], id: \.self) { rate in
+                        Text(verbatim: "\(rate)").tag(rate)
+                    }
+                } label: {
+                    Text(verbatim: "Route points per second, at most")
+                }
+            } footer: {
+                Text(verbatim: "More points move more smoothly in other apps and cost more CPU. A running route uses it from its next point.")
+            }
+            Section {
+                Button {
+                    Clipboard.copy(lines.joined(separator: "\n"))
+                    copied += 1
+                } label: {
+                    Label("Copy", systemImage: "doc.on.doc")
+                }
+            }
+        }
+        .navigationTitle("Debug Info")
+        .navigationBarTitleDisplayMode(.inline)
+        .sensoryFeedback(trigger: copied) { _, _ in haptics ? .success : nil }
+        .onAppear { sampler.start() }
+        .onDisappear { sampler.stop() }
+    }
+
+    private var lines: [String] {
+        [ProcessStats.appLine, sampler.line] + session.debugLines()
+    }
+}

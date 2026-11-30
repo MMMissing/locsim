@@ -1508,8 +1508,10 @@ struct MapScreen: View {
             }
         case .active:
             parts.append(session.statusTitle)
-            // The pin shows the active location unless it was moved since.
-            if let active = session.active, CoordinateParser.format(active) != CoordinateParser.format(session.target) {
+            // The pin shows the active location unless it was moved since. On a route: where the
+            // location is now, the pin being the destination.
+            if let active = route.shownPosition ?? session.active,
+               CoordinateParser.format(active) != CoordinateParser.format(session.target) {
                 parts.append(spoken ? CoordinateParser.spoken(active) : CoordinateParser.format(active))
             }
         case .reconnecting(let error):

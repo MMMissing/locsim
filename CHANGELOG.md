@@ -17,6 +17,8 @@ New:
   movement the location has to stand still for 15 minutes or be the real one for 5
   minutes. iOS gives simulated locations no speed, so apps that read it show 0
 - Settings > Units: kilometers or miles for routes, or by region
+- TestFlight builds: seven quick taps on Commit in Settings show debug info (memory, CPU,
+  connection, route) to copy, until LocSim ends
 - Favorites as a GPX file: Export Favorites in the favorites list shares all of them,
   Share… in a favorite's menu shares one
 - Questions & Ideas in Settings and Ask a Question on the setup screen open GitHub

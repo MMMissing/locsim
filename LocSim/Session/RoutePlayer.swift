@@ -92,13 +92,21 @@ final class RoutePlayer: ObservableObject {
     private var sentDistance: Double = 0
     private var durations: [Double] = []
 
-    /// Meters between two points. Fast routes send more often, so apps do not see the location jump;
-    /// a point takes the device a few milliseconds.
+    /// Meters between two points. Fast routes send more often, so apps do not see the location jump.
     private static let stepDistance = 3.0
 
-    /// Seconds between two points: about 3 m apart, at most ten points a second, at least one.
+    /// Points a second at most. Each one costs CPU; the debug screen of test builds can change it
+    /// to compare smoothness and load.
+    static let defaultRate = 4
+
+    private var maxRate: Double {
+        let stored = UserDefaults.standard.integer(forKey: SettingsKey.routeRate)
+        return Double(stored > 0 ? stored : Self.defaultRate)
+    }
+
+    /// Seconds between two points: about 3 m apart, at most `maxRate` a second, at least one.
     var stepInterval: Double {
-        min(1, max(0.1, Self.stepDistance / max(currentSpeed, 0.1)))
+        min(1, max(1 / maxRate, Self.stepDistance / max(currentSpeed, 0.1)))
     }
 
     private init() {}
@@ -113,6 +121,9 @@ final class RoutePlayer: ObservableObject {
         progress = RouteProgress(length: path.length, profile: profile)
         sentDistance = 0
         durations = []
+        cpuAtStart = ProcessStats.cpuTime()
+        startedAt = now
+        lastCPU = nil
         phase = .moving
         progress.resume(at: now)
         run()
@@ -124,6 +135,7 @@ final class RoutePlayer: ObservableObject {
         task?.cancel()
         task = nil
         guard route != nil else { return nil }
+        lastCPU = averageCPU
         let held = position
         route = nil
         position = nil
@@ -180,7 +192,39 @@ final class RoutePlayer: ObservableObject {
         let sorted = durations.sorted()
         let median = sorted[sorted.count / 2]
         let high = sorted[min(sorted.count - 1, Int(Double(sorted.count) * 0.95))]
-        return String(format: "%ld points, median %.3f s, 95%% %.3f s", sorted.count, median, high)
+        var text = String(format: "%ld points, median %.3f s, 95%% %.3f s", sorted.count, median, high)
+        if let cpu = route == nil ? lastCPU : averageCPU { text += ", cpu \(Int(cpu.rounded())) % average" }
+        return text + ", memory \(ProcessStats.memoryText)"
+    }
+
+    /// The map moves to the latest point again after the app was in the background.
+    func showCurrent() {
+        guard route != nil, let position else { return }
+        shownPosition = position
+        shownAt = now
+    }
+
+    /// For the debug screen of test builds; no coordinates.
+    func debugLines() -> [String] {
+        guard let route else { return ["route: none" + (sendTimes.map { "; last: \($0)" } ?? "")] }
+        let speed = Int((currentSpeed * 3.6).rounded())
+        return [
+            "route \(route.mode.rawValue), \(Int(route.path.length)) m, \(Int(traveled)) m done, \(phase), "
+                + "\(speed) km/h\(isAutomatic ? " automatic" : ""), every \(String(format: "%.2f", stepInterval)) s, "
+                + "\(route.path.points.count) points, \(route.line.count) drawn",
+            "route sends: \(sendTimes ?? "none yet")",
+        ]
+    }
+
+    // CPU of the whole process while the route ran, also in the background.
+    private var cpuAtStart = 0.0
+    private var startedAt = 0.0
+    private var lastCPU: Double?
+
+    private var averageCPU: Double? {
+        let wall = now - startedAt
+        guard wall > 1 else { return nil }
+        return (ProcessStats.cpuTime() - cpuAtStart) / wall * 100
     }
 
     private func run() {
@@ -213,7 +257,8 @@ final class RoutePlayer: ObservableObject {
             sentDistance = distance
             position = point.coordinate
             let clock = now
-            if clock - shownAt >= 0.9 || phase != .moving {
+            // Not in the background: nobody sees the map, and each change would still move its camera.
+            if clock - shownAt >= 0.9 || phase != .moving, UIApplication.shared.applicationState != .background {
                 // The map glides to the new point over the second until the next one.
                 if UIAccessibility.isReduceMotionEnabled {
                     shownPosition = position
@@ -248,6 +293,7 @@ final class RoutePlayer: ObservableObject {
     private func finish() {
         guard let route, let end = route.path.end else { return }
         task = nil
+        lastCPU = averageCPU
         self.route = nil
         position = nil
         shownPosition = nil

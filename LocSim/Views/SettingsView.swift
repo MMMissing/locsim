@@ -28,6 +28,8 @@ struct SettingsView: View {
     @ObservedObject private var favorites = FavoriteList.shared
 
     @State private var importing = false
+    // Seven quick taps on Commit show the debug screen in test builds.
+    @State private var commitTaps: [Date] = []
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var ddiDownloaded = false
@@ -375,6 +377,17 @@ struct SettingsView: View {
         Section {
             item("Version", "info.circle.fill", .gray, value: AppLinks.version)
             item("Commit", "number.circle.fill", .gray, value: AppLinks.commit)
+                .contentShape(Rectangle())
+                .onTapGesture { commitTapped() }
+                .sensoryFeedback(trigger: session.debugUnlocked) { _, unlocked in unlocked && haptics ? .success : nil }
+            if session.debugUnlocked {
+                NavigationLink {
+                    DebugView()
+                        .environmentObject(session)
+                } label: {
+                    item("Debug Info", "ladybug.fill", .gray)
+                }
+            }
             // iOS shows the language choice there only when more than one language is set up.
             Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
@@ -427,6 +440,17 @@ struct SettingsView: View {
         ddiFiles = DDIStore.hasFiles
         // A download that failed here may have worked since, e.g. while connecting.
         if ddiDownloaded { ddiError = nil }
+    }
+
+    /// Test builds only, and only until LocSim ends: App Store builds have no hidden features.
+    private func commitTapped() {
+        guard ProcessStats.isTestBuild, !session.debugUnlocked else { return }
+        let now = Date()
+        commitTaps = commitTaps.filter { now.timeIntervalSince($0) < 3 } + [now]
+        if commitTaps.count >= 7 {
+            commitTaps = []
+            session.debugUnlocked = true
+        }
     }
 
     private func item(
