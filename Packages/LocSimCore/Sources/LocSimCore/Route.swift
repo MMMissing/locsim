@@ -312,6 +312,17 @@ public enum RoadClass: Sendable {
         return String(instruction[match])
     }
 
+    /// A step without a road number by its length as well: only motorways run 10 km and more
+    /// without a turn, main roads several kilometers. Apple's exit and interchange steps on a
+    /// motorway ("Take the exit toward Kassel") often carry no number.
+    public static func classify(_ instruction: String, countryCode: String?, length: Double) -> RoadClass {
+        let road = classify(instruction, countryCode: countryCode)
+        guard road == .other else { return road }
+        if length >= 10_000 { return .motorway }
+        if length >= 4_000 { return .major }
+        return .other
+    }
+
     public static func classify(_ instruction: String, countryCode: String?) -> RoadClass {
         // The first road number names the road turned onto; later ones are usually directions.
         if let number = roadNumber(in: instruction) {

@@ -170,6 +170,13 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(road("Weiter auf \u{0420} 22", "RU"), .major)
         XCTAssertEqual(road("Weiter auf MKAD 12"), .other)
         XCTAssertEqual(RoadClass.roadNumber(in: "Turn right onto B2 toward A 99"), "B2")
+        // Without a number the length decides.
+        func long(_ text: String, _ meters: Double) -> RoadClass { RoadClass.classify(text, countryCode: nil, length: meters) }
+        XCTAssertEqual(long("Take the exit toward Hannover, Kassel", 20_300), .motorway)
+        XCTAssertEqual(long("Take the exit toward F-Stadtmitte, Messe", 6_800), .major)
+        XCTAssertEqual(long("Keep right onto Friedrich-Ebert-Anlage", 3_900), .other)
+        XCTAssertEqual(long("Turn right onto B2", 20_000), .major)
+        XCTAssertEqual(long("Continue on A 5", 500), .motorway)
         XCTAssertNil(RoadClass.roadNumber(in: "Turn left onto Elm Street"))
     }
 

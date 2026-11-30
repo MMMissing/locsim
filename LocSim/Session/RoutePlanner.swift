@@ -29,11 +29,14 @@ enum RoutePlanner {
         guard let route = response.routes.first, route.polyline.pointCount > 0 else {
             throw MKError(.directionsNotFound)
         }
-        // Road numbers mean different roads by country: an A road is a motorway in Germany, not in Britain.
+        // Road numbers mean different roads by country: an A road is a motorway in Germany, not in
+        // Britain. Apple often gives no country; then a route with M roads is read as British.
+        let numbers = route.steps.compactMap { RoadClass.roadNumber(in: $0.instructions) }
         let country = response.source.placemark.countryCode ?? response.destination.placemark.countryCode
+            ?? (numbers.contains { String($0.prefix { $0.isLetter }) == "M" } ? "GB" : nil)
         var legs = route.steps.map { step in
             RouteLeg(points: coordinates(of: step.polyline).map { GeoPoint($0) },
-                     road: RoadClass.classify(step.instructions, countryCode: country))
+                     road: RoadClass.classify(step.instructions, countryCode: country, length: step.distance))
         }
         if legs.allSatisfy({ $0.points.isEmpty }) {
             legs = [RouteLeg(points: coordinates(of: route.polyline).map { GeoPoint($0) }, road: .other)]
@@ -55,7 +58,7 @@ enum RoutePlanner {
         var unnumbered: [String] = []
         for step in steps {
             let text = step.instructions.replacingOccurrences(of: "\n", with: " ")
-            meters[RoadClass.classify(text, countryCode: country), default: 0] += step.distance
+            meters[RoadClass.classify(text, countryCode: country, length: step.distance), default: 0] += step.distance
             if let number = RoadClass.roadNumber(in: text) {
                 if !numbers.contains(number) { numbers.append(number) }
             } else if step.distance >= 2000, unnumbered.count < 3 {
