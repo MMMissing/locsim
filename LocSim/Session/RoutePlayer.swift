@@ -100,12 +100,13 @@ final class RoutePlayer: ObservableObject {
     private static let stepDistance = 3.0
 
     /// Points a second at most. Each one costs CPU; the debug screen of test builds can change it
-    /// to compare smoothness and load.
+    /// to compare smoothness and load. More than four looked no smoother in other apps.
+    static let rates = [1, 2, 4]
     static let defaultRate = 4
 
     private var maxRate: Double {
         let stored = UserDefaults.standard.integer(forKey: SettingsKey.routeRate)
-        return Double(stored > 0 ? stored : Self.defaultRate)
+        return Double(Self.rates.contains(stored) ? stored : Self.defaultRate)
     }
 
     /// Seconds between two points: about 3 m apart, at most `maxRate` a second, at least one.

@@ -20,7 +20,7 @@ struct DebugView: View {
             }
             Section {
                 Picker(selection: $routeRate) {
-                    ForEach([1, 2, 4, 10], id: \.self) { rate in
+                    ForEach(RoutePlayer.rates, id: \.self) { rate in
                         Text(verbatim: "\(rate)").tag(rate)
                     }
                 } label: {
