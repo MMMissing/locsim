@@ -230,6 +230,21 @@ swift test --package-path Packages/LocSimCore
 
 CI runs these tests on Linux; the iOS build only starts when they pass.
 
+## Translations
+
+Xcode builds from the String Catalogs (`*.xcstrings`). `translations/<language>.json` holds
+the same texts for one language, with the English text and a comment for each, so a
+language can be reviewed and corrected without Xcode:
+
+```
+python3 tools/l10n.py export              # after texts changed in Xcode
+python3 tools/l10n.py import de           # shows what translations/de.json changes
+python3 tools/l10n.py import de --apply   # writes it into the catalogs
+python3 tools/l10n.py check               # also run by CI
+```
+
+Import never adds, removes or empties a text and refuses changed placeholders.
+
 ## Project layout
 
 ```
@@ -245,6 +260,7 @@ LocSimWidgets/ Live Activity, widgets and Control Center controls (extension)
 LiveActivity/ Code shared by the app and the extension: activity attributes,
               intents, widget snapshot
 Packages/     LocSimCore: parser, tunnel packets, ports, error codes, with unit tests
+translations/ App texts per language, made from the String Catalogs
 Config/       Shared xcconfig, local overrides are git-ignored
 docs/         Release process, roadmap, TestFlight notes, README images
 CHANGELOG.md  What changed in each TestFlight build
@@ -252,7 +268,8 @@ design/       App icon, mockups, screenshots, social images
 site/         Website locsim.rockykln.com (Cloudflare Worker, static files in public/)
 tools/        Pairing file creation (macOS, Linux, Windows), screenshots,
               fetch-vendor.sh to mirror all pinned downloads into vendor/,
-              pin-setup.sh to point the setup guide at a build's commit
+              pin-setup.sh to point the setup guide at a build's commit,
+              l10n.py for the files in translations/
 ```
 
 ## Disclaimer
