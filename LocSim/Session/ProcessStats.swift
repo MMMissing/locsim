@@ -61,6 +61,25 @@ enum ProcessStats {
         }
         return "LocSim \(AppLinks.version) \(AppLinks.commit), iOS \(UIDevice.current.systemVersion), \(model)"
     }
+
+    /// Debug builds and an attached debugger use far more CPU and memory than a TestFlight build.
+    static var buildLine: String {
+        #if DEBUG
+        let build = "debug build"
+        #else
+        let build = "release build"
+        #endif
+        let style = UserDefaults.standard.string(forKey: SettingsKey.mapStyle) ?? "standard"
+        return "\(build), debugger \(debuggerAttached ? "attached" : "not attached"), map style \(style)"
+    }
+
+    private static var debuggerAttached: Bool {
+        var info = kinfo_proc()
+        var size = MemoryLayout<kinfo_proc>.stride
+        var mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()]
+        guard sysctl(&mib, u_int(mib.count), &info, &size, nil, 0) == 0 else { return false }
+        return info.kp_proc.p_flag & P_TRACED != 0
+    }
 }
 
 /// Samples memory and CPU once a second while the debug screen is open.

@@ -221,7 +221,7 @@ final class RoutePlayer: ObservableObject {
         return [
             "route \(route.mode.rawValue), \(Int(route.path.length)) m, \(Int(traveled)) m done, \(phase), "
                 + "\(speed) km/h\(isAutomatic ? " automatic" : ""), every \(String(format: "%.2f", stepInterval)) s, "
-                + "\(route.path.points.count) points, \(route.line.count) drawn",
+                + "\(route.path.points.count) points, \(route.line.count) drawn, follow \(follow ? "on" : "off")",
             "route sends: \(sendTimes ?? "none yet")",
         ]
     }

@@ -53,6 +53,6 @@ struct DebugView: View {
     }
 
     private var lines: [String] {
-        [ProcessStats.appLine, sampler.line] + session.debugLines()
+        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines()
     }
 }
