@@ -71,8 +71,11 @@ computer.
   the simulated place, with the setting that stops it
 - Move Here: moves the location from the simulated place to the pin, one point per
   second, in a straight line or along roads by car or on foot (route from Apple Maps), at
-  a preset or own speed; pause, change the speed or end the route on the way, with
-  progress in the Live Activity. Background location has to be on
+  a preset or own speed. By car, Automatic takes the speed from the road numbers:
+  motorways 120, other numbered roads 80, other roads 50 km/h. Pause, change the speed or
+  end the route on the way; the location button lets the map follow the moving point,
+  turned in the direction of travel; the Live Activity shows the progress. Background
+  location has to be on. Kilometers or miles under Settings > Units
 - Favorites as a GPX file: all of them or one, through the share sheet
 - Clear, or closing LocSim, restores the real location
 

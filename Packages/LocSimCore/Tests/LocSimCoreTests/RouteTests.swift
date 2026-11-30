@@ -82,7 +82,8 @@ final class RouteTests: XCTestCase {
         progress.resume(at: 10)
         XCTAssertEqual(progress.distance(at: 9), 0)
         XCTAssertEqual(progress.distance(at: 12), 10)
-        XCTAssertEqual(RouteProgress(length: 10, speed: 0).remaining(at: 0), .infinity)
+        // Speeds are at least 0.1 m/s, so a route always ends.
+        XCTAssertEqual(RouteProgress(length: 10, speed: 0).remaining(at: 0), 100, accuracy: 1e-9)
     }
 
     func testHold() {
@@ -111,6 +112,72 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(path.bearing(at: path.length)), 0, accuracy: 1e-6)
         XCTAssertEqual(try XCTUnwrap(path.bearing(at: path.length / 2)), 0, accuracy: 1e-6)
         XCTAssertNil(RoutePath([p(1, 1)]).bearing(at: 0))
+    }
+
+    func testSpeedProfile() {
+        let profile = SpeedProfile([.init(start: 100, speed: 20), .init(start: 0, speed: 10), .init(start: 300, speed: 20)])
+        XCTAssertEqual(profile.pieces, [.init(start: 0, speed: 10), .init(start: 100, speed: 20)])
+        XCTAssertEqual(profile.speed(at: 50), 10)
+        XCTAssertEqual(profile.speed(at: 100), 20)
+        XCTAssertEqual(profile.speed(at: -5), 10)
+        XCTAssertEqual(profile.time(from: 0, to: 300), 10 + 10, accuracy: 1e-9)
+        XCTAssertEqual(profile.time(from: 50, to: 150), 5 + 2.5, accuracy: 1e-9)
+        XCTAssertEqual(profile.time(from: 150, to: 50), 0)
+        XCTAssertEqual(profile.distance(from: 0, after: 5, limit: 1000), 50, accuracy: 1e-9)
+        XCTAssertEqual(profile.distance(from: 0, after: 15, limit: 1000), 200, accuracy: 1e-9)
+        XCTAssertEqual(profile.distance(from: 90, after: 1.5, limit: 1000), 110, accuracy: 1e-9)
+        XCTAssertEqual(profile.distance(from: 0, after: 1000, limit: 300), 300)
+        XCTAssertEqual(SpeedProfile([]).pieces, [.init(start: 0, speed: 0.1)])
+        XCTAssertEqual(SpeedProfile([.init(start: 5, speed: .nan)]).pieces, [.init(start: 0, speed: 0.1)])
+    }
+
+    func testProgressWithProfile() {
+        var progress = RouteProgress(length: 300, profile: SpeedProfile([.init(start: 0, speed: 10), .init(start: 100, speed: 20)]))
+        progress.resume(at: 0)
+        XCTAssertEqual(progress.distance(at: 15), 200, accuracy: 1e-9)
+        XCTAssertEqual(progress.speed(at: 15), 20)
+        XCTAssertEqual(progress.elapsed(at: 15), 15, accuracy: 1e-9)
+        XCTAssertEqual(progress.remaining(at: 15), 5, accuracy: 1e-9)
+        progress.setSpeed(50, at: 15)
+        XCTAssertEqual(progress.distance(at: 16), 250, accuracy: 1e-9)
+        XCTAssertTrue(progress.isFinished(at: 17))
+    }
+
+    func testRoadClasses() {
+        func road(_ text: String, _ country: String? = "DE") -> RoadClass { RoadClass.classify(text, countryCode: country) }
+        XCTAssertEqual(road("Take the A 9 toward Munich"), .motorway)
+        XCTAssertEqual(road("Auf A9 Richtung München fahren"), .motorway)
+        XCTAssertEqual(road("Turn right onto B2 toward A 99"), .major)
+        XCTAssertEqual(road("Rechts abbiegen auf Lindwurmstraße"), .other)
+        XCTAssertEqual(road("Continue on SS 1", "IT"), .major)
+        XCTAssertEqual(road("Prendre l’A6 direction Lyon", "FR"), .motorway)
+        XCTAssertEqual(road("Tourner à droite sur la D 906", "FR"), .major)
+        XCTAssertEqual(road("Merge onto M25", "GB"), .motorway)
+        XCTAssertEqual(road("Turn left onto A40", "GB"), .major)
+        XCTAssertEqual(road("Take exit 12A onto I-95 N", "US"), .motorway)
+        XCTAssertEqual(road("Turn right onto US-1 S", "US"), .major)
+        XCTAssertEqual(road("Continue on Route 66", "US"), .major)
+        XCTAssertEqual(road("Weiter auf der Autobahn"), .motorway)
+        XCTAssertEqual(road("Turn right onto Main Street 12"), .other)
+        XCTAssertEqual(road("Platz der Republik 1"), .other)
+        XCTAssertEqual(road(""), .other)
+        XCTAssertEqual(road("Take the A 9", nil), .motorway)
+    }
+
+    func testPlan() {
+        let (path, profile) = RoutePlan.make(
+            start: p(0, 0),
+            legs: [RouteLeg(points: [p(0, 0.001), p(0, 0.01)], road: .other),
+                   RouteLeg(points: [], road: .major),
+                   RouteLeg(points: [p(0, 0.01), p(0, 0.02)], road: .motorway)],
+            end: p(0, 0.021)) { road in road == .motorway ? 30 : 10 }
+        XCTAssertEqual(path.points.count, 5)
+        XCTAssertEqual(profile.pieces.count, 2)
+        XCTAssertEqual(profile.pieces[1].start, RouteMath.distance(p(0, 0), p(0, 0.01)), accuracy: 0.01)
+        XCTAssertEqual(profile.speed(at: path.length), 30)
+        XCTAssertEqual(RoutePlan.make(start: p(0, 0), legs: [], end: p(0, 1)) { _ in 7 }.profile.pieces,
+                       [.init(start: 0, speed: 7)])
+        XCTAssertEqual(RouteSpeed.automatic(.motorway, .kilometersPerHour), 120 / 3.6, accuracy: 1e-9)
     }
 
     func testSpeeds() {

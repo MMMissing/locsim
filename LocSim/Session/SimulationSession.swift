@@ -896,13 +896,17 @@ final class SimulationSession: ObservableObject {
         !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
     }
 
-    func startRoute(_ path: RoutePath, to name: String?, mode: RoutePlayer.Mode, speed: Double) {
-        guard canStartRoute, !routeNeedsBackground, path.length > 0, speed > 0 else { return }
+    func startRoute(
+        _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, to name: String?, mode: RoutePlayer.Mode
+    ) {
+        guard canStartRoute, !routeNeedsBackground, path.length > 0 else { return }
         // The route sends every second; the resends rest meanwhile.
         resendTask?.cancel()
         resendTask = nil
-        route.start(path, destination: name, mode: mode, speed: speed)
-        write("route \(mode.rawValue), \(Int(path.length.rounded())) m at \(String(format: "%.1f", speed * 3.6)) km/h")
+        route.start(path, destination: name, mode: mode, profile: profile, automatic: automatic)
+        let speed = profile == automatic
+            ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
+        write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
         syncActivity()
     }
 
@@ -912,6 +916,8 @@ final class SimulationSession: ObservableObject {
 
     /// Meters per second.
     func setRouteSpeed(_ speed: Double) { route.setSpeed(speed) }
+
+    func setRouteAutomatic() { route.setAutomatic() }
 
     /// Ends the route where it is; the device keeps that point, as after a Set.
     func endRoute() {
@@ -1006,7 +1012,7 @@ final class SimulationSession: ObservableObject {
         let reported = (course >= 0 ? "\(Int(course.rounded()))°" : "no course") + ", "
             + (speed >= 0 ? String(format: "%.1f m/s", speed) : "no speed")
         let expected = (route.heading.map { "\(Int($0.rounded()))°" } ?? "?") + ", "
-            + String(format: "%.1f m/s", route.progress.speed)
+            + String(format: "%.1f m/s", route.currentSpeed)
         write("route fix: \(reported); route \(expected)")
     }
     private var routeFixNoted: Date?
@@ -1018,14 +1024,14 @@ final class SimulationSession: ObservableObject {
     /// Progress for the Live Activity, which draws a moving bar from two dates without updates.
     private func activityRoute(_ current: RoutePlayer.Route) -> SimulationActivityAttributes.ContentState.Route {
         let length = current.path.length
-        let traveled = route.traveled
-        let done = length > 0 ? min(1, traveled / length) : 1
-        let speed = route.progress.speed
-        guard route.isMoving, speed > 0 else { return .init(start: nil, end: nil, done: done) }
+        let done = length > 0 ? min(1, route.traveled / length) : 1
+        guard route.isMoving else { return .init(start: nil, end: nil, done: done) }
+        // By time, which with speeds by road differs a little from the share of the way.
+        let clock = route.now
         let now = Date()
         return .init(
-            start: now.addingTimeInterval(-traveled / speed),
-            end: now.addingTimeInterval((length - traveled) / speed),
+            start: now.addingTimeInterval(-route.progress.elapsed(at: clock)),
+            end: now.addingTimeInterval(route.progress.remaining(at: clock)),
             done: done)
     }
 

@@ -2,10 +2,14 @@ import CoreLocation
 import LocSimCore
 import SwiftUI
 
-/// Speeds and distances in the units of the region: km/h or mph.
+/// Speeds and distances in kilometers or miles, as chosen in Settings or by region.
 enum RouteText {
     static var unit: RouteSpeed.Unit {
-        Locale.current.measurementSystem == .metric ? .kilometersPerHour : .milesPerHour
+        switch UnitsOption(rawValue: UserDefaults.standard.string(forKey: SettingsKey.units) ?? "") ?? .automatic {
+        case .metric: return .kilometersPerHour
+        case .imperial: return .milesPerHour
+        case .automatic: return Locale.current.measurementSystem == .metric ? .kilometersPerHour : .milesPerHour
+        }
     }
 
     static let presetNames: [LocalizedStringKey] = ["Walk", "Run", "Bike", "Car", "Highway"]
@@ -16,9 +20,7 @@ enum RouteText {
 
     /// A speed given in `unit`, e.g. "50 km/h".
     static func speed(_ value: Double, _ unit: RouteSpeed.Unit) -> String {
-        Measurement(value: value, unit: unitSpeed(unit)).formatted(
-            .measurement(width: .abbreviated, usage: .asProvided,
-                         numberFormatStyle: .number.precision(.fractionLength(0...1))))
+        format(Measurement(value: value, unit: unitSpeed(unit)), decimals: 0...1)
     }
 
     /// A speed in meters per second, shown in `unit`.
@@ -27,14 +29,39 @@ enum RouteText {
         return speed(value, unit)
     }
 
-    static func distance(_ meters: Double) -> String {
-        Measurement(value: meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
+    /// The speeds of the automatic mode, e.g. "120 · 80 · 50 km/h".
+    static func automaticSpeeds(_ unit: RouteSpeed.Unit) -> String {
+        let speeds = RouteSpeed.automatic(unit)
+        return "\(Int(speeds[0])) · \(Int(speeds[1])) · " + speed(speeds[2], unit)
     }
 
+    /// In the chosen unit, not by region: "850 m", "2.7 km", "1.7 mi", "300 ft".
+    static func distance(_ meters: Double, _ unit: RouteSpeed.Unit = RouteText.unit) -> String {
+        switch unit {
+        case .kilometersPerHour:
+            if meters < 1000 { return format(Measurement(value: meters.rounded(), unit: UnitLength.meters), decimals: 0...0) }
+            return format(Measurement(value: meters / 1000, unit: UnitLength.kilometers), decimals: 0...1)
+        case .milesPerHour:
+            let miles = meters / 1609.344
+            if miles < 0.1 { return format(Measurement(value: (meters * 3.28084).rounded(), unit: UnitLength.feet), decimals: 0...0) }
+            return format(Measurement(value: miles, unit: UnitLength.miles), decimals: 0...1)
+        }
+    }
+
+    private static func format<U: Dimension>(_ value: Measurement<U>, decimals: ClosedRange<Int>) -> String {
+        value.formatted(.measurement(width: .abbreviated, usage: .asProvided,
+                                     numberFormatStyle: .number.precision(.fractionLength(decimals))))
+    }
+
+    /// Whole minutes, seconds only under a minute: "33 min", "1 hr, 5 min", "40 sec".
     static func duration(_ seconds: Double) -> String {
         guard seconds.isFinite else { return "–" }
-        return Duration.seconds(max(0, seconds.rounded())).formatted(
-            .units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
+        let rounded = max(0, seconds.rounded())
+        if rounded < 60 {
+            return Duration.seconds(rounded).formatted(.units(allowed: [.seconds], width: .abbreviated))
+        }
+        return Duration.seconds((rounded / 60).rounded() * 60).formatted(
+            .units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 
     /// A typed speed in `unit`, with a dot or a comma.
@@ -49,10 +76,22 @@ enum RouteText {
         let range = RouteSpeed.range(unit)
         return String(localized: "Enter a speed from \(Int(range.lowerBound)) to \(speed(range.upperBound, unit)).")
     }
+
+    /// What the automatic mode does, with the speeds in `unit`.
+    static func automaticHint(_ unit: RouteSpeed.Unit) -> String {
+        let speeds = RouteSpeed.automatic(unit).map { speed($0, unit) }
+        return String(localized: "Motorways \(speeds[0]), numbered roads \(speeds[1]), other roads \(speeds[2]), by the road numbers in the route from Apple Maps.")
+    }
 }
 
 /// Starts a route from the simulated place to the pin.
 struct RouteSheet: View {
+    enum SpeedChoice: Hashable {
+        case automatic
+        case preset(Int)
+        case custom
+    }
+
     @EnvironmentObject private var session: SimulationSession
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -62,10 +101,11 @@ struct RouteSheet: View {
     let name: String?
 
     @State private var mode = RoutePlayer.Mode.straight
-    /// Index into the presets; nil for a speed of one's own.
-    @State private var preset: Int? = 0
+    @State private var choice = SpeedChoice.preset(0)
     @State private var customText = ""
     @State private var path: RoutePath?
+    /// Speeds by road; only for routes by car.
+    @State private var automatic: SpeedProfile?
     @State private var finding = false
     @State private var notFound = false
     private let unit = RouteText.unit
@@ -100,17 +140,16 @@ struct RouteSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Start") { startRoute() }
                         .fontWeight(.semibold)
+                        .prominentInToolbar()
                         .disabled(!canStart)
                 }
             }
             .task(id: mode) { await findPath() }
             .onChange(of: mode) { _, newMode in
-                // A speed typed in stays; a preset follows the way.
-                guard preset != nil else { return }
                 switch newMode {
-                case .driving: preset = 3
-                case .walking: preset = 0
-                case .straight: break
+                case .driving: choice = .automatic
+                case .walking: if choice != .custom { choice = .preset(0) }
+                case .straight: if choice == .automatic { choice = .preset(3) }
                 }
             }
         }
@@ -129,22 +168,39 @@ struct RouteSheet: View {
             Text("No route found. Try Straight Line.")
                 .foregroundStyle(.secondary)
         } else if let path {
-            LabeledContent("Distance", value: RouteText.distance(path.length))
-            if let speed {
-                LabeledContent("Duration", value: RouteText.duration(path.length / speed))
+            LabeledContent("Distance", value: RouteText.distance(path.length, unit))
+            if let profile {
+                LabeledContent("Duration", value: RouteText.duration(profile.time(from: 0, to: path.length)))
             }
         }
     }
 
     private var speedSection: some View {
         Section {
-            ForEach(RouteText.presetNames.indices, id: \.self) { index in
-                choice(Text(RouteText.presetNames[index]),
-                       value: RouteText.speed(RouteSpeed.presets(unit)[index], unit),
-                       selected: preset == index) { preset = index }
+            // An inline picker: rows with a checkmark, like other choices in iOS settings.
+            Picker("Speed", selection: $choice) {
+                if mode == .driving {
+                    LabeledContent {
+                        Text(RouteText.automaticSpeeds(unit))
+                    } label: {
+                        Text("Automatic")
+                    }
+                    .tag(SpeedChoice.automatic)
+                }
+                ForEach(RouteText.presetNames.indices, id: \.self) { index in
+                    LabeledContent {
+                        Text(RouteText.speed(RouteSpeed.presets(unit)[index], unit))
+                    } label: {
+                        Text(RouteText.presetNames[index])
+                    }
+                    .tag(SpeedChoice.preset(index))
+                }
+                Text("Custom")
+                    .tag(SpeedChoice.custom)
             }
-            choice(Text("Custom"), value: nil, selected: preset == nil) { preset = nil }
-            if preset == nil {
+            .pickerStyle(.inline)
+            .labelsHidden()
+            if choice == .custom {
                 HStack {
                     TextField("Speed", text: $customText)
                         .keyboardType(.decimalPad)
@@ -155,7 +211,9 @@ struct RouteSheet: View {
         } header: {
             Text("Speed")
         } footer: {
-            if preset == nil, speed == nil {
+            if choice == .automatic {
+                Text(RouteText.automaticHint(unit))
+            } else if choice == .custom, profile == nil {
                 Text(RouteText.rangeHint(unit))
             }
         }
@@ -176,49 +234,37 @@ struct RouteSheet: View {
         }
     }
 
-    private func choice(_ title: Text, value: String?, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                title
-                    .foregroundStyle(.primary)
-                Spacer(minLength: 8)
-                if let value {
-                    Text(value)
-                        .foregroundStyle(.secondary)
-                }
-                Image(systemName: "checkmark")
-                    .foregroundStyle(.tint)
-                    .opacity(selected ? 1 : 0)
-                    .accessibilityHidden(true)
-            }
+    private var profile: SpeedProfile? {
+        switch choice {
+        case .automatic:
+            return automatic
+        case .preset(let index):
+            return .constant(RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[index], unit))
+        case .custom:
+            return RouteText.parse(customText, unit).map { .constant(RouteSpeed.metersPerSecond($0, unit)) }
         }
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    /// Meters per second.
-    private var speed: Double? {
-        if let preset { return RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[preset], unit) }
-        return RouteText.parse(customText, unit).map { RouteSpeed.metersPerSecond($0, unit) }
     }
 
     private var canStart: Bool {
-        guard let path, path.length > 0, speed != nil, !finding else { return false }
+        guard let path, path.length > 0, profile != nil, !finding else { return false }
         return session.canStartRoute && !session.routeNeedsBackground
     }
 
     private func findPath() async {
         notFound = false
-        guard mode != .straight else {
+        if mode == .straight {
             finding = false
-            path = RoutePath([GeoPoint(start), GeoPoint(destination)])
-            return
+            automatic = nil
+        } else {
+            path = nil
+            automatic = nil
+            finding = true
         }
-        path = nil
-        finding = true
         do {
-            let found = try await RoutePlanner.path(from: start, to: destination, mode: mode)
+            let plan = try await RoutePlanner.plan(from: start, to: destination, mode: mode, unit: unit)
             guard !Task.isCancelled else { return }
-            path = found
+            path = plan.path
+            automatic = plan.automatic
         } catch {
             guard !Task.isCancelled else { return }
             notFound = true
@@ -227,8 +273,8 @@ struct RouteSheet: View {
     }
 
     private func startRoute() {
-        guard let path, let speed else { return }
-        session.startRoute(path, to: name, mode: mode, speed: speed)
+        guard let path, let profile else { return }
+        session.startRoute(path, profile: profile, automatic: automatic, to: name, mode: mode)
         dismiss()
     }
 }
@@ -251,7 +297,7 @@ struct RouteBar: View {
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(2)
                     Spacer(minLength: 8)
-                    Text(RouteText.speed(metersPerSecond: route.progress.speed, unit))
+                    Text(speedLabel(current))
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
@@ -276,12 +322,20 @@ struct RouteBar: View {
                     .secondaryButton()
                     .disabled(route.phase == .waiting)
                     Menu {
+                        if current.automatic != nil {
+                            Button {
+                                session.setRouteAutomatic()
+                            } label: {
+                                // The second text shows as the subtitle of the menu item.
+                                Text("Automatic")
+                                Text(RouteText.automaticSpeeds(unit))
+                            }
+                        }
                         ForEach(RouteText.presetNames.indices, id: \.self) { index in
                             let value = RouteSpeed.presets(unit)[index]
                             Button {
                                 session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
                             } label: {
-                                // The second text shows as the subtitle of the menu item.
                                 Text(RouteText.presetNames[index])
                                 Text(RouteText.speed(value, unit))
                             }
@@ -332,10 +386,15 @@ struct RouteBar: View {
         }
     }
 
+    private func speedLabel(_ current: RoutePlayer.Route) -> String {
+        let speed = RouteText.speed(metersPerSecond: route.currentSpeed, unit)
+        return route.isAutomatic ? String(localized: "Automatic · \(speed)") : speed
+    }
+
     private func detail(traveled: Double, length: Double) -> String {
-        let left = route.progress.speed > 0 ? (length - traveled) / route.progress.speed : .infinity
+        let left = route.progress.remaining(at: route.now)
         return String(
-            localized: "\(RouteText.distance(traveled)) of \(RouteText.distance(length)) · \(RouteText.duration(left)) left",
+            localized: "\(RouteText.distance(traveled, unit)) of \(RouteText.distance(length, unit)) · \(RouteText.duration(left)) left",
             comment: "Route progress, e.g. 1.2 km of 3.4 km · 4 min left")
     }
 }
