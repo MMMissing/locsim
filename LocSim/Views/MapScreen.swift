@@ -558,8 +558,14 @@ struct MapScreen: View {
                                 contourStyle: current.mode == .straight ? .geodesic : .straight)
                         .stroke(Color.blue.opacity(0.6), lineWidth: 4)
                 }
-                // While a route moves, MovingDot draws it.
-                if mapReady, !route.isMoving, let active = route.shownPosition ?? session.active, !activeIsAtPin {
+                if mapReady, route.isMoving, let anchor = route.shownPosition {
+                    Annotation(String(localized: "Active"), coordinate: anchor) {
+                        MovingDot(route: route, proxy: proxy, anchor: anchor)
+                            .opacity(markersHidden ? 0 : 1)
+                            .accessibilityLabel("Active location")
+                    }
+                    .annotationTitles(.hidden)
+                } else if mapReady, let active = route.shownPosition ?? session.active, !activeIsAtPin {
                     Annotation(String(localized: "Active"), coordinate: active) {
                         ActiveDot()
                             .opacity(markersHidden ? 0 : 1)
@@ -567,12 +573,6 @@ struct MapScreen: View {
                     }
                     // The panel already shows the state.
                     .annotationTitles(.hidden)
-                }
-            }
-            // MapKit does not animate annotations; the moving point of a route is drawn over the map.
-            .overlay {
-                if mapReady, route.isMoving {
-                    MovingDot(route: route, proxy: proxy, hidden: markersHidden)
                 }
             }
             .mapStyle(resolvedMapStyle)
@@ -1769,29 +1769,27 @@ private enum Metrics {
 private let longPressDuration = 0.3
 
 /// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
-/// The moving point of a route, over the map and placed from the route's clock on every frame,
-/// so it glides however many points a second the device gets. MapKit does not animate annotations.
+/// The moving point of a route. MapKit places the annotation at the position the map last got,
+/// every few seconds, and does not animate it; inside it the dot moves on to where the route is
+/// now, up to 30 times a second. Both points go through the same conversion, so an error the
+/// conversion makes (MapKit's insets shifted it by the map's side padding) cancels out.
 private struct MovingDot: View {
     @ObservedObject var route: RoutePlayer
     let proxy: MapProxy
-    let hidden: Bool
-
-    private static let space = "movingDot"
+    let anchor: CLLocationCoordinate2D
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
-            // Converted straight into this layer's own space, so the map's insets cannot shift it.
-            if let current = route.route, let point = current.path.point(at: route.traveled),
-               let spot = proxy.convert(point.coordinate, to: .named(Self.space)) {
-                ActiveDot()
-                    .position(spot)
-            }
+            ActiveDot()
+                .offset(shift)
         }
-        .coordinateSpace(.named(Self.space))
-        .opacity(hidden ? 0 : 1)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-        .ignoresSafeArea()
+    }
+
+    private var shift: CGSize {
+        guard let current = route.route, let point = current.path.point(at: route.traveled),
+              let here = proxy.convert(point.coordinate, to: .global),
+              let base = proxy.convert(anchor, to: .global) else { return .zero }
+        return CGSize(width: here.x - base.x, height: here.y - base.y)
     }
 }
 
