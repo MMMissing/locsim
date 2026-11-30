@@ -308,6 +308,8 @@ struct RouteBar: View {
             TimelineView(.periodic(from: .now, by: 15)) { _ in
                 bar(current)
             }
+            // The moving point glides in an animation; the numbers must not fade along with it.
+            .transaction { $0.animation = nil }
         }
     }
 

@@ -55,6 +55,10 @@ final class RoutePlayer: ObservableObject {
     /// second, and each change here redraws the map.
     @Published private(set) var shownPosition: CLLocationCoordinate2D?
     private var shownAt = -Double.infinity
+    /// The point in the status line, every few seconds: digits changing each second only flicker.
+    @Published private(set) var statusPosition: CLLocationCoordinate2D?
+    private var statusAt = -Double.infinity
+    private static let statusEvery = 3.0
     @Published private(set) var progress = RouteProgress(length: 0, speed: 0)
     /// The map keeps the moving point in the middle and turns with it.
     @Published var follow = false
@@ -118,6 +122,8 @@ final class RoutePlayer: ObservableObject {
         position = path.start.map(\.coordinate)
         shownPosition = position
         shownAt = now
+        statusPosition = position
+        statusAt = now
         progress = RouteProgress(length: path.length, profile: profile)
         sentDistance = 0
         durations = []
@@ -140,6 +146,7 @@ final class RoutePlayer: ObservableObject {
         route = nil
         position = nil
         shownPosition = nil
+        statusPosition = nil
         phase = .moving
         follow = false
         return held
@@ -151,6 +158,7 @@ final class RoutePlayer: ObservableObject {
         task = nil
         progress.hold(at: sentDistance)
         shownPosition = position
+        statusPosition = position
         phase = .paused
         changed?()
     }
@@ -202,6 +210,8 @@ final class RoutePlayer: ObservableObject {
         guard route != nil, let position else { return }
         shownPosition = position
         shownAt = now
+        statusPosition = position
+        statusAt = now
     }
 
     /// For the debug screen of test builds; no coordinates.
@@ -266,6 +276,10 @@ final class RoutePlayer: ObservableObject {
                     withAnimation(.linear(duration: 1)) { shownPosition = position }
                 }
                 shownAt = clock
+                if clock - statusAt >= Self.statusEvery {
+                    statusPosition = position
+                    statusAt = clock
+                }
             }
             // Paused while it was on its way: the route stands where the device is.
             if phase == .paused { progress.hold(at: distance) }
@@ -283,6 +297,7 @@ final class RoutePlayer: ObservableObject {
         case .failed:
             progress.hold(at: sentDistance)
             shownPosition = position
+            statusPosition = position
             phase = .waiting
             task = nil
             changed?()
@@ -297,6 +312,7 @@ final class RoutePlayer: ObservableObject {
         self.route = nil
         position = nil
         shownPosition = nil
+        statusPosition = nil
         phase = .moving
         follow = false
         arrived?(end.coordinate, route.destination)

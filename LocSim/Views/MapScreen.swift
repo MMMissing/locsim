@@ -1423,11 +1423,20 @@ struct MapScreen: View {
                 .fill(session.statusColor)
                 .frame(width: 8, height: 8)
                 .accessibilityHidden(true)
-            Text(statusLine())
+            Text(statusLine(time: false))
                 .accessibilityLabel(statusLine(spoken: true))
-                .font(.caption)
+                .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+            // Its own text at the end, so it keeps its place while the coordinates change.
+            if let time = statusTime {
+                Spacer(minLength: 8)
+                Text(time)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    .accessibilityHidden(true)
+            }
             if session.state.isFailure {
                 Image(systemName: "info.circle")
                     .font(.caption)
@@ -1435,6 +1444,13 @@ struct MapScreen: View {
                     .accessibilityHidden(true)
             }
         }
+        // The moving point glides in an animation; the text must not fade along with it.
+        .transaction { $0.animation = nil }
+    }
+
+    private var statusTime: String? {
+        guard let sent = session.lastSent, session.state == .active, !session.isClearing else { return nil }
+        return sent.formatted(date: .omitted, time: .standard)
     }
 
     private var favoriteButton: some View {
@@ -1492,7 +1508,7 @@ struct MapScreen: View {
     }
 
     /// `spoken` reads the coordinate in words for VoiceOver.
-    private func statusLine(spoken: Bool = false) -> String {
+    private func statusLine(spoken: Bool = false, time: Bool = true) -> String {
         if session.isClearing { return session.statusTitle }
         var parts: [String] = []
         switch session.state {
@@ -1509,8 +1525,8 @@ struct MapScreen: View {
         case .active:
             parts.append(session.statusTitle)
             // The pin shows the active location unless it was moved since. On a route: where the
-            // location is now, the pin being the destination.
-            if let active = route.shownPosition ?? session.active,
+            // location is now, the pin being the destination, at most every few seconds.
+            if let active = route.statusPosition ?? session.active,
                CoordinateParser.format(active) != CoordinateParser.format(session.target) {
                 parts.append(spoken ? CoordinateParser.spoken(active) : CoordinateParser.format(active))
             }
@@ -1521,7 +1537,7 @@ struct MapScreen: View {
             parts.append("\(title)  ·  \(error.code)")
         case .failed(let error): parts.append("\(error.title)  ·  \(error.code)")
         }
-        if let sent = session.lastSent, session.state == .active {
+        if time, let sent = session.lastSent, session.state == .active {
             parts.append(sent.formatted(date: .omitted, time: .standard))
         }
         return parts.joined(separator: "  ·  ")
