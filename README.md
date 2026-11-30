@@ -275,6 +275,11 @@ not affiliated with or endorsed by Apple.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and, for the Rust crates inside
 idevice, [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and
+[ACCESSIBILITY.md](ACCESSIBILITY.md).
+
 ## License
 
 [MIT](LICENSE), except the Inter font in `design/mockups/fonts/` (SIL Open Font License 1.1).
