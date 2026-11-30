@@ -8,6 +8,7 @@ struct FavoritesView: View, Equatable {
     @State private var renaming: Favorite?
     @State private var newName = ""
     @State private var copied = 0
+    @State private var exportFailed = false
     // Held here, so the button that closes the sheet can step aside while the list is edited.
     @State private var editMode: EditMode = .inactive
     @AppStorage(SettingsKey.haptics) private var haptics = true
@@ -35,6 +36,15 @@ struct FavoritesView: View, Equatable {
                 }
                 // EditButton shows "Done" while editing; a second "Done" would close the sheet.
                 if !editMode.isEditing {
+                    if !favorites.items.isEmpty {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button {
+                                share { try FavoriteExport.all(favorites.items) }
+                            } label: {
+                                Label("Export Favorites", systemImage: "square.and.arrow.up")
+                            }
+                        }
+                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Done") { dismiss() }
                             .fontWeight(.semibold)
@@ -50,6 +60,9 @@ struct FavoritesView: View, Equatable {
                 TextField("Name", text: $newName)
                 Button("Save") { rename() }
                 Button("Cancel", role: .cancel) { renaming = nil }
+            }
+            .alert("Export Failed", isPresented: $exportFailed) {
+                Button("OK", role: .cancel) {}
             }
         }
         // Scene changes report keyboard frames without a keyboard, which would shift the rows.
@@ -91,6 +104,11 @@ struct FavoritesView: View, Equatable {
                         Label("Copy Coordinates", systemImage: "doc.on.doc")
                     }
                     Button {
+                        share { try FavoriteExport.one(favorite) }
+                    } label: {
+                        Label("Share…", systemImage: "square.and.arrow.up")
+                    }
+                    Button {
                         newName = favorite.name
                         renaming = favorite
                     } label: {
@@ -102,9 +120,12 @@ struct FavoritesView: View, Equatable {
                         Label("Remove", systemImage: "trash")
                     }
                 }
-                // Rename and Remove come with the swipe actions; copying is only in the menu.
+                // Rename and Remove come with the swipe actions; copying and sharing are only in the menu.
                 .accessibilityAction(named: "Copy Coordinates") {
                     copy(favorite)
+                }
+                .accessibilityAction(named: "Share…") {
+                    share { try FavoriteExport.one(favorite) }
                 }
             }
             .onDelete { favorites.items.remove(atOffsets: $0) }
@@ -142,6 +163,14 @@ struct FavoritesView: View, Equatable {
         Clipboard.copy(CoordinateParser.format(favorite.coordinate))
         copied += 1
         AccessibilityNotification.Announcement(String(localized: "Coordinates copied")).post()
+    }
+
+    private func share(_ file: () throws -> URL) {
+        do {
+            ShareSheet.present(try file())
+        } catch {
+            exportFailed = true
+        }
     }
 
     private func rename() {

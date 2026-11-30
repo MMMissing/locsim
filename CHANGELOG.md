@@ -4,8 +4,12 @@ What changed in each version that testers received through TestFlight.
 
 ## 1.0 (11), 26 November 2026
 
-Questions & Ideas in Settings and Ask a Question on the setup screen open GitHub
-Discussions.
+New:
+
+- Favorites as a GPX file: Export Favorites in the favorites list shares all of them,
+  Share… in a favorite's menu shares one
+- Questions & Ideas in Settings and Ask a Question on the setup screen open GitHub
+  Discussions
 
 Fixes from a review of build 10:
 
