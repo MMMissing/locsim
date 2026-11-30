@@ -213,6 +213,7 @@ final class SimulationSession: ObservableObject {
         }
         route.arrived = { [weak self] point, name in self?.routeArrived(at: point, name: name) }
         route.changed = { [weak self] in self?.routeChanged() }
+        route.movingChanged = { [weak self] moving in self?.keepAlive.setFine(moving) }
         keepAlive.onStatus = { [weak self] message in
             Task { @MainActor in self?.write(message) }
         }
@@ -224,7 +225,12 @@ final class SimulationSession: ObservableObject {
         keepAlive.onFix = { [weak self] fix in
             let coordinate = fix.coordinate
             let accuracy = fix.horizontalAccuracy
-            Task { @MainActor in self?.checkFix(coordinate, accuracy: accuracy) }
+            let course = fix.course
+            let speed = fix.speed
+            Task { @MainActor in
+                self?.checkFix(coordinate, accuracy: accuracy)
+                self?.noteRouteFix(course: course, speed: speed)
+            }
         }
         if Demo.isOn {
             target = Demo.place.coordinate
@@ -990,6 +996,20 @@ final class SimulationSession: ObservableObject {
         activeName = nil
         self.active = point
     }
+
+    /// What iOS reports to apps while a route moves: whether it derives course and speed from the
+    /// points LocSim sends. Every few seconds, next to the direction and speed of the route.
+    private func noteRouteFix(course: CLLocationDirection, speed: CLLocationSpeed) {
+        guard route.isMoving, !isSimulated else { return }
+        if let routeFixNoted, Date().timeIntervalSince(routeFixNoted) < 5 { return }
+        routeFixNoted = Date()
+        let reported = (course >= 0 ? "\(Int(course.rounded()))°" : "no course") + ", "
+            + (speed >= 0 ? String(format: "%.1f m/s", speed) : "no speed")
+        let expected = (route.heading.map { "\(Int($0.rounded()))°" } ?? "?") + ", "
+            + String(format: "%.1f m/s", route.progress.speed)
+        write("route fix: \(reported); route \(expected)")
+    }
+    private var routeFixNoted: Date?
 
     private func logRouteTimes() {
         if let times = route.sendTimes { write("route sends: \(times)") }

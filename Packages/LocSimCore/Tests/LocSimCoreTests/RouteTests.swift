@@ -99,6 +99,20 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(progress.distance(at: 60), 0)
     }
 
+    func testBearing() {
+        XCTAssertEqual(RouteMath.bearing(p(0, 0), p(1, 0)), 0, accuracy: 1e-9)
+        XCTAssertEqual(RouteMath.bearing(p(0, 0), p(0, 1)), 90, accuracy: 1e-9)
+        XCTAssertEqual(RouteMath.bearing(p(1, 0), p(0, 0)), 180, accuracy: 1e-9)
+        XCTAssertEqual(RouteMath.bearing(p(0, 1), p(0, 0)), 270, accuracy: 1e-9)
+        XCTAssertEqual(RouteMath.bearing(p(0, 179), p(0, -179)), 90, accuracy: 1e-9)
+        let path = RoutePath([p(0, 0), p(0, 1), p(1, 1)])
+        XCTAssertEqual(try XCTUnwrap(path.bearing(at: 0)), 90, accuracy: 1e-6)
+        XCTAssertEqual(try XCTUnwrap(path.bearing(at: path.length * 0.75)), 0, accuracy: 1e-6)
+        XCTAssertEqual(try XCTUnwrap(path.bearing(at: path.length)), 0, accuracy: 1e-6)
+        XCTAssertEqual(try XCTUnwrap(path.bearing(at: path.length / 2)), 0, accuracy: 1e-6)
+        XCTAssertNil(RoutePath([p(1, 1)]).bearing(at: 0))
+    }
+
     func testSpeeds() {
         XCTAssertEqual(RouteSpeed.metersPerSecond(36, .kilometersPerHour), 10, accuracy: 1e-9)
         XCTAssertEqual(RouteSpeed.metersPerSecond(60, .milesPerHour), 26.8224, accuracy: 1e-9)
