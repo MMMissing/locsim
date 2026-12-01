@@ -1,15 +1,25 @@
-Build 10 ersetzt die bisherigen Builds. Er behebt, was bei Build 8 aufgefallen ist; für Early-Access-Tester ist er derselbe wie Build 9. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 12 bringt Routen, Mitteilungen und eine Seite „Neue Funktionen“ und behebt, was eine Prüfung von Build 11 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
 
-Bitte teste:
-- Erste Verbindung: Bevor LocSim seine VPN-Konfiguration zum ersten Mal anlegt, erklärt es sie und fragt, ob du fortfahren willst (LS-209). Das siehst du nur, wenn es die VPN-Konfiguration von LocSim noch nicht gibt. Um den Hinweis zu sehen, lösche die Konfiguration in den iOS-Einstellungen unter VPN, bevor du mit Build 10 zum ersten Mal einen Standort setzt.
-- Löschen fragt vorher nach: Favorit mit dem Stern entfernen, letzte Orte leeren, „Letzte Orte“ ausschalten, DDI-Dateien löschen sowie die Pairing-Datei entfernen oder ersetzen.
-- Pairing-Datei: „Pairing-Datei prüfen“ prüft die Datei gründlicher. Eine alte Lockdown-Pairing-Datei wird als falsche Datei gemeldet (LS-102), ein volles iPhone als „Nicht genug Speicher“ (LS-901).
-- Zurücksetzen: Wird ein Zurücksetzen nicht fertig, zeigen Live-Aktivität, Widget und Schnellaktionen weiter den Ort, und „Zurücksetzen“ lässt sich erneut tippen.
-- Rückfragen: Fragt LocSim nach einem anderen VPN oder dem DDI-Download, setzen „Fortfahren“ und „Herunterladen“ den Ort, der gefragt hat. Ein Tipp auf die Statuszeile zeigt die Frage erneut.
-- Verbinden: Die Statuszeile sagt, wann das DDI geladen oder installiert wird, und ein hängender Schritt meldet seinen eigenen Code statt LS-204.
-- Einfügen: mehr Formate, zum Beispiel „Lng / Lat: 2.35, 48.85“, Routenlinks von OpenStreetMap und Links von ul.waze.com.
-- Kurzbefehle: Ein Setzen aus einem Kurzbefehl verbindet weiter, auch wenn Kurzbefehle nicht mehr wartet.
-- Live-Aktivität: Ist LocSim geöffnet, wird eine Live-Aktivität, die älter als sechs Stunden ist, durch eine neue ersetzt, bevor iOS sie beendet.
-- VoiceOver: Ansagen nennen den Ort, und einige Tasten haben größere Tippflächen.
+Neu, bitte testen:
+- Hierhin bewegen: Ort setzen, den markierten Ort woanders hinsetzen und „Hierhin bewegen“ tippen. „Gerade Linie“, „Mit dem Auto“ oder „Zu Fuß“ und ein Tempo wählen. „Automatisch“ (mit dem Auto) richtet sich nach den Straßennummern, die es erkennt, in vielen Ländern: 120 km/h auf Autobahnen, 80 auf anderen Hauptstraßen, sonst 50 (70/50/30 mph); ein langer Abschnitt ohne Nummer zählt nach seiner Länge. Es kann sich irren. Die Karte folgt dem wandernden Punkt; der Standortknopf schaltet das aus und ein, der Knopf „Markierten Ort anzeigen“ zeigt das Ziel. „Pausieren“, „Tempo“ und „Beenden“ stehen in der Leiste unten. Bis 100 km und 200 km/h; nach einer Stunde Bewegung ist eine Pause nötig. „Standort im Hintergrund halten“ muss an sein, und eine Route braucht mehr Akku.
+- Die Live-Aktivität zeigt Fortschritt, Ankunft, Reststrecke und Tempo.
+- Getestete Apps sehen den Ort wandern, aber iOS gibt ihnen bei simulierten Orten kein Tempo und keine Richtung, wie bei Xcode.
+- Mitteilungen: LocSim fragt einmal. Es meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route für ihre Pause anhält und weiterfahren darf.
+- „Favoriten exportieren“ teilt alle Favoriten als GPX-Datei, „Teilen …“ im Menü eines Favoriten einen.
+- Einstellungen: „Einheiten“ (automatisch, Kilometer oder Meilen), „Neue Funktionen“ und „Hilfe“ mit „Fragen & Ideen“ (GitHub Discussions; Beiträge dort sind öffentlich).
+- Debug-Infos: in den Einstellungen innerhalb von 3 Sekunden siebenmal auf „Commit“ tippen und bei Feedback zu Routen hineinkopieren. Wenn du nicht so schnell tippen kannst, kopiere stattdessen Einstellungen > Protokoll.
+
+Geändert seit Build 11 (Early Access und Development):
+- Straßennummern werden je nach Land gelesen, und jeder Abschnitt richtet sich nach dem Hinweis davor.
+- Ein Ort, der per Widget, Kurzbefehl oder Kontrollzentrum gesetzt wird, schließt „Hierhin bewegen“. „Fortfahren“ bei einer Rückfrage lässt die Route weiterfahren. Ohne „Standort im Hintergrund halten“ pausiert eine Route im Hintergrund.
+- Die Ankunft zählt wie ein gesetzter Ort, die Pause gilt auch nach einem Neustart, ein Neuverbinden lässt die Route nicht mehr springen, und VoiceOver sagt Start, Ende und Pause an.
+
+Behoben seit Build 10:
+- Der VPN-Hinweis (LS-209) kommt immer, wenn die Konfiguration von LocSim fehlt.
+- Eine alte Kopie der Pairing-Datei in Dateien, auch umbenannt, ersetzt die aktuelle nicht mehr.
+- „Zurücksetzen“ beendet eine offene Rückfrage; nach einem nicht abgeschlossenen Zurücksetzen zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet.
+- Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch erhalten.
+- Einfügen: Namen mit Schrägstrich in Links, typografische Anführungszeichen, „Lat. 48.85“ und „48.13 / 11.57“.
+- Langes Wischen entfernt einen Favoriten nicht mehr ohne Rückfrage.
 
 Wenn etwas nicht klappt, tippe auf die Statuszeile, wähle „Details kopieren“ und schick sie mit deinem Feedback.

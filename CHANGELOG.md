@@ -2,6 +2,85 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (12), 1 December 2026
+
+New:
+
+- Move Here for all testers, see build 11. Automatic reads road numbers by the country of
+  the start, in many countries and scripts, and takes each stretch from the instruction
+  that leads onto it; a route Apple Maps reports without highways has no motorway stretch.
+  US streets such as "E 42nd St" no longer count as a motorway
+- Notifications: LocSim asks once, then tells when the simulated location ended in the
+  background, when a route pauses for its break and when it may go on
+- What's New: a page that shows once after an update; in Settings at the top for the
+  first sessions, then under About
+- Settings sorted into Help (Support, Questions & Ideas), About and Legal
+
+Fixes from a review of build 11:
+
+- A location set from a widget, a Shortcut, Control Center or a Clear closes Move Here;
+  a route only starts where its plan begins
+- Keep Location in Background turned on in the Move Here sheet takes effect; without it a
+  route pauses in the background and Resume waits for it
+- Continue or Download on a question during a route lets the route go on
+- Arrival counts as a Set (Set Last Location, the time in the Live Activity); the break
+  after an hour holds across restarts, a Clear and clock changes; a reconnect no longer
+  makes the route jump
+- Choosing a place while following a route stops following; the map turns north after a
+  route; the send time is hidden while the route moves
+- VoiceOver announces the start, the end, the break and the route found; the route bar
+  buttons drop their symbols or stack when the words need the room
+- Live Activity: the bar no longer jumps back on Pause and stands still when outdated;
+  the destination reads "Destination"
+- Route points per second from the debug screen only apply in test builds
+- Translations: shorter End Route, no plural verb before "1 min" in Spanish, Italian and
+  Portuguese
+
+## 1.0 (11), 30 November 2026
+
+New:
+
+- Move Here (first test, Early Access and Development only): moves the location from the
+  simulated place to the pin with up to two points a second, in a straight line or along
+  roads by car or on foot, at a preset or own speed. By car, Automatic takes the speed
+  from the road numbers (motorway 120, other numbered roads 80, other roads 50 km/h); long
+  stretches without a number count by their length. Pause, a new speed and End Route on
+  the way; the map follows the moving point from the start, the location button turns that
+  on and off, the pin button shows the destination; the bar shows the time left and the
+  arrival, the Live Activity the progress, the arrival, the distance left and the speed.
+  Up to 100 km and 200 km/h; after an hour of movement the location has to stand still for
+  15 minutes or be the real one for 5 minutes. iOS gives simulated locations no speed, so
+  apps that read it see no speed
+- Settings > Units: kilometers or miles for routes, or by region
+- TestFlight builds: seven quick taps on Commit in Settings show debug info (memory, CPU,
+  connection, route) to copy, until LocSim ends
+- Favorites as a GPX file: Export Favorites in the favorites list shares all of them,
+  Share… in a favorite's menu shares one
+- Questions & Ideas in Settings and Ask a Question on the setup screen open GitHub
+  Discussions
+
+Fixes from a review of build 10:
+
+- The notice before LocSim adds its VPN configuration (LS-209) comes whenever the
+  configuration is missing, also after it was deleted or the iOS prompt was declined
+- Clear ends an open question; the status line offers the question only while it is
+  open, otherwise the error details. A Shortcut that needs an answer says so
+- An old copy of the pairing file in Files, even renamed, no longer replaces the current
+  one, and the file the setup script just made is no longer offered for deletion
+- After a Clear that did not finish, the Live Activity and the widget show the place as
+  outdated after about two minutes
+- A port that worked is kept after a failed attempt; the hints after a failed connection
+  also show in Settings and Shortcuts; LS-202 names the Apple Devices app for Windows
+- DDI images for other iOS versions are removed before a download; Delete DDI Files and
+  Download are off while a download runs
+- Pasting: names with a slash in links, links in typographic quotes, "Lat. 48.85",
+  "GPS-Koordinaten:" and "48.13 / 11.57"
+- A long swipe no longer removes a favorite without asking, editing favorites shows one
+  Done, and renaming the simulated favorite renames it in the Live Activity and the widget
+- "Hide Until Next Location" ends when a place in another time zone is set
+- Copy Details adds the iOS build, the port setting and Mount Automatically
+- Accessibility and wording fixes in all languages
+
 ## 1.0 (10), 26 November 2026
 
 Same as build 9, for all testers. Build 9 went to Early Access only.

@@ -1,0 +1,2138 @@
+{
+  "language": "it",
+  "texts": [
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@\n\nError %@",
+      "comment": "Alert message: error message, then the error code",
+      "translation": "%@\n\nErrore %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ (%@)",
+      "comment": "Error message followed by its error code",
+      "translation": "%@ (%@)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ degrees east",
+      "comment": "VoiceOver reading of a longitude",
+      "translation": "%@ gradi est"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ degrees north",
+      "comment": "VoiceOver reading of a latitude",
+      "translation": "%@ gradi nord"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ degrees south",
+      "comment": "VoiceOver reading of a latitude",
+      "translation": "%@ gradi sud"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ degrees west",
+      "comment": "VoiceOver reading of a longitude",
+      "translation": "%@ gradi ovest"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ left · %@",
+      "comment": "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
+      "translation": "Ancora %1$@ · %2$@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ of %@ · %@ left",
+      "comment": "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
+      "translation": "%1$@ di %2$@ · ancora %3$@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ of %@ · %@ left · arrival %@",
+      "comment": "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32",
+      "translation": "%1$@ di %2$@ · ancora %3$@ · arrivo %4$@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@: %@ (%@)",
+      "comment": "Error title, message and error code in one line",
+      "translation": "%@: %@ (%@)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@.",
+      "comment": "Routes: after an hour of movement the location has to rest; the time left until it may move again",
+      "translation": "Dopo un’ora di movimento serve una pausa: 15 minuti fermi o 5 minuti sulla posizione reale. Di nuovo possibile tra %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A location is simulated.",
+      "comment": "Shortcuts result",
+      "translation": "È simulata una posizione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A one-time setup with a computer and a USB cable. After that, LocSim works without a computer.",
+      "translation": "Una configurazione da fare una sola volta con un computer e un cavo USB. Dopo, LocSim funziona senza computer."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A pairing file is still in LocSim's folder in Files: %@. It contains a key for this device and is part of device backups. Delete it there if you no longer need it.",
+      "comment": "Settings, Pairing footer; the file names follow",
+      "translation": "Nella cartella di LocSim in File c’è ancora un file di abbinamento: %@. Contiene una chiave per questo dispositivo ed è incluso nei backup del dispositivo. Eliminalo lì se non ti serve più."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A place name or address, for example Eiffel Tower or Alexanderplatz, Berlin",
+      "comment": "App Intent parameter description",
+      "translation": "Un nome di luogo o un indirizzo, ad esempio Torre Eiffel o Alexanderplatz, Berlino"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A place the person saved as a favorite in LocSim",
+      "comment": "App Intent parameter description",
+      "translation": "Un luogo che la persona ha salvato come preferito in LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A route needs this to go on while the app you test is in front.",
+      "comment": "Route sheet footer below Keep Location in Background",
+      "translation": "Serve al percorso per proseguire mentre l’app che stai testando è in primo piano."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along.",
+      "comment": "Route sheet: battery note before starting a route",
+      "translation": "Un percorso consuma più batteria di una posizione fissa: LocSim invia continuamente nuovi punti e la mappa lo segue."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A running simulation stops.",
+      "translation": "L’eventuale simulazione in corso verrà interrotta."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A running simulation stops. You need the setup script to create a new one.",
+      "translation": "L’eventuale simulazione in corso verrà interrotta. Per crearne uno nuovo serve lo script di configurazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "About",
+      "comment": "Settings section header: version, commit, language and links. Must match the support pages.",
+      "translation": "Info"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "About 16 MB. LocSim asks again before it downloads them.",
+      "translation": "Circa 16 MB. LocSim chiederà di nuovo prima di scaricarli."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Acknowledgements",
+      "translation": "Licenze open source"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Active",
+      "comment": "Status: a simulated location is active",
+      "translation": "Attiva"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Active location",
+      "translation": "Posizione attiva"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Adjusts the speed to the roads it recognizes. It can be wrong.",
+      "comment": "Route sheet footer for the automatic speed",
+      "translation": "Adatta la velocità alle strade che riconosce. Può sbagliare."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Allow connections over Wi-Fi",
+      "translation": "Consenti connessioni tramite Wi-Fi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Allow Local Network for LocSim under Settings > Privacy & Security > Local Network, then try again.",
+      "translation": "Consenti a LocSim l’accesso alla rete locale in Impostazioni > Privacy e sicurezza > Rete locale, poi riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Allow Location Access",
+      "comment": "Route sheet: opens Settings when location access is denied",
+      "translation": "Consenti accesso alla posizione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Allow location access for LocSim in Settings to show your position.",
+      "translation": "Consenti a LocSim l’accesso alla posizione in Impostazioni per mostrare dove ti trovi."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Allow the local connection",
+      "translation": "Consenti la connessione locale"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Another VPN is selected",
+      "translation": "È selezionata un’altra VPN"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Apple Maps finds the route and receives the start and the destination.",
+      "comment": "Route sheet footer for routes on roads",
+      "translation": "Mappe di Apple calcola il percorso e riceve partenza e destinazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Ask a Question",
+      "comment": "Setup screen: link to GitHub Discussions",
+      "translation": "Fai una domanda"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.",
+      "comment": "What's New page: the Questions & Ideas link in Settings",
+      "translation": "Fai una domanda o condividi un’idea su GitHub Discussions, in qualsiasi lingua, da Impostazioni. I messaggi lì sono pubblici."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Auto",
+      "comment": "Port field placeholder: the port is found automatically",
+      "translation": "Automatica"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Automatic",
+      "comment": "Route speed by road; also the Units setting that follows the region",
+      "translation": "Automatico"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Automatic · %@",
+      "comment": "Route bar: speed by road, with the speed now, e.g. Automatic · 80 km/h",
+      "translation": "Automatico · %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Bike",
+      "comment": "Route speed preset",
+      "translation": "Bici"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Block",
+      "comment": "Zoom level",
+      "translation": "Isolato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break needed",
+      "comment": "Route bar title when the route has to rest after an hour",
+      "translation": "Pausa necessaria"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break Over",
+      "comment": "Notification title: the required break of routes is over",
+      "translation": "Pausa finita"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break over. Routes can move again.",
+      "comment": "VoiceOver announcement when the break of routes after an hour of movement ends",
+      "translation": "Pausa finita. I percorsi possono ripartire."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "By Car",
+      "comment": "Route sheet: the route follows roads for cars",
+      "translation": "In auto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Cancel",
+      "translation": "Annulla"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Car",
+      "comment": "Route speed preset",
+      "translation": "Auto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Check Pairing File",
+      "translation": "Verifica file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Check whether a location is simulated",
+      "comment": "Shortcuts action summary",
+      "translation": "Verifica se una posizione è simulata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
+      "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
+      "translation": "Scegli una velocità, inseriscine una tua o usa “Automatico”, che si regola sulle strade che conosce. Puoi mettere in pausa o terminare il percorso in qualsiasi momento."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Choose Favorites",
+      "comment": "Widget settings: title",
+      "translation": "Scegli i preferiti"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "City",
+      "comment": "Zoom level",
+      "translation": "Città"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear",
+      "comment": "Button: ends the simulated location and restores the real one",
+      "translation": "Ripristina"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Clear List",
+      "english": "Clear",
+      "comment": "Removes all recent locations",
+      "translation": "Cancella"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear Location",
+      "comment": "App Intent title and Live Activity button intent",
+      "translation": "Ripristina posizione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear Log",
+      "translation": "Cancella registro"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear recent locations",
+      "translation": "Cancella posizioni recenti"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear recent locations?",
+      "translation": "Cancellare le posizioni recenti?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear search",
+      "translation": "Cancella ricerca"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clear the simulated location",
+      "comment": "Shortcuts parameter summary",
+      "translation": "Ripristina la posizione simulata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Clearing",
+      "english": "Clearing…",
+      "comment": "Status: waiting for the device to end the simulated location",
+      "translation": "Ripristino…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clearing the location did not finish. The device may still simulate %@.",
+      "comment": "Shortcuts result when the last Clear did not finish, followed by the place",
+      "translation": "Il ripristino della posizione non è terminato. Il dispositivo potrebbe ancora simulare %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Clearing the location did not finish. The device may still simulate it.",
+      "comment": "Shortcuts result when the last Clear did not finish",
+      "translation": "Il ripristino della posizione non è terminato. Il dispositivo potrebbe ancora simularla."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Commit",
+      "comment": "Git commit of the build",
+      "translation": "Commit"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Connecting",
+      "english": "Connecting…",
+      "comment": "Status: connecting to the device",
+      "translation": "Connessione…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Connecting (status)",
+      "english": "Connecting",
+      "comment": "Status line while connecting, followed by the current step",
+      "translation": "Connessione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Connecting needs Wi-Fi, then cellular works too.",
+      "comment": "Settings: footer of the Connection section",
+      "translation": "Per connettersi serve il Wi-Fi, poi basta la rete cellulare."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Connection",
+      "translation": "Connessione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Connection cancelled",
+      "comment": "VoiceOver announcement when a connection attempt is cancelled",
+      "translation": "Connessione annullata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Connection failed",
+      "translation": "Connessione non riuscita"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Connection lost",
+      "translation": "Connessione persa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Continue",
+      "comment": "Alert button: set the location again despite another VPN",
+      "translation": "Continua"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Coordinate Format",
+      "translation": "Formato coordinate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Coordinates",
+      "translation": "Coordinate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Coordinates copied",
+      "comment": "VoiceOver announcement after Copy Coordinates",
+      "translation": "Coordinate copiate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Coordinates or a Maps link",
+      "english": "Coordinates or a map link",
+      "translation": "Coordinate o link di una mappa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copied",
+      "comment": "Debug screen: the lines were copied",
+      "translation": "Copiato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copy",
+      "comment": "Debug screen: copies all lines",
+      "translation": "Copia"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copy Coordinates",
+      "translation": "Copia coordinate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copy Details",
+      "translation": "Copia dettagli"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copy Log",
+      "translation": "Copia registro"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Copy the details and include them in a support request.",
+      "translation": "Copia i dettagli e allegali a una richiesta di supporto."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Could not check. Allow the local connection, join a Wi-Fi network and try again. (%@)",
+      "translation": "Impossibile verificare. Consenti la connessione locale, connettiti a una rete Wi-Fi e riprova. (%@)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Create the pairing file",
+      "translation": "Crea il file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Created once with the setup script on a computer.",
+      "translation": "Si crea una volta con lo script di configurazione su un computer."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Custom",
+      "comment": "Route sheet: a speed typed in",
+      "translation": "Personalizzata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Custom…",
+      "comment": "Route speed menu: asks for a speed",
+      "translation": "Personalizzata…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Debug Info",
+      "comment": "Settings, About: technical details for testers, only in TestFlight and Xcode builds",
+      "translation": "Info di debug"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Decimal",
+      "translation": "Decimale"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Decimal Places",
+      "translation": "Cifre decimali"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Degrees, Minutes, Seconds",
+      "translation": "Gradi, minuti, secondi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Delete DDI Files",
+      "translation": "Elimina file DDI"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Delete the DDI files?",
+      "translation": "Eliminare i file DDI?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Disk Image",
+      "translation": "Developer Disk Image"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Disk Image downloaded",
+      "comment": "VoiceOver announcement after the download in Settings",
+      "translation": "Developer Disk Image scaricata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Disk Image needed",
+      "translation": "Developer Disk Image necessaria"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Disk Image not available",
+      "translation": "Developer Disk Image non disponibile"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Disk Image not installed",
+      "translation": "Developer Disk Image non installata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Device not reachable",
+      "translation": "Dispositivo non raggiungibile"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Distance",
+      "comment": "Route sheet: length of the route",
+      "translation": "Distanza"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "District",
+      "comment": "Zoom level",
+      "translation": "Quartiere"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Done",
+      "translation": "Fine"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Download",
+      "comment": "Alert button: download the Developer Disk Image",
+      "translation": "Scarica"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Download DDI Files",
+      "translation": "Scarica file DDI"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Download failed",
+      "translation": "Download non riuscito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Downloaded",
+      "comment": "Developer Disk Image files are on this iPhone",
+      "translation": "Scaricati"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Downloading Developer Disk Image",
+      "translation": "Download della Developer Disk Image"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Drop Pin at Map Center",
+      "comment": "VoiceOver action",
+      "translation": "Inserisci segnaposto al centro della mappa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Dropped pin",
+      "comment": "Name of a location without a place name",
+      "translation": "Segnaposto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Duration",
+      "comment": "Route sheet: time the route takes at the chosen speed",
+      "translation": "Durata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Enable Developer Mode",
+      "translation": "Attiva Modalità sviluppatore"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "End Preview",
+      "translation": "Esci dall’anteprima"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "End Route",
+      "comment": "Route bar: ends the route, the location stays where it is. One of three buttons in a row: keep it short, the route is named above it",
+      "translation": "Termina"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Ends the simulated location and restores the real one.",
+      "translation": "Termina la posizione simulata e ripristina quella reale."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Enter a speed from %lld to %@.",
+      "comment": "Route speed: allowed range, e.g. from 1 to 200 km/h",
+      "translation": "Inserisci una velocità da %lld a %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Explore the map, search and favorites without any setup. The location of this iPhone does not change.",
+      "translation": "Esplora mappa, ricerca e preferiti senza configurare nulla. La posizione di questo iPhone non cambia."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Export Failed",
+      "comment": "Alert title when the GPX file could not be written",
+      "translation": "Esportazione non riuscita"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Export Favorites",
+      "comment": "Favorites sheet: toolbar button that shares all favorites as a GPX file",
+      "translation": "Esporta preferiti"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Favorite",
+      "comment": "App Intent parameter and entity type",
+      "translation": "Preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Favorite removed",
+      "comment": "VoiceOver announcement after removing a favorite with the star",
+      "translation": "Preferito rimosso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Favorites",
+      "translation": "Preferiti"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Files",
+      "comment": "Developer Disk Image files",
+      "translation": "File"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Finding a route…",
+      "comment": "Route sheet: Apple Maps is calculating the route",
+      "translation": "Ricerca del percorso…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Follow Route",
+      "comment": "Map button during a route: the map follows the moving point",
+      "translation": "Segui il percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "For example 48.8566, 2.3522",
+      "translation": "Ad esempio 48.8566, 2.3522"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Free up storage on this iPhone, then try again.",
+      "translation": "Libera spazio su questo iPhone, poi riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Get Simulated Location",
+      "comment": "Shortcuts action title",
+      "translation": "Ottieni posizione simulata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Get Started",
+      "translation": "Inizia"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Get the simulated location",
+      "comment": "Shortcuts action summary",
+      "translation": "Ottieni la posizione simulata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Haptics",
+      "translation": "Feedback aptico"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Help",
+      "comment": "Settings: header of the section with Support and Questions & Ideas",
+      "translation": "Aiuto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Hide Until Next Location",
+      "translation": "Nascondi fino alla prossima posizione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Highway",
+      "comment": "Route speed preset",
+      "translation": "Autostrada"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Hostname",
+      "translation": "Nome host"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Hybrid",
+      "comment": "Map style",
+      "translation": "Ibrida"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "iCloud Sync",
+      "comment": "Settings switch: share favorites through iCloud",
+      "translation": "Sincronizzazione iCloud"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
+      "translation": "Se Impostazioni non mostra l’opzione Lingua per LocSim, aggiungi prima un’altra lingua in Generali > Lingua e zona."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Import Pairing File",
+      "translation": "Importa file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Import the pairing file",
+      "translation": "Importa il file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Imported",
+      "comment": "Pairing file state",
+      "translation": "Importato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Installing Developer Disk Image",
+      "translation": "Installazione della Developer Disk Image"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Installing the disk image failed. It needs an internet connection; try again.",
+      "translation": "Installazione della Developer Disk Image non riuscita. Serve una connessione a internet. Riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "iOS has not provided it. LocSim can download it from GitHub, about 16 MB.",
+      "translation": "iOS non l’ha fornita. LocSim può scaricarla da GitHub, circa 16 MB."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Is Location Simulated",
+      "comment": "Shortcuts action title",
+      "translation": "Posizione simulata?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Join a Wi-Fi network and try again.",
+      "translation": "Connettiti a una rete Wi-Fi e riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Join a Wi-Fi network. If it keeps failing, enable Show this iPhone when on Wi-Fi in Finder, or in the Apple Devices app on Windows. Also allow Local Network for LocSim under Settings > Privacy & Security > Local Network.",
+      "translation": "Connettiti a una rete Wi-Fi. Se continua a non funzionare, attiva “Mostra questo iPhone quando connesso alla rete Wi-Fi” nel Finder o, su Windows, nell’app Dispositivi Apple. Consenti anche a LocSim l’accesso alla rete locale in Impostazioni > Privacy e sicurezza > Rete locale."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Keep Location in Background",
+      "translation": "Mantieni la posizione in background"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Kilometers",
+      "comment": "Settings, Units: km and km/h",
+      "translation": "Chilometri"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Language",
+      "translation": "Lingua"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Later",
+      "translation": "Più tardi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Legal",
+      "comment": "Settings: header of the section with the privacy policy and the open source licenses",
+      "translation": "Note legali"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Live Activity",
+      "comment": "Settings toggle",
+      "translation": "Attività in tempo reale"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Local connection",
+      "translation": "Connessione locale"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Local connection not started",
+      "translation": "Connessione locale non avviata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Local Network access off",
+      "translation": "Accesso alla rete locale disattivato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location access is off",
+      "translation": "L’accesso alla posizione è disattivato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location cleared",
+      "comment": "VoiceOver announcement: the simulated location ended",
+      "translation": "Posizione ripristinata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location not cleared",
+      "translation": "Posizione non ripristinata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location not set",
+      "translation": "Posizione non impostata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location service unavailable",
+      "translation": "Servizio di localizzazione non disponibile"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location set",
+      "comment": "VoiceOver announcement: the simulated location is active",
+      "translation": "Posizione impostata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Location set: %@",
+      "translation": "Posizione impostata: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim adds a VPN configuration to reach this iPhone, and iOS asks to allow it. iOS may also ask for location access, so the simulated location holds while LocSim is in the background. If another VPN is selected, iOS turns it off; select it again in Settings afterwards.",
+      "translation": "LocSim aggiunge una configurazione VPN per raggiungere questo iPhone, e iOS chiede il permesso. iOS potrebbe chiedere anche l’accesso alla posizione, così la posizione simulata resta attiva mentre LocSim è in background. Se è selezionata un’altra VPN, iOS la disattiva; poi selezionala di nuovo in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim could not reach this iPhone in the background, so the real location is back. Open LocSim to set it again.",
+      "comment": "Notification text after Simulated Location Ended; an error code follows in parentheses",
+      "translation": "LocSim non è riuscito a raggiungere questo iPhone in background, quindi è tornata la posizione reale. Apri LocSim per impostarla di nuovo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again.",
+      "translation": "LocSim non è riuscito ad avviare la connessione a questo iPhone. Consenti la configurazione VPN quando iOS lo chiede e riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim is not set up yet. Open LocSim and follow the setup steps.",
+      "translation": "LocSim non è ancora configurato. Apri LocSim e segui i passaggi di configurazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (%@)",
+      "comment": "Shortcuts error when the Set waits for an answer in LocSim; %@ is the error code, e.g. LS-207",
+      "translation": "LocSim ha bisogno prima di una risposta. Apri LocSim e rispondi alla domanda; poi imposterà la posizione. (%@)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim simulates %@.",
+      "comment": "Siri and Shortcuts dialog after setting a location",
+      "translation": "LocSim simula %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.",
+      "comment": "What's New page: the notifications LocSim sends",
+      "translation": "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim's local connection is based on StosVPN.",
+      "translation": "La connessione locale di LocSim si basa su StosVPN."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim's local connection replaces it while a location is active. Select your VPN again in Settings afterwards.",
+      "translation": "La connessione locale di LocSim la sostituisce mentre una posizione è attiva. Poi seleziona di nuovo la tua VPN in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim's local connection replaces it while a location is active. Tap Set Location on the map, then Continue, and select your VPN again in Settings afterwards.",
+      "translation": "La connessione locale di LocSim la sostituisce mentre una posizione è attiva. Tocca “Imposta posizione” sulla mappa, poi “Continua”, e in seguito seleziona di nuovo la tua VPN in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Log",
+      "translation": "Registro"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Log cleared",
+      "comment": "VoiceOver announcement after Clear Log",
+      "translation": "Registro cancellato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Log copied",
+      "comment": "VoiceOver announcement after Copy Log",
+      "translation": "Registro copiato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Map",
+      "translation": "Mappa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Map Style",
+      "translation": "Stile mappa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Miles",
+      "comment": "Settings, Units: mi and mph",
+      "translation": "Miglia"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Missing",
+      "comment": "Pairing file state",
+      "translation": "Mancante"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Mount Automatically",
+      "translation": "Monta automaticamente"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Move Here",
+      "comment": "Map: starts a route from the simulated place to the pin; also the title of its sheet",
+      "translation": "Spostati qui"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moves the simulated location to the pin in small steps.",
+      "comment": "Accessibility hint of Move Here",
+      "translation": "Sposta la posizione simulata sul segnaposto a piccoli passi."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving",
+      "comment": "Route bar title while the route moves toward the pin, whose name the panel shows right above",
+      "translation": "In viaggio"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving from %@",
+      "comment": "Route bar title while the route moves toward the pin shown right above: names the place it started at",
+      "translation": "In viaggio da %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving to %@",
+      "comment": "Route bar title when the pin was moved elsewhere during the route: names the destination",
+      "translation": "In viaggio verso %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving to the destination",
+      "comment": "Route bar title when the pin was moved elsewhere during the route and the destination has no name",
+      "translation": "In viaggio verso la destinazione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Name",
+      "translation": "Nome"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Need help? Ask in GitHub Discussions, in any language. Posts there are public.",
+      "comment": "Setup screen: footer below Ask a Question",
+      "translation": "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua. I messaggi lì sono pubblici."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.",
+      "translation": "Necessaria se iOS non la fornisce. Circa 16 MB da GitHub, scaricabile qui in anticipo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No coordinates found in “%@”.",
+      "translation": "Nessuna coordinata trovata in “%@”."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No Entries",
+      "translation": "Nessuna voce"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No Favorites",
+      "translation": "Nessun preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No location is simulated.",
+      "translation": "Nessuna posizione simulata."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No pairing file",
+      "translation": "Nessun file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No results for “%@”",
+      "translation": "Nessun risultato per “%@”"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No route found. Try Straight Line.",
+      "comment": "Route sheet: Apple Maps found no route",
+      "translation": "Nessun percorso trovato. Prova “Linea retta”."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No suggestions. Tap Search to look it up.",
+      "translation": "Nessun suggerimento. Tocca “Cerca” per avviare la ricerca."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Not active",
+      "comment": "Status: no simulated location",
+      "translation": "Non attiva"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Not downloaded",
+      "comment": "Developer Disk Image files are not on this iPhone",
+      "translation": "Non scaricati"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Not enough storage",
+      "translation": "Spazio insufficiente"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notifications",
+      "comment": "What's New page: title of the row about notifications",
+      "translation": "Notifiche"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "OK",
+      "translation": "OK"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "On Foot",
+      "comment": "Route sheet: the route follows paths for walking",
+      "translation": "A piedi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.",
+      "translation": "Sul computer, attiva “Mostra questo iPhone quando connesso alla rete Wi-Fi” nel Finder o nell’app Dispositivi Apple."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Open Settings",
+      "translation": "Apri Impostazioni"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Open Setup Guide",
+      "translation": "Apri la guida alla configurazione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Opens LocSim and simulates a location from coordinates or a map link that contains them.",
+      "translation": "Apre LocSim e simula una posizione da coordinate o da un link di mappa che le contiene."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Opens LocSim and simulates the last location again.",
+      "comment": "Control Center button and intent description",
+      "translation": "Apre LocSim e simula di nuovo l’ultima posizione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Opens LocSim and simulates the location of a saved favorite.",
+      "translation": "Apre LocSim e simula la posizione di un preferito salvato."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Opens LocSim, finds a place by its name or address and simulates its location. Coordinates and map links work too.",
+      "comment": "App Intent description",
+      "translation": "Apre LocSim, trova un luogo dal nome o dall’indirizzo e ne simula la posizione. Funzionano anche coordinate e link di mappa."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing",
+      "translation": "Abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing File",
+      "translation": "File di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing file imported",
+      "comment": "VoiceOver announcement after importing the pairing file",
+      "translation": "File di abbinamento importato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing file not valid",
+      "translation": "File di abbinamento non valido"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing files are still in LocSim's folder in Files: %@. They contain a key for this device and are part of device backups. Delete them there if you no longer need them.",
+      "translation": "Nella cartella di LocSim in File ci sono ancora file di abbinamento: %@. Contengono una chiave per questo dispositivo e sono inclusi nei backup del dispositivo. Eliminali lì se non ti servono più."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing rejected",
+      "translation": "Abbinamento rifiutato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pairing service unavailable",
+      "translation": "Servizio di abbinamento non disponibile"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Paste",
+      "comment": "Demo stand-in for the system paste button",
+      "translation": "Incolla"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pause",
+      "comment": "Route bar: pauses the route",
+      "translation": "Pausa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pick the favorites the widget lists. Without a choice it lists the most used ones.",
+      "comment": "Widget settings: description",
+      "translation": "Scegli i preferiti mostrati dal widget. Senza una scelta mostra i più usati."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pin dropped at map center: %@",
+      "translation": "Segnaposto inserito al centro della mappa: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Pin: %@",
+      "comment": "VoiceOver announcement after choosing a place; the place name or spoken coordinates. 'Pin' is the dropped pin (Markierter Ort / Lieu marqué / Ubicación marcada / Segnaposto)",
+      "translation": "Segnaposto: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Place",
+      "comment": "App Intent parameter: a place name or address",
+      "translation": "Luogo"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Place or coordinates",
+      "comment": "Short search placeholder for narrow screens",
+      "translation": "Luogo o coordinate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Port",
+      "translation": "Porta"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Port %lld",
+      "translation": "Porta %lld"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Port must be a number from 1 to 65535. Leave it empty to find it automatically.",
+      "translation": "La porta deve essere un numero da 1 a 65535. Lascia vuoto il campo per trovarla automaticamente."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Preview",
+      "comment": "Status: trying the app without a device",
+      "translation": "Anteprima"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Preview: the location of this iPhone does not change.",
+      "translation": "Anteprima: la posizione di questo iPhone non cambia."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Privacy Policy",
+      "translation": "Informativa sulla privacy"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Questions & Ideas",
+      "comment": "Settings, About: link to GitHub Discussions",
+      "translation": "Domande e idee"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Quit LocSim in the App Switcher to restore the real location.",
+      "translation": "Chiudi LocSim nel selettore app per ripristinare la posizione reale."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent",
+      "comment": "Header above the recent locations",
+      "translation": "Recenti"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent location removed",
+      "comment": "VoiceOver announcement after removing one recent location",
+      "translation": "Posizione recente rimossa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent Locations",
+      "translation": "Posizioni recenti"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent locations cleared",
+      "comment": "VoiceOver announcement after clearing the recent locations list",
+      "translation": "Posizioni recenti cancellate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent Locations keeps the last five; turning it off deletes them.",
+      "comment": "Settings: footer of the Map section; Recent Locations is the switch above",
+      "translation": "“Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Reconnected",
+      "comment": "VoiceOver announcement when the connection is back after reconnecting",
+      "translation": "Connessione ripristinata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Reconnecting",
+      "english": "Reconnecting…",
+      "comment": "Status: connection lost, connecting again",
+      "translation": "Riconnessione…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "key": "Reconnecting (status)",
+      "english": "Reconnecting",
+      "comment": "Status line on the map, followed by the error code",
+      "translation": "Riconnessione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Reconnecting: %@",
+      "comment": "VoiceOver announcement, then the error title",
+      "translation": "Riconnessione: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove",
+      "comment": "Removes a recent location or a favorite",
+      "translation": "Rimuovi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove favorite",
+      "translation": "Rimuovi preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove Pairing File",
+      "translation": "Rimuovi file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove the pairing file?",
+      "translation": "Rimuovere il file di abbinamento?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove “%@” from favorites?",
+      "translation": "Rimuovere “%@” dai preferiti?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Rename",
+      "translation": "Rinomina"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Replace Pairing File",
+      "translation": "Sostituisci file di abbinamento"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Replace the pairing file?",
+      "translation": "Sostituire il file di abbinamento?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Repository",
+      "translation": "Repository"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Resend Interval",
+      "translation": "Intervallo di reinvio"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Restore Removed Favorites",
+      "comment": "Settings: adds back the favorites that a change from iCloud removed on this device",
+      "translation": "Ripristina i preferiti rimossi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Resume",
+      "comment": "Route bar: resumes the route",
+      "translation": "Riprendi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Returns the place LocSim simulates, with its name and coordinates. Fails when no location is simulated.",
+      "comment": "Shortcuts action description",
+      "translation": "Restituisce il luogo simulato da LocSim, con nome e coordinate. Non riesce se nessuna posizione è simulata."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Returns true while LocSim simulates a location, otherwise false.",
+      "comment": "Shortcuts action description",
+      "translation": "Restituisce vero mentre LocSim simula una posizione, altrimenti falso."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route ended",
+      "comment": "VoiceOver announcement after End Route",
+      "translation": "Percorso terminato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route found: %@",
+      "comment": "VoiceOver after By Car or On Foot found a route: its length, e.g. Route found: 12.3 km",
+      "translation": "Percorso trovato: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route paused",
+      "comment": "Route bar title",
+      "translation": "Percorso in pausa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route Paused",
+      "comment": "Notification title: the route rests after an hour of movement",
+      "translation": "Percorso in pausa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route paused for a break. Possible again in %@.",
+      "comment": "VoiceOver announcement when a route pauses after an hour of movement, e.g. Possible again in 15 min",
+      "translation": "Percorso fermo, serve una pausa. Di nuovo possibile tra %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route progress",
+      "comment": "VoiceOver label of the progress bar in the route bar",
+      "translation": "Avanzamento del percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route waits for the device",
+      "comment": "Route bar title: a point did not reach the device, LocSim retries",
+      "translation": "Il percorso attende il dispositivo"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes can be up to %@ long.",
+      "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
+      "translation": "I percorsi possono essere lunghi al massimo %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes can move again. Open LocSim to go on.",
+      "comment": "Notification text after Break Over",
+      "translation": "I percorsi possono ripartire. Apri LocSim per proseguire."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Run",
+      "comment": "Route speed preset",
+      "translation": "Corsa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Run the script from the setup guide on a Mac, Windows or Linux computer.",
+      "translation": "Esegui lo script della guida alla configurazione su un Mac o su un computer Windows o Linux."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Run the setup script, or import a pairing file in LocSim's settings under Pairing.",
+      "translation": "Esegui lo script di configurazione o importa un file di abbinamento nelle impostazioni di LocSim, in “Abbinamento”."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Rust Libraries",
+      "translation": "Librerie Rust"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Rust Libraries in idevice",
+      "translation": "Librerie Rust in idevice"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Satellite",
+      "comment": "Map style",
+      "translation": "Satellite"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save",
+      "translation": "Salva"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save a place with the star next to its coordinates.",
+      "translation": "Salva un luogo con la stella accanto alle sue coordinate."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Save favorite",
+      "translation": "Salva preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Search",
+      "comment": "Shortest search placeholder, for large text in the narrow sidebar",
+      "translation": "Cerca"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Search is unavailable. Check the internet connection.",
+      "translation": "La ricerca non è disponibile. Controlla la connessione a internet."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Search place or coordinates",
+      "translation": "Cerca luogo o coordinate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Sending the location failed. Tap Set Location to try again.",
+      "translation": "Invio della posizione non riuscito. Tocca “Imposta posizione” per riprovare."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set Coordinates",
+      "comment": "App Intent title",
+      "translation": "Imposta coordinate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set Favorite",
+      "comment": "Short title of the App Shortcut",
+      "translation": "Imposta preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set Last Location",
+      "comment": "Control Center button and its intent: sets the location simulated last",
+      "translation": "Imposta l’ultima posizione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set Location",
+      "translation": "Imposta posizione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set location to ${coordinates}",
+      "comment": "Shortcuts parameter summary",
+      "translation": "Imposta posizione su ${coordinates}"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set location to ${favorite}",
+      "comment": "Shortcuts parameter summary",
+      "translation": "Imposta posizione su ${favorite}"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set location to ${place}",
+      "comment": "Shortcuts parameter summary",
+      "translation": "Imposta posizione su ${place}"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set Location to Favorite",
+      "comment": "App Intent title",
+      "translation": "Imposta posizione su preferito"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set Location to Place",
+      "comment": "App Intent title",
+      "translation": "Imposta posizione su un luogo"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Set on Selection",
+      "translation": "Imposta alla selezione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Settings",
+      "translation": "Impostazioni"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Settings > Privacy & Security > Developer Mode. If the switch is missing, the setup guide shows how to make it appear.",
+      "translation": "Impostazioni > Privacy e sicurezza > Modalità sviluppatore. Se l’interruttore non c’è, la guida alla configurazione spiega come farlo comparire."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Setup Steps",
+      "translation": "Passaggi di configurazione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Share all favorites as a GPX file, or a single one with Share… in its menu.",
+      "comment": "What's New page: GPX export in Favorites; Share… is the menu item of a favorite",
+      "translation": "Condividi tutti i preferiti come file GPX, o uno solo con “Condividi…” nel suo menu."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Share…",
+      "comment": "Favorite context menu: shares this favorite as a GPX file",
+      "translation": "Condividi…"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Short Google Maps links are not supported. Open the link and copy the full address from the browser.",
+      "translation": "I link brevi di Google Maps non sono supportati. Apri il link e copia l’indirizzo completo dal browser."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Show active location",
+      "translation": "Mostra posizione attiva"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Show Most Used",
+      "comment": "Widget settings: switch between the most used favorites and a chosen list",
+      "translation": "Mostra i più usati"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Show my location",
+      "translation": "Mostra la mia posizione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Show pin",
+      "translation": "Mostra segnaposto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Shows error details",
+      "translation": "Mostra i dettagli dell’errore"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Shows the question again.",
+      "comment": "VoiceOver hint of the status line when it shows an open question",
+      "translation": "Mostra di nuovo la domanda."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Simulated Location Ended",
+      "comment": "Notification title: LocSim gave up in the background",
+      "translation": "Posizione simulata terminata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Speed",
+      "comment": "Route sheet section, route speed menu and its alert",
+      "translation": "Velocità"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Speed: %@",
+      "comment": "VoiceOver after a speed of one's own was saved, e.g. Speed: 50 km/h",
+      "translation": "Velocità: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Standard",
+      "comment": "Map style",
+      "translation": "Standard"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Start",
+      "comment": "Route sheet: starts the route",
+      "translation": "Avvia"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Step %lld",
+      "translation": "Passaggio %lld"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Step %lld, done",
+      "translation": "Passaggio %lld, completato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Stop Following",
+      "comment": "Map button during a route: the map stops following the moving point",
+      "translation": "Smetti di seguire"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Straight Line",
+      "comment": "Route sheet: the route goes straight to the pin",
+      "translation": "Linea retta"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Street",
+      "comment": "Zoom level",
+      "translation": "Strada"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Support",
+      "translation": "Supporto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Tap Set Location to connect again.",
+      "translation": "Tocca “Imposta posizione” per riconnetterti."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The connection to the device broke off. Check Wi-Fi and try again.",
+      "translation": "La connessione al dispositivo si è interrotta. Controlla il Wi-Fi e riprova."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The connection to the device closed. Check Wi-Fi. LocSim reconnects on its own while a location is active.",
+      "translation": "La connessione al dispositivo è stata chiusa. Controlla il Wi-Fi. Mentre una posizione è attiva, LocSim si riconnette da solo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The Developer Disk Image could not be downloaded. Check the internet connection.",
+      "translation": "Impossibile scaricare la Developer Disk Image. Controlla la connessione a internet."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after an iOS update.",
+      "translation": "Il dispositivo non ha accettato il file di abbinamento. Verifica che il nome host nelle impostazioni di LocSim corrisponda a quello usato dallo script di configurazione, oppure crea un nuovo file, ad esempio dopo un aggiornamento di iOS."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The device did not provide location simulation. Try again; if it keeps failing, restart the device.",
+      "translation": "Il dispositivo non ha reso disponibile la simulazione della posizione. Riprova; se continua a non funzionare, riavvia il dispositivo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The device did not provide location simulation. Turn on Mount Automatically in LocSim's settings under Developer Disk Image, or restart the device.",
+      "comment": "Error LS-400: what to do when the location service is missing",
+      "translation": "Il dispositivo non ha reso disponibile la simulazione della posizione. Attiva “Monta automaticamente” nelle impostazioni di LocSim, in “Developer Disk Image”, o riavvia il dispositivo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The disk image state could not be read. Check that Developer Mode is on.",
+      "translation": "Impossibile leggere lo stato della Developer Disk Image. Verifica che Modalità sviluppatore sia attiva."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file could not be read. Create a new one with the setup script.",
+      "translation": "Impossibile leggere il file. Creane uno nuovo con lo script di configurazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file you picked stays where it was. It contains a key for this device; delete it if it is in iCloud Drive or another shared place.",
+      "comment": "Settings, Pairing footer after importing a file picked in Files",
+      "translation": "Il file scelto resta dov’era. Contiene una chiave per questo dispositivo; eliminalo se si trova in iCloud Drive o in un altro luogo condiviso."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The location of this iPhone does not change.",
+      "translation": "La posizione di questo iPhone non cambia."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The location was not set.",
+      "comment": "Shortcut error: a queued Set did not run, e.g. because Clear came after it",
+      "translation": "La posizione non è stata impostata."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The pairing file was not valid and has been removed. Run the setup script again.",
+      "translation": "Il file di abbinamento non era valido ed è stato rimosso. Esegui di nuovo lo script di configurazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The pairing file works with this device.",
+      "translation": "Il file di abbinamento funziona con questo dispositivo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The real location is back.",
+      "translation": "La posizione reale è stata ripristinata."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The recent locations on this iPhone are deleted.",
+      "translation": "Le posizioni recenti su questo iPhone verranno cancellate."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The setup script copies it into LocSim. Otherwise, copy it with AirDrop or Finder and import it here.",
+      "translation": "Lo script di configurazione lo copia in LocSim. Altrimenti copialo con AirDrop o il Finder e importalo qui."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The time zone changed to %@ with the simulated place. Tap for details.",
+      "comment": "Notice on the map; %@ is a time zone name such as Central European Time",
+      "translation": "Nuovo fuso orario con il luogo simulato: %@. Tocca per i dettagli."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The time zone follows the simulated place and is now %@. To keep the real time zone, turn off Settings > Privacy & Security > Location Services > System Services > Setting Time Zone.",
+      "comment": "Notification text and alert message; %@ is a time zone name. The path names the iOS Settings screens in the user's language.",
+      "translation": "Il fuso orario segue il luogo simulato: %@. Per mantenere il fuso orario reale, disattiva Impostazioni > Privacy e sicurezza > Localizzazione > Servizi di sistema > Impostazione fuso orario."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This iPhone",
+      "comment": "VPN settings: where the tunnel goes",
+      "translation": "Questo iPhone"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script.",
+      "translation": "Questo è un file di abbinamento lockdown. LocSim ha bisogno del file RPPairing dello script di configurazione."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Time Zone Changed",
+      "comment": "Notification and alert title: the device's time zone moved with the simulated place",
+      "translation": "Fuso orario cambiato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To go on, allow location access for LocSim in Settings.",
+      "comment": "Route bar, paused route: Resume needs location access, given in the iOS Settings",
+      "translation": "Per proseguire, consenti a LocSim l’accesso alla posizione in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To go on, turn on Keep Location in Background in Settings.",
+      "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
+      "translation": "Per proseguire, attiva “Mantieni la posizione in background” in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Try Without a Device",
+      "translation": "Prova senza dispositivo"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Turn Off and Delete",
+      "translation": "Disattiva e cancella"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Turn off Recent Locations?",
+      "translation": "Disattivare “Posizioni recenti”?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Unexpected error",
+      "translation": "Errore imprevisto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Units",
+      "comment": "Settings: kilometers or miles for routes",
+      "translation": "Unità"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "unknown",
+      "comment": "Shown when the build has no commit",
+      "translation": "sconosciuto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Version",
+      "translation": "Versione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Walk",
+      "comment": "Route speed preset",
+      "translation": "Camminata"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Way",
+      "comment": "Route sheet: label of the picker Straight Line, By Car, On Foot",
+      "translation": "Percorso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Website",
+      "translation": "Sito web"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Welcome to LocSim",
+      "translation": "Ti diamo il benvenuto in LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New",
+      "comment": "Settings row and title of the page with the new features of this version",
+      "translation": "Novità"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New in LocSim",
+      "comment": "Title of the page with new features, shown once after an update",
+      "translation": "Novità di LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
+      "translation": "La prima volta che imposti una posizione, iOS chiede di aggiungere una configurazione VPN. LocSim la usa solo per raggiungere questo iPhone. Nessun traffico esce dal dispositivo attraverso di essa. Se è selezionata un’altra VPN, iOS la disattiva. iOS potrebbe chiedere anche l’accesso alla posizione, così la posizione simulata resta attiva mentre LocSim è in background."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
+      "comment": "What's New page: the Move Here button; use the same button name as there",
+      "translation": "Con una posizione impostata, metti un segnaposto e tocca “Spostati qui”. La posizione si sposta lì in linea retta o lungo le strade, in auto o a piedi."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Without location access, the simulation stops in the background. Tap to allow.",
+      "translation": "Senza accesso alla posizione, la simulazione si interrompe in background. Tocca per consentirlo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Wrong pairing file",
+      "translation": "File di abbinamento errato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "You can also tap Clear to try again.",
+      "translation": "Puoi anche toccare “Ripristina” per riprovare."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Zoom on Selection",
+      "translation": "Zoom alla selezione"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "“Questions & Ideas” opens GitHub Discussions. Posts there are public.",
+      "comment": "Settings: footer of the Help section; use the same name as the row above it",
+      "translation": "“Domande e idee” apre GitHub Discussions. I messaggi lì sono pubblici."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Arrival %@",
+      "comment": "When a route arrives, e.g. Arrival 3:42 PM",
+      "translation": "Arrivo %@"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Choose Favorites",
+      "comment": "Widget settings: title",
+      "translation": "Scegli i preferiti"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Clear",
+      "translation": "Ripristina"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Clear Location",
+      "translation": "Ripristina posizione"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Clear the simulated location",
+      "translation": "Ripristina la posizione simulata"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Connecting · Location not set yet",
+      "comment": "Live Activity caption while a Set is still connecting to the device; nothing is simulated yet.",
+      "translation": "Connessione · Non ancora impostata"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Destination: %@",
+      "comment": "Destination of a route in the Live Activity, e.g. Destination: Berlin",
+      "translation": "Destinazione: %@"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Ends the simulated location and restores the real one.",
+      "translation": "Termina la posizione simulata e ripristina quella reale."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Favorite",
+      "comment": "Widget settings: one favorite",
+      "translation": "Preferito"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Favorites",
+      "comment": "Widget",
+      "translation": "Preferiti"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Location Status",
+      "comment": "Widget name in the widget gallery",
+      "translation": "Stato della posizione"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "No Favorites",
+      "comment": "Widget",
+      "translation": "Nessun preferito"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Not simulated",
+      "comment": "Widget: no simulated location",
+      "translation": "Non simulata"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Open LocSim to check the location",
+      "comment": "Live Activity when LocSim was suspended and the simulation may have ended",
+      "translation": "Verifica la posizione in LocSim"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Opens LocSim and sets this location",
+      "comment": "VoiceOver hint for a favorite in the widget",
+      "translation": "Apre LocSim e imposta questa posizione"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Opens LocSim and simulates the last location again.",
+      "comment": "Control Center button and intent description",
+      "translation": "Apre LocSim e simula di nuovo l’ultima posizione."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Pick the favorites the widget lists. Without a choice it lists the most used ones.",
+      "comment": "Widget settings: description",
+      "translation": "Scegli i preferiti mostrati dal widget. Senza una scelta mostra i più usati."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Real location",
+      "comment": "Lock Screen inline widget: nothing is simulated",
+      "translation": "Posizione reale"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Route progress",
+      "comment": "VoiceOver label of the progress bar in the Live Activity",
+      "translation": "Avanzamento del percorso"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Set Last Location",
+      "comment": "Control Center button and its intent: sets the location simulated last",
+      "translation": "Imposta l’ultima posizione"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Show Most Used",
+      "comment": "Widget settings: switch between the most used favorites and a chosen list",
+      "translation": "Mostra i più usati"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Shows whether a location is simulated. Tap a favorite to set it in LocSim.",
+      "comment": "Widget description in the widget gallery",
+      "translation": "Mostra se è simulata una posizione. Tocca un preferito per impostarlo in LocSim."
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated location",
+      "translation": "Posizione simulata"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated location · Moving",
+      "comment": "Live Activity caption while a route runs",
+      "translation": "Posizione simulata · In movimento"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated location · Paused",
+      "comment": "Live Activity caption while a route is paused",
+      "translation": "Posizione simulata · In pausa"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated location · Reconnecting",
+      "comment": "Live Activity caption while LocSim reconnects",
+      "translation": "Posizione simulata · Riconnessione"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Simulated · %@",
+      "comment": "Lock Screen inline widget: the simulated place",
+      "translation": "Simulata · %@"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Since %@",
+      "comment": "When the simulated location was set, e.g. Since 9:16 AM",
+      "translation": "Dalle ore %@"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "The real location is in use.",
+      "comment": "Widget: below Not simulated",
+      "translation": "È in uso la posizione reale."
+    },
+    {
+      "catalog": "LocSim/InfoPlist.xcstrings",
+      "key": "NSLocalNetworkUsageDescription",
+      "english": "Finds the Remote Pairing service of this device.",
+      "translation": "Trova il servizio Remote Pairing di questo dispositivo."
+    },
+    {
+      "catalog": "LocSim/InfoPlist.xcstrings",
+      "key": "NSLocationWhenInUseUsageDescription",
+      "english": "Shows your position on the map. While a location is simulated, LocSim checks in the background whether iOS has reset it to your real location, and sets the simulated one again.",
+      "translation": "Mostra la tua posizione sulla mappa. Mentre simula una posizione, LocSim controlla in background se iOS l’ha riportata alla tua posizione reale e reimposta quella simulata."
+    }
+  ]
+}

@@ -69,6 +69,23 @@ computer.
   Simulated Location
 - A notice, and in the background a notification, when the device's time zone follows
   the simulated place, with the setting that stops it
+- Move Here: moves the location from the simulated place to the pin with up to two points
+  a second (about 3 m apart at moderate speed, farther apart when fast), in a straight line or
+  along roads by car or on foot (route from Apple Maps), at a preset or own speed. By car,
+  Automatic takes the speed from the road numbers and names: motorways 120, other numbered
+  roads 80, other roads 50 km/h. Each stretch goes by the instruction that leads onto it (the
+  one of the step before), with the numbers read as in the country of the start, which Apple
+  Maps looks up; a stretch without a number counts by its length (10 km and more as
+  motorway, 4 km and more as main road), and when Apple Maps reports no highways on the
+  route, no stretch counts as motorway. Pause, change the speed or end the route on the
+  way; the map follows the moving point from the start, turned in the direction of travel,
+  and the location button turns that on and off; the bar shows the time left and the
+  arrival, the Live Activity the progress. Background location has to be on. Kilometers or
+  miles under Settings > Units. Only in the app, up to 100 km and 200 km/h; after an hour
+  of movement the location has to stand still for 15 minutes or be the real one for 5
+  minutes. iOS gives simulated locations no speed or course (as with Xcode), so apps that
+  read them see none; apps that work them out from the positions see the movement
+- Favorites as a GPX file: all of them or one, through the share sheet
 - Clear, or closing LocSim, restores the real location
 
 **Under the hood**
@@ -87,8 +104,9 @@ computer.
 
 - iPhone on iOS 17.4 or later with Developer Mode on
 - iPad: runs as an iPhone app; not tested extensively
-- Wi-Fi only while the connection is established (any network, no internet
-  required). Once connected, locations can be changed on cellular.
+- Wi-Fi only while the connection is established (any network; internet only when
+  the Developer Disk Image has to be installed). Once connected, locations can be changed
+  on cellular.
 - A Mac, Windows or Linux computer once, for Developer Mode and the pairing file
 
 ## TestFlight
@@ -182,8 +200,8 @@ on the device, so a widget can list the most used ones or the ones chosen for it
 often each favorite was used is counted on the device only. Only with iCloud Sync turned
 on are the favorites also kept in the user's iCloud, for their other devices; LocSim
 runs no server. Notifications are made on the device. LocSim only talks to Apple Maps
-for map tiles and search, to GitHub when the Developer Disk Image has to be downloaded,
-and to Apple's signing server when it is installed. Details:
+for map tiles, search and routes on roads, to GitHub when the Developer Disk Image has
+to be downloaded, and to Apple's signing server when it is installed. Details:
 [privacy policy](https://locsim.rockykln.com/privacy/).
 
 ## Building
@@ -232,6 +250,31 @@ swift test --package-path Packages/LocSimCore
 
 CI runs these tests on Linux; the iOS build only starts when they pass.
 
+## Translations
+
+Xcode builds from the String Catalogs (`*.xcstrings`). `translations/<language>.json` holds
+the same texts for one language, with the English text and a comment for each, so a
+language can be reviewed and corrected without Xcode:
+
+```
+python3 tools/l10n.py export              # after texts changed in Xcode
+python3 tools/l10n.py import de           # shows what translations/de.json changes
+python3 tools/l10n.py import de --apply   # writes it into the catalogs, then run export
+python3 tools/l10n.py export --discard    # drops translations that differ in the files
+python3 tools/l10n.py check               # also run by CI
+```
+
+Export writes new texts and languages and changed English texts without asking. A
+translation that differs between a file and the catalogs would be lost, so `export` lists
+it and writes nothing, and `check` names both ways: `import <language> --apply` and then
+`export` to take the file's translation into the catalogs, or `export --discard` to keep
+the catalog's, e.g. after a correction in Xcode.
+
+Import never adds, removes or empties a text, leaves texts with plural or device
+variations to Xcode, and refuses changed placeholders: each `%@` or `%lld` of the English
+text has to come exactly once and with the same kind; to change their order, number them
+(`%2$@ … %1$lld`).
+
 ## Project layout
 
 ```
@@ -240,13 +283,17 @@ LocSim/
   Intents/    Shortcuts actions and Siri phrases
   Device/     idevice bridge, port discovery, pairing and DDI storage
   Session/    Simulation state, keep-alive, search, settings, widget sync,
-              quick actions, favorite use counts
-  Views/      SwiftUI screens
+              quick actions, favorite use counts, routes (planning with Apple
+              Maps, playback), GPX export of favorites, notifications
+  Views/      SwiftUI screens, among them the route sheet and bar, What's New
+              and the debug info of TestFlight builds
 LocSimTunnel/ Packet tunnel extension
 LocSimWidgets/ Live Activity, widgets and Control Center controls (extension)
 LiveActivity/ Code shared by the app and the extension: activity attributes,
               intents, widget snapshot
-Packages/     LocSimCore: parser, tunnel packets, ports, error codes, with unit tests
+Packages/     LocSimCore: parser, tunnel packets, ports, error codes, route math,
+              road classes from road numbers, GPX writer, with unit tests
+translations/ App texts per language, made from the String Catalogs
 Config/       Shared xcconfig, local overrides are git-ignored
 docs/         Release process, roadmap, TestFlight notes, README images
 CHANGELOG.md  What changed in each TestFlight build
@@ -254,7 +301,8 @@ design/       App icon, mockups, screenshots, social images
 site/         Website locsim.rockykln.com (Cloudflare Worker, static files in public/)
 tools/        Pairing file creation (macOS, Linux, Windows), screenshots,
               fetch-vendor.sh to mirror all pinned downloads into vendor/,
-              pin-setup.sh to point the setup guide at a build's commit
+              pin-setup.sh to point the setup guide at a build's commit,
+              l10n.py for the files in translations/
 ```
 
 ## Disclaimer

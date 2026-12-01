@@ -2,6 +2,7 @@ import Foundation
 
 enum AppLinks {
     static let repository = URL(string: "https://github.com/Rockykln/locsim")!
+    static let discussions = URL(string: "https://github.com/Rockykln/locsim/discussions")!
 
     /// Website paths by app localization, besides English, which lives at the root.
     private static let sitePaths = [

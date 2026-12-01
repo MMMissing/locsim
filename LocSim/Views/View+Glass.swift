@@ -54,6 +54,20 @@ extension View {
         #endif
     }
 
+    /// The confirming button of a sheet, tinted like the system's own on iOS 26.
+    @ViewBuilder
+    func prominentInToolbar() -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) {
+            buttonStyle(.glassProminent)
+        } else {
+            self
+        }
+        #else
+        self
+        #endif
+    }
+
     @ViewBuilder
     func secondaryButton() -> some View {
         #if compiler(>=6.2)

@@ -250,6 +250,129 @@
         }
       }
     },
+    "%@ left · %@" : {
+      "comment" : "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %1$@ · %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ para llegar · %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %1$@ · %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora %1$@ · %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog %1$@ · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ para chegar · %2$@"
+          }
+        }
+      }
+    },
+    "%@ of %@ · %@ left" : {
+      "comment" : "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ · noch %3$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@ · %3$@ para llegar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@ · encore %3$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ di %2$@ · ancora %3$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ van %2$@ · nog %3$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@ · %3$@ para chegar"
+          }
+        }
+      }
+    },
+    "%@ of %@ · %@ left · arrival %@" : {
+      "comment" : "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ · noch %3$@ · Ankunft %4$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@ · %3$@ para llegar · llegada %4$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@ · encore %3$@ · arrivée %4$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ di %2$@ · ancora %3$@ · arrivo %4$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ van %2$@ · nog %3$@ · aankomst %4$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@ · %3$@ para chegar · chegada %4$@"
+          }
+        }
+      }
+    },
     "%@: %@ (%@)" : {
       "comment" : "Error title, message and error code in one line",
       "localizations" : {
@@ -287,6 +410,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: %@ (%@)"
+          }
+        }
+      }
+    },
+    "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@." : {
+      "comment" : "Routes: after an hour of movement the location has to rest; the time left until it may move again",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach einer Stunde Bewegung ist eine Pause nötig: 15 Minuten Stillstand oder 5 Minuten echter Standort. Wieder möglich in %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras una hora de movimiento hace falta una pausa: 15 minutos parado o 5 minutos en la ubicación real. De nuevo posible en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après une heure de déplacement, une pause est nécessaire : 15 minutes à l’arrêt ou 5 minutes sur la position réelle. De nouveau possible dans %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo un’ora di movimento serve una pausa: 15 minuti fermi o 5 minuti sulla posizione reale. Di nuovo possibile tra %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na een uur bewegen is een pauze nodig: 15 minuten stilstaan of 5 minuten op de echte locatie. Weer mogelijk over %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Após uma hora de movimento, é preciso uma pausa: 15 minutos parado ou 5 minutos na localização real. Possível de novo em %@."
           }
         }
       }
@@ -390,7 +554,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un fichier de jumelage se trouve encore dans le dossier de LocSim dans Fichiers : %@. Il contient une clé pour cet appareil et fait partie de ses sauvegardes. Supprimez-le là-bas si vous n’en avez plus besoin."
+            "value" : "Un fichier de jumelage se trouve encore dans le dossier de LocSim dans Fichiers : %@. Il contient une clé pour cet appareil et fait partie de ses sauvegardes. Supprimez-le dans Fichiers si vous n’en avez plus besoin."
           }
         },
         "it" : {
@@ -495,6 +659,88 @@
         }
       }
     },
+    "A route needs this to go on while the app you test is in front." : {
+      "comment" : "Route sheet footer below Keep Location in Background",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit läuft die Route weiter, während die App, die du testest, im Vordergrund ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ruta lo necesita para seguir mientras la app que pruebas está en primer plano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’itinéraire en a besoin pour continuer pendant que l’app testée est au premier plan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve al percorso per proseguire mentre l’app che stai testando è in primo piano."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De route heeft dit nodig om door te gaan terwijl de app die je test op de voorgrond staat."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A rota precisa disso para continuar enquanto o app que você testa está em primeiro plano."
+          }
+        }
+      }
+    },
+    "A route uses more battery than a location that stays in place: LocSim keeps sending new points, and the map follows along." : {
+      "comment" : "Route sheet: battery note before starting a route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Route braucht mehr Akku als ein fester Ort: LocSim sendet laufend neue Punkte, und die Karte fährt mit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ruta gasta más batería que una ubicación fija: LocSim envía puntos nuevos sin parar y el mapa la sigue."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un itinéraire consomme plus de batterie qu’une position fixe : LocSim envoie sans cesse de nouveaux points et la carte suit le déplacement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un percorso consuma più batteria di una posizione fissa: LocSim invia continuamente nuovi punti e la mappa lo segue."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een route verbruikt meer batterij dan een vaste locatie: LocSim stuurt steeds nieuwe punten en de kaart beweegt mee."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma rota gasta mais bateria do que um local fixo: o LocSim envia novos pontos o tempo todo e o mapa acompanha."
+          }
+        }
+      }
+    },
     "A running simulation stops." : {
       "localizations" : {
         "de" : {
@@ -512,13 +758,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une simulation en cours s’arrête."
+            "value" : "Toute simulation en cours sera arrêtée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una simulazione in corso si interrompe."
+            "value" : "L’eventuale simulazione in corso verrà interrotta."
           }
         },
         "nl" : {
@@ -530,7 +776,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma simulação em andamento é interrompida."
+            "value" : "A simulação em andamento será interrompida."
           }
         }
       }
@@ -552,13 +798,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une simulation en cours s’arrête. Le script de configuration est nécessaire pour en créer un nouveau."
+            "value" : "Toute simulation en cours sera arrêtée. Le script de configuration est nécessaire pour en créer un nouveau."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una simulazione in corso si interrompe. Per crearne uno nuovo serve lo script di configurazione."
+            "value" : "L’eventuale simulazione in corso verrà interrotta. Per crearne uno nuovo serve lo script di configurazione."
           }
         },
         "nl" : {
@@ -570,7 +816,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma simulação em andamento é interrompida. Para criar um novo arquivo, é preciso o script de configuração."
+            "value" : "A simulação em andamento será interrompida. Para criar um novo arquivo, é preciso o script de configuração."
           }
         }
       }
@@ -639,7 +885,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Circa 16 MB. LocSim chiede di nuovo prima di scaricarli."
+            "value" : "Circa 16 MB. LocSim chiederà di nuovo prima di scaricarli."
           }
         },
         "nl" : {
@@ -777,6 +1023,47 @@
         }
       }
     },
+    "Adjusts the speed to the roads it recognizes. It can be wrong." : {
+      "comment" : "Route sheet footer for the automatic speed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passt das Tempo an die Straßen an, die es erkennt. Dabei kann es sich auch irren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajusta la velocidad a las carreteras que reconoce. Puede equivocarse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapte la vitesse aux routes qu’il reconnaît. Il peut se tromper."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adatta la velocità alle strade che riconosce. Può sbagliare."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past de snelheid aan op de wegen die het herkent. Het kan zich daarbij vergissen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajusta a velocidade às estradas que reconhece. Pode errar."
+          }
+        }
+      }
+    },
     "Allow connections over Wi-Fi" : {
       "localizations" : {
         "de" : {
@@ -853,6 +1140,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permita a Rede Local para o LocSim em Ajustes > Privacidade e Segurança > Rede Local e tente novamente."
+          }
+        }
+      }
+    },
+    "Allow Location Access" : {
+      "comment" : "Route sheet: opens Settings when location access is denied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standortzugriff erlauben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acceso a la ubicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser l’accès à la position"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti accesso alla posizione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta locatietoegang toe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Acesso à Localização"
           }
         }
       }
@@ -966,13 +1294,136 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ander vpn geselecteerd"
+            "value" : "Ander VPN geselecteerd"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outra VPN está selecionada"
+          }
+        }
+      }
+    },
+    "Apple Maps finds the route and receives the start and the destination." : {
+      "comment" : "Route sheet footer for routes on roads",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Karten sucht die Route und erhält dafür Start und Ziel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas de Apple busca la ruta y recibe el inicio y el destino."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plans d’Apple calcule l’itinéraire et reçoit le départ et la destination."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mappe di Apple calcola il percorso e riceve partenza e destinazione."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Kaarten zoekt de route en ontvangt daarvoor het begin en de bestemming."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Maps encontra a rota e recebe o início e o destino."
+          }
+        }
+      }
+    },
+    "Ask a Question" : {
+      "comment" : "Setup screen: link to GitHub Discussions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage stellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer una pregunta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poser une question"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai una domanda"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel een vraag"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer uma Pergunta"
+          }
+        }
+      }
+    },
+    "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public." : {
+      "comment" : "What's New page: the Questions & Ideas link in Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stell eine Frage oder teile eine Idee in den GitHub Discussions, in jeder Sprache, über die Einstellungen. Beiträge dort sind öffentlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz una pregunta o comparte una idea en GitHub Discussions, en cualquier idioma, desde Ajustes. Lo que publiques allí es público."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posez une question ou partagez une idée dans GitHub Discussions, dans n’importe quelle langue, depuis Réglages. Les messages y sont publics."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai una domanda o condividi un’idea su GitHub Discussions, in qualsiasi lingua, da Impostazioni. I messaggi lì sono pubblici."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel een vraag of deel een idee in GitHub Discussions, in elke taal, via Instellingen. Berichten daar zijn openbaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faça uma pergunta ou compartilhe uma ideia no GitHub Discussions, em qualquer idioma, pelos Ajustes. As publicações lá são públicas."
           }
         }
       }
@@ -1018,6 +1469,129 @@
         }
       }
     },
+    "Automatic" : {
+      "comment" : "Route speed by road; also the Units setting that follows the region",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatico"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
+        }
+      }
+    },
+    "Automatic · %@" : {
+      "comment" : "Route bar: speed by road, with the speed now, e.g. Automatic · 80 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch · %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique · %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatico · %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático · %@"
+          }
+        }
+      }
+    },
+    "Bike" : {
+      "comment" : "Route speed preset",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bici"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vélo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bici"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiets"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bicicleta"
+          }
+        }
+      }
+    },
     "Block" : {
       "comment" : "Zoom level",
       "localizations" : {
@@ -1059,6 +1633,170 @@
         }
       }
     },
+    "Break needed" : {
+      "comment" : "Route bar title when the route has to rest after an hour",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause nötig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa necesaria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause nécessaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa necessaria"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauze nodig"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa necessária"
+          }
+        }
+      }
+    },
+    "Break Over" : {
+      "comment" : "Notification title: the required break of routes is over",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause vorbei"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa terminada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause terminée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa finita"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauze voorbij"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa Encerrada"
+          }
+        }
+      }
+    },
+    "Break over. Routes can move again." : {
+      "comment" : "VoiceOver announcement when the break of routes after an hour of movement ends",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause vorbei. Routen können wieder fahren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa terminada. Las rutas pueden volver a moverse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause terminée. Les itinéraires peuvent reprendre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa finita. I percorsi possono ripartire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauze voorbij. Routes kunnen weer bewegen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa encerrada. As rotas podem se mover de novo."
+          }
+        }
+      }
+    },
+    "By Car" : {
+      "comment" : "Route sheet: the route follows roads for cars",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem Auto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En coche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En voiture"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In auto"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met de auto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De Carro"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "de" : {
@@ -1095,6 +1833,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Car" : {
+      "comment" : "Route speed preset",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voiture"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carro"
           }
         }
       }
@@ -1176,6 +1955,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificar se uma localização está sendo simulada"
+          }
+        }
+      }
+    },
+    "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time." : {
+      "comment" : "What's New page: speeds of Move Here; Automatic is the speed option of that name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Tempo, gib ein eigenes ein oder nimm „Automatisch“, das sich nach den bekannten Straßen richtet. Du kannst die Route jederzeit pausieren oder beenden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una velocidad, introduce la tuya o usa “Automático”, que se guía por las carreteras que conoce. Puedes pausar o terminar la ruta en cualquier momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez une vitesse, saisissez la vôtre ou utilisez « Automatique », qui se base sur les routes qu’il connaît. Vous pouvez mettre en pause ou terminer l’itinéraire à tout moment."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli una velocità, inseriscine una tua o usa “Automatico”, che si regola sulle strade che conosce. Puoi mettere in pausa o terminare il percorso in qualsiasi momento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een snelheid, voer je eigen snelheid in of gebruik ‘Automatisch’, dat zich richt naar de wegen die het kent. Je kunt de route altijd pauzeren of beëindigen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma velocidade, digite a sua ou use “Automático”, que se orienta pelas vias que conhece. Você pode pausar ou encerrar a rota a qualquer momento."
           }
         }
       }
@@ -1856,42 +2676,43 @@
         }
       }
     },
-    "Connecting needs Wi-Fi, then cellular works too. “Keep Location in Background” keeps the simulated location while LocSim is in the background and sets it again if iOS resets it." : {
+    "Connecting needs Wi-Fi, then cellular works too." : {
+      "comment" : "Settings: footer of the Connection section",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum Verbinden ist WLAN nötig, danach reicht Mobilfunk. „Standort im Hintergrund halten“ behält den simulierten Standort, während LocSim im Hintergrund ist, und setzt ihn erneut, wenn iOS ihn zurücksetzt."
+            "value" : "Zum Verbinden ist WLAN nötig, danach reicht Mobilfunk."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para conectar se necesita Wi-Fi; después bastan los datos móviles. “Mantener la ubicación en segundo plano” conserva la ubicación simulada mientras LocSim está en segundo plano y la vuelve a establecer si iOS la restablece."
+            "value" : "Para conectar se necesita Wi-Fi; después bastan los datos móviles."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La connexion nécessite le Wi-Fi, ensuite le réseau cellulaire suffit. « Garder la position en arrière-plan » conserve la position simulée tant que LocSim est en arrière-plan et la rétablit si iOS la réinitialise."
+            "value" : "La connexion nécessite le Wi-Fi, ensuite le réseau cellulaire suffit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per connettersi serve il Wi-Fi, poi basta la rete cellulare. “Mantieni la posizione in background” conserva la posizione simulata mentre LocSim è in background e la reimposta se iOS la ripristina."
+            "value" : "Per connettersi serve il Wi-Fi, poi basta la rete cellulare."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor het verbinden is wifi nodig, daarna werkt ook mobiel netwerk. ‘Locatie op achtergrond behouden’ houdt de gesimuleerde locatie vast terwijl LocSim op de achtergrond is en stelt hem opnieuw in als iOS de echte locatie terugzet."
+            "value" : "Voor het verbinden is wifi nodig, daarna werkt ook mobiel netwerk."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para conectar é preciso Wi-Fi, depois a rede celular também funciona. “Manter Localização em Segundo Plano” mantém a localização simulada enquanto o LocSim está em segundo plano e a define novamente se o iOS a redefinir."
+            "value" : "Para conectar é preciso Wi-Fi, depois a rede celular também funciona."
           }
         }
       }
@@ -2227,6 +3048,12 @@
             "value" : "Koordinaten oder ein Karten-Link"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coordinates or a map link"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2255,6 +3082,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coordenadas ou um link de mapa"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "comment" : "Debug screen: the lines were copied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekopieerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "comment" : "Debug screen: copies all lines",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
           }
         }
       }
@@ -2539,6 +3448,129 @@
         }
       }
     },
+    "Custom" : {
+      "comment" : "Route sheet: a speed typed in",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizzata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aangepast"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizada"
+          }
+        }
+      }
+    },
+    "Custom…" : {
+      "comment" : "Route speed menu: asks for a speed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizada…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisée…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizzata…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aangepast…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizada…"
+          }
+        }
+      }
+    },
+    "Debug Info" : {
+      "comment" : "Settings, About: technical details for testers, only in TestFlight and Xcode builds",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug-Infos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información de depuración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos de débogage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info di debug"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debuginfo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações de Depuração"
+          }
+        }
+      }
+    },
     "Decimal" : {
       "localizations" : {
         "de" : {
@@ -2655,46 +3687,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Graus, Minutos, Segundos"
-          }
-        }
-      }
-    },
-    "Delete" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Löschen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eliminar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Supprimer"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elimina"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verwijder"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apagar"
           }
         }
       }
@@ -3016,6 +4008,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivo inacessível"
+          }
+        }
+      }
+    },
+    "Distance" : {
+      "comment" : "Route sheet: length of the route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strecke"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distancia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distanza"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afstand"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distância"
           }
         }
       }
@@ -3385,6 +4418,47 @@
         }
       }
     },
+    "Duration" : {
+      "comment" : "Route sheet: time the route takes at the chosen speed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dauer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duur"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duração"
+          }
+        }
+      }
+    },
     "Enable Developer Mode" : {
       "localizations" : {
         "de" : {
@@ -3465,6 +4539,47 @@
         }
       }
     },
+    "End Route" : {
+      "comment" : "Route bar: ends the route, the location stays where it is. One of three buttons in a row: keep it short, the route is named above it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrar"
+          }
+        }
+      }
+    },
     "Ends the simulated location and restores the real one." : {
       "localizations" : {
         "de" : {
@@ -3505,6 +4620,47 @@
         }
       }
     },
+    "Enter a speed from %lld to %@." : {
+      "comment" : "Route speed: allowed range, e.g. from 1 to 200 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib ein Tempo von %lld bis %@ ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce una velocidad de %lld a %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez une vitesse de %lld à %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci una velocità da %lld a %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer een snelheid in van %lld tot %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite uma velocidade de %lld a %@."
+          }
+        }
+      }
+    },
     "Explore the map, search and favorites without any setup. The location of this iPhone does not change." : {
       "localizations" : {
         "de" : {
@@ -3541,6 +4697,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Explore o mapa, a busca e os favoritos sem nenhuma configuração. A localização deste iPhone não muda."
+          }
+        }
+      }
+    },
+    "Export Failed" : {
+      "comment" : "Alert title when the GPX file could not be written",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export fehlgeschlagen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error al exportar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de l’exportation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esportazione non riuscita"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteren mislukt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao Exportar"
+          }
+        }
+      }
+    },
+    "Export Favorites" : {
+      "comment" : "Favorites sheet: toolbar button that shares all favorites as a GPX file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten exportieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter les favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esporta preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteer favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar Favoritos"
           }
         }
       }
@@ -3704,6 +4942,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arquivos"
+          }
+        }
+      }
+    },
+    "Finding a route…" : {
+      "comment" : "Route sheet: Apple Maps is calculating the route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route wird gesucht …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando una ruta…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche d’un itinéraire…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca del percorso…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route zoeken…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurando uma rota…"
+          }
+        }
+      }
+    },
+    "Follow Route" : {
+      "comment" : "Map button during a route: the map follows the moving point",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route folgen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir la ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segui il percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir Rota"
           }
         }
       }
@@ -3950,6 +5270,47 @@
         }
       }
     },
+    "Help" : {
+      "comment" : "Settings: header of the section with Support and Questions & Ideas",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuto"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hulp"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda"
+          }
+        }
+      }
+    },
     "Hide Until Next Location" : {
       "localizations" : {
         "de" : {
@@ -3985,7 +5346,48 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar Até a Próxima Localização"
+            "value" : "Ocultar até a Próxima Localização"
+          }
+        }
+      }
+    },
+    "Highway" : {
+      "comment" : "Route speed preset",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autobahn"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autopista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoroute"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autostrada"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snelweg"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodovia"
           }
         }
       }
@@ -4117,7 +5519,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt Einstellungen bei LocSim keine Option „Sprache“, füge zuerst unter „Allgemein > Sprache & Region“ eine weitere Sprache hinzu."
+            "value" : "Fehlt in den Einstellungen bei LocSim die Option „Sprache“, füge zuerst unter Einstellungen > Allgemein > Sprache & Region eine weitere Sprache hinzu."
           }
         },
         "es" : {
@@ -4474,42 +5876,42 @@
         }
       }
     },
-    "Join a Wi-Fi network. If it keeps failing, enable Show this iPhone when on Wi-Fi in Finder. Also allow Local Network for LocSim under Settings > Privacy & Security > Local Network." : {
+    "Join a Wi-Fi network. If it keeps failing, enable Show this iPhone when on Wi-Fi in Finder, or in the Apple Devices app on Windows. Also allow Local Network for LocSim under Settings > Privacy & Security > Local Network." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verbinde dich mit einem WLAN. Falls es weiter fehlschlägt, aktiviere im Finder unter „Allgemein“ die Option „Bei verfügbarem WLAN dieses iPhone anzeigen“. Erlaube LocSim außerdem das lokale Netzwerk unter Einstellungen > Datenschutz & Sicherheit > Lokales Netzwerk."
+            "value" : "Verbinde dich mit einem WLAN. Falls es weiter fehlschlägt, aktiviere im Finder unter „Allgemein“ (unter Windows in der App „Apple Geräte“) die Option „Bei verfügbarem WLAN dieses iPhone anzeigen“. Erlaube LocSim außerdem das lokale Netzwerk unter Einstellungen > Datenschutz & Sicherheit > Lokales Netzwerk."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conéctate a una red Wi-Fi. Si sigue fallando, activa “Mostrar este iPhone cuando esté conectado a una red Wi-Fi” en el Finder. Permite también la red local para LocSim en Ajustes > Privacidad y seguridad > Red local."
+            "value" : "Conéctate a una red Wi-Fi. Si sigue fallando, activa “Mostrar este iPhone cuando esté conectado a una red Wi-Fi” en el Finder o, en Windows, en la app Dispositivos Apple. Permite también la red local para LocSim en Ajustes > Privacidad y seguridad > Red local."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connectez-vous à un réseau Wi-Fi. Si l’échec persiste, activez « Afficher cet iPhone lorsqu’il est en Wi-Fi » dans le Finder, sous Général. Autorisez aussi le réseau local pour LocSim dans Réglages > Confidentialité et sécurité > Réseau local."
+            "value" : "Connectez-vous à un réseau Wi-Fi. Si l’échec persiste, activez « Afficher cet iPhone lorsqu’il est en Wi-Fi » dans le Finder, sous Général, ou sous Windows dans l’app Appareils Apple. Autorisez aussi le réseau local pour LocSim dans Réglages > Confidentialité et sécurité > Réseau local."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connettiti a una rete Wi-Fi. Se continua a non funzionare, attiva “Mostra questo iPhone quando connesso alla rete Wi-Fi” nel Finder. Consenti anche a LocSim l’accesso alla rete locale in Impostazioni > Privacy e sicurezza > Rete locale."
+            "value" : "Connettiti a una rete Wi-Fi. Se continua a non funzionare, attiva “Mostra questo iPhone quando connesso alla rete Wi-Fi” nel Finder o, su Windows, nell’app Dispositivi Apple. Consenti anche a LocSim l’accesso alla rete locale in Impostazioni > Privacy e sicurezza > Rete locale."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maak verbinding met een wifinetwerk. Als het blijft mislukken, schakel dan ‘Toon deze iPhone als er wifi beschikbaar is’ in de Finder in. Sta ook het lokale netwerk toe voor LocSim via Instellingen > Privacy en beveiliging > Lokaal netwerk."
+            "value" : "Maak verbinding met een wifinetwerk. Als het blijft mislukken, schakel dan ‘Toon deze iPhone als er wifi beschikbaar is’ in de Finder in, of op Windows in de Apple Apparaten-app. Sta ook het lokale netwerk toe voor LocSim via Instellingen > Privacy en beveiliging > Lokaal netwerk."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conecte-se a uma rede Wi-Fi. Se continuar falhando, ative “Mostrar este iPhone quando houver conexão Wi-Fi” no Finder. Permita também a Rede Local para o LocSim em Ajustes > Privacidade e Segurança > Rede Local."
+            "value" : "Conecte-se a uma rede Wi-Fi. Se continuar falhando, ative “Mostrar este iPhone quando houver conexão Wi-Fi” no Finder ou, no Windows, no app Dispositivos Apple. Permita também a Rede Local para o LocSim em Ajustes > Privacidade e Segurança > Rede Local."
           }
         }
       }
@@ -4554,43 +5956,43 @@
         }
       }
     },
-    "Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device." : {
-      "comment" : "Settings footer under iCloud Sync",
+    "Kilometers" : {
+      "comment" : "Settings, Units: km and km/h",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hält deine Favoriten über iCloud auf allen Geräten mit deinem Apple Account gleich. Wie oft du einen Favoriten nutzt, bleibt auf diesem Gerät."
+            "value" : "Kilometer"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantiene tus favoritos iguales en todos los dispositivos con tu cuenta de Apple, a través de tu iCloud. La frecuencia de uso de cada favorito se queda en este dispositivo."
+            "value" : "Kilómetros"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garde vos favoris identiques sur tous les appareils de votre compte Apple, via votre iCloud. La fréquence d’utilisation de chaque favori reste sur cet appareil."
+            "value" : "Kilomètres"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantiene uguali i tuoi preferiti su tutti i dispositivi con il tuo Account Apple, tramite il tuo iCloud. La frequenza d’uso di ogni preferito resta su questo dispositivo."
+            "value" : "Chilometri"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houdt je favorieten gelijk op alle apparaten met je Apple Account, via je iCloud. Hoe vaak je elke favoriet gebruikt, blijft op dit apparaat."
+            "value" : "Kilometers"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantém seus favoritos iguais em todos os dispositivos com sua Conta Apple, pelo seu iCloud. A frequência de uso de cada favorito fica neste dispositivo."
+            "value" : "Quilômetros"
           }
         }
       }
@@ -4671,6 +6073,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais Tarde"
+          }
+        }
+      }
+    },
+    "Legal" : {
+      "comment" : "Settings: header of the section with the privacy policy and the open source licenses",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtliches"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información legal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentions légales"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note legali"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juridische informatie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações Legais"
           }
         }
       }
@@ -5118,42 +6561,83 @@
         }
       }
     },
-    "LocSim adds a VPN configuration to reach this iPhone, and iOS asks to allow it. If another VPN is selected, iOS turns it off; select it again in Settings afterwards." : {
+    "LocSim adds a VPN configuration to reach this iPhone, and iOS asks to allow it. iOS may also ask for location access, so the simulated location holds while LocSim is in the background. If another VPN is selected, iOS turns it off; select it again in Settings afterwards." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim fügt eine VPN-Konfiguration hinzu, um dieses iPhone zu erreichen, und iOS fragt nach deiner Erlaubnis. Ist ein anderes VPN ausgewählt, schaltet iOS es aus. Wähle es danach in den Einstellungen wieder aus."
+            "value" : "LocSim fügt eine VPN-Konfiguration hinzu, um dieses iPhone zu erreichen, und iOS fragt nach deiner Erlaubnis. iOS fragt eventuell auch nach dem Zugriff auf deinen Standort, damit der simulierte Standort bestehen bleibt, während LocSim im Hintergrund läuft. Ist ein anderes VPN ausgewählt, schaltet iOS es aus. Wähle es danach in den Einstellungen wieder aus."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim añade una configuración VPN para acceder a este iPhone, e iOS te pide permiso. Si hay otra VPN seleccionada, iOS la desactiva; después, vuelve a seleccionarla en Ajustes."
+            "value" : "LocSim añade una configuración VPN para acceder a este iPhone, e iOS te pide permiso. Puede que iOS también pida acceso a tu ubicación, para que la ubicación simulada se mantenga mientras LocSim está en segundo plano. Si hay otra VPN seleccionada, iOS la desactiva; después, vuelve a seleccionarla en Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim ajoute une configuration VPN pour joindre cet iPhone, et iOS demande votre autorisation. Si un autre VPN est sélectionné, iOS le désactive ; sélectionnez-le ensuite à nouveau dans Réglages."
+            "value" : "LocSim ajoute une configuration VPN pour joindre cet iPhone, et iOS demande votre autorisation. iOS peut aussi demander l’accès à votre position, pour que la position simulée soit conservée pendant que LocSim est en arrière-plan. Si un autre VPN est sélectionné, iOS le désactive ; sélectionnez-le ensuite à nouveau dans Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim aggiunge una configurazione VPN per raggiungere questo iPhone, e iOS chiede il permesso. Se è selezionata un’altra VPN, iOS la disattiva; poi selezionala di nuovo in Impostazioni."
+            "value" : "LocSim aggiunge una configurazione VPN per raggiungere questo iPhone, e iOS chiede il permesso. iOS potrebbe chiedere anche l’accesso alla posizione, così la posizione simulata resta attiva mentre LocSim è in background. Se è selezionata un’altra VPN, iOS la disattiva; poi selezionala di nuovo in Impostazioni."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim voegt een vpn-configuratie toe om deze iPhone te bereiken, en iOS vraagt om toestemming. Als er een andere vpn is geselecteerd, schakelt iOS die uit; selecteer die daarna weer in Instellingen."
+            "value" : "LocSim voegt een VPN-configuratie toe om deze iPhone te bereiken, en iOS vraagt om toestemming. iOS kan ook om toegang tot je locatie vragen, zodat de gesimuleerde locatie behouden blijft terwijl LocSim op de achtergrond is. Als er een ander VPN is geselecteerd, schakelt iOS dat uit; selecteer het daarna weer in Instellingen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O LocSim adiciona uma configuração de VPN para alcançar este iPhone, e o iOS pede permissão. Se outra VPN estiver selecionada, o iOS a desativa; depois, selecione-a de novo em Ajustes."
+            "value" : "O LocSim adiciona uma configuração de VPN para alcançar este iPhone, e o iOS pede permissão. O iOS também pode pedir acesso à sua localização, para que a localização simulada se mantenha enquanto o LocSim está em segundo plano. Se outra VPN estiver selecionada, o iOS a desativa; depois, selecione-a de novo em Ajustes."
+          }
+        }
+      }
+    },
+    "LocSim could not reach this iPhone in the background, so the real location is back. Open LocSim to set it again." : {
+      "comment" : "Notification text after Simulated Location Ended; an error code follows in parentheses",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim hat dieses iPhone im Hintergrund nicht mehr erreicht, deshalb gilt wieder der echte Standort. Öffne LocSim, um ihn erneut zu setzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim no pudo acceder a este iPhone en segundo plano, así que ha vuelto la ubicación real. Abre LocSim para establecerla de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim n’a pas pu joindre cet iPhone en arrière-plan, la position réelle est donc revenue. Ouvrez LocSim pour la définir à nouveau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim non è riuscito a raggiungere questo iPhone in background, quindi è tornata la posizione reale. Apri LocSim per impostarla di nuovo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim kon deze iPhone op de achtergrond niet bereiken, dus de echte locatie is terug. Open LocSim om hem opnieuw in te stellen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim não conseguiu alcançar este iPhone em segundo plano, então a localização real voltou. Abra o LocSim para defini-la de novo."
           }
         }
       }
@@ -5187,7 +6671,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LocSim kon de verbinding met deze iPhone niet starten. Sta de vpn-configuratie toe wanneer iOS erom vraagt en probeer het opnieuw."
+            "value" : "LocSim kon de verbinding met deze iPhone niet starten. Sta de VPN-configuratie toe wanneer iOS erom vraagt en probeer het opnieuw."
           }
         },
         "pt-BR" : {
@@ -5238,6 +6722,47 @@
         }
       }
     },
+    "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (%@)" : {
+      "comment" : "Shortcuts error when the Set waits for an answer in LocSim; %@ is the error code, e.g. LS-207",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim braucht zuerst eine Antwort. Öffne LocSim und beantworte dort die Frage, dann setzt LocSim den Standort. (%@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim necesita antes una respuesta. Abre LocSim y responde allí a la pregunta; después establecerá la ubicación. (%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim a d’abord besoin d’une réponse. Ouvrez LocSim et répondez à la question ; LocSim définira ensuite la position. (%@)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim ha bisogno prima di una risposta. Apri LocSim e rispondi alla domanda; poi imposterà la posizione. (%@)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim heeft eerst een antwoord nodig. Open LocSim en beantwoord daar de vraag; daarna stelt LocSim de locatie in. (%@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim precisa de uma resposta primeiro. Abra o LocSim e responda à pergunta lá; depois ele define a localização. (%@)"
+          }
+        }
+      }
+    },
     "LocSim simulates %@." : {
       "comment" : "Siri and Shortcuts dialog after setting a location",
       "localizations" : {
@@ -5275,6 +6800,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O LocSim simula %@."
+          }
+        }
+      }
+    },
+    "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break." : {
+      "comment" : "What's New page: the notifications LocSim sends",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route nach ihrer Pause weiterfahren kann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim te avisa cuando la ubicación simulada terminó en segundo plano y cuando una ruta puede seguir tras su pausa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim vous prévient quand la position simulée a pris fin en arrière-plan et quand un itinéraire peut reprendre après sa pause."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route na de pauze verder kan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim avisa quando a localização simulada terminou em segundo plano e quando uma rota pode continuar depois da pausa."
           }
         }
       }
@@ -5348,7 +6914,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De lokale verbinding van LocSim vervangt deze zolang een locatie actief is. Selecteer je vpn daarna weer in Instellingen."
+            "value" : "De lokale verbinding van LocSim vervangt het zolang een locatie actief is. Selecteer je VPN daarna weer in Instellingen."
           }
         },
         "pt-BR" : {
@@ -5359,42 +6925,42 @@
         }
       }
     },
-    "LocSim's local connection replaces it while a location is active. Tap Set Location again to continue, and select your VPN again in Settings afterwards." : {
+    "LocSim's local connection replaces it while a location is active. Tap Set Location on the map, then Continue, and select your VPN again in Settings afterwards." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die lokale Verbindung von LocSim ersetzt es, solange ein Standort aktiv ist. Tippe erneut auf „Standort setzen“, um fortzufahren, und wähle dein VPN danach in den Einstellungen wieder aus."
+            "value" : "Die lokale Verbindung von LocSim ersetzt es, solange ein Standort aktiv ist. Tippe auf der Karte auf „Standort setzen“, dann auf „Fortfahren“, und wähle dein VPN danach in den Einstellungen wieder aus."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La conexión local de LocSim la sustituye mientras haya una ubicación activa. Toca de nuevo “Establecer ubicación” para continuar y, después, vuelve a seleccionar tu VPN en Ajustes."
+            "value" : "La conexión local de LocSim la sustituye mientras haya una ubicación activa. Toca “Establecer ubicación” en el mapa y luego “Continuar”; después, vuelve a seleccionar tu VPN en Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La connexion locale de LocSim le remplace tant qu’une position est active. Touchez de nouveau « Définir la position » pour continuer, puis sélectionnez à nouveau votre VPN dans Réglages."
+            "value" : "La connexion locale de LocSim le remplace tant qu’une position est active. Touchez « Définir la position » sur la carte, puis « Continuer », et sélectionnez ensuite à nouveau votre VPN dans Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La connessione locale di LocSim la sostituisce mentre una posizione è attiva. Tocca di nuovo “Imposta posizione” per continuare, poi seleziona di nuovo la tua VPN in Impostazioni."
+            "value" : "La connessione locale di LocSim la sostituisce mentre una posizione è attiva. Tocca “Imposta posizione” sulla mappa, poi “Continua”, e in seguito seleziona di nuovo la tua VPN in Impostazioni."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De lokale verbinding van LocSim vervangt deze zolang een locatie actief is. Tik opnieuw op ‘Stel locatie in’ om door te gaan en selecteer je vpn daarna weer in Instellingen."
+            "value" : "De lokale verbinding van LocSim vervangt het zolang een locatie actief is. Tik op de kaart op ‘Stel locatie in’ en vervolgens op ‘Ga door’, en selecteer je VPN daarna weer in Instellingen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A conexão local do LocSim a substitui enquanto uma localização estiver ativa. Toque em “Definir Localização” novamente para continuar e, depois, selecione a sua VPN de novo em Ajustes."
+            "value" : "A conexão local do LocSim a substitui enquanto uma localização estiver ativa. Toque em “Definir Localização” no mapa e depois em “Continuar”; em seguida, selecione a sua VPN de novo em Ajustes."
           }
         }
       }
@@ -5601,6 +7167,47 @@
         }
       }
     },
+    "Miles" : {
+      "comment" : "Settings, Units: mi and mph",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Millas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miles"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miglia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mijlen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milhas"
+          }
+        }
+      }
+    },
     "Missing" : {
       "comment" : "Pairing file state",
       "localizations" : {
@@ -5682,6 +7289,252 @@
         }
       }
     },
+    "Move Here" : {
+      "comment" : "Map: starts a route from the simulated place to the pin; also the title of its sheet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hierhin bewegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover aquí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se déplacer ici"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spostati qui"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beweeg hierheen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover até Aqui"
+          }
+        }
+      }
+    },
+    "Moves the simulated location to the pin in small steps." : {
+      "comment" : "Accessibility hint of Move Here",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewegt den simulierten Standort in kleinen Schritten zum markierten Ort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mueve la ubicación simulada a la ubicación marcada en pasos pequeños."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplace la position simulée vers le lieu marqué, par petites étapes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta la posizione simulata sul segnaposto a piccoli passi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaatst de gesimuleerde locatie in kleine stappen naar de gemarkeerde locatie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move a localização simulada até o local marcado em pequenos passos."
+          }
+        }
+      }
+    },
+    "Moving" : {
+      "comment" : "Route bar title while the route moves toward the pin, whose name the panel shows right above",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En camino"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En route"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In viaggio"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A caminho"
+          }
+        }
+      }
+    },
+    "Moving from %@" : {
+      "comment" : "Route bar title while the route moves toward the pin shown right above: names the place it started at",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs, Start: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En camino desde %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En route depuis %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In viaggio da %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg vanaf %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A caminho, origem: %@"
+          }
+        }
+      }
+    },
+    "Moving to %@" : {
+      "comment" : "Route bar title when the pin was moved elsewhere during the route: names the destination",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs, Ziel: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En camino a %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En route vers %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In viaggio verso %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg naar %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A caminho, destino: %@"
+          }
+        }
+      }
+    },
+    "Moving to the destination" : {
+      "comment" : "Route bar title when the pin was moved elsewhere during the route and the destination has no name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs zum Ziel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En camino al destino"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En route vers la destination"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In viaggio verso la destinazione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg naar de bestemming"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A caminho do destino"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "de" : {
@@ -5718,6 +7571,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome"
+          }
+        }
+      }
+    },
+    "Need help? Ask in GitHub Discussions, in any language. Posts there are public." : {
+      "comment" : "Setup screen: footer below Ask a Question",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brauchst du Hilfe? Frag in den GitHub Discussions, in jeder Sprache. Beiträge dort sind öffentlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Necesitas ayuda? Pregunta en GitHub Discussions, en cualquier idioma. Lo que publiques allí es público."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besoin d’aide ? Posez votre question dans GitHub Discussions, dans n’importe quelle langue. Les messages y sont publics."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua. I messaggi lì sono pubblici."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hulp nodig? Stel je vraag in GitHub Discussions, in elke taal. Berichten daar zijn openbaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de ajuda? Pergunte no GitHub Discussions, em qualquer idioma. As publicações lá são públicas."
           }
         }
       }
@@ -6002,6 +7896,47 @@
         }
       }
     },
+    "No route found. Try Straight Line." : {
+      "comment" : "Route sheet: Apple Maps found no route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Route gefunden. Versuch es mit „Gerade Linie“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró ninguna ruta. Prueba con “Línea recta”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun itinéraire trouvé. Essayez « Ligne droite »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun percorso trovato. Prova “Linea retta”."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen route gevonden. Probeer ‘Rechte lijn’."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma rota encontrada. Tente “Linha Reta”."
+          }
+        }
+      }
+    },
     "No suggestions. Tap Search to look it up." : {
       "localizations" : {
         "de" : {
@@ -6164,6 +8099,47 @@
         }
       }
     },
+    "Notifications" : {
+      "comment" : "What's New page: title of the row about notifications",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "de" : {
@@ -6204,12 +8180,53 @@
         }
       }
     },
+    "On Foot" : {
+      "comment" : "Route sheet: the route follows paths for walking",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Fuß"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pie"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À pied"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A piedi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te voet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pé"
+          }
+        }
+      }
+    },
     "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktiviere am Computer im Finder oder in der App „Apple-Geräte“ die Option „Bei verfügbarem WLAN dieses iPhone anzeigen“."
+            "value" : "Aktiviere am Computer im Finder oder in der App „Apple Geräte“ die Option „Bei verfügbarem WLAN dieses iPhone anzeigen“."
           }
         },
         "es" : {
@@ -6664,7 +8681,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Des fichiers de jumelage se trouvent encore dans le dossier de LocSim dans Fichiers : %@. Ils contiennent une clé pour cet appareil et font partie de ses sauvegardes. Supprimez-les là-bas si vous n’en avez plus besoin."
+            "value" : "Des fichiers de jumelage se trouvent encore dans le dossier de LocSim dans Fichiers : %@. Ils contiennent une clé pour cet appareil et font partie de ses sauvegardes. Supprimez-les dans Fichiers si vous n’en avez plus besoin."
           }
         },
         "it" : {
@@ -6804,6 +8821,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colar"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "comment" : "Route bar: pauses the route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauzeer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
           }
         }
       }
@@ -7253,6 +9311,47 @@
         }
       }
     },
+    "Questions & Ideas" : {
+      "comment" : "Settings, About: link to GitHub Discussions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragen & Ideen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preguntas e ideas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questions et idées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domande e idee"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vragen en ideeën"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perguntas e Ideias"
+          }
+        }
+      }
+    },
     "Quit LocSim in the App Switcher to restore the real location." : {
       "localizations" : {
         "de" : {
@@ -7456,6 +9555,47 @@
         }
       }
     },
+    "Recent Locations keeps the last five; turning it off deletes them." : {
+      "comment" : "Settings: footer of the Map section; Recent Locations is the switch above",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Letzte Orte“ merkt sich die letzten fünf; Ausschalten löscht sie."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Ubicaciones recientes” guarda las cinco últimas; al desactivarlo se borran."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Lieux récents » garde les cinq derniers ; le désactiver les efface."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘Recente locaties’ onthoudt de laatste vijf; uitschakelen wist ze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Locais Recentes” guarda os últimos cinco; desativar apaga todos."
+          }
+        }
+      }
+    },
     "Reconnected" : {
       "comment" : "VoiceOver announcement when the connection is back after reconnecting",
       "localizations" : {
@@ -7633,7 +9773,7 @@
       }
     },
     "Remove" : {
-      "comment" : "Removes one recent location",
+      "comment" : "Removes a recent location or a favorite",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8074,6 +10214,47 @@
         }
       }
     },
+    "Resume" : {
+      "comment" : "Route bar: resumes the route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetzen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reanudar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprendi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hervat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar"
+          }
+        }
+      }
+    },
     "Returns the place LocSim simulates, with its name and coordinates. Fails when no location is simulated." : {
       "comment" : "Shortcuts action description",
       "localizations" : {
@@ -8152,6 +10333,416 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retorna verdadeiro enquanto o LocSim simula uma localização; caso contrário, falso."
+          }
+        }
+      }
+    },
+    "Route ended" : {
+      "comment" : "VoiceOver announcement after End Route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta terminada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso terminato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route beëindigd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota encerrada"
+          }
+        }
+      }
+    },
+    "Route found: %@" : {
+      "comment" : "VoiceOver after By Car or On Foot found a route: its length, e.g. Route found: 12.3 km",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gefunden: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta encontrada: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire trouvé : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso trovato: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gevonden: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota encontrada: %@"
+          }
+        }
+      }
+    },
+    "Route paused" : {
+      "comment" : "Route bar title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route pausiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta en pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso in pausa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gepauzeerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota pausada"
+          }
+        }
+      }
+    },
+    "Route Paused" : {
+      "comment" : "Notification title: the route rests after an hour of movement",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route pausiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta en pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso in pausa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gepauzeerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota Pausada"
+          }
+        }
+      }
+    },
+    "Route paused for a break. Possible again in %@." : {
+      "comment" : "VoiceOver announcement when a route pauses after an hour of movement, e.g. Possible again in 15 min",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route angehalten, eine Pause ist nötig. Wieder möglich in %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta detenida, hace falta una pausa. De nuevo posible en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire arrêté, une pause est nécessaire. De nouveau possible dans %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso fermo, serve una pausa. Di nuovo possibile tra %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gepauzeerd, een pauze is nodig. Weer mogelijk over %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota parada, é preciso uma pausa. Possível de novo em %@."
+          }
+        }
+      }
+    },
+    "Route progress" : {
+      "comment" : "VoiceOver label of the progress bar in the route bar",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt der Route"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progreso de la ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progression de l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanzamento del percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voortgang van de route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progresso da rota"
+          }
+        }
+      }
+    },
+    "Route waits for the device" : {
+      "comment" : "Route bar title: a point did not reach the device, LocSim retries",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route wartet auf das Gerät"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ruta espera al dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’itinéraire attend l’appareil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il percorso attende il dispositivo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route wacht op het apparaat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A rota aguarda o dispositivo"
+          }
+        }
+      }
+    },
+    "Routes can be up to %@ long." : {
+      "comment" : "Route sheet: the route is longer than allowed, e.g. 100 km",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen können höchstens %@ lang sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas pueden tener como máximo %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un itinéraire peut faire au plus %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I percorsi possono essere lunghi al massimo %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routes mogen hoogstens %@ lang zijn."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As rotas podem ter no máximo %@."
+          }
+        }
+      }
+    },
+    "Routes can move again. Open LocSim to go on." : {
+      "comment" : "Notification text after Break Over",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen können wieder fahren. Öffne LocSim, um weiterzumachen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas pueden volver a moverse. Abre LocSim para continuar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les itinéraires peuvent reprendre. Ouvrez LocSim pour continuer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I percorsi possono ripartire. Apri LocSim per proseguire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routes kunnen weer bewegen. Open LocSim om verder te gaan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As rotas podem se mover de novo. Abra o LocSim para continuar."
+          }
+        }
+      }
+    },
+    "Run" : {
+      "comment" : "Route speed preset",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correr"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Course"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corsa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hardlopen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrida"
           }
         }
       }
@@ -9046,46 +11637,6 @@
         }
       }
     },
-    "Set on Selection sends a choice right away. Recent Locations keeps the last five; turning it off deletes them. The last location stays for the map and Set Last Location." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„Bei Auswahl setzen“ sendet eine Auswahl sofort. „Letzte Orte“ merkt sich die letzten fünf; Ausschalten löscht sie. Der letzte Standort bleibt für die Karte und „Letzten Standort setzen“."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Establecer al seleccionar” envía la selección al instante. “Ubicaciones recientes” guarda las cinco últimas; al desactivarlo se borran. La última ubicación se conserva para el mapa y “Establecer la última ubicación”."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "« Définir à la sélection » envoie le choix aussitôt. « Lieux récents » garde les cinq derniers ; le désactiver les efface. La dernière position reste pour la carte et « Définir la dernière position »."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Imposta alla selezione” invia subito la scelta. “Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella. L’ultima posizione resta per la mappa e per “Imposta l’ultima posizione”."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‘Instellen bij selectie’ verstuurt een keuze meteen. ‘Recente locaties’ onthoudt de laatste vijf; uitschakelen wist ze. De laatste locatie blijft voor de kaart en ‘Stel laatste locatie in’."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Definir ao Selecionar” envia a escolha imediatamente. “Locais Recentes” guarda os últimos cinco; desativar apaga todos. A última localização fica para o mapa e para “Definir Última Localização”."
-          }
-        }
-      }
-    },
     "Settings" : {
       "localizations" : {
         "de" : {
@@ -9202,6 +11753,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etapas de Configuração"
+          }
+        }
+      }
+    },
+    "Share all favorites as a GPX file, or a single one with Share… in its menu." : {
+      "comment" : "What's New page: GPX export in Favorites; Share… is the menu item of a favorite",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile alle Favoriten als GPX-Datei oder einen einzelnen über „Teilen …“ in seinem Menü."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte todos los favoritos como archivo GPX, o uno solo con “Compartir…” en su menú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partagez tous les favoris dans un fichier GPX, ou un seul avec « Partager… » dans son menu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi tutti i preferiti come file GPX, o uno solo con “Condividi…” nel suo menu."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel alle favorieten als GPX-bestand, of één favoriet via ‘Deel…’ in het bijbehorende menu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhe todos os favoritos como arquivo GPX, ou só um com “Compartilhar…” no menu dele."
+          }
+        }
+      }
+    },
+    "Share…" : {
+      "comment" : "Favorite context menu: shares this favorite as a GPX file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar…"
           }
         }
       }
@@ -9447,6 +12080,170 @@
         }
       }
     },
+    "Shows the question again." : {
+      "comment" : "VoiceOver hint of the status line when it shows an open question",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt die Frage erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a mostrar la pregunta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche de nouveau la question."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra di nuovo la domanda."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont de vraag opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra a pergunta de novo."
+          }
+        }
+      }
+    },
+    "Simulated Location Ended" : {
+      "comment" : "Notification title: LocSim gave up in the background",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulierter Standort beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación simulada finalizada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position simulée terminée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posizione simulata terminata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesimuleerde locatie beëindigd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localização Simulada Encerrada"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "comment" : "Route sheet section, route speed menu and its alert",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocità"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snelheid"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidade"
+          }
+        }
+      }
+    },
+    "Speed: %@" : {
+      "comment" : "VoiceOver after a speed of one's own was saved, e.g. Speed: 50 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocità: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snelheid: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidade: %@"
+          }
+        }
+      }
+    },
     "Standard" : {
       "comment" : "Map style",
       "localizations" : {
@@ -9484,6 +12281,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Padrão"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "comment" : "Route sheet: starts the route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar"
           }
         }
       }
@@ -9564,6 +12402,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etapa %lld, concluída"
+          }
+        }
+      }
+    },
+    "Stop Following" : {
+      "comment" : "Map button during a route: the map stops following the moving point",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht mehr folgen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de seguir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne plus suivre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smetti di seguire"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop met volgen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de Seguir"
+          }
+        }
+      }
+    },
+    "Straight Line" : {
+      "comment" : "Route sheet: the route goes straight to the pin",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade Linie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Línea recta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linea retta"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte lijn"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha Reta"
           }
         }
       }
@@ -10269,13 +13189,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les lieux récents de cet iPhone sont effacés."
+            "value" : "Les lieux récents de cet iPhone seront effacés."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le posizioni recenti su questo iPhone vengono cancellate."
+            "value" : "Le posizioni recenti su questo iPhone verranno cancellate."
           }
         },
         "nl" : {
@@ -10344,7 +13264,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La zona horaria ha cambiado a %@ con el lugar simulado. Toca para ver detalles."
+            "value" : "Nueva zona horaria con el lugar simulado: %@. Toca para ver detalles."
           }
         },
         "fr" : {
@@ -10356,7 +13276,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il fuso orario è passato a %@ con il luogo simulato. Tocca per i dettagli."
+            "value" : "Nuovo fuso orario con il luogo simulato: %@. Tocca per i dettagli."
           }
         },
         "nl" : {
@@ -10368,7 +13288,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O fuso horário mudou para %@ com o local simulado. Toque para ver detalhes."
+            "value" : "Novo fuso horário com o local simulado: %@. Toque para ver detalhes."
           }
         }
       }
@@ -10385,31 +13305,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La zona horaria sigue al lugar simulado y ahora es %@. Para mantener la zona horaria real, desactiva Ajustes > Privacidad y seguridad > Localización > Servicios del sistema > Ajuste de zona horaria."
+            "value" : "La zona horaria sigue al lugar simulado: %@. Para mantener la zona horaria real, desactiva Ajustes > Privacidad y seguridad > Localización > Servicios del sistema > Ajuste de zona horaria."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fuseau horaire suit le lieu simulé : %@. Pour garder le vrai fuseau horaire, désactivez Réglages > Confidentialité et sécurité > Service de localisation > Services système > Réglage du fuseau horaire."
+            "value" : "Le fuseau horaire suit le lieu simulé : %@. Pour garder le vrai fuseau horaire, désactivez Réglages > Confidentialité et sécurité > Service de localisation > Services système > Définition du fuseau horaire."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il fuso orario segue il luogo simulato ed è ora %@. Per mantenere il fuso orario reale, disattiva Impostazioni > Privacy e sicurezza > Localizzazione > Servizi di sistema > Impostazione fuso orario."
+            "value" : "Il fuso orario segue il luogo simulato: %@. Per mantenere il fuso orario reale, disattiva Impostazioni > Privacy e sicurezza > Localizzazione > Servizi di sistema > Impostazione fuso orario."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De tijdzone volgt de gesimuleerde plaats en is nu %@. Om de echte tijdzone te houden, zet je Instellingen > Privacy en beveiliging > Locatievoorzieningen > Systeemvoorzieningen > Stel tijdzone in uit."
+            "value" : "De tijdzone volgt de gesimuleerde plaats en is nu %@. Om de echte tijdzone te houden, zet je Instellingen > Privacy en beveiliging > Locatievoorzieningen > Systeemvoorzieningen > Tijdzone instellen uit."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O fuso horário segue o local simulado e agora é %@. Para manter o fuso horário real, desative Ajustes > Privacidade e Segurança > Serviços de Localização > Serviços do Sistema > Ajuste do Fuso Horário."
+            "value" : "O fuso horário segue o local simulado: %@. Para manter o fuso horário real, desative Ajustes > Privacidade e Segurança > Serviços de Localização > Serviços do Sistema > Ajuste de Fuso Horário."
           }
         }
       }
@@ -10532,6 +13452,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuso Horário Alterado"
+          }
+        }
+      }
+    },
+    "To go on, allow location access for LocSim in Settings." : {
+      "comment" : "Route bar, paused route: Resume needs location access, given in the iOS Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube LocSim zum Weiterfahren den Standortzugriff in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, permite el acceso a la ubicación para LocSim en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour continuer, autorisez l’accès à la position pour LocSim dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per proseguire, consenti a LocSim l’accesso alla posizione in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta locatietoegang toe voor LocSim in Instellingen om verder te gaan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, permita o acesso à localização para o LocSim em Ajustes."
+          }
+        }
+      }
+    },
+    "To go on, turn on Keep Location in Background in Settings." : {
+      "comment" : "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte zum Weiterfahren „Standort im Hintergrund halten“ in den Einstellungen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, activa “Mantener la ubicación en segundo plano” en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour continuer, activez « Garder la position en arrière-plan » dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per proseguire, attiva “Mantieni la posizione in background” in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet ‘Locatie op achtergrond behouden’ aan in Instellingen om verder te gaan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, ative “Manter Localização em Segundo Plano” em Ajustes."
           }
         }
       }
@@ -10696,6 +13698,47 @@
         }
       }
     },
+    "Units" : {
+      "comment" : "Settings: kilometers or miles for routes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einheiten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unités"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unità"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eenheden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades"
+          }
+        }
+      }
+    },
     "unknown" : {
       "comment" : "Shown when the build has no commit",
       "localizations" : {
@@ -10773,6 +13816,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão"
+          }
+        }
+      }
+    },
+    "Walk" : {
+      "comment" : "Route speed preset",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caminar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camminata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wandelen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caminhada"
+          }
+        }
+      }
+    },
+    "Way" : {
+      "comment" : "Route sheet: label of the picker Straight Line, By Car, On Foot",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weg"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camino"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caminho"
           }
         }
       }
@@ -10857,42 +13982,165 @@
         }
       }
     },
-    "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off." : {
+    "What's New" : {
+      "comment" : "Settings row and title of the page with the new features of this version",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beim ersten Setzen eines Standorts fragt iOS, ob eine VPN-Konfiguration hinzugefügt werden darf. LocSim nutzt sie nur, um dieses iPhone zu erreichen. Darüber verlässt kein Datenverkehr das Gerät. Ist ein anderes VPN ausgewählt, schaltet iOS es aus."
+            "value" : "Neue Funktionen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La primera vez que estableces una ubicación, iOS pide añadir una configuración VPN. LocSim solo la usa para acceder a este iPhone. Ningún tráfico sale del dispositivo a través de ella. Si hay otra VPN seleccionada, iOS la desactiva."
+            "value" : "Novedades"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La première fois que vous définissez une position, iOS demande d’ajouter une configuration VPN. LocSim l’utilise uniquement pour joindre cet iPhone. Aucun trafic ne quitte l’appareil par ce biais. Si un autre VPN est sélectionné, iOS le désactive."
+            "value" : "Nouveautés"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La prima volta che imposti una posizione, iOS chiede di aggiungere una configurazione VPN. LocSim la usa solo per raggiungere questo iPhone. Nessun traffico esce dal dispositivo attraverso di essa. Se è selezionata un’altra VPN, iOS la disattiva."
+            "value" : "Novità"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wanneer je voor het eerst een locatie instelt, vraagt iOS om een vpn-configuratie toe te voegen. LocSim gebruikt deze alleen om deze iPhone te bereiken. Er verlaat geen verkeer het apparaat via deze configuratie. Als er een andere vpn is geselecteerd, schakelt iOS die uit."
+            "value" : "Wat is er nieuw"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na primeira vez que você define uma localização, o iOS pede para adicionar uma configuração de VPN. O LocSim a usa apenas para alcançar este iPhone. Nenhum tráfego sai do dispositivo por ela. Se outra VPN estiver selecionada, o iOS a desativa."
+            "value" : "Novidades"
+          }
+        }
+      }
+    },
+    "What's New in LocSim" : {
+      "comment" : "Title of the page with new features, shown once after an update",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in LocSim"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades de LocSim"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés de LocSim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità di LocSim"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuw in LocSim"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novidades do LocSim"
+          }
+        }
+      }
+    },
+    "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim ersten Setzen eines Standorts fragt iOS, ob eine VPN-Konfiguration hinzugefügt werden darf. LocSim nutzt sie nur, um dieses iPhone zu erreichen. Darüber verlässt kein Datenverkehr das Gerät. Ist ein anderes VPN ausgewählt, schaltet iOS es aus. iOS fragt eventuell auch nach dem Zugriff auf deinen Standort, damit der simulierte Standort bestehen bleibt, während LocSim im Hintergrund läuft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La primera vez que estableces una ubicación, iOS pide añadir una configuración VPN. LocSim solo la usa para acceder a este iPhone. Ningún tráfico sale del dispositivo a través de ella. Si hay otra VPN seleccionada, iOS la desactiva. Puede que iOS también pida acceso a tu ubicación, para que la ubicación simulada se mantenga mientras LocSim está en segundo plano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La première fois que vous définissez une position, iOS demande d’ajouter une configuration VPN. LocSim l’utilise uniquement pour joindre cet iPhone. Aucun trafic ne quitte l’appareil par ce biais. Si un autre VPN est sélectionné, iOS le désactive. iOS peut aussi demander l’accès à votre position, pour que la position simulée soit conservée pendant que LocSim est en arrière-plan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La prima volta che imposti una posizione, iOS chiede di aggiungere una configurazione VPN. LocSim la usa solo per raggiungere questo iPhone. Nessun traffico esce dal dispositivo attraverso di essa. Se è selezionata un’altra VPN, iOS la disattiva. iOS potrebbe chiedere anche l’accesso alla posizione, così la posizione simulata resta attiva mentre LocSim è in background."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wanneer je voor het eerst een locatie instelt, vraagt iOS om een VPN-configuratie toe te voegen. LocSim gebruikt deze alleen om deze iPhone te bereiken. Er verlaat geen verkeer het apparaat via deze configuratie. Als er een ander VPN is geselecteerd, schakelt iOS dat uit. iOS kan ook om toegang tot je locatie vragen, zodat de gesimuleerde locatie behouden blijft terwijl LocSim op de achtergrond is."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na primeira vez que você define uma localização, o iOS pede para adicionar uma configuração de VPN. O LocSim a usa apenas para alcançar este iPhone. Nenhum tráfego sai do dispositivo por ela. Se outra VPN estiver selecionada, o iOS a desativa. O iOS também pode pedir acesso à sua localização, para que a localização simulada se mantenha enquanto o LocSim está em segundo plano."
+          }
+        }
+      }
+    },
+    "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot." : {
+      "comment" : "What's New page: the Move Here button; use the same button name as there",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist ein Standort gesetzt, markiere einen anderen Ort und tippe auf „Hierhin bewegen“. Der Standort bewegt sich dorthin, in gerader Linie oder entlang von Straßen, mit dem Auto oder zu Fuß."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con una ubicación establecida, marca otro lugar y toca “Mover aquí”. La ubicación se mueve hasta allí en línea recta o por carretera, en coche o a pie."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fois la position définie, marquez un autre lieu et touchez « Se déplacer ici ». La position s’y rend en ligne droite ou par la route, en voiture ou à pied."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con una posizione impostata, metti un segnaposto e tocca “Spostati qui”. La posizione si sposta lì in linea retta o lungo le strade, in auto o a piedi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is er een locatie ingesteld, markeer dan een andere plek en tik op ‘Beweeg hierheen’. De locatie beweegt erheen in een rechte lijn of langs wegen, met de auto of te voet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com uma localização definida, marque outro local e toque em “Mover até Aqui”. A localização se move até lá em linha reta ou pelas ruas, de carro ou a pé."
           }
         }
       }
@@ -11053,6 +14301,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom ao Selecionar"
+          }
+        }
+      }
+    },
+    "“Questions & Ideas” opens GitHub Discussions. Posts there are public." : {
+      "comment" : "Settings: footer of the Help section; use the same name as the row above it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Fragen & Ideen“ öffnet die GitHub Discussions. Beiträge dort sind öffentlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Preguntas e ideas” abre GitHub Discussions. Lo que publiques allí es público."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Questions et idées » ouvre GitHub Discussions. Les messages y sont publics."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Domande e idee” apre GitHub Discussions. I messaggi lì sono pubblici."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘Vragen en ideeën’ opent GitHub Discussions. Berichten daar zijn openbaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Perguntas e Ideias” abre o GitHub Discussions. As publicações lá são públicas."
           }
         }
       }

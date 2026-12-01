@@ -59,6 +59,10 @@ jobs:
               exit 1
             }'
 
+      # translations/<language>.json must match the String Catalogs, and no language may lack a text.
+      - name: Check translations
+        run: python3 tools/l10n.py check
+
       - name: Unit tests
         run: swift test --package-path Packages/LocSimCore
 

@@ -1,15 +1,25 @@
-A build 10 substitui as builds anteriores. Ela corrige o que apareceu na build 8; para quem testa no Early Access, é igual à build 9. Seus favoritos e ajustes são mantidos.
+A build 12 traz rotas, notificações e uma página de novidades, e corrige o que uma revisão da build 11 encontrou. Seus favoritos e ajustes são mantidos.
 
-Teste:
-- Primeira conexão: antes de adicionar a configuração de VPN pela primeira vez, o LocSim a explica e pede para você continuar (LS-209). Você só vê isso se a configuração de VPN do LocSim ainda não existir. Para ver, apague a configuração nos ajustes do iOS, em VPN, antes de definir uma localização pela primeira vez com a build 10.
-- Apagar pergunta antes: remover um favorito com a estrela, limpar os locais recentes, desativar “Locais Recentes”, apagar os arquivos DDI e remover ou substituir o arquivo de emparelhamento.
-- Arquivo de emparelhamento: “Verificar Arquivo de Emparelhamento” confere o arquivo com mais cuidado. Um arquivo de emparelhamento lockdown antigo é informado como arquivo incorreto (LS-102), e um iPhone cheio como “Armazenamento insuficiente” (LS-901).
-- Redefinir: se uma redefinição não terminar, a Atividade ao Vivo, o widget e as ações rápidas continuam mostrando o lugar, e dá para tocar em “Redefinir” de novo.
-- Perguntas: quando o LocSim pergunta sobre outra VPN ou sobre o download do DDI, “Continuar” e “Baixar” definem o lugar que perguntou. Tocar na linha de status mostra a pergunta de novo.
-- Conexão: a linha de status avisa quando o DDI está sendo baixado ou instalado, e uma etapa travada informa o próprio código em vez de LS-204.
-- Colar: mais formatos, por exemplo “Lng / Lat: 2.35, 48.85”, links de rota do OpenStreetMap e links de ul.waze.com.
-- Atalhos: uma localização definida por um atalho continua conectando mesmo se o app Atalhos parar de esperar.
-- Atividade ao Vivo: com o LocSim aberto, uma Atividade ao Vivo com mais de seis horas é substituída por uma nova antes que o iOS a encerre.
-- VoiceOver: os avisos dizem o nome do lugar, e alguns botões têm uma área de toque maior.
+Novidades para testar:
+- Mover até Aqui: defina uma localização, marque outro lugar no mapa e toque em “Mover até Aqui”. Escolha “Linha Reta”, “De Carro” ou “A Pé” e uma velocidade. “Automático” (de carro) se orienta pelos números de via que reconhece, em muitos países: 120 km/h em rodovias expressas, 80 em outras vias principais e 50 no resto (70/50/30 mph); um trecho longo sem número conta pelo comprimento. Pode errar. O mapa acompanha o ponto em movimento; o botão de localização liga e desliga isso, o botão “Mostrar local marcado” mostra o destino. “Pausar”, “Velocidade” e “Encerrar” ficam na barra embaixo. Até 100 km e 200 km/h; depois de uma hora de movimento é preciso uma pausa. “Manter Localização em Segundo Plano” precisa estar ativado, e uma rota gasta mais bateria.
+- A Atividade ao Vivo mostra o progresso, a chegada, a distância restante e a velocidade.
+- Os apps testados veem a localização se mover, mas o iOS não lhes dá velocidade nem direção em localizações simuladas, como no Xcode.
+- Notificações: o LocSim pergunta uma vez. Ele avisa quando a localização simulada terminou em segundo plano e quando uma rota para para a pausa e pode continuar.
+- “Exportar Favoritos” compartilha todos os favoritos como arquivo GPX; “Compartilhar…” no menu de um favorito compartilha um.
+- Ajustes: “Unidades” (automático, quilômetros ou milhas), “Novidades” e “Ajuda” com “Perguntas e Ideias” (GitHub Discussions; as publicações lá são públicas).
+- Informações de Depuração: toque rapidamente sete vezes em “Commit” em Ajustes, em menos de 3 segundos, e copie-as no seu feedback sobre rotas. Se não conseguir tocar tão rápido, copie Ajustes > Registro.
+
+Mudou desde a build 11 (Early Access e Development):
+- Os números de via são lidos conforme o país, e cada trecho segue a indicação anterior.
+- Uma localização definida por um widget, um atalho ou a Central de Controle fecha “Mover até Aqui”. “Continuar” em uma pergunta deixa a rota seguir. Sem “Manter Localização em Segundo Plano”, uma rota pausa em segundo plano.
+- A chegada conta como uma localização definida, a pausa vale também depois de reiniciar, uma reconexão não faz mais a rota pular, e o VoiceOver anuncia início, fim e pausa.
+
+Corrigido desde a build 10:
+- O aviso de VPN (LS-209) aparece sempre que a configuração do LocSim não existe.
+- Uma cópia antiga do arquivo de emparelhamento no app Arquivos, mesmo renomeada, não substitui mais o atual.
+- “Redefinir” encerra uma pergunta aberta; se uma redefinição não terminar, a Atividade ao Vivo e o widget mostram o lugar como desatualizado depois de uns dois minutos.
+- Uma porta que funcionou continua salva depois de uma tentativa que falhou.
+- Colar: nomes com barra em links, aspas tipográficas, “Lat. 48.85” e “48.13 / 11.57”.
+- Deslizar até o fim não remove mais um favorito sem perguntar.
 
 Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback.

@@ -1,15 +1,25 @@
-Le build 10 remplace les builds précédents. Il corrige ce qui est apparu avec le build 8 ; pour les testeurs Early Access, il est identique au build 9. Vos favoris et réglages sont conservés.
+Le build 12 apporte les itinéraires, des notifications et une page « Nouveautés », et corrige ce qu’une revue du build 11 a trouvé. Vos favoris et réglages sont conservés.
 
-À tester :
-- Première connexion : avant d’ajouter sa configuration VPN pour la première fois, LocSim l’explique et vous demande de continuer (LS-209). Vous ne le voyez que si la configuration VPN de LocSim n’existe pas encore. Pour le voir, supprimez la configuration dans les réglages d’iOS, sous VPN, avant de définir une position pour la première fois avec le build 10.
-- Supprimer demande d’abord confirmation : retirer un favori avec l’étoile, effacer les lieux récents, désactiver « Lieux récents », supprimer les fichiers DDI, et supprimer ou remplacer le fichier de jumelage.
-- Fichier de jumelage : « Vérifier le fichier de jumelage » contrôle le fichier plus en détail. Un ancien fichier de jumelage lockdown est signalé comme mauvais fichier (LS-102), et un iPhone plein comme « Stockage insuffisant » (LS-901).
-- Réinitialiser : si une réinitialisation n’aboutit pas, l’activité en direct, le widget et les actions rapides continuent d’afficher le lieu, et « Réinitialiser » peut être touché de nouveau.
-- Questions : quand LocSim pose une question sur un autre VPN ou le téléchargement du DDI, « Continuer » et « Télécharger » définissent le lieu qui l’a posée. Toucher la ligne d’état affiche de nouveau la question.
-- Connexion : la ligne d’état indique quand le DDI est téléchargé ou installé, et une étape bloquée signale son propre code au lieu de LS-204.
-- Coller : plus de formats, par exemple « Lng / Lat: 2.35, 48.85 », les liens d’itinéraire OpenStreetMap et les liens ul.waze.com.
-- Raccourcis : une position définie depuis un raccourci continue de se connecter même si Raccourcis n’attend plus.
-- Activité en direct : quand LocSim est ouvert, une activité en direct de plus de six heures est remplacée par une nouvelle avant qu’iOS n’y mette fin.
-- VoiceOver : les annonces nomment le lieu, et certains boutons ont une zone de toucher plus grande.
+Nouveau, à tester :
+- Se déplacer ici : définissez une position, marquez un autre lieu sur la carte et touchez « Se déplacer ici ». Choisissez « Ligne droite », « En voiture » ou « À pied » et une vitesse. « Automatique » (en voiture) se base sur les numéros de route qu’il reconnaît, dans de nombreux pays : 120 km/h sur autoroute, 80 sur les autres routes principales, 50 ailleurs (70/50/30 mph) ; un long tronçon sans numéro compte selon sa longueur. Il peut se tromper. La carte suit le point en mouvement ; le bouton de position active ou désactive ce suivi, le bouton « Afficher le lieu marqué » montre la destination. « Pause », « Vitesse » et « Terminer » sont dans la barre en bas. Jusqu’à 100 km et 200 km/h ; après une heure de déplacement, une pause est nécessaire. « Garder la position en arrière-plan » doit être activé, et un itinéraire consomme plus de batterie.
+- L’activité en direct affiche la progression, l’arrivée, la distance restante et la vitesse.
+- Les apps testées voient la position se déplacer, mais iOS ne leur donne ni vitesse ni cap pour une position simulée, comme avec Xcode.
+- Notifications : LocSim demande une fois. Il vous prévient quand la position simulée a pris fin en arrière-plan et quand un itinéraire s’arrête pour sa pause et peut reprendre.
+- « Exporter les favoris » partage tous les favoris en fichier GPX ; « Partager… » dans le menu d’un favori en partage un.
+- Réglages : « Unités » (automatique, kilomètres ou miles), « Nouveautés » et « Aide » avec « Questions et idées » (GitHub Discussions ; les messages y sont publics).
+- Infos de débogage : touchez sept fois « Commit » dans les Réglages en moins de 3 secondes et copiez-les dans vos retours sur les itinéraires. Si vous ne pouvez pas toucher aussi vite, copiez plutôt Réglages > Journal.
+
+Changé depuis le build 11 (Early Access et Development) :
+- Les numéros de route sont lus selon le pays, et chaque tronçon suit l’indication qui le précède.
+- Une position définie depuis un widget, un raccourci ou le centre de contrôle ferme « Se déplacer ici ». « Continuer » sur une question laisse l’itinéraire reprendre. Sans « Garder la position en arrière-plan », un itinéraire se met en pause en arrière-plan.
+- L’arrivée compte comme une position définie, la pause tient aussi après un redémarrage, une reconnexion ne fait plus sauter l’itinéraire, et VoiceOver annonce le départ, la fin et la pause.
+
+Corrigé depuis le build 10 :
+- L’avis VPN (LS-209) s’affiche chaque fois que la configuration de LocSim manque.
+- Une ancienne copie du fichier de jumelage dans Fichiers, même renommée, ne remplace plus l’actuel.
+- « Réinitialiser » met fin à une question ouverte ; si une réinitialisation n’aboutit pas, l’activité en direct et le widget affichent le lieu comme obsolète après environ deux minutes.
+- Un port qui a fonctionné est conservé après un échec.
+- Coller : noms avec une barre oblique dans les liens, guillemets typographiques, « Lat. 48.85 » et « 48.13 / 11.57 ».
+- Un balayage complet ne retire plus un favori sans demander.
 
 En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-les avec votre retour.

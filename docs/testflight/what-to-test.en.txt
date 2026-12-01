@@ -1,15 +1,25 @@
-Build 10 replaces the earlier builds. It fixes what came up with build 8; for Early Access testers it is the same as build 9. Your favorites and settings are kept.
+Build 12 brings routes, notifications and a What's New page, and fixes what a review of build 11 found. Your favorites and settings are kept.
 
-Please test:
-- First connection: before LocSim adds its VPN configuration for the first time, it explains it and asks you to continue (LS-209). You only see this if LocSim's VPN configuration does not exist yet. To see it, delete the configuration in the iOS settings under VPN before you set a location with build 10 for the first time.
-- Deleting asks first: removing a favorite with the star, clearing the recent places, turning off Recent Locations, deleting the DDI files, and removing or replacing the pairing file.
-- Pairing file: Check Pairing File checks the file more thoroughly. An old lockdown pairing file is reported as the wrong file (LS-102), and a full iPhone as Not enough storage (LS-901).
-- Clear: if a Clear does not finish, the Live Activity, the widget and the quick actions keep showing the place, and Clear can be tapped again.
-- Questions: when LocSim asks about another VPN or the DDI download, Continue or Download sets the place that asked. Tapping the status line shows the question again.
-- Connecting: the status line says when the DDI is being downloaded or installed, and a step that hangs reports its own code instead of LS-204.
-- Pasting: more formats, for example "Lng / Lat: 2.35, 48.85", OpenStreetMap directions links and ul.waze.com links.
-- Shortcuts: a Set from a Shortcut keeps connecting even if Shortcuts stops waiting.
-- Live Activity: while LocSim is open, a Live Activity older than six hours is replaced by a new one before iOS ends it.
-- VoiceOver: announcements name the place, and some buttons have larger tap targets.
+New, please test:
+- Move Here: set a location, put the pin elsewhere and tap Move Here. Choose Straight Line, By Car or On Foot and a speed. Automatic (by car) goes by the road numbers it recognizes, in many countries: 120 km/h on motorways, 80 on other main roads, 50 elsewhere (70/50/30 mph); a long stretch without a number counts by its length. It can be wrong. The map follows the moving point; the location button turns that off and on, the pin button shows the destination. Pause, Speed and End Route are in the bar below. Up to 100 km and 200 km/h; after an hour of movement a break is needed. Keep Location in Background has to be on, and a route uses more battery.
+- The Live Activity shows progress, arrival, distance left and speed.
+- Apps under test see the location move, but iOS gives them no speed or course for simulated locations, as with Xcode.
+- Notifications: LocSim asks once. It tells you when the simulated location ended in the background, and when a route pauses for its break and may go on.
+- Export Favorites shares all favorites as a GPX file; Share… in a favorite's menu shares one.
+- Settings: Units (automatic, kilometers or miles), What's New, and Help with Questions & Ideas (GitHub Discussions; posts there are public).
+- Debug Info: tap Commit in Settings seven times within 3 seconds and copy it into feedback about routes. If you cannot tap that quickly, copy Settings > Log instead.
+
+Changed since build 11 (Early Access and Development):
+- Road numbers are read by country, and each stretch goes by the instruction before it.
+- A location set from a widget, a Shortcut or Control Center closes Move Here. Continue on a question lets the route go on. Without Keep Location in Background, a route pauses in the background.
+- Arrival counts as a Set, the break holds across restarts, a reconnect no longer makes the route jump, and VoiceOver announces start, end and the break.
+
+Fixed since build 10:
+- The VPN notice (LS-209) appears whenever LocSim's configuration is missing.
+- An old copy of the pairing file in Files, even renamed, no longer replaces the current one.
+- Clear ends an open question; after a Clear that did not finish, the Live Activity and the widget turn outdated after about two minutes.
+- A port that worked is kept after a failed attempt.
+- Pasting: names with a slash in links, typographic quotes, "Lat. 48.85" and "48.13 / 11.57".
+- A long swipe no longer removes a favorite without asking.
 
 If something fails, tap the status line, choose Copy Details and send it with your feedback.
