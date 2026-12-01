@@ -29,6 +29,12 @@ enum SettingsKey {
     static let routeRate = "routePointsPerSecond"
     /// The last version of the What's New page that showed by itself.
     static let whatsNewSeen = "whatsNewSeen"
+    /// Sessions since the version below arrived; What's New stands at the top of Settings at first.
+    static let whatsNewSessions = "whatsNewSessions"
+    /// The version and build the sessions are counted for; a new one starts again from zero.
+    static let whatsNewBuild = "whatsNewBuild"
+    /// When LocSim was last in front, to tell a new session from a quick switch to another app.
+    static let whatsNewLastSeen = "whatsNewLastSeen"
     /// Off unless turned on: favorites shared through the person's iCloud.
     static let iCloudFavorites = "iCloudFavorites"
     /// Whether this device has merged with the list in iCloud since it was turned on.

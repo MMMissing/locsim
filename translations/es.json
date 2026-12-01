@@ -716,6 +716,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Help",
+      "comment": "Settings: header of the section with Support and Questions & Ideas",
+      "translation": "Ayuda"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hide Until Next Location",
       "translation": "Ocultar hasta la próxima ubicación"
     },
@@ -826,6 +832,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Later",
       "translation": "Más tarde"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Legal",
+      "comment": "Settings: header of the section with the privacy policy and the open source licenses",
+      "translation": "Información legal"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1842,6 +1854,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Zoom on Selection",
       "translation": "Zoom al seleccionar"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "“Questions & Ideas” opens GitHub Discussions. Posts there are public.",
+      "comment": "Settings: footer of the Help section; use the same name as the row above it",
+      "translation": "“Preguntas e ideas” abre GitHub Discussions. Lo que publiques allí es público."
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",

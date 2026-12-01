@@ -21,6 +21,33 @@ enum WhatsNew {
         shownThisLaunch = true
         UserDefaults.standard.set(version, forKey: SettingsKey.whatsNewSeen)
     }
+
+    /// For the first sessions after an update What's New stands at the top of Settings, then under About.
+    static let topSessions = 25
+    // Switching to the app under test and back is part of one session.
+    private static let sessionGap: TimeInterval = 30 * 60
+
+    static var sessions: Int { UserDefaults.standard.integer(forKey: SettingsKey.whatsNewSessions) }
+    static var isOnTop: Bool { sessions <= topSessions }
+
+    /// LocSim came to the front: a new version starts the count again, a return after a while counts.
+    static func noteForeground() {
+        let defaults = UserDefaults.standard
+        if defaults.string(forKey: SettingsKey.whatsNewBuild) != AppLinks.version {
+            defaults.set(AppLinks.version, forKey: SettingsKey.whatsNewBuild)
+            defaults.set(0, forKey: SettingsKey.whatsNewSessions)
+            defaults.removeObject(forKey: SettingsKey.whatsNewLastSeen)
+        }
+        let lastSeen = defaults.object(forKey: SettingsKey.whatsNewLastSeen) as? Date
+        if lastSeen.map({ Date().timeIntervalSince($0) > sessionGap }) ?? true {
+            defaults.set(sessions + 1, forKey: SettingsKey.whatsNewSessions)
+        }
+        defaults.set(Date(), forKey: SettingsKey.whatsNewLastSeen)
+    }
+
+    static func noteBackground() {
+        UserDefaults.standard.set(Date(), forKey: SettingsKey.whatsNewLastSeen)
+    }
 }
 
 /// New features, shown once after an update and from Settings.
