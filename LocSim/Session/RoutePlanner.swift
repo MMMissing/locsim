@@ -61,7 +61,7 @@ enum RoutePlanner {
                         roads: RoadClassifier.summary(steps, legs: classified, country: country, facts: facts,
                                                       timeRatio: ratio))
         if ProcessStats.isTestBuild {
-            plan.debug = debugLines(route, response, steps: steps, legs: classified)
+            plan.debug = debugLines(route, response, steps: steps, legs: classified, country: country)
         }
         return plan
     }
@@ -104,7 +104,8 @@ enum RoutePlanner {
     /// "z7 turns" counts the turns that the instruction before a step boundary explains (end) and the
     /// one after it (start).
     private static func debugLines(
-        _ route: MKRoute, _ response: MKDirections.Response, steps: [RouteStepInfo], legs: [RouteLeg]
+        _ route: MKRoute, _ response: MKDirections.Response, steps: [RouteStepInfo], legs: [RouteLeg],
+        country: RouteCountry.Decision
     ) -> [String] {
         func at(_ point: GeoPoint?) -> String {
             guard let point else { return "-" }
@@ -114,7 +115,8 @@ enum RoutePlanner {
         var lines = ["route facts: name \"\(route.name)\", \(Int(route.distance)) m, "
             + "\(Int(route.expectedTravelTime)) s (\(Int(kmh)) km/h), highways \(route.hasHighways), "
             + "tolls \(route.hasTolls), country \(response.source.placemark.countryCode ?? "?")"
-            + "/\(response.destination.placemark.countryCode ?? "?")"]
+            + "/\(response.destination.placemark.countryCode ?? "?"), "
+            + "used \(country.code ?? "?") (\(country.source.rawValue))"]
         lines += route.advisoryNotices.map { "route advisory: \($0)" }
         for (i, step) in route.steps.enumerated() where i < steps.count && i < legs.count {
             let points = steps[i].points
