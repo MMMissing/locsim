@@ -47,6 +47,10 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Easy to find in the first sessions after an update, then under About.
+                if WhatsNew.isOnTop {
+                    Section { whatsNewRow }
+                }
                 statusSection
                 pairingSection
                 mapSection
@@ -60,7 +64,9 @@ struct SettingsView: View {
                         LogRow(log: session.log, label: item)
                     }
                 }
+                helpSection
                 aboutSection
+                legalSection
             }
             .onAppear(perform: readFiles)
             .onChange(of: session.state) { _, _ in readFiles() }
@@ -388,10 +394,8 @@ struct SettingsView: View {
                     item("Debug Info", "ladybug.fill", .gray)
                 }
             }
-            NavigationLink {
-                WhatsNewView(fromSettings: true)
-            } label: {
-                item("What's New", "star.fill", .orange)
+            if !WhatsNew.isOnTop {
+                whatsNewRow
             }
             // iOS shows the language choice there only when more than one language is set up.
             Button {
@@ -406,14 +410,6 @@ struct SettingsView: View {
                 }
             }
             .foregroundStyle(.primary)
-            NavigationLink {
-                AcknowledgementsView()
-            } label: {
-                item("Acknowledgements", "doc.text.fill", .gray)
-            }
-            externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
-            externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
-            externalLink("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green, AppLinks.discussions)
             externalLink("Website", "safari.fill", .blue, AppLinks.website)
             externalLink("Repository", "chevron.left.forwardslash.chevron.right", .indigo, AppLinks.repository)
         } header: {
@@ -421,6 +417,38 @@ struct SettingsView: View {
             Text("About")
         } footer: {
             Text("If Settings shows no Language option for LocSim, add another language under General > Language & Region first.")
+        }
+    }
+
+    private var helpSection: some View {
+        Section {
+            externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
+            externalLink("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green, AppLinks.discussions)
+        } header: {
+            Text("Help")
+        } footer: {
+            Text("“Questions & Ideas” opens GitHub Discussions. Posts there are public.")
+        }
+    }
+
+    private var legalSection: some View {
+        Section {
+            externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
+            NavigationLink {
+                AcknowledgementsView()
+            } label: {
+                item("Acknowledgements", "doc.text.fill", .gray)
+            }
+        } header: {
+            Text("Legal")
+        }
+    }
+
+    private var whatsNewRow: some View {
+        NavigationLink {
+            WhatsNewView(fromSettings: true)
+        } label: {
+            item("What's New", "star.fill", .orange)
         }
     }
 

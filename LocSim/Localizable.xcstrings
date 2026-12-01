@@ -5187,6 +5187,47 @@
         }
       }
     },
+    "Help" : {
+      "comment" : "Settings: header of the section with Support and Questions & Ideas",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuto"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hulp"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda"
+          }
+        }
+      }
+    },
     "Hide Until Next Location" : {
       "localizations" : {
         "de" : {
@@ -6031,6 +6072,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais Tarde"
+          }
+        }
+      }
+    },
+    "Legal" : {
+      "comment" : "Settings: header of the section with the privacy policy and the open source licenses",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtliches"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información legal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentions légales"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note legali"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juridische informatie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações Legais"
           }
         }
       }
@@ -13684,6 +13766,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom ao Selecionar"
+          }
+        }
+      }
+    },
+    "“Questions & Ideas” opens GitHub Discussions. Posts there are public." : {
+      "comment" : "Settings: footer of the Help section; use the same name as the row above it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Fragen & Ideen“ öffnet die GitHub Discussions. Beiträge dort sind öffentlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Preguntas e ideas” abre GitHub Discussions. Lo que publiques allí es público."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Questions et idées » ouvre GitHub Discussions. Les messages y sont publics."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Domande e idee” apre GitHub Discussions. I messaggi lì sono pubblici."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘Vragen en ideeën’ opent GitHub Discussions. Berichten daar zijn openbaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Perguntas e Ideias” abre o GitHub Discussions. As publicações lá são públicas."
           }
         }
       }

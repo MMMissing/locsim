@@ -1102,6 +1102,8 @@ final class SimulationSession: ObservableObject {
                 + "live activity \(defaults.bool(forKey: SettingsKey.liveActivity)), units \(defaults.string(forKey: SettingsKey.units) ?? "automatic")",
             "route limit: moved \(Int(limit.usedTime(at: now) / 60)) min since the last rest, "
                 + "\(Int(limit.movingLeft(at: now) / 60)) min left, rest left \(Int(limit.restLeft(at: now))) s",
+            "what's new: session \(WhatsNew.sessions) of \(WhatsNew.topSessions) on top, "
+                + "page \(defaults.integer(forKey: SettingsKey.whatsNewSeen)) of \(WhatsNew.version) seen",
         ] + route.debugLines()
     }
 
