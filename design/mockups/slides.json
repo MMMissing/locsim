@@ -13,6 +13,18 @@
     "nl": { "title": "Elke locatie.\nDirect op je iPhone.", "subtitle": "Simuleer GPS om locatiegebaseerde apps te testen." }
   },
   {
+    "id": "6-route",
+    "site": true,
+    "screenshot": "6-route.png",
+    "en": { "title": "Move along a route.\nBy car or on foot.", "subtitle": "Straight or along roads, at the speed you choose." },
+    "de": { "title": "Entlang einer Route.\nMit dem Auto oder zu Fuß.", "subtitle": "Gerade oder über Straßen, im Tempo deiner Wahl." },
+    "fr": { "title": "Suivez un itinéraire.\nEn voiture ou à pied.", "subtitle": "En ligne droite ou par la route, à la vitesse choisie." },
+    "es": { "title": "Sigue una ruta.\nEn coche o a pie.", "subtitle": "En línea recta o por carretera, a la velocidad que elijas." },
+    "it": { "title": "Lungo un percorso.\nIn auto o a piedi.", "subtitle": "In linea retta o lungo le strade, alla velocità che scegli." },
+    "pt-BR": { "title": "Siga uma rota.\nDe carro ou a pé.", "subtitle": "Em linha reta ou pelas ruas, na velocidade que escolher." },
+    "nl": { "title": "Volg een route.\nMet de auto of te voet.", "subtitle": "Recht of langs wegen, op de snelheid die je kiest." }
+  },
+  {
     "id": "2-search",
     "site": true,
     "screenshot": "2-search.png",
@@ -47,6 +59,17 @@
     "it": { "title": "Sempre indicato\ncome simulato.", "subtitle": "Attività in tempo reale sulla schermata di blocco, ripristino con un tocco." },
     "pt-BR": { "title": "Sempre marcado\ncomo simulado.", "subtitle": "Atividade ao Vivo na Tela de Bloqueio, redefinir com um toque." },
     "nl": { "title": "Altijd gemarkeerd\nals gesimuleerd.", "subtitle": "Live Activity op het toegangsscherm, met één tik terug." }
+  },
+  {
+    "id": "7-route-live",
+    "screenshot": "7-route-live.png",
+    "en": { "title": "The route on\nthe Lock Screen.", "subtitle": "Arrival, distance left and speed in the Live Activity." },
+    "de": { "title": "Die Route auf dem\nSperrbildschirm.", "subtitle": "Ankunft, Reststrecke und Tempo in der Live-Aktivität." },
+    "fr": { "title": "L’itinéraire sur\nl’écran verrouillé.", "subtitle": "Arrivée, distance restante et vitesse dans l’activité en direct." },
+    "es": { "title": "La ruta en la\npantalla bloqueada.", "subtitle": "Llegada, distancia restante y velocidad en la actividad en directo." },
+    "it": { "title": "Il percorso sulla\nschermata di blocco.", "subtitle": "Arrivo, distanza rimanente e velocità nell’attività in tempo reale." },
+    "pt-BR": { "title": "A rota na\nTela Bloqueada.", "subtitle": "Chegada, distância restante e velocidade na Atividade ao Vivo." },
+    "nl": { "title": "De route op het\ntoegangsscherm.", "subtitle": "Aankomst, resterende afstand en snelheid in de live-activiteit." }
   },
   {
     "id": "5-favorites",
