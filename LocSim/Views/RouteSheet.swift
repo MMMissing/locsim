@@ -584,7 +584,9 @@ struct RouteBar: View {
             return String(localized: "\(done) of \(total) · \(RouteText.duration(left)) left",
                           comment: "Route progress, e.g. 1.2 km of 3.4 km · 4 min left")
         }
-        let arrival = Date().addingTimeInterval(left).formatted(date: .omitted, time: .shortened)
+        // The screenshots show 9:41; the demo's arrival goes from there.
+        let now = Demo.isOn ? Demo.sentTime : Date()
+        let arrival = now.addingTimeInterval(left).formatted(date: .omitted, time: .shortened)
         return String(localized: "\(done) of \(total) · \(RouteText.duration(left)) left · arrival \(arrival)",
                       comment: "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32")
     }
