@@ -278,6 +278,8 @@ struct RouteSheet: View {
             path = plan.path
             automatic = plan.automatic
             roads = plan.roads
+            // Filled only in test builds.
+            session.noteRoute(plan.debug)
         } catch {
             guard !Task.isCancelled else { return }
             notFound = true

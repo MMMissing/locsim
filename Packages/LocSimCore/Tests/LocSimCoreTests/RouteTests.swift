@@ -168,7 +168,8 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(road("Weiter auf \u{041C}-4 \u{0414}\u{043E}\u{043D}", "RU"), .motorway)
         XCTAssertEqual(road("Weiter auf \u{0410}-105", "RU"), .major)
         XCTAssertEqual(road("Weiter auf \u{0420} 22", "RU"), .major)
-        XCTAssertEqual(road("Weiter auf MKAD 12"), .other)
+        // MKAD is no road number, but the name of Moscow's ring motorway.
+        XCTAssertEqual(road("Weiter auf MKAD 12"), .motorway)
         XCTAssertEqual(RoadClass.roadNumber(in: "Turn right onto B2 toward A 99"), "B2")
         // US streets named after a direction are no road numbers; E roads and toll roads still are.
         XCTAssertEqual(road("Turn right onto E 42nd St", "US"), .other)

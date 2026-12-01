@@ -786,6 +786,11 @@ final class SimulationSession: ObservableObject {
     func noteLayout(_ line: String) { write(line) }
     #endif
 
+    /// Apple's route steps in test builds, for checking on a device which road each instruction names.
+    func noteRoute(_ lines: [String]) {
+        for line in lines { write(line) }
+    }
+
     /// Applies the Live Activity setting to a running session. `reshow`: the user turned it on
     /// again, which also brings back an activity swiped away earlier.
     func liveActivityChanged(reshow: Bool = false) {

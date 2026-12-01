@@ -7,8 +7,10 @@ enum RoutePlanner {
         let path: RoutePath
         /// Speeds by road for the automatic mode; only for routes by car.
         let automatic: SpeedProfile?
-        /// What the road numbers gave, for the log.
+        /// What the roads gave, for the log.
         var roads: String?
+        /// Apple's steps as received, for the debug log; only in test builds.
+        var debug: [String] = []
     }
 
     /// The way from `start` to `destination`. On roads Apple Maps calculates it and receives both points.
@@ -25,19 +27,25 @@ enum RoutePlanner {
         request.destination = MKMapItem(placemark: MKPlacemark(coordinate: destination))
         request.transportType = mode == .walking ? .walking : .automobile
         request.requestsAlternateRoutes = false
+        // Road numbers mean different roads by country: an A road is a motorway in Germany, not in
+        // Britain. Apple receives the start for the route anyway, so it is asked for its country too.
+        async let geocoded = Self.countryCode(at: start)
         let response = try await MKDirections(request: request).calculate()
         guard let route = response.routes.first, route.polyline.pointCount > 0 else {
             throw MKError(.directionsNotFound)
         }
-        // Road numbers mean different roads by country: an A road is a motorway in Germany, not in
-        // Britain. Apple often gives no country; then a route with M roads is read as British.
-        let numbers = route.steps.compactMap { RoadClass.roadNumber(in: $0.instructions) }
-        let country = response.source.placemark.countryCode ?? response.destination.placemark.countryCode
-            ?? (numbers.contains { String($0.prefix { $0.isLetter }) == "M" } ? "GB" : nil)
-        var legs = route.steps.map { step in
-            RouteLeg(points: coordinates(of: step.polyline).map { GeoPoint($0) },
-                     road: RoadClass.classify(step.instructions, countryCode: country, length: step.distance))
+        let steps = route.steps.map { step in
+            RouteStepInfo(instruction: step.instructions, distance: step.distance,
+                          points: coordinates(of: step.polyline).map { GeoPoint($0) },
+                          byCar: step.transportType.contains(.automobile))
         }
+        let facts = RouteFacts(hasHighways: route.hasHighways, expectedTravelTime: route.expectedTravelTime)
+        let country = RouteCountry.decide(
+            geocoded: await geocoded,
+            response: response.source.placemark.countryCode ?? response.destination.placemark.countryCode,
+            start: GeoPoint(start))
+        let classified = RoadClassifier.legs(steps, facts: facts, countryCode: country.code)
+        var legs = classified
         if legs.allSatisfy({ $0.points.isEmpty }) {
             legs = [RouteLeg(points: coordinates(of: route.polyline).map { GeoPoint($0) }, road: .other)]
         }
@@ -45,31 +53,80 @@ enum RoutePlanner {
         let made = RoutePlan.make(start: GeoPoint(start), legs: legs, end: GeoPoint(destination)) { road in
             RouteSpeed.automatic(road, unit)
         }
-        return Plan(path: made.path, automatic: mode == .driving ? made.profile : nil,
-                    roads: summary(route.steps, country: country))
+        let automatic = mode == .driving ? made.profile : nil
+        let ratio = automatic.flatMap {
+            RouteCheck.timeRatio($0, length: made.path.length, apple: facts.expectedTravelTime)
+        }
+        var plan = Plan(path: made.path, automatic: automatic,
+                        roads: RoadClassifier.summary(steps, legs: classified, country: country, facts: facts,
+                                                      timeRatio: ratio))
+        if ProcessStats.isTestBuild {
+            plan.debug = debugLines(route, response, steps: steps, legs: classified)
+        }
+        return plan
     }
 
-    /// Meters per road class, the road numbers found, and long steps without one, e.g.
-    /// "motorway 12.3 km, numbered 4.1 km, other 2.0 km, country DE; numbers A 9, B 2".
-    private static func summary(_ steps: [MKRoute.Step], country: String?) -> String {
-        func km(_ meters: Double) -> String { String(format: "%.1f km", meters / 1000) }
-        var meters: [RoadClass: Double] = [:]
-        var numbers: [String] = []
-        var unnumbered: [String] = []
-        for step in steps {
-            let text = step.instructions.replacingOccurrences(of: "\n", with: " ")
-            meters[RoadClass.classify(text, countryCode: country, length: step.distance), default: 0] += step.distance
-            if let number = RoadClass.roadNumber(in: text) {
-                if !numbers.contains(number) { numbers.append(number) }
-            } else if step.distance >= 2000, unnumbered.count < 3 {
-                unnumbered.append("\"\(text.prefix(60))\" \(km(step.distance))")
+    /// The country at `coordinate`; nil when offline, throttled, at sea or slower than 5 seconds.
+    private static func countryCode(at coordinate: CLLocationCoordinate2D) async -> String? {
+        await withTaskGroup(of: String?.self, returning: String?.self) { group in
+            group.addTask { await Self.reverseGeocode(coordinate) }
+            group.addTask {
+                try? await Task.sleep(for: .seconds(5))
+                return nil
+            }
+            let first: String? = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
+    }
+
+    private static func reverseGeocode(_ coordinate: CLLocationCoordinate2D) async -> String? {
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) {
+            guard let request = MKReverseGeocodingRequest(location: location) else { return nil }
+            return try? await withTaskCancellationHandler {
+                try await request.mapItems.first?.addressRepresentations?.region?.identifier
+            } onCancel: {
+                request.cancel()
             }
         }
-        var summary = "motorway \(km(meters[.motorway] ?? 0)), numbered \(km(meters[.major] ?? 0)), "
-            + "other \(km(meters[.other] ?? 0)), country \(country ?? "?")"
-        if !numbers.isEmpty { summary += "; numbers " + numbers.prefix(8).joined(separator: ", ") }
-        if !unnumbered.isEmpty { summary += "; long without number: " + unnumbered.joined(separator: ", ") }
-        return summary
+        #endif
+        let geocoder = CLGeocoder()
+        return try? await withTaskCancellationHandler {
+            try await geocoder.reverseGeocodeLocation(location).first?.isoCountryCode
+        } onCancel: {
+            geocoder.cancelGeocode()
+        }
+    }
+
+    /// Apple's route and steps as received, for checking on a device which road an instruction names:
+    /// "z7 turns" counts the turns that the instruction before a step boundary explains (end) and the
+    /// one after it (start).
+    private static func debugLines(
+        _ route: MKRoute, _ response: MKDirections.Response, steps: [RouteStepInfo], legs: [RouteLeg]
+    ) -> [String] {
+        func at(_ point: GeoPoint?) -> String {
+            guard let point else { return "-" }
+            return String(format: "%.5f,%.5f", point.latitude, point.longitude)
+        }
+        let kmh = route.expectedTravelTime > 0 ? route.distance / route.expectedTravelTime * 3.6 : 0
+        var lines = ["route facts: name \"\(route.name)\", \(Int(route.distance)) m, "
+            + "\(Int(route.expectedTravelTime)) s (\(Int(kmh)) km/h), highways \(route.hasHighways), "
+            + "tolls \(route.hasTolls), country \(response.source.placemark.countryCode ?? "?")"
+            + "/\(response.destination.placemark.countryCode ?? "?")"]
+        lines += route.advisoryNotices.map { "route advisory: \($0)" }
+        for (i, step) in route.steps.enumerated() where i < steps.count && i < legs.count {
+            let points = steps[i].points
+            var line = "step \(i): \(Int(step.distance.rounded())) m, \(legs[i].road), \(points.count) pts, "
+                + "\(at(points.first)) > \(at(points.last))"
+            if !steps[i].byCar { line += ", type \(step.transportType.rawValue)" }
+            if let notice = step.notice { line += ", notice \"\(notice)\"" }
+            lines.append(line + ", \"\(step.instructions.replacingOccurrences(of: "\n", with: " "))\"")
+        }
+        let check = StepOrder.check(instructions: steps.map(\.instruction), parts: steps.map(\.points))
+        lines.append("z7 turns: end \(check.end)/\(check.total), start \(check.start)/\(check.total)")
+        return lines
     }
 
     private static func coordinates(of polyline: MKPolyline) -> [CLLocationCoordinate2D] {
