@@ -24,7 +24,7 @@ public enum GPXWriter {
             lines += ["  <metadata>", "    <name>\(heading)</name>", "  </metadata>"]
         }
         for place in places where isValid(place) {
-            lines.append(#"  <wpt lat="\#(number(place.latitude))" lon="\#(number(place.longitude))">"#)
+            lines.append(#"  <wpt lat="\#(number(place.latitude))" lon="\#(longitude(place.longitude))">"#)
             let name = text(place.name)
             if !name.isEmpty { lines.append("    <name>\(name)</name>") }
             lines.append("  </wpt>")
@@ -39,6 +39,12 @@ public enum GPXWriter {
         // -0.0000000 for tiny negative values
         return formatted.hasPrefix("-") && formatted.dropFirst().allSatisfy({ $0 == "0" || $0 == "." })
             ? String(formatted.dropFirst()) : formatted
+    }
+
+    /// The schema allows -180 but not 180, which is the same meridian.
+    static func longitude(_ value: Double) -> String {
+        let formatted = number(value)
+        return formatted == "180.0000000" ? "-180.0000000" : formatted
     }
 
     static func isValid(_ place: Place) -> Bool {
@@ -72,10 +78,23 @@ public enum ExportFileName {
     /// A name every file system takes: no path separators or reserved characters, no leading
     /// or trailing dot, at most 80 characters.
     public static func make(_ name: String, fallback: String) -> String {
-        let reserved = CharacterSet(charactersIn: "/\\:*?\"<>|").union(.controlCharacters)
+        let reserved = CharacterSet(charactersIn: "/\\:*?\"<>|")
         var scalars = String.UnicodeScalarView()
         for scalar in name.unicodeScalars {
-            scalars.append(reserved.contains(scalar) ? " " : scalar)
+            switch scalar.value {
+            // Bidi embeddings, overrides and isolates could make the name show another extension.
+            case 0x202A...0x202E, 0x2066...0x2069:
+                scalars.append(" ")
+            // Joiners and tag characters belong to emoji sequences and words.
+            case 0x200C, 0x200D, 0xE0020...0xE007F:
+                scalars.append(scalar)
+            default:
+                if reserved.contains(scalar) || scalar.properties.generalCategory == .control {
+                    scalars.append(" ")
+                } else if scalar.properties.generalCategory != .format {
+                    scalars.append(scalar)
+                }
+            }
         }
         var cleaned = String(scalars).split(whereSeparator: \.isWhitespace).joined(separator: " ")
         cleaned = String(cleaned.prefix(80))
