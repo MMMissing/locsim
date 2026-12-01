@@ -74,9 +74,12 @@ final class LiveActivityController {
     #if DEBUG
     /// For the screenshot of the Lock Screen in demo mode.
     /// Retries for a while: right after the Simulator boots, iOS refuses new activities.
-    func showDemo(name: String, coordinate: String, startedAt: Date) async {
-        let state = SimulationActivityAttributes.ContentState(
+    func showDemo(
+        name: String, coordinate: String, startedAt: Date, route: SimulationActivityAttributes.ContentState.Route? = nil
+    ) async {
+        var state = SimulationActivityAttributes.ContentState(
             name: name, coordinate: coordinate, reconnecting: false, startedAt: startedAt)
+        state.route = route
         for _ in 0..<20 {
             do {
                 activity = try Activity.request(
