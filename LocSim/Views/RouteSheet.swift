@@ -33,12 +33,6 @@ enum RouteText {
         return speed(value, unit)
     }
 
-    /// The speeds of the automatic mode, e.g. "120 · 80 · 50 km/h".
-    static func automaticSpeeds(_ unit: RouteSpeed.Unit) -> String {
-        let speeds = RouteSpeed.automatic(unit)
-        return "\(Int(speeds[0])) · \(Int(speeds[1])) · " + speed(speeds[2], unit)
-    }
-
     /// In the chosen unit, not by region: "850 m", "2.7 km", "1.7 mi", "300 ft".
     static func distance(_ meters: Double, _ unit: RouteSpeed.Unit = RouteText.unit) -> String {
         switch unit {
@@ -207,7 +201,8 @@ struct RouteSheet: View {
             // A menu: one row, with the choice and its speed on the right.
             Picker("Speed", selection: $choice) {
                 if mode == .driving {
-                    Text(verbatim: "\(String(localized: "Automatic")) · \(RouteText.automaticSpeeds(unit))")
+                    // Only the name: its speed changes with the road, the footer explains it.
+                    Text("Automatic")
                         .tag(SpeedChoice.automatic)
                 }
                 ForEach(RouteText.presetTitles.indices, id: \.self) { index in
@@ -411,12 +406,8 @@ struct RouteBar: View {
             .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0) || needsBackground)
             Menu {
                 if current.automatic != nil {
-                    Button {
+                    Button("Automatic") {
                         session.setRouteAutomatic()
-                    } label: {
-                        // The second text shows as the subtitle of the menu item.
-                        Text("Automatic")
-                        Text(RouteText.automaticSpeeds(unit))
                     }
                 }
                 ForEach(RouteText.presetNames.indices, id: \.self) { index in
