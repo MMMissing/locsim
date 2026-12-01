@@ -68,15 +68,15 @@
 <li><strong>Linux:</strong> <code>pymobiledevice3 lockdown wifi-connections on</code></li>
 </ul>
 <h2>3. Crie o arquivo de emparelhamento</h2>
-<p>O script baixa o <code>idevice-tools</code>, verifica o checksum e grava o <code>rppairing.plist</code>. Você pode <a href="https://github.com/Rockykln/locsim/tree/1d1085e2194b1cf218d66d8268153a83d7761140/tools">ler os scripts</a> antes.</p>
+<p>O script baixa o <code>idevice-tools</code>, verifica o checksum e grava o <code>rppairing.plist</code>. Você pode <a href="https://github.com/Rockykln/locsim/tree/3f1e814706954ace087cc5b76ff6c86fcce72785/tools">ler os scripts</a> antes.</p>
 <h3>Mac e Linux</h3>
-<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/1d1085e2194b1cf218d66d8268153a83d7761140/tools/make-pairing.sh</code></pre>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/3f1e814706954ace087cc5b76ff6c86fcce72785/tools/make-pairing.sh</code></pre>
 <p class="checksum">Opcional, antes de executar: <code>shasum -a 256 make-pairing.sh</code> (Linux: <code>sha256sum make-pairing.sh</code>) deve mostrar: <code data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</code></p>
 <pre><code>bash make-pairing.sh</code></pre>
 <p>No Linux (somente x86_64), também são necessários o <code>usbmuxd</code> e a glibc 2.38 ou mais recente: Debian 13, Ubuntu 24.04, Fedora 39 ou posterior.</p>
 <h3>Windows</h3>
 <p>Requer Windows de 64 bits (em ARM, Windows 11) e o app Dispositivos Apple ou o iTunes. No PowerShell:</p>
-<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/1d1085e2194b1cf218d66d8268153a83d7761140/tools/make-pairing.ps1</code></pre>
+<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/3f1e814706954ace087cc5b76ff6c86fcce72785/tools/make-pairing.ps1</code></pre>
 <p class="checksum">Verificação opcional: <code>Get-FileHash make-pairing.ps1</code> deve mostrar: <code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
 <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
 <h2>4. Importe o arquivo no LocSim</h2>
