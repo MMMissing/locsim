@@ -1,5 +1,6 @@
 import CoreLocation
 import Foundation
+import LocSimCore
 import MapKit
 import SwiftUI
 
