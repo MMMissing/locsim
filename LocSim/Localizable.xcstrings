@@ -256,13 +256,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ übrig · %2$@"
+            "value" : "Noch %1$@ · %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quedan %1$@ · %2$@"
+            "value" : "%1$@ para llegar · %2$@"
           }
         },
         "fr" : {
@@ -274,7 +274,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mancano %1$@ · %2$@"
+            "value" : "Ancora %1$@ · %2$@"
           }
         },
         "nl" : {
@@ -286,7 +286,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faltam %1$@ · %2$@"
+            "value" : "%1$@ para chegar · %2$@"
           }
         }
       }
@@ -303,7 +303,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de %2$@ · quedan %3$@"
+            "value" : "%1$@ de %2$@ · %3$@ para llegar"
           }
         },
         "fr" : {
@@ -315,7 +315,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ di %2$@ · mancano %3$@"
+            "value" : "%1$@ di %2$@ · ancora %3$@"
           }
         },
         "nl" : {
@@ -327,7 +327,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de %2$@ · faltam %3$@"
+            "value" : "%1$@ de %2$@ · %3$@ para chegar"
           }
         }
       }
@@ -344,7 +344,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de %2$@ · quedan %3$@ · llegada %4$@"
+            "value" : "%1$@ de %2$@ · %3$@ para llegar · llegada %4$@"
           }
         },
         "fr" : {
@@ -356,7 +356,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ di %2$@ · mancano %3$@ · arrivo %4$@"
+            "value" : "%1$@ di %2$@ · ancora %3$@ · arrivo %4$@"
           }
         },
         "nl" : {
@@ -368,7 +368,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de %2$@ · faltam %3$@ · chegada %4$@"
+            "value" : "%1$@ de %2$@ · %3$@ para chegar · chegada %4$@"
           }
         }
       }
@@ -1711,6 +1711,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausa Encerrada"
+          }
+        }
+      }
+    },
+    "Break over. Routes can move again." : {
+      "comment" : "VoiceOver announcement when the break of routes after an hour of movement ends",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause vorbei. Routen können wieder fahren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa terminada. Las rutas pueden volver a moverse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause terminée. Les itinéraires peuvent reprendre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa finita. I percorsi possono ripartire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauze voorbij. Routes kunnen weer bewegen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa encerrada. As rotas podem se mover de novo."
           }
         }
       }
@@ -4580,7 +4621,7 @@
       }
     },
     "Enter a speed from %lld to %@." : {
-      "comment" : "Route speed: allowed range, e.g. from 1 to 300 km/h",
+      "comment" : "Route speed: allowed range, e.g. from 1 to 200 km/h",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10337,6 +10378,88 @@
         }
       }
     },
+    "Route ended" : {
+      "comment" : "VoiceOver announcement after End Route",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta terminada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso terminato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route beëindigd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota encerrada"
+          }
+        }
+      }
+    },
+    "Route found: %@" : {
+      "comment" : "VoiceOver after By Car or On Foot found a route: its length, e.g. Route found: 12.3 km",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gefunden: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta encontrada: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire trouvé : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso trovato: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gevonden: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota encontrada: %@"
+          }
+        }
+      }
+    },
     "Route paused" : {
       "comment" : "Route bar title",
       "localizations" : {
@@ -10415,6 +10538,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rota Pausada"
+          }
+        }
+      }
+    },
+    "Route paused for a break. Possible again in %@." : {
+      "comment" : "VoiceOver announcement when a route pauses after an hour of movement, e.g. Possible again in 15 min",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route angehalten, eine Pause ist nötig. Wieder möglich in %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta detenida, hace falta una pausa. De nuevo posible en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire arrêté, une pause est nécessaire. De nouveau possible dans %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso fermo, serve una pausa. Di nuovo possibile tra %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gepauzeerd, een pauze is nodig. Weer mogelijk over %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota parada, é preciso uma pausa. Possível de novo em %@."
           }
         }
       }
@@ -12076,6 +12240,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Velocidade"
+          }
+        }
+      }
+    },
+    "Speed: %@" : {
+      "comment" : "VoiceOver after a speed of one's own was saved, e.g. Speed: 50 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocità: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snelheid: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidade: %@"
           }
         }
       }
