@@ -188,15 +188,18 @@ route_ready() {
 }
 
 # After a restart, and after a change of appearance, the Simulator can take about a minute
-# before it draws the app; every shot in between is white (about 70 KB, a drawn map is over a
-# megabyte). Waits until a test shot is that large, up to two minutes.
+# before it draws the app. The demo map is over 2 MB once drawn with its tiles; a white screen
+# is about 70 KB, the Home Screen right after a restart about 420 KB and the tile grid without
+# the map about 500 KB. Waits until two test shots in a row are over 1 MB, up to two minutes.
 wait_drawn() {
-    i=0
+    i=0 seen=0
     while [ "$i" -lt 120 ]; do
         if xcrun simctl io "$UDID" screenshot --type=png "$BUILD/drawn.png" >/dev/null 2>&1 &&
-            [ "$(wc -c < "$BUILD/drawn.png")" -gt 300000 ]; then
-            echo "  drawing after ${i}s"
-            return 0
+            [ "$(wc -c < "$BUILD/drawn.png")" -gt 1000000 ]; then
+            seen=$((seen + 1))
+            [ "$seen" -ge 2 ] && { echo "  drawing after ${i}s"; return 0; }
+        else
+            seen=0
         fi
         sleep 2
         i=$((i + 2))
