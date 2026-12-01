@@ -258,6 +258,11 @@ lock_state() {
 shoot_live() {
     n=0
     while :; do
+        # Unlocked, the shot shows the app, and the check would take its "hint" for the Lock Screen.
+        if [ "$(lock_state)" = 0 ]; then
+            echo "  the Simulator is not locked; not saving $1" >&2
+            return 1
+        fi
         shoot "$1"
         command -v sips >/dev/null || return 0
         sips -s format bmp "$1" --out "$BUILD/final.bmp" >/dev/null 2>&1 || return 0
