@@ -335,7 +335,7 @@ struct RouteBar: View {
                     .foregroundStyle(.secondary)
             }
             ProgressView(value: traveled, total: max(length, 1))
-                .accessibilityLabel(Text(title(current)))
+                .accessibilityLabel(Text("Route progress"))
             Text(detail(traveled: traveled, length: length))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -453,8 +453,12 @@ struct RouteBar: View {
         case .paused: return String(localized: "Route paused")
         case .waiting: return String(localized: "Route waits for the device")
         case .moving:
+            // The panel names the pin right above; while it is the destination, the state says enough.
+            if let end = current.path.end?.coordinate, session.target.distance(to: end) < 1 {
+                return String(localized: "Moving")
+            }
             if let name = current.destination { return String(localized: "Moving to \(name)") }
-            return String(localized: "Moving to the pin")
+            return String(localized: "Moving to the destination")
         }
     }
 

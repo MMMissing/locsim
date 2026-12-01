@@ -7288,13 +7288,54 @@
         }
       }
     },
-    "Moving to %@" : {
-      "comment" : "Route bar title with the destination name",
+    "Moving" : {
+      "comment" : "Route bar title while the route moves toward the pin, whose name the panel shows right above",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterwegs nach %@"
+            "value" : "Unterwegs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En camino"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En route"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In viaggio"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A caminho"
+          }
+        }
+      }
+    },
+    "Moving to %@" : {
+      "comment" : "Route bar title when the pin was moved elsewhere during the route: names the destination",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs, Ziel: %@"
           }
         },
         "es" : {
@@ -7324,48 +7365,48 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A caminho de %@"
+            "value" : "A caminho, destino: %@"
           }
         }
       }
     },
-    "Moving to the pin" : {
-      "comment" : "Route bar title when the destination has no name",
+    "Moving to the destination" : {
+      "comment" : "Route bar title when the pin was moved elsewhere during the route and the destination has no name",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterwegs zum markierten Ort"
+            "value" : "Unterwegs zum Ziel"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En camino a la ubicación marcada"
+            "value" : "En camino al destino"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En route vers le lieu marqué"
+            "value" : "En route vers la destination"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In viaggio verso il segnaposto"
+            "value" : "In viaggio verso la destinazione"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onderweg naar de gemarkeerde locatie"
+            "value" : "Onderweg naar de bestemming"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A caminho do local marcado"
+            "value" : "A caminho do destino"
           }
         }
       }
@@ -10127,6 +10168,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rota pausada"
+          }
+        }
+      }
+    },
+    "Route progress" : {
+      "comment" : "VoiceOver label of the progress bar in the route bar",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt der Route"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progreso de la ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progression de l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanzamento del percorso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voortgang van de route"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progresso da rota"
           }
         }
       }

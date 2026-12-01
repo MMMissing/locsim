@@ -997,15 +997,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving",
+      "comment": "Route bar title while the route moves toward the pin, whose name the panel shows right above",
+      "translation": "In viaggio"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Moving to %@",
-      "comment": "Route bar title with the destination name",
+      "comment": "Route bar title when the pin was moved elsewhere during the route: names the destination",
       "translation": "In viaggio verso %@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Moving to the pin",
-      "comment": "Route bar title when the destination has no name",
-      "translation": "In viaggio verso il segnaposto"
+      "english": "Moving to the destination",
+      "comment": "Route bar title when the pin was moved elsewhere during the route and the destination has no name",
+      "translation": "In viaggio verso la destinazione"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1377,6 +1383,12 @@
       "english": "Route paused",
       "comment": "Route bar title",
       "translation": "Percorso in pausa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route progress",
+      "comment": "VoiceOver label of the progress bar in the route bar",
+      "translation": "Avanzamento del percorso"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
