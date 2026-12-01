@@ -5997,47 +5997,6 @@
         }
       }
     },
-    "Kilometers or miles, in Settings." : {
-      "comment" : "What's New page: the Units setting",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kilometer oder Meilen, in den Einstellungen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kilómetros o millas, en Ajustes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kilomètres ou miles, dans Réglages."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chilometri o miglia, in Impostazioni."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kilometers of mijlen, in Instellingen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quilômetros ou milhas, em Ajustes."
-          }
-        }
-      }
-    },
     "Language" : {
       "localizations" : {
         "de" : {

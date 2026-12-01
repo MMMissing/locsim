@@ -826,12 +826,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Kilometers or miles, in Settings.",
-      "comment": "What's New page: the Units setting",
-      "translation": "Kilometer oder Meilen, in den Einstellungen."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Language",
       "translation": "Sprache"
     },

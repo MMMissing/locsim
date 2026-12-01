@@ -99,8 +99,6 @@ struct WhatsNewView: View {
                     "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.")
                 row("Export Favorites", "square.and.arrow.up", .indigo,
                     "Share all favorites as a GPX file, or a single one with Share… in its menu.")
-                row("Units", "ruler", .gray,
-                    "Kilometers or miles, in Settings.")
                 row("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green,
                     "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.")
             }
