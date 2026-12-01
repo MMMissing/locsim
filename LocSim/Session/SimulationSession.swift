@@ -929,7 +929,7 @@ final class SimulationSession: ObservableObject {
         // The route sends every second; the resends rest meanwhile.
         resendTask?.cancel()
         resendTask = nil
-        route.start(path, destination: name, mode: mode, profile: profile, automatic: automatic)
+        route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic)
         // A new route shows again in a Live Activity that was swiped away.
         liveActivity.resetDismissal()
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.

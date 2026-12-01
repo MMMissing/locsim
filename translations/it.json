@@ -998,6 +998,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving from %@",
+      "comment": "Route bar title while the route moves toward the pin shown right above: names the place it started at",
+      "translation": "In viaggio da %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Moving to %@",
       "comment": "Route bar title when the pin was moved elsewhere during the route: names the destination",
       "translation": "In viaggio verso %@"

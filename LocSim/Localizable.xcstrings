@@ -7289,6 +7289,47 @@
         }
       }
     },
+    "Moving from %@" : {
+      "comment" : "Route bar title while the route moves toward the pin shown right above: names the place it started at",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs, Start: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En camino desde %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En route depuis %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In viaggio da %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg vanaf %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A caminho, origem: %@"
+          }
+        }
+      }
+    },
     "Moving to %@" : {
       "comment" : "Route bar title when the pin was moved elsewhere during the route: names the destination",
       "localizations" : {

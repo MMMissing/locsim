@@ -453,8 +453,9 @@ struct RouteBar: View {
         case .paused: return String(localized: "Route paused")
         case .waiting: return String(localized: "Route waits for the device")
         case .moving:
-            // The panel names the pin right above; while it is the destination, the state says enough.
+            // The panel names the pin right above; while it is the destination, the start is the news.
             if let end = current.path.end?.coordinate, session.target.distance(to: end) < 1 {
+                if let origin = current.origin { return String(localized: "Moving from \(origin)") }
                 return String(localized: "Moving")
             }
             if let name = current.destination { return String(localized: "Moving to \(name)") }
