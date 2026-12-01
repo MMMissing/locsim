@@ -368,8 +368,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Connecting needs Wi-Fi, then cellular works too. “Keep Location in Background” keeps the simulated location while LocSim is in the background and sets it again if iOS resets it.",
-      "translation": "Per connettersi serve il Wi-Fi, poi basta la rete cellulare. “Mantieni la posizione in background” conserva la posizione simulata mentre LocSim è in background e la reimposta se iOS la ripristina."
+      "english": "Connecting needs Wi-Fi, then cellular works too.",
+      "comment": "Settings: footer of the Connection section",
+      "translation": "Per connettersi serve il Wi-Fi, poi basta la rete cellulare."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -804,12 +805,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Keep Location in Background",
       "translation": "Mantieni la posizione in background"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device.",
-      "comment": "Settings footer under iCloud Sync",
-      "translation": "Mantiene sincronizzati i tuoi preferiti tramite iCloud su tutti i dispositivi con il tuo Account Apple. La frequenza d’uso di ogni preferito resta su questo dispositivo."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1279,6 +1274,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent Locations keeps the last five; turning it off deletes them.",
+      "comment": "Settings: footer of the Map section; Recent Locations is the switch above",
+      "translation": "“Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Reconnected",
       "comment": "VoiceOver announcement when the connection is back after reconnecting",
       "translation": "Connessione ripristinata"
@@ -1527,11 +1528,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Set on Selection",
       "translation": "Imposta alla selezione"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Set on Selection sends a choice right away. Recent Locations keeps the last five; turning it off deletes them. The last location stays for the map and Set Last Location.",
-      "translation": "“Imposta alla selezione” invia subito la scelta. “Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella. L’ultima posizione resta per la mappa e per “Imposta l’ultima posizione”."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

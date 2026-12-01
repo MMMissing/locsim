@@ -2594,42 +2594,43 @@
         }
       }
     },
-    "Connecting needs Wi-Fi, then cellular works too. “Keep Location in Background” keeps the simulated location while LocSim is in the background and sets it again if iOS resets it." : {
+    "Connecting needs Wi-Fi, then cellular works too." : {
+      "comment" : "Settings: footer of the Connection section",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum Verbinden ist WLAN nötig, danach reicht Mobilfunk. „Standort im Hintergrund halten“ behält den simulierten Standort, während LocSim im Hintergrund ist, und setzt ihn erneut, wenn iOS ihn zurücksetzt."
+            "value" : "Zum Verbinden ist WLAN nötig, danach reicht Mobilfunk."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para conectar se necesita Wi-Fi; después bastan los datos móviles. “Mantener la ubicación en segundo plano” conserva la ubicación simulada mientras LocSim está en segundo plano y la vuelve a establecer si iOS la restablece."
+            "value" : "Para conectar se necesita Wi-Fi; después bastan los datos móviles."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La connexion nécessite le Wi-Fi, ensuite le réseau cellulaire suffit. « Garder la position en arrière-plan » conserve la position simulée tant que LocSim est en arrière-plan et la rétablit si iOS la réinitialise."
+            "value" : "La connexion nécessite le Wi-Fi, ensuite le réseau cellulaire suffit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per connettersi serve il Wi-Fi, poi basta la rete cellulare. “Mantieni la posizione in background” conserva la posizione simulata mentre LocSim è in background e la reimposta se iOS la ripristina."
+            "value" : "Per connettersi serve il Wi-Fi, poi basta la rete cellulare."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor het verbinden is wifi nodig, daarna werkt ook mobiel netwerk. ‘Locatie op achtergrond behouden’ houdt de gesimuleerde locatie vast terwijl LocSim op de achtergrond is en stelt hem opnieuw in als iOS de echte locatie terugzet."
+            "value" : "Voor het verbinden is wifi nodig, daarna werkt ook mobiel netwerk."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para conectar é preciso Wi-Fi, depois a rede celular também funciona. “Manter Localização em Segundo Plano” mantém a localização simulada enquanto o LocSim está em segundo plano e a define novamente se o iOS a redefinir."
+            "value" : "Para conectar é preciso Wi-Fi, depois a rede celular também funciona."
           }
         }
       }
@@ -5869,47 +5870,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manter Localização em Segundo Plano"
-          }
-        }
-      }
-    },
-    "Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device." : {
-      "comment" : "Settings footer under iCloud Sync",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hält deine Favoriten über iCloud auf allen Geräten mit deinem Apple Account gleich. Wie oft du einen Favoriten nutzt, bleibt auf diesem Gerät."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sincroniza tus favoritos con iCloud en todos los dispositivos con tu cuenta de Apple. La frecuencia de uso de cada favorito se queda en este dispositivo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Garde vos favoris identiques sur tous les appareils de votre compte Apple, via votre iCloud. La fréquence d’utilisation de chaque favori reste sur cet appareil."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantiene sincronizzati i tuoi preferiti tramite iCloud su tutti i dispositivi con il tuo Account Apple. La frequenza d’uso di ogni preferito resta su questo dispositivo."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Houdt je favorieten gelijk op alle apparaten met je Apple Account, via je iCloud. Hoe vaak je elke favoriet gebruikt, blijft op dit apparaat."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantém seus favoritos iguais em todos os dispositivos com sua Conta Apple, pelo seu iCloud. A frequência de uso de cada favorito fica neste dispositivo."
           }
         }
       }
@@ -9390,6 +9350,47 @@
         }
       }
     },
+    "Recent Locations keeps the last five; turning it off deletes them." : {
+      "comment" : "Settings: footer of the Map section; Recent Locations is the switch above",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Letzte Orte“ merkt sich die letzten fünf; Ausschalten löscht sie."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Ubicaciones recientes” guarda las cinco últimas; al desactivarlo se borran."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Lieux récents » garde les cinq derniers ; le désactiver les efface."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘Recente locaties’ onthoudt de laatste vijf; uitschakelen wist ze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Locais Recentes” guarda os últimos cinco; desativar apaga todos."
+          }
+        }
+      }
+    },
     "Reconnected" : {
       "comment" : "VoiceOver announcement when the connection is back after reconnecting",
       "localizations" : {
@@ -11222,46 +11223,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Definir ao Selecionar"
-          }
-        }
-      }
-    },
-    "Set on Selection sends a choice right away. Recent Locations keeps the last five; turning it off deletes them. The last location stays for the map and Set Last Location." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„Bei Auswahl setzen“ sendet eine Auswahl sofort. „Letzte Orte“ merkt sich die letzten fünf; Ausschalten löscht sie. Der letzte Standort bleibt für die Karte und „Letzten Standort setzen“."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Establecer al seleccionar” envía la selección al instante. “Ubicaciones recientes” guarda las cinco últimas; al desactivarlo se borran. La última ubicación se conserva para el mapa y “Establecer la última ubicación”."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "« Définir à la sélection » envoie le choix aussitôt. « Lieux récents » garde les cinq derniers ; le désactiver les efface. La dernière position reste pour la carte et « Définir la dernière position »."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Imposta alla selezione” invia subito la scelta. “Posizioni recenti” conserva le ultime cinque; disattivarlo le cancella. L’ultima posizione resta per la mappa e per “Imposta l’ultima posizione”."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‘Instellen bij selectie’ verstuurt een keuze meteen. ‘Recente locaties’ onthoudt de laatste vijf; uitschakelen wist ze. De laatste locatie blijft bewaard voor de kaart en voor ‘Stel laatste locatie in’."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Definir ao Selecionar” envia a escolha imediatamente. “Locais Recentes” guarda os últimos cinco; desativar apaga todos. A última localização continua disponível para o mapa e para “Definir Última Localização”."
           }
         }
       }

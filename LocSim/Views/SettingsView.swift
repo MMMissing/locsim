@@ -259,7 +259,7 @@ struct SettingsView: View {
         } header: {
             Text("Map")
         } footer: {
-            Text("Set on Selection sends a choice right away. Recent Locations keeps the last five; turning it off deletes them. The last location stays for the map and Set Last Location.")
+            Text("Recent Locations keeps the last five; turning it off deletes them.")
         }
     }
 
@@ -282,8 +282,6 @@ struct SettingsView: View {
             }
         } header: {
             Text("Favorites")
-        } footer: {
-            Text("Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device.")
         }
     }
 
@@ -312,7 +310,7 @@ struct SettingsView: View {
             if !port.trimmingCharacters(in: .whitespaces).isEmpty, PairingPorts.manual(port) == nil {
                 ErrorFooter(String(localized: "Port must be a number from 1 to 65535. Leave it empty to find it automatically."))
             } else {
-                Text("Connecting needs Wi-Fi, then cellular works too. “Keep Location in Background” keeps the simulated location while LocSim is in the background and sets it again if iOS resets it.")
+                Text("Connecting needs Wi-Fi, then cellular works too.")
             }
         }
     }
