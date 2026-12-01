@@ -26,7 +26,7 @@ BUILD="$ROOT/build/screenshots"
 LANGS=${*:-"en de fr es it pt-BR nl"}
 SCREENS=${SCREENS:-"map search recents live favorites route routelive"}
 # screen:file:seconds to wait for map tiles and search results
-SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8 route:6-route:14"
+SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8 route:6-route:5"
 # Lock Screen shots, screen:file
 LOCKED="live:4-live routelive:7-route-live"
 
@@ -164,6 +164,27 @@ shoot() {
         sleep 2
     done
     echo "  saved ${1#"$OUT"/}"
+}
+
+# The demo route needs Apple Maps first; the app leaves a file in its tmp folder once it runs.
+# The file of the previous run goes first, or the wait would end at once.
+route_clear() {
+    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) && rm -f "$dir/tmp/demo-route-ready"
+    return 0
+}
+
+route_ready() {
+    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) || { sleep 25; return 0; }
+    i=0
+    while [ ! -f "$dir/tmp/demo-route-ready" ] && [ "$i" -lt 60 ]; do
+        sleep 1
+        i=$((i + 1))
+    done
+    if [ -f "$dir/tmp/demo-route-ready" ]; then
+        echo "  route running after ${i}s"
+    else
+        echo "  the demo route did not start within 60s; check $lang/$theme/6-route.png" >&2
+    fi
 }
 
 launch() {
@@ -336,7 +357,10 @@ for lang in $LANGS; do
             name=${rest%%:*}
             wait=${rest#*:}
             echo "$lang $theme: $screen"
+            [ "$screen" = route ] && route_clear
             launch "$screen"
+            [ "$screen" = route ] && route_ready
+
             sleep "$wait"
             shoot "$OUT/$lang/$theme/$name.png"
         done

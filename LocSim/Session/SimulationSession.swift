@@ -257,6 +257,7 @@ final class SimulationSession: ObservableObject {
                 }
             }
             if Demo.screen == .route {
+                try? FileManager.default.removeItem(at: Demo.routeReady)
                 Task { [weak self] in await self?.startDemoRoute() }
             }
             #endif
@@ -1719,6 +1720,8 @@ final class SimulationSession: ObservableObject {
                     profile: plan?.automatic ?? fixed, automatic: plan?.automatic, isAutomatic: plan?.automatic != nil)
         route.follow = false
         route.demoSkip(to: path.length * Demo.routeShare)
+        // tools/screenshots.sh waits for this before it takes the shot.
+        FileManager.default.createFile(atPath: Demo.routeReady.path, contents: nil)
     }
     #endif
 
