@@ -270,6 +270,63 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(stored.movingLeft(at: start.addingTimeInterval(1800 + 5 * 60)), 3600)
     }
 
+    func testMovementLimitRestartWhileStanding() throws {
+        let start = Date(timeIntervalSince1970: 0)
+        func at(_ minutes: Double) -> Date { start.addingTimeInterval(minutes * 60) }
+        var limit = MovementLimit()
+        limit.startMoving(at: at(0))
+        limit.stopMoving(at: at(60))
+        limit.noteSaved(at: at(60))
+        // Standing still, stored again by the resends.
+        limit.noteSaved(at: at(65))
+        var stored = try JSONDecoder().decode(MovementLimit.self, from: JSONEncoder().encode(limit))
+        stored.resumeAfterLaunch(at: at(65.2))
+        // The real location is back since the last save, not since the limit was reached.
+        XCTAssertEqual(stored.restLeft(at: at(65.2)), 4.8 * 60, accuracy: 0.001)
+        XCTAssertEqual(stored.movingLeft(at: at(65.2)), 0)
+        XCTAssertEqual(stored.restLeft(at: at(70)), 0)
+        XCTAssertEqual(stored.movingLeft(at: at(70)), 3600)
+    }
+
+    func testMovementLimitClearAndSetDuringRest() {
+        let start = Date(timeIntervalSince1970: 0)
+        func at(_ minutes: Double) -> Date { start.addingTimeInterval(minutes * 60) }
+        var limit = MovementLimit()
+        limit.startMoving(at: at(0))
+        limit.stopMoving(at: at(60))
+        limit.realLocation(at: at(72))
+        limit.simulated(at: at(73))
+        // The standing still from minute 60 still counts.
+        XCTAssertEqual(limit.restLeft(at: at(73)), 2 * 60)
+        XCTAssertEqual(limit.restLeft(at: at(75)), 0)
+        XCTAssertEqual(limit.movingLeft(at: at(75)), 3600)
+    }
+
+    func testMovementLimitClockSetBack() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        func at(_ minutes: Double) -> Date { start.addingTimeInterval(minutes * 60) }
+        let day = 24.0 * 60
+        var limit = MovementLimit()
+        // Moved an hour with the clock a day ahead, then the clock was set back.
+        limit.startMoving(at: at(day))
+        limit.stopMoving(at: at(day + 60))
+        XCTAssertEqual(limit.restLeft(at: at(0)), MovementLimit.standingRest)
+        XCTAssertEqual(limit.movingLeft(at: at(0)), 0)
+        // Stored again while standing: the rest counts from then.
+        limit.noteSaved(at: at(1))
+        XCTAssertEqual(limit.restLeft(at: at(11)), 5 * 60)
+        XCTAssertEqual(limit.restLeft(at: at(16)), 0)
+        XCTAssertEqual(limit.movingLeft(at: at(16)), 3600)
+        // A launch after the clock was set back counts the real location from now, not from the later save.
+        var launched = MovementLimit()
+        launched.startMoving(at: at(day))
+        launched.stopMoving(at: at(day + 60))
+        launched.noteSaved(at: at(day + 60))
+        launched.resumeAfterLaunch(at: at(0))
+        XCTAssertEqual(launched.restLeft(at: at(0)), MovementLimit.realRest)
+        XCTAssertEqual(launched.restLeft(at: at(5)), 0)
+    }
+
     func testSpeeds() {
         XCTAssertEqual(RouteSpeed.metersPerSecond(36, .kilometersPerHour), 10, accuracy: 1e-9)
         XCTAssertEqual(RouteSpeed.metersPerSecond(60, .milesPerHour), 26.8224, accuracy: 1e-9)

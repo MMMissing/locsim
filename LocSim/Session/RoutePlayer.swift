@@ -34,14 +34,17 @@ final class RoutePlayer: ObservableObject {
     enum Phase: Equatable {
         case moving
         case paused
-        /// A point did not reach the device; the route stands until it answers again.
+        /// A point did not reach the device, or a reconnect has the connection; the route stands
+        /// until the device answers again.
         case waiting
     }
 
     enum SendResult {
         case sent
-        /// Other work used the connection; the next step tries again.
+        /// Not sent, e.g. while a Clear runs; the next step tries again.
         case skipped
+        /// Other work uses the connection, e.g. a reconnect; the route stands until the device answers.
+        case busy
         case failed
     }
 
@@ -88,10 +91,8 @@ final class RoutePlayer: ObservableObject {
     /// Meters per second where the route is now.
     var currentSpeed: Double { progress.speed(at: now) }
 
-    var isAutomatic: Bool {
-        guard let automatic = route?.automatic else { return false }
-        return progress.profile == automatic
-    }
+    /// The speeds by road were chosen, not a fixed speed that may happen to be the same.
+    @Published private(set) var isAutomatic = false
 
     private let origin = ContinuousClock.now
     private var task: Task<Void, Never>?
@@ -100,6 +101,8 @@ final class RoutePlayer: ObservableObject {
 
     /// Meters between two points. Fast routes send more often, so apps do not see the location jump.
     private static let stepDistance = 3.0
+    /// Seconds a point may take before the route goes on from it instead of from the clock.
+    private static let slowSend = 3.0
 
     /// Points a second at most. Each one costs CPU; the debug screen of test builds can change it
     /// to compare smoothness and load. More than four looked no smoother in other apps; two is
@@ -122,11 +125,16 @@ final class RoutePlayer: ObservableObject {
     private init() {}
 
     func start(
-        _ path: RoutePath, origin: String?, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?
+        _ path: RoutePath, origin: String?, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?,
+        isAutomatic: Bool
     ) {
         stop()
+        movingCPU = 0
+        movingTime = 0
+        lastCPU = nil
         route = Route(path: path, origin: origin, destination: destination, mode: mode, automatic: automatic,
                       line: path.simplified().map(\.coordinate))
+        self.isAutomatic = isAutomatic && automatic != nil
         position = path.start.map(\.coordinate)
         shownPosition = position
         shownAt = now
@@ -135,9 +143,6 @@ final class RoutePlayer: ObservableObject {
         progress = RouteProgress(length: path.length, profile: profile)
         sentDistance = 0
         durations = []
-        cpuAtStart = ProcessStats.cpuTime()
-        startedAt = now
-        lastCPU = nil
         phase = .moving
         progress.resume(at: now)
         run()
@@ -179,7 +184,7 @@ final class RoutePlayer: ObservableObject {
         changed?()
     }
 
-    /// The device answers again after a failed point: the route goes on from the last point it got.
+    /// The device answers again after a failed point or a reconnect: the route goes on from the last point it got.
     func deviceBack() {
         guard route != nil, phase == .waiting else { return }
         phase = .moving
@@ -192,6 +197,7 @@ final class RoutePlayer: ObservableObject {
     func setSpeed(_ speed: Double) {
         guard route != nil, speed > 0 else { return }
         progress.setSpeed(speed, at: now)
+        isAutomatic = false
         changed?()
     }
 
@@ -199,6 +205,7 @@ final class RoutePlayer: ObservableObject {
     func setAutomatic() {
         guard let automatic = route?.automatic else { return }
         progress.setProfile(automatic, at: now)
+        isAutomatic = true
         changed?()
     }
 
@@ -234,15 +241,31 @@ final class RoutePlayer: ObservableObject {
         ]
     }
 
-    // CPU of the whole process while the route ran, also in the background.
-    private var cpuAtStart = 0.0
-    private var startedAt = 0.0
+    // CPU of the whole process while the route moved, also in the background; pauses and waits
+    // for the device are left out.
+    private var movingCPU = 0.0
+    private var movingTime = 0.0
+    private var movingFrom: (cpu: Double, clock: Double)?
     private var lastCPU: Double?
 
     private var averageCPU: Double? {
-        let wall = now - startedAt
+        var cpu = movingCPU, wall = movingTime
+        if let from = movingFrom {
+            cpu += ProcessStats.cpuTime() - from.cpu
+            wall += now - from.clock
+        }
         guard wall > 1 else { return nil }
-        return (ProcessStats.cpuTime() - cpuAtStart) / wall * 100
+        return cpu / wall * 100
+    }
+
+    private func measureCPU(moving: Bool) {
+        if moving {
+            movingFrom = (ProcessStats.cpuTime(), now)
+        } else if let from = movingFrom {
+            movingCPU += ProcessStats.cpuTime() - from.cpu
+            movingTime += now - from.clock
+            movingFrom = nil
+        }
     }
 
     private func run() {
@@ -270,15 +293,28 @@ final class RoutePlayer: ObservableObject {
         let result = await send(point.coordinate)
         // Ended or replaced while the point was on its way.
         guard self.route == route else { return false }
+        let took = Self.seconds(ContinuousClock.now - began)
         if case .sent = result {
-            if durations.count < 20_000 { durations.append(Self.seconds(ContinuousClock.now - began)) }
+            if durations.count < 20_000 { durations.append(took) }
             sentDistance = distance
             position = point.coordinate
+            // Also when paused while the last point was on its way.
+            if distance >= route.path.length {
+                finish()
+                return false
+            }
             let clock = now
-            // Each change redraws the map screen. The moving point draws itself from the route's
-            // clock, so the map only needs the position for the camera while following, and for the
-            // status line every few seconds. Nothing in the background, where nobody sees it.
-            if UIApplication.shared.applicationState != .background {
+            if phase == .paused {
+                // Paused while it was on its way: the route stands where the device is.
+                progress.hold(at: distance)
+                shownPosition = position
+                statusPosition = position
+                shownAt = clock
+                statusAt = clock
+            } else if UIApplication.shared.applicationState != .background {
+                // Each change redraws the map screen. The moving point draws itself from the route's
+                // clock, so the map only needs the position for the camera while following, and for the
+                // status line every few seconds. Nothing in the background, where nobody sees it.
                 if clock - statusAt >= Self.statusEvery {
                     statusPosition = position
                     shownPosition = position
@@ -289,20 +325,21 @@ final class RoutePlayer: ObservableObject {
                     shownAt = clock
                 }
             }
-            // Paused while it was on its way: the route stands where the device is.
-            if phase == .paused { progress.hold(at: distance) }
         }
         guard phase == .moving, !Task.isCancelled else { return false }
         switch result {
         case .sent:
-            if distance >= route.path.length {
-                finish()
-                return false
+            // E.g. a reconnect: the route goes on from this point instead of jumping ahead by the
+            // time it took. Well above a step, so slow sends on weak Wi-Fi do not add up.
+            if took > Self.slowSend {
+                progress.hold(at: distance)
+                progress.resume(at: now)
+                changed?()
             }
             return true
         case .skipped:
             return true
-        case .failed:
+        case .busy, .failed:
             progress.hold(at: sentDistance)
             shownPosition = position
             statusPosition = position
@@ -329,6 +366,7 @@ final class RoutePlayer: ObservableObject {
     private func reportMoving() {
         guard isMoving != wasMoving else { return }
         wasMoving = isMoving
+        measureCPU(moving: isMoving)
         movingChanged?(isMoving)
     }
 

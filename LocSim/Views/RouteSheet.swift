@@ -289,7 +289,9 @@ struct RouteSheet: View {
 
     private func startRoute() {
         guard let path, let profile else { return }
-        session.startRoute(path, profile: profile, automatic: automatic, to: name, mode: mode, roads: roads)
+        session.startRoute(
+            path, profile: profile, automatic: automatic, isAutomatic: choice == .automatic, to: name, mode: mode,
+            roads: roads)
         dismiss()
     }
 }

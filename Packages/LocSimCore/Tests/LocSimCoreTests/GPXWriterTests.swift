@@ -36,6 +36,15 @@ final class GPXWriterTests: XCTestCase {
         XCTAssertEqual(GPXWriter.number(12.345678949), "12.3456789")
     }
 
+    func testLongitude180IsWrittenAsMinus180() {
+        XCTAssertEqual(GPXWriter.longitude(180), "-180.0000000")
+        XCTAssertEqual(GPXWriter.longitude(179.99999996), "-180.0000000")
+        XCTAssertEqual(GPXWriter.longitude(-180), "-180.0000000")
+        XCTAssertEqual(GPXWriter.longitude(179.9999999), "179.9999999")
+        let gpx = GPXWriter.document(title: "", places: [.init(name: "Fiji", latitude: -16.8, longitude: 180)])
+        XCTAssertTrue(gpx.contains(#"<wpt lat="-16.8000000" lon="-180.0000000">"#))
+    }
+
     func testNamesAreEscaped() {
         XCTAssertEqual(GPXWriter.text(#"Café <"A" & 'B'>"#), "Café &lt;&quot;A&quot; &amp; &apos;B&apos;&gt;")
         XCTAssertEqual(GPXWriter.text("Line\nbreak\tand\u{0}null\u{1B}"), "Line break andnull")
@@ -77,5 +86,20 @@ final class GPXWriterTests: XCTestCase {
         XCTAssertEqual(ExportFileName.make("Name.", fallback: "F"), "Name")
         XCTAssertEqual(ExportFileName.make(String(repeating: "x", count: 200), fallback: "F").count, 80)
         XCTAssertEqual(ExportFileName.make("Karlova 186/25", fallback: "F"), "Karlova 186 25")
+    }
+
+    func testFileNamesKeepJoinersAndTags() {
+        let family = "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467} Home"
+        XCTAssertEqual(ExportFileName.make(family, fallback: "F"), family)
+        let persian = "\u{0645}\u{06CC}\u{200C}\u{062E}\u{0648}\u{0627}\u{0647}\u{0645}"
+        XCTAssertEqual(ExportFileName.make(persian, fallback: "F"), persian)
+        let scotland = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F} Pub"
+        XCTAssertEqual(ExportFileName.make(scotland, fallback: "F"), scotland)
+        // Other format characters go without a gap: soft hyphen, marks, byte order mark.
+        XCTAssertEqual(ExportFileName.make("Bahn\u{00AD}hof\u{200E}\u{FEFF}", fallback: "F"), "Bahnhof")
+        // Bidi overrides could disguise the extension.
+        XCTAssertEqual(ExportFileName.make("photo\u{202E}gpj.exe", fallback: "F"), "photo gpj.exe")
+        XCTAssertEqual(ExportFileName.make("a\u{2066}b\u{2069}", fallback: "F"), "a b")
+        XCTAssertEqual(ExportFileName.make("\u{202E}\u{2067}", fallback: "F"), "F")
     }
 }
