@@ -244,15 +244,20 @@ final class SimulationSession: ObservableObject {
             targetName = Demo.place.name
             simulate(target)
             #if DEBUG
-            if Demo.screen == .live {
+            if Demo.screen == .live || Demo.screen == .routelive {
                 // Shortly after launch, once the stale activities of earlier runs are gone.
+                let place = Demo.screen == .live ? Demo.place : Demo.routeEnd
+                let route = Demo.screen == .live ? nil : Demo.activityRoute
                 Task { [weak self] in
                     try? await Task.sleep(nanoseconds: 1_000_000_000)
                     guard let self else { return }
                     await self.liveActivity.showDemo(
-                        name: Demo.place.name, coordinate: CoordinateParser.format(Demo.place.coordinate),
-                        startedAt: Demo.activityStart)
+                        name: place.name, coordinate: CoordinateParser.format(place.coordinate),
+                        startedAt: Demo.activityStart, route: route)
                 }
+            }
+            if Demo.screen == .route {
+                Task { [weak self] in await self?.startDemoRoute() }
             }
             #endif
             return
@@ -1697,6 +1702,25 @@ final class SimulationSession: ObservableObject {
         endSimulation()
         isPreview = false
     }
+
+    #if DEBUG
+    /// Screenshots: a route by car from the demo place to Amsterdam Centraal, partway already.
+    /// Apple Maps plans it; without a connection it is a straight line.
+    private func startDemoRoute() async {
+        let start = Demo.place.coordinate
+        let end = Demo.routeEnd.coordinate
+        target = end
+        targetName = Demo.routeEnd.name
+        let unit = RouteText.unit
+        let plan = try? await RoutePlanner.plan(from: start, to: end, mode: .driving, unit: unit)
+        let path = plan?.path ?? RoutePath([GeoPoint(start), GeoPoint(end)])
+        let fixed = SpeedProfile.constant(RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[3], unit))
+        route.start(path, origin: activeName, destination: Demo.routeEnd.name, mode: plan == nil ? .straight : .driving,
+                    profile: plan?.automatic ?? fixed, automatic: plan?.automatic, isAutomatic: plan?.automatic != nil)
+        route.follow = false
+        route.demoSkip(to: path.length * Demo.routeShare)
+    }
+    #endif
 
     private func endSimulation() {
         route.stop()

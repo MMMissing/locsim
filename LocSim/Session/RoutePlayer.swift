@@ -184,6 +184,20 @@ final class RoutePlayer: ObservableObject {
         changed?()
     }
 
+    #if DEBUG
+    /// Screenshots: the demo route starts partway, so the line and the bar show progress.
+    func demoSkip(to distance: Double) {
+        guard let route else { return }
+        let distance = min(max(0, distance), route.path.length)
+        progress.hold(at: distance)
+        sentDistance = distance
+        position = route.path.point(at: distance)?.coordinate
+        shownPosition = position
+        statusPosition = position
+        progress.resume(at: now)
+    }
+    #endif
+
     /// The device answers again after a failed point or a reconnect: the route goes on from the last point it got.
     func deviceBack() {
         guard route != nil, phase == .waiting else { return }
