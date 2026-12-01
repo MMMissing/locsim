@@ -196,6 +196,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.",
+      "comment": "What's New page: the Questions & Ideas link in Settings",
+      "translation": "Stel een vraag of deel een idee in GitHub Discussions, in elke taal, via Instellingen. Berichten daar zijn openbaar."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Auto",
       "comment": "Port field placeholder: the port is found automatically",
       "translation": "Automatisch"
@@ -257,6 +263,12 @@
       "english": "Check whether a location is simulated",
       "comment": "Shortcuts action summary",
       "translation": "Controleer of een locatie wordt gesimuleerd"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
+      "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
+      "translation": "Kies een snelheid, voer je eigen snelheid in of gebruik ‘Automatisch’, dat zich richt naar de wegen die het kent. Je kunt de route altijd pauzeren of beëindigen."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -798,6 +810,12 @@
       "english": "Kilometers",
       "comment": "Settings, Units: km and km/h",
       "translation": "Kilometers"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Kilometers or miles, in Settings.",
+      "comment": "What's New page: the Units setting",
+      "translation": "Kilometers of mijlen, in Instellingen."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1508,6 +1526,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Share all favorites as a GPX file, or a single one with Share… in its menu.",
+      "comment": "What's New page: GPX export in Favorites; Share… is the menu item of a favorite",
+      "translation": "Deel alle favorieten als GPX-bestand, of één favoriet via ‘Deel…’ in het bijbehorende menu."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Share…",
       "comment": "Favorite context menu: shares this favorite as a GPX file",
       "translation": "Deel…"
@@ -1778,8 +1802,26 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New",
+      "comment": "Settings row and title of the page with the new features of this version",
+      "translation": "Wat is er nieuw"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New in LocSim",
+      "comment": "Title of the page with new features, shown once after an update",
+      "translation": "Nieuw in LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "Wanneer je voor het eerst een locatie instelt, vraagt iOS om een VPN-configuratie toe te voegen. LocSim gebruikt deze alleen om deze iPhone te bereiken. Er verlaat geen verkeer het apparaat via deze configuratie. Als er een ander VPN is geselecteerd, schakelt iOS dat uit. iOS kan ook om toegang tot je locatie vragen, zodat de gesimuleerde locatie behouden blijft terwijl LocSim op de achtergrond is."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
+      "comment": "What's New page: the Move Here button; use the same button name as there",
+      "translation": "Is er een locatie ingesteld, markeer dan een andere plek en tik op ‘Beweeg hierheen’. De locatie beweegt erheen in een rechte lijn of langs wegen, met de auto of te voet."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

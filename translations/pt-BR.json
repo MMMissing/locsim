@@ -196,6 +196,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.",
+      "comment": "What's New page: the Questions & Ideas link in Settings",
+      "translation": "Faça uma pergunta ou compartilhe uma ideia no GitHub Discussions, em qualquer idioma, pelos Ajustes. As publicações lá são públicas."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Auto",
       "comment": "Port field placeholder: the port is found automatically",
       "translation": "Automática"
@@ -257,6 +263,12 @@
       "english": "Check whether a location is simulated",
       "comment": "Shortcuts action summary",
       "translation": "Verificar se uma localização está sendo simulada"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
+      "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
+      "translation": "Escolha uma velocidade, digite a sua ou use “Automático”, que se orienta pelas vias que conhece. Você pode pausar ou encerrar a rota a qualquer momento."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -798,6 +810,12 @@
       "english": "Kilometers",
       "comment": "Settings, Units: km and km/h",
       "translation": "Quilômetros"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Kilometers or miles, in Settings.",
+      "comment": "What's New page: the Units setting",
+      "translation": "Quilômetros ou milhas, em Ajustes."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1508,6 +1526,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Share all favorites as a GPX file, or a single one with Share… in its menu.",
+      "comment": "What's New page: GPX export in Favorites; Share… is the menu item of a favorite",
+      "translation": "Compartilhe todos os favoritos como arquivo GPX, ou só um com “Compartilhar…” no menu dele."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Share…",
       "comment": "Favorite context menu: shares this favorite as a GPX file",
       "translation": "Compartilhar…"
@@ -1778,8 +1802,26 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New",
+      "comment": "Settings row and title of the page with the new features of this version",
+      "translation": "Novidades"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New in LocSim",
+      "comment": "Title of the page with new features, shown once after an update",
+      "translation": "Novidades do LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "Na primeira vez que você define uma localização, o iOS pede para adicionar uma configuração de VPN. O LocSim a usa apenas para alcançar este iPhone. Nenhum tráfego sai do dispositivo por ela. Se outra VPN estiver selecionada, o iOS a desativa. O iOS também pode pedir acesso à sua localização, para que a localização simulada se mantenha enquanto o LocSim está em segundo plano."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
+      "comment": "What's New page: the Move Here button; use the same button name as there",
+      "translation": "Com uma localização definida, marque outro local e toque em “Mover até Aqui”. A localização se move até lá em linha reta ou pelas ruas, de carro ou a pé."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

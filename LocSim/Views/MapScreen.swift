@@ -21,6 +21,7 @@ struct MapScreen: View {
     @State private var camera: MapCameraPosition = .automatic
     @State private var showSettings = false
     @State private var showWelcome = false
+    @State private var showWhatsNew = false
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
@@ -111,7 +112,7 @@ struct MapScreen: View {
                 // Saved before names were kept, or set from a Shortcut with bare coordinates.
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
-                if !session.hasPairing { showWelcome = true }
+                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
                 showDemo()
             }
     }
@@ -359,7 +360,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew {
                     deferredQuestion = error
                 } else {
                     question = error
@@ -410,8 +411,17 @@ struct MapScreen: View {
 
     private func withPresentations(_ content: some View) -> some View {
         content
-        .sheet(isPresented: $showWelcome, onDismiss: runDeferredRequest) {
+        .sheet(isPresented: $showWelcome, onDismiss: {
+            // New users see the new features once set up, or in the preview.
+            if deferredRequest == nil, deferredQuestion == nil, session.hasPairing || session.isPreview {
+                showWhatsNewIfDue()
+            }
+            runDeferredRequest()
+        }) {
             WelcomeView().environmentObject(session)
+        }
+        .sheet(isPresented: $showWhatsNew, onDismiss: runDeferredRequest) {
+            WhatsNewView()
         }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
         .sheet(isPresented: $showRoute) {
@@ -1653,10 +1663,11 @@ struct MapScreen: View {
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || deferredRequest != nil {
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
+            showWhatsNew = false
             webPage = nil
             return
         }
@@ -1703,6 +1714,12 @@ struct MapScreen: View {
             }
             await session.apply()
         }
+    }
+
+    /// Once after an update, never over another sheet or a question.
+    private func showWhatsNewIfDue() {
+        guard WhatsNew.isDue, question == nil, !showSettings, !showFavorites, webPage == nil else { return }
+        showWhatsNew = true
     }
 
     private func showDemo() {

@@ -388,6 +388,11 @@ struct SettingsView: View {
                     item("Debug Info", "ladybug.fill", .gray)
                 }
             }
+            NavigationLink {
+                WhatsNewView(fromSettings: true)
+            } label: {
+                item("What's New", "star.fill", .orange)
+            }
             // iOS shows the language choice there only when more than one language is set up.
             Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
