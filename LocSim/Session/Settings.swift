@@ -21,8 +21,20 @@ enum SettingsKey {
     static let recents = "recentLocations"
     static let recentsEnabled = "recentsEnabled"
     static let liveActivity = "liveActivity"
-    /// The user was told that adding LocSim's VPN configuration turns off another selected VPN.
-    static let vpnNoticeShown = "vpnNoticeShown"
+    /// Kilometers or miles for routes; automatic follows the region.
+    static let units = "distanceUnits"
+    /// How long routes moved since the last rest, so the limit holds across launches.
+    static let routeLimit = "routeMovementLimit"
+    /// Route points a second at most, set on the debug screen of test builds.
+    static let routeRate = "routePointsPerSecond"
+    /// The last version of the What's New page that showed by itself.
+    static let whatsNewSeen = "whatsNewSeen"
+    /// Sessions since the version below arrived; What's New stands at the top of Settings at first.
+    static let whatsNewSessions = "whatsNewSessions"
+    /// The version and build the sessions are counted for; a new one starts again from zero.
+    static let whatsNewBuild = "whatsNewBuild"
+    /// When LocSim was last in front, to tell a new session from a quick switch to another app.
+    static let whatsNewLastSeen = "whatsNewLastSeen"
     /// Off unless turned on: favorites shared through the person's iCloud.
     static let iCloudFavorites = "iCloudFavorites"
     /// Whether this device has merged with the list in iCloud since it was turned on.
@@ -227,9 +239,11 @@ final class RecentList: ObservableObject {
 
     func add(_ c: CLLocationCoordinate2D, name: String?) {
         guard UserDefaults.standard.bool(forKey: SettingsKey.recentsEnabled) else { return }
-        // The same spot moves to the top instead of appearing twice.
+        // The same spot moves to the top instead of appearing twice. Coordinates a few meters off a
+        // named entry keep its name: "Eiffel Tower" is not replaced by an unnamed point next to it.
+        let replacedName = items.first { $0.coordinate.distance(to: c) < 10 && $0.name != nil }?.name
         var list = items.filter { $0.coordinate.distance(to: c) >= 10 }
-        list.insert(RecentLocation(name: name, latitude: c.latitude, longitude: c.longitude), at: 0)
+        list.insert(RecentLocation(name: name ?? replacedName, latitude: c.latitude, longitude: c.longitude), at: 0)
         items = Array(list.prefix(Self.limit))
     }
 
@@ -281,6 +295,20 @@ enum MapStyleOption: String, CaseIterable, Identifiable {
         case .standard: return String(localized: "Standard")
         case .hybrid: return String(localized: "Hybrid")
         case .imagery: return String(localized: "Satellite")
+        }
+    }
+}
+
+enum UnitsOption: String, CaseIterable, Identifiable {
+    case automatic, metric, imperial
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .automatic: return String(localized: "Automatic")
+        case .metric: return String(localized: "Kilometers")
+        case .imperial: return String(localized: "Miles")
         }
     }
 }

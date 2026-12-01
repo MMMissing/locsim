@@ -1,5 +1,6 @@
 import CoreLocation
 import Foundation
+import LocSimCore
 import MapKit
 import SwiftUI
 
@@ -7,7 +8,7 @@ import SwiftUI
 /// Debug builds only, started with the launch argument `-demo map|search|recents|live|favorites`.
 enum Demo {
     enum Screen: String {
-        case map, search, recents, live, favorites
+        case map, search, recents, live, favorites, route, routelive
     }
 
     #if DEBUG
@@ -142,11 +143,34 @@ enum Demo {
         return rows.map { Suggestion(title: $0.0, subtitle: $0.1, coordinate: .init(latitude: $0.2, longitude: $0.3)) }
     }
 
-    /// A bit closer than the normal start view, over the canal ring.
+    /// A bit closer than the normal start view, over the canal ring; for a route, over start and end.
     static var camera: MapCameraPosition? {
         guard isOn else { return nil }
+        if screen == .route {
+            let middle = CLLocationCoordinate2D(
+                latitude: (place.latitude + routeEnd.latitude) / 2, longitude: (place.longitude + routeEnd.longitude) / 2)
+            return .camera(MapCamera(centerCoordinate: middle, distance: 4200, heading: 0, pitch: 0))
+        }
         return .camera(MapCamera(centerCoordinate: place.coordinate, distance: 3600, heading: 0, pitch: 0))
     }
+
+    /// Where the demo route goes, from `place`; a station name, the same in every language.
+    static let routeEnd = Favorite(name: "Amsterdam Centraal", latitude: 52.37890, longitude: 4.90060)
+
+    /// How far the demo route is when the screenshot is taken.
+    static let routeShare = 0.4
+
+    #if DEBUG
+    /// The Lock Screen activity of a route on its way, arriving at 9:47 like the 9:41 of the screenshots.
+    static var activityRoute: SimulationActivityAttributes.ContentState.Route {
+        let unit = RouteText.unit
+        let left = RouteText.distance(1200, unit)
+        let speed = RouteText.speed(metersPerSecond: RouteSpeed.metersPerSecond(RouteSpeed.presets(unit)[3], unit), unit)
+        let detail = String(localized: "\(left) left · \(speed)",
+                            comment: "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h")
+        return .init(start: nil, end: sentTime.addingTimeInterval(6 * 60), done: 0.6, detail: detail)
+    }
+    #endif
 
     /// Matches the 9:41 status bar of the screenshots.
     static var sentTime: Date {

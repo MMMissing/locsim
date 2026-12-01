@@ -9,8 +9,8 @@ supported, what is known not to work well, and how to report a barrier.
   ("48.8566 degrees north") instead of symbols, also in the Live Activity and the
   widgets.
 - **Actions instead of gestures:** *Drop Pin at Map Center* replaces the long press on
-  the map, and *Copy Coordinates* is a VoiceOver action on favorites. A place can also be
-  set by search or by typing coordinates.
+  the map, and *Copy Coordinates* and *Share…* are VoiceOver actions on favorites. A place
+  can also be set by search or by typing coordinates.
 - **Dynamic Type:** sheets and Settings use all sizes; on the map screen, text grows up to
   the second accessibility size so the map stays visible. At those sizes the buttons stack
   and long titles move into the content.

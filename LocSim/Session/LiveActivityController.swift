@@ -74,9 +74,12 @@ final class LiveActivityController {
     #if DEBUG
     /// For the screenshot of the Lock Screen in demo mode.
     /// Retries for a while: right after the Simulator boots, iOS refuses new activities.
-    func showDemo(name: String, coordinate: String, startedAt: Date) async {
-        let state = SimulationActivityAttributes.ContentState(
+    func showDemo(
+        name: String, coordinate: String, startedAt: Date, route: SimulationActivityAttributes.ContentState.Route? = nil
+    ) async {
+        var state = SimulationActivityAttributes.ContentState(
             name: name, coordinate: coordinate, reconnecting: false, startedAt: startedAt)
+        state.route = route
         for _ in 0..<20 {
             do {
                 activity = try Activity.request(
@@ -98,7 +101,8 @@ final class LiveActivityController {
 
     /// `set` counts the Sets; an activity the user swiped away only comes back with the next one.
     func show(
-        name: String, at c: CLLocationCoordinate2D, connecting: Bool, reconnecting: Bool, set: Int, startedAt: Date
+        name: String, at c: CLLocationCoordinate2D, connecting: Bool, reconnecting: Bool, set: Int, startedAt: Date,
+        route: SimulationActivityAttributes.ContentState.Route? = nil
     ) {
         guard UserDefaults.standard.bool(forKey: SettingsKey.liveActivity),
               ActivityAuthorizationInfo().areActivitiesEnabled else { return end() }
@@ -108,7 +112,7 @@ final class LiveActivityController {
         let state = SimulationActivityAttributes.ContentState(
             name: String(name.prefix(Self.nameLimit)), coordinate: CoordinateParser.format(c),
             reconnecting: reconnecting, startedAt: startedAt, connecting: connecting,
-            spokenCoordinate: CoordinateParser.spoken(c))
+            spokenCoordinate: CoordinateParser.spoken(c), route: route)
         let renew = isRunning && Date().timeIntervalSince(requestedAt) > Self.renewAfter
             && UIApplication.shared.applicationState == .active
         guard state != shown || !isRunning || renew else { return }
@@ -134,8 +138,14 @@ final class LiveActivityController {
             requestedAt = Date()
             if let old { Task { await old.end(nil, dismissalPolicy: .immediate) } }
         } catch {
-            // Starting is only allowed in the foreground; the next change there tries again.
-            shown = nil
+            // Starting is only allowed in the foreground; the next change there tries again. An
+            // activity that still runs stays managed and gets the new content meanwhile, so it
+            // neither keeps an old place nor turns outdated while the simulation goes on.
+            if let old, old.activityState == .active || old.activityState == .stale {
+                Task { await old.update(content) }
+            } else {
+                shown = nil
+            }
         }
     }
 

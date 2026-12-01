@@ -398,7 +398,8 @@ def screen_html(file, lang, theme, work, shots=""):
         if os.path.exists(shot):
             name = "-".join(parts + ((shots,) if shots else ()) + (file,))
             shutil.copy(shot, os.path.join(work, name))
-            if file == "4-live.png":
+            # Lock Screen shots: the grabber of the Live Activity goes.
+            if file in ("4-live.png", "7-route-live.png"):
                 hide_grabber(os.path.join(work, name))
             return f'<img src="{html.escape(name)}" alt="">', shot
     return '<div class="placeholder">Screenshot</div>', None

@@ -9,9 +9,22 @@ struct MapScreen: View {
     @EnvironmentObject private var recents: RecentList
     @StateObject private var search = PlaceSearch()
     @ObservedObject private var requests = ExternalRequests.shared
+    // Redraws the map once per point while a route runs; the session itself stays quiet meanwhile.
+    @ObservedObject private var route = RoutePlayer.shared
+    @State private var showRoute = false
+    // The map is taken out a few seconds into the background: MapKit's tiles and renderer take most
+    // of LocSim's memory, and nobody sees the map while the app under test is in front.
+    @State private var mapSuspended = false
+    @State private var suspendTask: Task<Void, Never>?
+    // Kept from the last camera change, so following a route keeps the zoom.
+    @State private var cameraDistance: Double = 1500
+    // From the last camera change too; a route that turned the map turns it back to north.
+    @State private var cameraHeading: Double = 0
     @State private var camera: MapCameraPosition = .automatic
+    @AccessibilityFocusState private var routeTitleFocused: Bool
     @State private var showSettings = false
     @State private var showWelcome = false
+    @State private var showWhatsNew = false
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
@@ -102,8 +115,16 @@ struct MapScreen: View {
                 // Saved before names were kept, or set from a Shortcut with bare coordinates.
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
-                if !session.hasPairing { showWelcome = true }
+                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
+                askForNotificationsIfFree()
                 showDemo()
+            }
+            // Here, not on the map: a route often ends in the background, when the map is taken out.
+            .onChange(of: route.isActive) { _, active in
+                guard !active else { return }
+                routeTitleFocused = false
+                // After the other changes of this update: an arrival out of view flies there, north up already.
+                Task { @MainActor in turnNorthAfterRoute() }
             }
     }
 
@@ -157,7 +178,13 @@ struct MapScreen: View {
 
     private var layers: some View {
         ZStack(alignment: usesSidebar || phoneLandscape ? .topLeading : .top) {
-            map
+            Group {
+                if mapSuspended {
+                    Color(.systemBackground)
+                } else {
+                    map
+                }
+            }
                 .ignoresSafeArea()
                 // VoiceOver reads search and panel first, then the map.
                 .accessibilitySortPriority(-1)
@@ -315,8 +342,10 @@ struct MapScreen: View {
         content
         .sensoryFeedback(trigger: session.setCount) { _, _ in haptics ? .success : nil }
         .onChange(of: session.setCount) { _, _ in
+            // Its plan starts at the place before; a Set from a widget or Shortcut makes it outdated.
+            showRoute = false
             // With the place: another announcement right after would otherwise cut it short.
-            let place = session.simulatedPlace
+            let place = session.announcedPlace
             let spokenPlace = place.map { $0.name ?? CoordinateParser.spoken($0.coordinate) }
             AccessibilityNotification.Announcement(
                 spokenPlace.map { String(localized: "Location set: \($0)") } ?? String(localized: "Location set")).post()
@@ -344,7 +373,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute {
                     deferredQuestion = error
                 } else {
                     question = error
@@ -358,21 +387,34 @@ struct MapScreen: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { showsUserLocation = false }
             if phase == .active { showRealPositionIfAllowed() }
+            suspendMapInBackground(phase)
         }
         .onChange(of: session.state) { _, _ in showRealPositionIfAllowed() }
-        // A renamed favorite renames the pin on it, unless the pin got its name elsewhere.
+        // A Clear from Control Center or a Shortcut ends an open question; its alert goes with it.
+        .onChange(of: session.isClearing) { _, clearing in if clearing { question = nil } }
+        // A renamed favorite renames the pin on it, unless the pin got its name elsewhere. The
+        // simulated place follows too when the pin is elsewhere or iCloud renamed it.
         .onChange(of: favorites.items) { old, new in
-            guard let before = old.first(where: { $0.coordinate.distance(to: session.target) < 1 }),
-                  let after = new.first(where: { $0.id == before.id }),
-                  after.name != before.name, session.targetName == before.name else { return }
-            session.targetName = after.name
-            if LastCoordinate.isSaved, same(LastCoordinate.load(), session.target) {
-                LastCoordinate.save(session.target, name: after.name)
+            for after in new {
+                guard let before = old.first(where: { $0.id == after.id }), after.name != before.name else { continue }
+                if before.coordinate.distance(to: session.target) < 1, session.targetName == before.name {
+                    session.targetName = after.name
+                    if LastCoordinate.isSaved, same(LastCoordinate.load(), session.target) {
+                        LastCoordinate.save(session.target, name: after.name)
+                    }
+                    session.renameActive(at: session.target, to: after.name)
+                } else {
+                    session.favoriteRenamed(at: before.coordinate, from: before.name, to: after.name)
+                    if LastCoordinate.isSaved, same(LastCoordinate.load(), before.coordinate),
+                       LastCoordinate.loadName() == before.name {
+                        LastCoordinate.save(before.coordinate, name: after.name)
+                    }
+                }
             }
-            session.renameActive(at: session.target, to: after.name)
         }
         .onChange(of: session.active == nil) { _, idle in
             if idle {
+                showRoute = false
                 showRealPositionIfAllowed()
             } else {
                 showsUserLocation = false
@@ -383,10 +425,33 @@ struct MapScreen: View {
 
     private func withPresentations(_ content: some View) -> some View {
         content
-        .sheet(isPresented: $showWelcome, onDismiss: runDeferredRequest) {
+        .sheet(isPresented: $showWelcome, onDismiss: {
+            // New users see the new features once set up, or in the preview.
+            if deferredRequest == nil, deferredQuestion == nil, session.hasPairing || session.isPreview {
+                showWhatsNewIfDue()
+                askForNotificationsIfFree()
+            }
+            runDeferredRequest()
+        }) {
             WelcomeView().environmentObject(session)
         }
+        .sheet(isPresented: $showWhatsNew, onDismiss: {
+            askForNotificationsIfFree()
+            runDeferredRequest()
+        }) {
+            WhatsNewView()
+        }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
+        .sheet(isPresented: $showRoute, onDismiss: {
+            // Closed by Start: VoiceOver goes to the title of the route, which says where it goes.
+            if route.isActive { focusRouteTitle() }
+            runDeferredRequest()
+        }) {
+            if let active = session.active {
+                RouteSheet(start: active, destination: session.target, name: session.targetName)
+                    .environmentObject(session)
+            }
+        }
         .sheet(isPresented: $showSettings, onDismiss: runDeferredRequest) {
             SettingsView()
                 .environmentObject(session)
@@ -424,8 +489,8 @@ struct MapScreen: View {
         ) { error in
             // Only this button gives consent; a Set that was waiting in the queue never does.
             Button(error.code == AppError.ddiConsentCode ? String(localized: "Download") : String(localized: "Continue")) {
-                // The answer sets the place that asked, which this screen set itself.
-                setFromApp = session.questionPlace ?? session.target
+                // No setFromApp here: the question may come from a Shortcut or a reconnect, and the
+                // map then follows the place once it is set (it stays put when the place is in view).
                 Task { await session.apply(consent: true) }
             }
             // The notice before the first VPN configuration leads to the system prompt, which can
@@ -434,7 +499,7 @@ struct MapScreen: View {
                 Button("Cancel", role: .cancel) {}
             }
         } message: { error in
-            // The general LS-207 text says to tap Set Location again; here the button is Continue.
+            // The general LS-207 text names Set Location and Continue; in this alert Continue is all that is left.
             Text(error.code == AppError.otherVPNCode
                  ? String(localized: "LocSim's local connection replaces it while a location is active. Select your VPN again in Settings afterwards.")
                  : error.message)
@@ -519,7 +584,22 @@ struct MapScreen: View {
                     // The panel already shows the name.
                     .annotationTitles(.hidden)
                 }
-                if mapReady, let active = session.active, !activeIsAtPin {
+                if mapReady, let current = route.route {
+                    // A long straight line follows the earth's curve; a road is drawn as it is.
+                    MapPolyline(coordinates: current.line,
+                                contourStyle: current.mode == .straight ? .geodesic : .straight)
+                        .stroke(Color.blue.opacity(0.6), lineWidth: 4)
+                }
+                // Anchored at the status line's position, which changes every 3 seconds: each new anchor
+                // is a moment MapKit moves the annotation, a chance for a one-frame jump.
+                if mapReady, route.isMoving, let anchor = route.statusPosition ?? route.shownPosition {
+                    Annotation(String(localized: "Active"), coordinate: anchor) {
+                        MovingDot(route: route, proxy: proxy, anchor: anchor)
+                            .opacity(markersHidden ? 0 : 1)
+                            .accessibilityLabel("Active location")
+                    }
+                    .annotationTitles(.hidden)
+                } else if mapReady, let active = route.shownPosition ?? session.active, !activeIsAtPin {
                     Annotation(String(localized: "Active"), coordinate: active) {
                         ActiveDot()
                             .opacity(markersHidden ? 0 : 1)
@@ -547,6 +627,8 @@ struct MapScreen: View {
                 if Date() >= flyingUntil { locateTask?.cancel() }
             }
             .onMapCameraChange(frequency: .onEnd) { context in
+                cameraDistance = context.camera.distance
+                cameraHeading = context.camera.heading
                 search.bias(to: context.region)
                 // The camera centers in the area the panel leaves free; the region covers the whole view.
                 mapCenter = context.camera.centerCoordinate
@@ -560,6 +642,17 @@ struct MapScreen: View {
             }
             // Simultaneous, so MapKit's double tap to zoom still works.
             .simultaneousGesture(TapGesture().onEnded { searchFocused = false })
+            // Moving the map by hand ends following the route, as in Maps.
+            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in
+                if route.follow { route.follow = false }
+            })
+            .onReceive(route.$shownPosition) { position in
+                guard route.follow, let position else { return }
+                followCamera(to: position)
+            }
+            .onChange(of: route.follow) { _, follow in
+                if follow, let position = route.shownPosition ?? session.active { followCamera(to: position) }
+            }
             .onLongPress { dropPin(at: $0, proxy: proxy) }
             .sensoryFeedback(trigger: droppedPins) { _, _ in haptics ? .impact : nil }
             // Long press has no VoiceOver equivalent.
@@ -569,14 +662,14 @@ struct MapScreen: View {
 
     // MapKit picks the order of separate annotations, so at the same spot they are drawn as one.
     private var activeIsAtPin: Bool {
-        guard let active = session.active else { return false }
+        guard let active = route.shownPosition ?? session.active else { return false }
         return abs(active.latitude - session.target.latitude) < 1e-7
             && abs(active.longitude - session.target.longitude) < 1e-7
     }
 
     private func dropPinAtCenter() {
         guard let center = mapCenter else { return }
-        searchTask?.cancel()
+        cancelSearch()
         locateTask?.cancel()
         session.target = center
         session.targetName = nil
@@ -592,7 +685,7 @@ struct MapScreen: View {
               let back = proxy.convert(coordinate, to: .global),
               hypot(back.x - point.x, back.y - point.y) < 24 else { return }
         searchFocused = false
-        searchTask?.cancel()
+        cancelSearch()
         locateTask?.cancel()
         session.target = coordinate
         session.targetName = nil
@@ -680,7 +773,8 @@ struct MapScreen: View {
             .task(id: searchError) {
                 AccessibilityNotification.Announcement(searchError).post()
                 // VoiceOver users need longer: the message is read out, then found again by swiping.
-                let seconds: UInt64 = UIAccessibility.isVoiceOverRunning ? 12 : max(8, UInt64(searchError.count / 10))
+                let base = max(8, UInt64(searchError.count / 10))
+                let seconds: UInt64 = UIAccessibility.isVoiceOverRunning ? max(12, base) : base
                 // Cancelled by a newer error, which must stay for its own time.
                 guard (try? await Task.sleep(nanoseconds: seconds * 1_000_000_000)) != nil else { return }
                 self.searchError = nil
@@ -723,7 +817,7 @@ struct MapScreen: View {
                 .onChange(of: search.query) { _, _ in
                     searchError = nil
                     // A result for what was there before must not land on what is typed now.
-                    searchTask?.cancel()
+                    cancelSearch()
                     resolving = nil
                 }
                 .onChange(of: searchFocused) { _, focused in if !focused { searchError = nil } }
@@ -808,7 +902,7 @@ struct MapScreen: View {
                     }
                     suggestionRow(icon: "mappin", title: completion.title, subtitle: completion.subtitle,
                                   loading: resolving == completion.id) {
-                        searchTask?.cancel()
+                        cancelSearch()
                         resolving = completion.id
                         searchTask = Task {
                             await pick(completion)
@@ -873,6 +967,11 @@ struct MapScreen: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Clear recent locations")
+                // Voice Control: the visible word first, so "Tap Clear" works in every language.
+                .accessibilityInputLabels([
+                    Text(String(localized: "Clear List", defaultValue: "Clear", comment: "Removes all recent locations")),
+                    Text("Clear recent locations"),
+                ])
                 // Lines up with the label inside the paste button above, not with its edge.
                 .padding(.trailing, 12)
             }
@@ -909,7 +1008,7 @@ struct MapScreen: View {
         if let coordinate = CoordinateParser.parse(text) {
             select(coordinate, name: CoordinateParser.linkName(in: text), apply: autoApply)
         } else if MapLink.url(in: text).map(MapLink.isPlaceLink) == true {
-            searchTask?.cancel()
+            cancelSearch()
             resolving = text
             searchTask = Task { await openLink(text) }
         } else {
@@ -1007,6 +1106,8 @@ struct MapScreen: View {
     private var pinButton: some View {
         Button {
             locateTask?.cancel()
+            // On a route the pin is the destination; the map stays there instead of following.
+            route.follow = false
             fly(to: session.target)
         } label: {
             PinGlyph(height: 22)
@@ -1027,6 +1128,11 @@ struct MapScreen: View {
     private var locateButton: some View {
         Button {
             locateTask?.cancel()
+            // On a route: the moving point, which the map then follows; a second tap stops that.
+            if route.isActive {
+                route.follow.toggle()
+                return
+            }
             // After a Clear that did not finish, the device may still be at the simulated place.
             if let active = session.active ?? session.unclearedPlace?.coordinate {
                 fly(to: active)
@@ -1035,7 +1141,7 @@ struct MapScreen: View {
                 locateTask = Task { await flyToRealLocation() }
             }
         } label: {
-            Image(systemName: session.active != nil ? "location.fill" : "location")
+            Image(systemName: route.follow ? "location.north.line.fill" : session.active != nil ? "location.fill" : "location")
                 .font(.system(size: 18, weight: .medium))
                 .foregroundStyle(session.active != nil ? Color.blue : Color.primary)
                 .frame(width: Metrics.control, height: Metrics.control)
@@ -1045,9 +1151,55 @@ struct MapScreen: View {
         .glassCircle()
         // While clearing, the device still reports the simulated place as its own position.
         .disabled(session.isClearing)
-        .accessibilityLabel(
-            session.active != nil ? String(localized: "Show active location") : String(localized: "Show my location"))
+        .accessibilityLabel(locateLabel)
         .accessibilityShowsLargeContentViewer()
+    }
+
+    private var locateLabel: String {
+        if route.isActive {
+            return route.follow ? String(localized: "Stop Following") : String(localized: "Follow Route")
+        }
+        return session.active != nil ? String(localized: "Show active location") : String(localized: "Show my location")
+    }
+
+    /// Keeps the moving point in the middle, turned in the direction of travel.
+    private func followCamera(to point: CLLocationCoordinate2D) {
+        let target = MapCameraPosition.camera(
+            MapCamera(centerCoordinate: point, distance: cameraDistance, heading: route.heading ?? 0, pitch: 0))
+        if reduceMotion {
+            camera = target
+        } else {
+            // The map gets a point about once a second; gliding that long, the camera does not jump.
+            withAnimation(.linear(duration: 1)) { camera = target }
+        }
+    }
+
+    /// Following turned the map in the direction of travel; once the route is over, north is up
+    /// again, at the same place and zoom.
+    private func turnNorthAfterRoute() {
+        // A flight started meanwhile, e.g. to an arrival out of view, turns north by itself.
+        guard !route.isActive, Date() >= flyingUntil else { return }
+        // Set by following; after the user moved the map only the last camera change knows it.
+        let current = camera.camera
+        guard abs((current?.heading ?? cameraHeading).remainder(dividingBy: 360)) >= 1,
+              let center = current?.centerCoordinate ?? mapCenter else { return }
+        let target = MapCameraPosition.camera(
+            MapCamera(centerCoordinate: center, distance: current?.distance ?? cameraDistance, heading: 0, pitch: 0))
+        if reduceMotion {
+            camera = target
+        } else {
+            withAnimation(.smooth(duration: 0.6)) { camera = target }
+        }
+    }
+
+    /// After the route sheet closed with Start. As after the file picker in the welcome sheet,
+    /// VoiceOver first settles on the screen below.
+    private func focusRouteTitle() {
+        routeTitleFocused = false
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            if route.isActive { routeTitleFocused = true }
+        }
     }
 
     // Only read for its authorization status; one instance instead of a new one per state change.
@@ -1199,14 +1351,17 @@ struct MapScreen: View {
             }
 
             if let error = session.state.error {
+                // A question cancelled earlier can still be answered here while it is open. Once it
+                // is answered or a Clear ends it, the details (with Copy Details) are shown instead.
+                let asks = AppError.questionCodes.contains(error.code) && session.questionPlace != nil
+                    && !session.isClearing
                 Button {
-                    // A question cancelled earlier can still be answered here.
-                    if AppError.questionCodes.contains(error.code) { question = error } else { shownError = error }
+                    if asks { question = error } else { shownError = error }
                 } label: {
                     status
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Shows error details")
+                .accessibilityHint(asks ? Text("Shows the question again.") : Text("Shows error details"))
             } else {
                 status
                     .accessibilityElement(children: .combine)
@@ -1263,6 +1418,21 @@ struct MapScreen: View {
                 }
                 .buttonStyle(.plain)
                 .onAppear { timeZone.askForNotifications() }
+            }
+
+            if route.isActive {
+                RouteBar(titleFocus: $routeTitleFocused)
+            } else if canMoveHere {
+                Button {
+                    showRoute = true
+                } label: {
+                    Label("Move Here", systemImage: "point.bottomleft.forward.to.point.topright.scurvepath")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+                .secondaryButton()
+                .accessibilityHint(Text("Moves the simulated location to the pin in small steps."))
             }
 
             // Side by side; long translations (de, fr) get a smaller font, then no icons. Stacked
@@ -1336,11 +1506,20 @@ struct MapScreen: View {
                 .fill(session.statusColor)
                 .frame(width: 8, height: 8)
                 .accessibilityHidden(true)
-            Text(statusLine())
+            Text(statusLine(time: false))
                 .accessibilityLabel(statusLine(spoken: true))
-                .font(.caption)
+                .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+            // Its own text at the end, so it keeps its place while the coordinates change.
+            if let time = statusTime {
+                Spacer(minLength: 8)
+                Text(time)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    .accessibilityHidden(true)
+            }
             if session.state.isFailure {
                 Image(systemName: "info.circle")
                     .font(.caption)
@@ -1348,6 +1527,15 @@ struct MapScreen: View {
                     .accessibilityHidden(true)
             }
         }
+        // The moving point glides in an animation; the text must not fade along with it.
+        .transaction { $0.animation = nil }
+    }
+
+    // Not while a route moves: the session does not publish the time of each point, so it would stand still.
+    private var statusTime: String? {
+        guard let sent = session.lastSent, session.state == .active, !session.isClearing, !route.isMoving
+        else { return nil }
+        return sent.formatted(date: .omitted, time: .standard)
     }
 
     private var favoriteButton: some View {
@@ -1371,6 +1559,30 @@ struct MapScreen: View {
         .glassCircle()
         .accessibilityLabel(saved == nil ? String(localized: "Save favorite") : String(localized: "Remove favorite"))
         .accessibilityShowsLargeContentViewer()
+    }
+
+    /// After a few seconds, so the App Switcher's snapshot, taken right away, still shows the map.
+    /// Back in front, the map comes back with the same camera.
+    private func suspendMapInBackground(_ phase: ScenePhase) {
+        suspendTask?.cancel()
+        suspendTask = nil
+        if phase == .background {
+            suspendTask = Task {
+                try? await Task.sleep(for: .seconds(5))
+                // Any other phase meanwhile cancelled this task.
+                guard !Task.isCancelled else { return }
+                mapReady = false
+                mapSuspended = true
+            }
+        } else if phase == .active, mapSuspended {
+            mapSuspended = false
+        }
+    }
+
+    /// A route goes from the simulated place to the pin, so both must be set and apart.
+    private var canMoveHere: Bool {
+        guard session.canStartRoute, let active = session.active else { return false }
+        return active.distance(to: session.target) >= 5
     }
 
     private func copyCoordinates() {
@@ -1399,7 +1611,7 @@ struct MapScreen: View {
     }
 
     /// `spoken` reads the coordinate in words for VoiceOver.
-    private func statusLine(spoken: Bool = false) -> String {
+    private func statusLine(spoken: Bool = false, time: Bool = true) -> String {
         if session.isClearing { return session.statusTitle }
         var parts: [String] = []
         switch session.state {
@@ -1415,8 +1627,10 @@ struct MapScreen: View {
             }
         case .active:
             parts.append(session.statusTitle)
-            // The pin shows the active location unless it was moved since.
-            if let active = session.active, CoordinateParser.format(active) != CoordinateParser.format(session.target) {
+            // The pin shows the active location unless it was moved since. On a route: where the
+            // location is now, the pin being the destination, at most every few seconds.
+            if let active = route.statusPosition ?? session.active,
+               CoordinateParser.format(active) != CoordinateParser.format(session.target) {
                 parts.append(spoken ? CoordinateParser.spoken(active) : CoordinateParser.format(active))
             }
         case .reconnecting(let error):
@@ -1426,7 +1640,7 @@ struct MapScreen: View {
             parts.append("\(title)  ·  \(error.code)")
         case .failed(let error): parts.append("\(error.title)  ·  \(error.code)")
         }
-        if let sent = session.lastSent, session.state == .active {
+        if time, let sent = session.lastSent, session.state == .active, !route.isMoving {
             parts.append(sent.formatted(date: .omitted, time: .standard))
         }
         return parts.joined(separator: "  ·  ")
@@ -1472,9 +1686,18 @@ struct MapScreen: View {
         }
     }
 
-    private func select(_ coordinate: CLLocationCoordinate2D, name: String?, apply: Bool = false) {
+    /// Stops a search or link lookup in progress, and the progress shown for a keyboard search.
+    private func cancelSearch() {
         searchTask?.cancel()
+        searches += 1
+        searching = false
+    }
+
+    private func select(_ coordinate: CLLocationCoordinate2D, name: String?, apply: Bool = false) {
+        cancelSearch()
         locateTask?.cancel()
+        // The map goes to the chosen place; following the route would pull it back within a second.
+        route.follow = false
         session.target = coordinate
         session.targetName = name ?? session.knownName(for: coordinate)
         searchFocused = false
@@ -1495,10 +1718,12 @@ struct MapScreen: View {
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || deferredRequest != nil {
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || showRoute || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
+            showWhatsNew = false
+            showRoute = false
             webPage = nil
             return
         }
@@ -1527,17 +1752,7 @@ struct MapScreen: View {
     /// Adds the way the app itself offers, which the general texts (also used on the website and
     /// in Shortcuts) leave out.
     private func errorMessage(_ error: AppError) -> String {
-        guard case .failed(let current) = session.state, current == error else { return error.message }
-        switch error.code {
-        // After all attempts failed nothing reconnects by itself; the general text says it does
-        // while a location is active.
-        case AppError.notConnectedCode:
-            return error.message + "\n\n" + String(localized: "Tap Set Location to connect again.")
-        case AppError.clearFailedCode where session.canClear:
-            return error.message + "\n\n" + String(localized: "You can also tap Clear to try again.")
-        default:
-            return error.message
-        }
+        session.message(for: error)
     }
 
     /// Every Set goes through here; without a pairing file it opens the setup steps instead.
@@ -1557,13 +1772,25 @@ struct MapScreen: View {
         }
     }
 
+    /// Once after an update, never over another sheet or a question.
+    private func showWhatsNewIfDue() {
+        guard WhatsNew.isDue, question == nil, !showSettings, !showFavorites, webPage == nil else { return }
+        showWhatsNew = true
+    }
+
+    /// Once, at launch: after the setup and What's New, so the question does not cover them.
+    private func askForNotificationsIfFree() {
+        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew else { return }
+        Notifier.askOnce()
+    }
+
     private func showDemo() {
         switch Demo.screen {
         case .search:
             search.query = Demo.query
         case .favorites:
             showFavorites = true
-        case .map, .recents, .live, nil:
+        case .map, .recents, .live, .route, .routelive, nil:
             break
         }
     }
@@ -1623,6 +1850,38 @@ private enum Metrics {
 private let longPressDuration = 0.3
 
 /// As tall as its content, at most `maxHeight`. A scroll view asked without a height reports its content's.
+/// The moving point of a route. MapKit places the annotation at the position the map last got,
+/// every few seconds, and does not animate it; inside it the dot moves on to where the route is
+/// now, 20 times a second, smooth enough at any speed. Both points go through the same conversion, so an error the
+/// conversion makes (MapKit's insets shifted it by the map's side padding) cancels out.
+private struct MovingDot: View {
+    @ObservedObject var route: RoutePlayer
+    let proxy: MapProxy
+    let anchor: CLLocationCoordinate2D
+    // MapKit's conversion fails now and then while the camera moves; the dot keeps its last
+    // shift then instead of flicking back to the anchor. A reference, so a frame can update it.
+    @State private var last = LastShift()
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 20)) { _ in
+            ActiveDot()
+                .offset(shift())
+        }
+    }
+
+    private func shift() -> CGSize {
+        guard let current = route.route, let point = current.path.point(at: route.traveled),
+              let here = proxy.convert(point.coordinate, to: .global),
+              let base = proxy.convert(anchor, to: .global) else { return last.value }
+        last.value = CGSize(width: here.x - base.x, height: here.y - base.y)
+        return last.value
+    }
+}
+
+private final class LastShift {
+    var value = CGSize.zero
+}
+
 private struct CappedHeight: Layout {
     let maxHeight: CGFloat
 

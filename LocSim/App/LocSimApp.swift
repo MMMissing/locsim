@@ -12,6 +12,7 @@ struct LocSimApp: App {
 
     init() {
         LocSimShortcuts.updateAppShortcutParameters()
+        FavoriteExport.removeOldFiles()
     }
 
     var body: some Scene {
@@ -25,8 +26,12 @@ struct LocSimApp: App {
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
-            case .active: Task { await session.becameActive() }
-            case .background: Task { await session.enteredBackground() }
+            case .active:
+                WhatsNew.noteForeground()
+                Task { await session.becameActive() }
+            case .background:
+                WhatsNew.noteBackground()
+                Task { await session.enteredBackground() }
             default: break
             }
         }

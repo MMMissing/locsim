@@ -1,15 +1,25 @@
-La build 10 sostituisce le build precedenti. Corregge ciò che è emerso con la build 8; per i tester Early Access è uguale alla build 9. Preferiti e impostazioni restano.
+La build 12 porta i percorsi, le notifiche e una pagina delle novità, e corregge ciò che ha trovato una revisione della build 11. Preferiti e impostazioni restano.
 
-Da provare:
-- Prima connessione: prima di aggiungere la sua configurazione VPN per la prima volta, LocSim la spiega e ti chiede di continuare (LS-209). Lo vedi solo se la configurazione VPN di LocSim non esiste ancora. Per vederlo, elimina la configurazione nelle impostazioni di iOS, alla voce VPN, prima di impostare per la prima volta una posizione con la build 10.
-- Eliminare chiede prima conferma: rimuovere un preferito con la stella, svuotare le posizioni recenti, disattivare “Posizioni recenti”, eliminare i file DDI e rimuovere o sostituire il file di abbinamento.
-- File di abbinamento: “Verifica file di abbinamento” controlla il file più a fondo. Un vecchio file di abbinamento lockdown viene segnalato come file errato (LS-102), e un iPhone pieno come “Spazio insufficiente” (LS-901).
-- Ripristino: se un ripristino non si conclude, l’attività in tempo reale, il widget e le azioni rapide continuano a mostrare il luogo, e “Ripristina” si può toccare di nuovo.
-- Domande: quando LocSim chiede di un’altra VPN o del download del DDI, “Continua” e “Scarica” impostano il luogo che ha chiesto. Toccando la riga di stato la domanda ricompare.
-- Connessione: la riga di stato indica quando il DDI viene scaricato o installato, e un passaggio bloccato segnala il proprio codice invece di LS-204.
-- Incollare: più formati, per esempio “Lng / Lat: 2.35, 48.85”, link di percorso di OpenStreetMap e link di ul.waze.com.
-- Comandi rapidi: una posizione impostata da un comando rapido continua a connettersi anche se Comandi non aspetta più.
-- Attività in tempo reale: con LocSim aperto, un’attività in tempo reale più vecchia di sei ore viene sostituita da una nuova prima che iOS la termini.
-- VoiceOver: gli annunci nominano il luogo, e alcuni pulsanti hanno un’area di tocco più grande.
+Novità da provare:
+- Spostati qui: imposta una posizione, metti il segnaposto altrove e tocca “Spostati qui”. Scegli “Linea retta”, “In auto” o “A piedi” e una velocità. “Automatico” (in auto) si regola sui numeri di strada che riconosce, in molti paesi: 120 km/h in autostrada, 80 sulle altre strade principali, 50 altrove (70/50/30 mph); un tratto lungo senza numero conta in base alla lunghezza. Può sbagliare. La mappa segue il punto in movimento; il pulsante della posizione lo attiva e disattiva, il pulsante “Mostra segnaposto” mostra la destinazione. “Pausa”, “Velocità” e “Termina” sono nella barra in basso. Fino a 100 km e 200 km/h; dopo un’ora di movimento serve una pausa. “Mantieni la posizione in background” deve essere attivo, e un percorso consuma più batteria.
+- L’attività in tempo reale mostra avanzamento, arrivo, distanza rimanente e velocità.
+- Le app che testi vedono la posizione muoversi, ma iOS non dà loro velocità né direzione per le posizioni simulate, come con Xcode.
+- Notifiche: LocSim chiede una volta. Ti avvisa quando la posizione simulata è terminata in background e quando un percorso si ferma per la pausa e può ripartire.
+- “Esporta preferiti” condivide tutti i preferiti come file GPX; “Condividi…” nel menu di un preferito ne condivide uno.
+- Impostazioni: “Unità” (automatico, chilometri o miglia), “Novità” e “Aiuto” con “Domande e idee” (GitHub Discussions; i messaggi lì sono pubblici).
+- Info di debug: tocca rapidamente sette volte “Commit” in Impostazioni, entro 3 secondi, e copiale nel feedback sui percorsi. Se non riesci a toccare così in fretta, copia invece Impostazioni > Registro.
+
+Cambiato dalla build 11 (Early Access e Development):
+- I numeri di strada vengono letti in base al paese, e ogni tratto segue l’indicazione precedente.
+- Una posizione impostata da un widget, un comando rapido o il Centro di Controllo chiude “Spostati qui”. “Continua” su una domanda lascia proseguire il percorso. Senza “Mantieni la posizione in background”, un percorso va in pausa in background.
+- L’arrivo conta come una posizione impostata, la pausa vale anche dopo un riavvio, una riconnessione non fa più saltare il percorso e VoiceOver annuncia inizio, fine e pausa.
+
+Corretto dalla build 10:
+- L’avviso VPN (LS-209) compare ogni volta che manca la configurazione di LocSim.
+- Una vecchia copia del file di abbinamento in File, anche rinominata, non sostituisce più quello attuale.
+- “Ripristina” chiude una domanda aperta; se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti.
+- Una porta che ha funzionato resta salvata dopo un tentativo fallito.
+- Incollare: nomi con barra nei link, virgolette tipografiche, “Lat. 48.85” e “48.13 / 11.57”.
+- Uno scorrimento completo non rimuove più un preferito senza chiedere.
 
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e inviali con il tuo feedback.

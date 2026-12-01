@@ -1,7 +1,8 @@
 #!/bin/sh
 # Takes the App Store screenshots in the iOS Simulator with the demo mode (macOS, Xcode).
 # Usage: tools/screenshots.sh [lang ...]                all languages by default
-#        SCREENS="live" tools/screenshots.sh           only the Lock Screen shots
+#        SCREENS="live routelive" tools/screenshots.sh the Lock Screen shots only
+#        SCREENS="route routelive" tools/screenshots.sh the route shots only
 #        DEVICE="iPhone 17" or UDID=<id>               which simulator (default: a booted
 #                                                      "iPhone 17", else the first one listed);
 #                                                      the Lock Screen check and the grabber
@@ -23,9 +24,11 @@ ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." >/dev/null && pwd)
 OUT="$ROOT/design/screenshots"
 BUILD="$ROOT/build/screenshots"
 LANGS=${*:-"en de fr es it pt-BR nl"}
-SCREENS=${SCREENS:-"map search recents live favorites"}
+SCREENS=${SCREENS:-"map search recents live favorites route routelive"}
 # screen:file:seconds to wait for map tiles and search results
-SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8"
+SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8 route:6-route:14"
+# Lock Screen shots, screen:file
+LOCKED="live:4-live routelive:7-route-live"
 
 wants() { case " $SCREENS " in *" $1 "*) return 0 ;; esac; return 1; }
 say() { printf '\n%s\n' "$*"; }
@@ -34,7 +37,7 @@ for lang in $LANGS; do
     case $lang in en|de|fr|es|it|pt-BR|nl) ;; *) echo "Unknown language: $lang (en de fr es it pt-BR nl)" >&2; exit 1 ;; esac
 done
 for screen in $SCREENS; do
-    case $screen in map|search|recents|live|favorites) ;; *) echo "Unknown screen: $screen (map search recents live favorites)" >&2; exit 1 ;; esac
+    case $screen in map|search|recents|live|favorites|route|routelive) ;; *) echo "Unknown screen: $screen (map search recents live favorites route routelive)" >&2; exit 1 ;; esac
 done
 
 cd "$ROOT"
@@ -338,27 +341,34 @@ for lang in $LANGS; do
             shoot "$OUT/$lang/$theme/$name.png"
         done
     done
-    if wants live; then
-        # One light shot, saved as <lang>/4-live.png; render.py uses it for both themes.
+    locked=0
+    for shot in $LOCKED; do
+        screen=${shot%%:*}
+        name=${shot#*:}
+        wants "$screen" || continue
+        # A second Lock Screen shot needs the Simulator unlocked; a restart does that.
+        [ "$locked" = 1 ] && system_language "$lang"
+        # One light shot, saved as <lang>/<name>.png; render.py uses it for both themes.
         # The restart for the next language unlocks the Simulator again.
         xcrun simctl ui "$UDID" appearance light
-        echo "$lang: Lock Screen with the Live Activity"
-        launch live
+        echo "$lang: Lock Screen with the Live Activity ($screen)"
+        launch "$screen"
         # The demo starts the Live Activity after a second, and iOS takes a while to draw it.
         sleep 23
         lock_screen
+        locked=1
         ok=1
         wait_lit || ok=0
-        shoot_live "$OUT/$lang/4-live.png" || ok=0
+        shoot_live "$OUT/$lang/$name.png" || ok=0
         [ "$ok" = 1 ] || dim="$dim $lang"
         # Older per-theme shots would win over this one in render.py.
-        rm -f "$OUT/$lang/light/4-live.png" "$OUT/$lang/dark/4-live.png"
-    fi
+        rm -f "$OUT/$lang/light/$name.png" "$OUT/$lang/dark/$name.png"
+    done
 done
 xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
 if [ -n "$dim" ]; then
     say "The Lock Screen shot is not right for:$dim. Take these again with
-  SCREENS=live WALLPAPER=ok tools/screenshots.sh$dim"
+  SCREENS="live routelive" WALLPAPER=ok tools/screenshots.sh$dim"
     exit 1
 fi
 say "Done. Next: design/mockups/render.py"

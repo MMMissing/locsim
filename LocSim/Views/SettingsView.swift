@@ -19,6 +19,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.precision) private var precision = 5
     @AppStorage(SettingsKey.coordinateFormat) private var coordinateFormat = CoordinateFormat.decimal.rawValue
     @AppStorage(SettingsKey.zoom) private var zoom = ZoomOption.district.rawValue
+    @AppStorage(SettingsKey.units) private var units = UnitsOption.automatic.rawValue
     @AppStorage(SettingsKey.autoApply) private var autoApply = false
     @AppStorage(SettingsKey.haptics) private var haptics = true
     @AppStorage(SettingsKey.recentsEnabled) private var recentsEnabled = true
@@ -27,6 +28,8 @@ struct SettingsView: View {
     @ObservedObject private var favorites = FavoriteList.shared
 
     @State private var importing = false
+    // Seven quick taps on Commit show the debug screen in test builds.
+    @State private var commitTaps: [Date] = []
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var ddiDownloaded = false
@@ -44,6 +47,10 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Easy to find in the first sessions after an update, then under About.
+                if WhatsNew.isOnTop {
+                    Section { whatsNewRow }
+                }
                 statusSection
                 pairingSection
                 mapSection
@@ -57,7 +64,9 @@ struct SettingsView: View {
                         LogRow(log: session.log, label: item)
                     }
                 }
+                helpSection
                 aboutSection
+                legalSection
             }
             .onAppear(perform: readFiles)
             .onChange(of: session.state) { _, _ in readFiles() }
@@ -221,6 +230,13 @@ struct SettingsView: View {
                 }
                 .onChange(of: precision) { _, _ in session.coordinateFormatChanged() }
             }
+            Picker(selection: $units) {
+                ForEach(UnitsOption.allCases) { Text($0.title).tag($0.rawValue) }
+            } label: {
+                item("Units", "ruler", .teal)
+            }
+            // The Live Activity of a route shows distance and speed; a standing route sends it nothing new.
+            .onChange(of: units) { _, _ in session.liveActivityChanged() }
             Toggle(isOn: $autoApply) {
                 item("Set on Selection", "location.fill", .red)
             }
@@ -245,7 +261,7 @@ struct SettingsView: View {
         } header: {
             Text("Map")
         } footer: {
-            Text("Set on Selection sends a choice right away. Recent Locations keeps the last five; turning it off deletes them. The last location stays for the map and Set Last Location.")
+            Text("Recent Locations keeps the last five; turning it off deletes them.")
         }
     }
 
@@ -268,8 +284,6 @@ struct SettingsView: View {
             }
         } header: {
             Text("Favorites")
-        } footer: {
-            Text("Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device.")
         }
     }
 
@@ -298,7 +312,7 @@ struct SettingsView: View {
             if !port.trimmingCharacters(in: .whitespaces).isEmpty, PairingPorts.manual(port) == nil {
                 ErrorFooter(String(localized: "Port must be a number from 1 to 65535. Leave it empty to find it automatically."))
             } else {
-                Text("Connecting needs Wi-Fi, then cellular works too. “Keep Location in Background” keeps the simulated location while LocSim is in the background and sets it again if iOS resets it.")
+                Text("Connecting needs Wi-Fi, then cellular works too.")
             }
         }
     }
@@ -319,7 +333,8 @@ struct SettingsView: View {
                 }
                 .foregroundStyle(.red)
                 // A connection may be about to mount them, or the button below is downloading.
-                .disabled(ddiLoading || session.state == .connecting || session.state.isReconnecting)
+                .disabled(ddiLoading || session.ddiDownloading || session.state == .connecting
+                          || session.state.isReconnecting)
             }
             if !ddiDownloaded {
                 Button {
@@ -327,10 +342,10 @@ struct SettingsView: View {
                 } label: {
                     HStack {
                         item("Download DDI Files", "arrow.down.to.line", .purple)
-                        if ddiLoading { ProgressView() }
+                        if ddiLoading || session.ddiDownloading { ProgressView() }
                     }
                 }
-                .disabled(ddiLoading)
+                .disabled(ddiLoading || session.ddiDownloading)
             }
         } header: {
             Text("Developer Disk Image")
@@ -368,6 +383,20 @@ struct SettingsView: View {
         Section {
             item("Version", "info.circle.fill", .gray, value: AppLinks.version)
             item("Commit", "number.circle.fill", .gray, value: AppLinks.commit)
+                .contentShape(Rectangle())
+                .onTapGesture { commitTapped() }
+                .sensoryFeedback(trigger: session.debugUnlocked) { _, unlocked in unlocked && haptics ? .success : nil }
+            if session.debugUnlocked {
+                NavigationLink {
+                    DebugView()
+                        .environmentObject(session)
+                } label: {
+                    item("Debug Info", "ladybug.fill", .gray)
+                }
+            }
+            if !WhatsNew.isOnTop {
+                whatsNewRow
+            }
             // iOS shows the language choice there only when more than one language is set up.
             Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
@@ -381,13 +410,6 @@ struct SettingsView: View {
                 }
             }
             .foregroundStyle(.primary)
-            NavigationLink {
-                AcknowledgementsView()
-            } label: {
-                item("Acknowledgements", "doc.text.fill", .gray)
-            }
-            externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
-            externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
             externalLink("Website", "safari.fill", .blue, AppLinks.website)
             externalLink("Repository", "chevron.left.forwardslash.chevron.right", .indigo, AppLinks.repository)
         } header: {
@@ -395,6 +417,38 @@ struct SettingsView: View {
             Text("About")
         } footer: {
             Text("If Settings shows no Language option for LocSim, add another language under General > Language & Region first.")
+        }
+    }
+
+    private var helpSection: some View {
+        Section {
+            externalLink("Support", "questionmark.circle.fill", .blue, AppLinks.support)
+            externalLink("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green, AppLinks.discussions)
+        } header: {
+            Text("Help")
+        } footer: {
+            Text("“Questions & Ideas” opens GitHub Discussions. Posts there are public.")
+        }
+    }
+
+    private var legalSection: some View {
+        Section {
+            externalLink("Privacy Policy", "hand.raised.fill", .blue, AppLinks.privacy)
+            NavigationLink {
+                AcknowledgementsView()
+            } label: {
+                item("Acknowledgements", "doc.text.fill", .gray)
+            }
+        } header: {
+            Text("Legal")
+        }
+    }
+
+    private var whatsNewRow: some View {
+        NavigationLink {
+            WhatsNewView(fromSettings: true)
+        } label: {
+            item("What's New", "star.fill", .orange)
         }
     }
 
@@ -419,6 +473,17 @@ struct SettingsView: View {
         ddiFiles = DDIStore.hasFiles
         // A download that failed here may have worked since, e.g. while connecting.
         if ddiDownloaded { ddiError = nil }
+    }
+
+    /// Test builds only, and only until LocSim ends: App Store builds have no hidden features.
+    private func commitTapped() {
+        guard ProcessStats.isTestBuild, !session.debugUnlocked else { return }
+        let now = Date()
+        commitTaps = commitTaps.filter { now.timeIntervalSince($0) < 3 } + [now]
+        if commitTaps.count >= 7 {
+            commitTaps = []
+            session.debugUnlocked = true
+        }
     }
 
     private func item(
@@ -482,7 +547,11 @@ struct SettingsView: View {
             if let port = session.port { parts.append(String(localized: "Port \(Int(port))")) }
             if session.isPreview { parts.append(String(localized: "The location of this iPhone does not change.")) }
             return parts.joined(separator: " · ")
-        case .reconnecting(let error), .failed(let error): return error.messageWithCode
+        // Reconnecting shows no title elsewhere in this row; the question texts need it.
+        case .reconnecting(let error): return error.summary
+        case .failed(let error):
+            let message = session.message(for: error).replacingOccurrences(of: "\n\n", with: " ")
+            return String(localized: "\(message) (\(error.code))")
         case .connecting: return session.connectStep
         default: return nil
         }

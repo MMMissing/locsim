@@ -11,6 +11,8 @@ struct WelcomeView: View {
     // Read in onAppear: an initial value here would touch the disk every time the parent redraws.
     @State private var notes = PairingNotes()
     @State private var appeared = false
+    // Grows with the text size, so the step number is not cut off at the largest sizes.
+    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 22
     /// Opened from Settings rather than on first launch.
     var fromSettings = false
 
@@ -55,11 +57,12 @@ struct WelcomeView: View {
                         }
                     }
                     step(5, "Allow the local connection",
-                         "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off.")
+                         "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.")
                 } footer: {
                     PairingFooter(notes: notes)
                 }
-                if !hasPairing {
+                // Not from Settings: the preview would start behind the Settings sheet that stays open.
+                if !hasPairing, !fromSettings {
                     Section {
                         Button {
                             session.startPreview()
@@ -70,6 +73,13 @@ struct WelcomeView: View {
                     } footer: {
                         Text("Explore the map, search and favorites without any setup. The location of this iPhone does not change.")
                     }
+                }
+                Section {
+                    Link(destination: AppLinks.discussions) {
+                        Label("Ask a Question", systemImage: "arrow.up.right")
+                    }
+                } footer: {
+                    Text("Need help? Ask in GitHub Discussions, in any language. Posts there are public.")
                 }
             }
             .navigationTitle(dynamicTypeSize.isAccessibilitySize ? Text(verbatim: "") : Text("Welcome to LocSim"))
@@ -109,12 +119,21 @@ struct WelcomeView: View {
     private func readPairing() {
         let adopted = session.adoptDroppedPairing()
         let had = notes.hasPairing
+        let wasRejected = notes.rejectedDrop
+        let wasLockdown = notes.lockdownDrop
         notes.refresh()
         // A file taken in replaces whatever an earlier import failed with.
         if adopted { notes.message = nil }
-        // A file the setup script copied in over USB: the checkmark alone is not announced.
+        // A file the setup script copied in over USB: the checkmark alone is not announced, and
+        // neither is the footer for a file that could not be used.
         if appeared, !had, notes.hasPairing {
             AccessibilityNotification.Announcement(String(localized: "Pairing file imported")).post()
+        } else if appeared, !wasRejected, notes.rejectedDrop {
+            AccessibilityNotification.Announcement(
+                String(localized: "The pairing file was not valid and has been removed. Run the setup script again.")).post()
+        } else if appeared, !wasLockdown, notes.lockdownDrop, !notes.hasPairing {
+            AccessibilityNotification.Announcement(
+                String(localized: "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script.")).post()
         }
         appeared = true
     }
@@ -134,7 +153,7 @@ struct WelcomeView: View {
                 }
             }
             .font(.headline)
-            .frame(width: 22)
+            .frame(width: numberWidth)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.headline)
                 Text(detail).font(.subheadline).foregroundStyle(.secondary)
@@ -210,7 +229,8 @@ struct PairingCheckRow<Title: View>: View {
             resultLabel(String(localized: "The pairing file works with this device."), "checkmark.circle.fill", .green)
         case .rejected(let error):
             resultLabel(error.messageWithCode, "xmark.circle.fill", .red)
-        case .unreachable(let error) where [AppError.otherVPNCode, "LS-208", AppError.vpnNoticeCode].contains(error.code):
+        case .unreachable(let error) where [AppError.otherVPNCode, "LS-202", "LS-205", "LS-208", AppError.vpnNoticeCode]
+            .contains(error.code):
             // These have one clear fix, which the general text below would not name. With the
             // title: "LocSim's local connection replaces it" needs "Another VPN is selected".
             resultLabel(error.summary, "exclamationmark.triangle.fill", .orange)
@@ -304,7 +324,7 @@ private struct PairingImporter: ViewModifier {
     func body(content: Content) -> some View {
         content
             .fileImporter(isPresented: $isPresented, allowedContentTypes: [.propertyList, .xml, .data]) { result in
-                if case .success(let url) = result, session.mayStillBeSimulated {
+                if case .success(let url) = result, session.pairingInUse {
                     // After the picker has gone: a dialog asked for while it closes may not appear.
                     Task { @MainActor in
                         try? await Task.sleep(for: .milliseconds(400))
