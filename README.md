@@ -72,9 +72,12 @@ computer.
 - Move Here: moves the location from the simulated place to the pin with up to two points
   a second (about 3 m apart when slow, farther apart when fast), in a straight line or
   along roads by car or on foot (route from Apple Maps), at a preset or own speed. By car,
-  Automatic takes the speed from the road numbers: motorways 120, other numbered roads 80,
-  other roads 50 km/h; a stretch without a number counts by its length (10 km and more as
-  motorway, 4 km and more as main road). Pause, change the speed or end the route on the
+  Automatic takes the speed from the road numbers and names: motorways 120, other numbered
+  roads 80, other roads 50 km/h. Each stretch goes by the instruction that leads onto it (the
+  one of the step before), with the numbers read as in the country of the start, which Apple
+  Maps looks up; a stretch without a number counts by its length (10 km and more as
+  motorway, 4 km and more as main road), and when Apple Maps reports no highways on the
+  route, no stretch counts as motorway. Pause, change the speed or end the route on the
   way; the map follows the moving point from the start, turned in the direction of travel,
   and the location button turns that on and off; the bar shows the time left and the
   arrival, the Live Activity the progress. Background location has to be on. Kilometers or

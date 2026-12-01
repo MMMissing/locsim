@@ -168,8 +168,22 @@ final class RouteTests: XCTestCase {
         XCTAssertEqual(road("Weiter auf \u{041C}-4 \u{0414}\u{043E}\u{043D}", "RU"), .motorway)
         XCTAssertEqual(road("Weiter auf \u{0410}-105", "RU"), .major)
         XCTAssertEqual(road("Weiter auf \u{0420} 22", "RU"), .major)
-        XCTAssertEqual(road("Weiter auf MKAD 12"), .other)
+        // MKAD is no road number, but the name of Moscow's ring motorway.
+        XCTAssertEqual(road("Weiter auf MKAD 12"), .motorway)
         XCTAssertEqual(RoadClass.roadNumber(in: "Turn right onto B2 toward A 99"), "B2")
+        // US streets named after a direction are no road numbers; E roads and toll roads still are.
+        XCTAssertEqual(road("Turn right onto E 42nd St", "US"), .other)
+        XCTAssertEqual(road("Turn left onto W 34th St", nil), .other)
+        XCTAssertEqual(road("Turn right onto NE 45th St", "US"), .other)
+        XCTAssertEqual(road("Turn left onto N 1st St", "US"), .other)
+        XCTAssertEqual(road("Turn right onto S 700 E", "US"), .other)
+        XCTAssertEqual(road("Turn right onto E 42nd St toward I-95", "US"), .other)
+        XCTAssertNil(RoadClass.roadNumber(in: "Turn right onto E 42nd St"))
+        XCTAssertEqual(road("Take the E 45 toward Göteborg", "SE"), .motorway)
+        XCTAssertEqual(road("Take E 4 South", "SE"), .motorway)
+        XCTAssertEqual(road("Continue on E-470", "US"), .motorway)
+        XCTAssertEqual(road("Toma la E 5 e incorpórate", "ES"), .motorway)
+        XCTAssertEqual(RoadClass.classify("Turn right onto E 42nd St", countryCode: "US", length: 12_000), .motorway)
         // Without a number the length decides.
         func long(_ text: String, _ meters: Double) -> RoadClass { RoadClass.classify(text, countryCode: nil, length: meters) }
         XCTAssertEqual(long("Take the exit toward Hannover, Kassel", 20_300), .motorway)

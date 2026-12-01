@@ -386,6 +386,11 @@ final class SimulationSession: ObservableObject {
         // The question was ended meanwhile, e.g. by a Clear from Control Center while its alert was
         // open: there is nothing to agree to, and the pin must not be set in its place.
         if consent, askedFor == nil { return }
+        // A route asked about the point it stands at: the answer lets it go on instead of ending it with a Set.
+        if consent, route.isActive {
+            await resendWithConsent(takeover: answerQuestion())
+            return
+        }
         let place = consent ? askedFor : nil
         let takeover = consent && answerQuestion()
         if let place {
@@ -750,6 +755,7 @@ final class SimulationSession: ObservableObject {
     /// Sends right away after returning to the app instead of waiting for the next interval.
     func becameActive() async {
         adoptDroppedPairing()
+        Notifier.removeDelivered()
         lastSent = sentAt
         TimeZoneWatch.shared.check()
         // A reload asked for in the background may never have happened; in the foreground it is free.
@@ -779,6 +785,11 @@ final class SimulationSession: ObservableObject {
     /// Layout measurements for devices only available in the Simulator (iPhone Duo).
     func noteLayout(_ line: String) { write(line) }
     #endif
+
+    /// Apple's route steps in test builds, for checking on a device which road each instruction names.
+    func noteRoute(_ lines: [String]) {
+        for line in lines { write(line) }
+    }
 
     /// Applies the Live Activity setting to a running session. `reshow`: the user turned it on
     /// again, which also brings back an activity swiped away earlier.
@@ -914,10 +925,20 @@ final class SimulationSession: ObservableObject {
     ) {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
               routeRestLeft == 0 else { return }
+        // A plan made before a Set from a widget, Shortcut or Control Center would jump back to its old start.
+        guard let active, let start = path.start?.coordinate, active.distance(to: start) < 1 else {
+            write("route not started: the location changed since it was planned")
+            return
+        }
+        // Moves only while LocSim may run in the background; the setting alone does not start it.
+        keepAlive.start()
+        Notifier.cancelBreakOver()
         // The route sends every second; the resends rest meanwhile.
         resendTask?.cancel()
         resendTask = nil
-        route.start(path, destination: name, mode: mode, profile: profile, automatic: automatic)
+        route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic)
+        // A new route shows again in a Live Activity that was swiped away.
+        liveActivity.resetDismissal()
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
         route.follow = true
         routeSpeedNoted = route.currentSpeed
@@ -931,7 +952,8 @@ final class SimulationSession: ObservableObject {
     func pauseRoute() { route.pause() }
 
     func resumeRoute() {
-        guard routeRestLeft == 0 else { return }
+        guard routeRestLeft == 0, !routeNeedsBackground else { return }
+        Notifier.cancelBreakOver()
         route.resume()
     }
 
@@ -977,6 +999,7 @@ final class SimulationSession: ObservableObject {
                 // A testing tool, not a way to travel: after an hour the location has to rest.
                 write("route paused after an hour of movement")
                 route.pause()
+                Notifier.routePaused(restLeft: routeRestLeft)
             } else if Date().timeIntervalSince(limit.savedAt ?? .distantPast) > 30 {
                 saveLimit()
             }
@@ -1019,8 +1042,13 @@ final class SimulationSession: ObservableObject {
         // As after a Set of the destination: the Live Activity, the widget and Recents follow.
         activeName = name
         active = point
+        setAt = Date()
         setCount += 1
-        if !isSimulated { recents.add(point, name: name) }
+        if !isSimulated {
+            recents.add(point, name: name)
+            // Set Last Location and the pin after a restart go to where the route arrived.
+            LastCoordinate.save(point, name: name)
+        }
         lastSent = sentAt
         write("route arrived at \(CoordinateParser.format(point))")
         if !isSimulated, resendTask == nil { startResend() }
@@ -1032,6 +1060,7 @@ final class SimulationSession: ObservableObject {
         guard let active, active.distance(to: point) >= 1 else { return }
         activeName = nil
         self.active = point
+        setAt = Date()
     }
 
     /// Each change of speed, by hand or by the road in the automatic mode.
@@ -1082,6 +1111,8 @@ final class SimulationSession: ObservableObject {
                 + "live activity \(defaults.bool(forKey: SettingsKey.liveActivity)), units \(defaults.string(forKey: SettingsKey.units) ?? "automatic")",
             "route limit: moved \(Int(limit.usedTime(at: now) / 60)) min since the last rest, "
                 + "\(Int(limit.movingLeft(at: now) / 60)) min left, rest left \(Int(limit.restLeft(at: now))) s",
+            "what's new: session \(WhatsNew.sessions) of \(WhatsNew.topSessions) on top, "
+                + "page \(defaults.integer(forKey: SettingsKey.whatsNewSeen)) of \(WhatsNew.version) seen",
         ] + route.debugLines()
     }
 
@@ -1129,6 +1160,11 @@ final class SimulationSession: ObservableObject {
                 liveActivity.keepFresh()
                 WidgetSync.keepFresh()
             } else {
+                // Without it iOS suspends LocSim, and a moving route would jump ahead on return.
+                if route.isMoving, !isSimulated {
+                    write("route paused: no location in the background")
+                    route.pause()
+                }
                 liveActivity.markStale(after: TunnelAddress.heartbeatTimeout)
                 WidgetSync.markStale(after: TunnelAddress.heartbeatTimeout)
                 // The tunnel ends one heartbeat timeout after the last beat; a beat now makes that
@@ -1430,6 +1466,23 @@ final class SimulationSession: ObservableObject {
         }
     }
 
+    /// One resend with the consent of an answered question, then the consent is gone again: a later
+    /// reconnect on its own must not replace another VPN without asking.
+    private func resendWithConsent(takeover: Bool) async {
+        // A route point may still be on its way; the consent is for the next attempt.
+        var waited = 0
+        while busy, waited < 40 {
+            try? await Task.sleep(for: .milliseconds(250))
+            waited += 1
+        }
+        tunnel.allowTakeover = takeover
+        defer {
+            tunnel.allowTakeover = false
+            tunnel.allowCreate = false
+        }
+        await resend()
+    }
+
     private func giveUp(_ error: Error) async {
         let started = generation
         let routePosition = route.stop()
@@ -1444,6 +1497,8 @@ final class SimulationSession: ObservableObject {
         guard started == generation else { return }
         fail(error, about: place)
         write("stopped reconnecting")
+        // The app under test is in front and sees the real location now; say so.
+        if place != nil { Notifier.simulationEnded(code: AppError(error).code) }
         // In the background iOS may suspend LocSim soon; the activity must be gone by then.
         await liveActivity.waitForEnd()
     }

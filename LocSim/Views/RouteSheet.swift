@@ -33,12 +33,6 @@ enum RouteText {
         return speed(value, unit)
     }
 
-    /// The speeds of the automatic mode, e.g. "120 · 80 · 50 km/h".
-    static func automaticSpeeds(_ unit: RouteSpeed.Unit) -> String {
-        let speeds = RouteSpeed.automatic(unit)
-        return "\(Int(speeds[0])) · \(Int(speeds[1])) · " + speed(speeds[2], unit)
-    }
-
     /// In the chosen unit, not by region: "850 m", "2.7 km", "1.7 mi", "300 ft".
     static func distance(_ meters: Double, _ unit: RouteSpeed.Unit = RouteText.unit) -> String {
         switch unit {
@@ -155,6 +149,8 @@ struct RouteSheet: View {
             }
             .navigationTitle("Move Here")
             .navigationBarTitleDisplayMode(.inline)
+            // Here, not on the switch: turned on, its section disappears in the same update.
+            .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -205,7 +201,8 @@ struct RouteSheet: View {
             // A menu: one row, with the choice and its speed on the right.
             Picker("Speed", selection: $choice) {
                 if mode == .driving {
-                    Text(verbatim: "\(String(localized: "Automatic")) · \(RouteText.automaticSpeeds(unit))")
+                    // Only the name: its speed changes with the road, the footer explains it.
+                    Text("Automatic")
                         .tag(SpeedChoice.automatic)
                 }
                 ForEach(RouteText.presetTitles.indices, id: \.self) { index in
@@ -241,7 +238,6 @@ struct RouteSheet: View {
                 }
             } else {
                 Toggle("Keep Location in Background", isOn: $keepAlive)
-                    .onChange(of: keepAlive) { _, on in session.keepAliveChanged(on) }
             }
         } footer: {
             Text("A route needs this to go on while the app you test is in front.")
@@ -282,6 +278,8 @@ struct RouteSheet: View {
             path = plan.path
             automatic = plan.automatic
             roads = plan.roads
+            // Filled only in test builds.
+            session.noteRoute(plan.debug)
         } catch {
             guard !Task.isCancelled else { return }
             notFound = true
@@ -308,6 +306,7 @@ private struct RouteSheetHeight: CustomPresentationDetent {
 struct RouteBar: View {
     @EnvironmentObject private var session: SimulationSession
     @ObservedObject private var route = RoutePlayer.shared
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var askingSpeed = false
     @State private var speedText = ""
     private let unit = RouteText.unit
@@ -338,7 +337,7 @@ struct RouteBar: View {
                     .foregroundStyle(.secondary)
             }
             ProgressView(value: traveled, total: max(length, 1))
-                .accessibilityLabel(Text(title(current)))
+                .accessibilityLabel(Text("Route progress"))
             Text(detail(traveled: traveled, length: length))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -347,56 +346,28 @@ struct RouteBar: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            HStack(spacing: 10) {
-                Button {
-                    if route.phase == .paused { session.resumeRoute() } else { session.pauseRoute() }
-                } label: {
-                    Group {
-                        if route.phase == .paused {
-                            Label("Resume", systemImage: "play.fill")
-                        } else {
-                            Label("Pause", systemImage: "pause.fill")
-                        }
+            // Like the start: in the background the route would stop and jump ahead on return.
+            let needsBackground = route.phase == .paused && session.routeNeedsBackground
+            if needsBackground {
+                Label(
+                    session.backgroundDenied
+                        ? String(localized: "To go on, allow location access for LocSim in Settings.")
+                        : String(localized: "To go on, turn on Keep Location in Background in Settings."),
+                    systemImage: "location.slash")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            // Like Set Location and Clear: without symbols when the words need the room, one under
+            // another at the largest text sizes.
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    buttons(current, restLeft: restLeft, needsBackground: needsBackground, icons: false, stacked: true)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        buttons(current, restLeft: restLeft, needsBackground: needsBackground, icons: true, stacked: false)
+                        buttons(current, restLeft: restLeft, needsBackground: needsBackground, icons: false, stacked: false)
                     }
-                    .frame(maxWidth: .infinity)
                 }
-                .secondaryButton()
-                .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0))
-                Menu {
-                    if current.automatic != nil {
-                        Button {
-                            session.setRouteAutomatic()
-                        } label: {
-                            // The second text shows as the subtitle of the menu item.
-                            Text("Automatic")
-                            Text(RouteText.automaticSpeeds(unit))
-                        }
-                    }
-                    ForEach(RouteText.presetNames.indices, id: \.self) { index in
-                        let value = RouteSpeed.presets(unit)[index]
-                        Button {
-                            session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
-                        } label: {
-                            Text(RouteText.presetNames[index])
-                            Text(RouteText.speed(value, unit))
-                        }
-                    }
-                    Button("Custom…") {
-                        speedText = ""
-                        askingSpeed = true
-                    }
-                } label: {
-                    Label("Speed", systemImage: "speedometer")
-                        .frame(maxWidth: .infinity)
-                }
-                .secondaryButton()
-                Button {
-                    session.endRoute()
-                } label: {
-                    Label("End Route", systemImage: "stop.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .secondaryButton()
             }
             .font(.subheadline)
             .lineLimit(1)
@@ -416,14 +387,81 @@ struct RouteBar: View {
         }
     }
 
+    private func buttons(
+        _ current: RoutePlayer.Route, restLeft: TimeInterval, needsBackground: Bool, icons: Bool, stacked: Bool
+    ) -> some View {
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
+            Button {
+                if route.phase == .paused { session.resumeRoute() } else { session.pauseRoute() }
+            } label: {
+                Group {
+                    if route.phase == .paused {
+                        label("Resume", "play.fill", icons: icons)
+                    } else {
+                        label("Pause", "pause.fill", icons: icons)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .secondaryButton()
+            .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0) || needsBackground)
+            Menu {
+                if current.automatic != nil {
+                    Button("Automatic") {
+                        session.setRouteAutomatic()
+                    }
+                }
+                ForEach(RouteText.presetNames.indices, id: \.self) { index in
+                    let value = RouteSpeed.presets(unit)[index]
+                    Button {
+                        session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
+                    } label: {
+                        Text(RouteText.presetNames[index])
+                        Text(RouteText.speed(value, unit))
+                    }
+                }
+                Button("Custom…") {
+                    speedText = ""
+                    askingSpeed = true
+                }
+            } label: {
+                label("Speed", "speedometer", icons: icons)
+                    .frame(maxWidth: .infinity)
+            }
+            .secondaryButton()
+            Button {
+                session.endRoute()
+            } label: {
+                label("End Route", "stop.fill", icons: icons)
+                    .frame(maxWidth: .infinity)
+            }
+            .secondaryButton()
+        }
+    }
+
+    @ViewBuilder
+    private func label(_ title: LocalizedStringKey, _ symbol: String, icons: Bool) -> some View {
+        if icons {
+            Label(title, systemImage: symbol)
+        } else {
+            Text(title)
+        }
+    }
+
     private func title(_ current: RoutePlayer.Route) -> String {
         switch route.phase {
         case .paused where session.routeRestLeft > 0: return String(localized: "Break needed")
         case .paused: return String(localized: "Route paused")
         case .waiting: return String(localized: "Route waits for the device")
         case .moving:
+            // The panel names the pin right above; while it is the destination, the start is the news.
+            if let end = current.path.end?.coordinate, session.target.distance(to: end) < 1 {
+                if let origin = current.origin { return String(localized: "Moving from \(origin)") }
+                return String(localized: "Moving")
+            }
             if let name = current.destination { return String(localized: "Moving to \(name)") }
-            return String(localized: "Moving to the pin")
+            return String(localized: "Moving to the destination")
         }
     }
 

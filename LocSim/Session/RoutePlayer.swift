@@ -18,6 +18,8 @@ final class RoutePlayer: ObservableObject {
     struct Route: Equatable {
         let id = UUID()
         let path: RoutePath
+        /// The name of the place the route started at, if it had one.
+        let origin: String?
         let destination: String?
         let mode: Mode
         /// Speeds by road, for the automatic mode; only on roads by car.
@@ -106,6 +108,8 @@ final class RoutePlayer: ObservableObject {
     static let defaultRate = 2
 
     private var maxRate: Double {
+        // A value chosen in a test build stays saved; an App Store build has no way to change it back.
+        guard ProcessStats.isTestBuild else { return Double(Self.defaultRate) }
         let stored = UserDefaults.standard.integer(forKey: SettingsKey.routeRate)
         return Double(Self.rates.contains(stored) ? stored : Self.defaultRate)
     }
@@ -117,9 +121,11 @@ final class RoutePlayer: ObservableObject {
 
     private init() {}
 
-    func start(_ path: RoutePath, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?) {
+    func start(
+        _ path: RoutePath, origin: String?, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?
+    ) {
         stop()
-        route = Route(path: path, destination: destination, mode: mode, automatic: automatic,
+        route = Route(path: path, origin: origin, destination: destination, mode: mode, automatic: automatic,
                       line: path.simplified().map(\.coordinate))
         position = path.start.map(\.coordinate)
         shownPosition = position

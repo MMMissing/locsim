@@ -298,53 +298,6 @@ public struct RouteProgress: Equatable, Sendable {
     }
 }
 
-/// What kind of road a part of a route is on. Apple gives no road class or speed limit, so it
-/// comes from the road number in the turn instruction ("Take the A 9 toward Munich").
-public enum RoadClass: Sendable {
-    case motorway, major, other
-
-    /// The first road number in an instruction, e.g. "A 9", "I-95" or the Cyrillic "М‑11". Letter and
-    /// number may be apart by a space, a no-break space or a dash of any kind.
-    public static func roadNumber(in instruction: String) -> String? {
-        guard let match = instruction.range(
-            of: #"(?<![\p{L}\p{N}])\p{Lu}{1,3}[\s\-\u2010-\u2015]?\d{1,4}(?![\p{N}])"#, options: .regularExpression)
-        else { return nil }
-        return String(instruction[match])
-    }
-
-    /// A step without a road number by its length as well: only motorways run 10 km and more
-    /// without a turn, main roads several kilometers. Apple's exit and interchange steps on a
-    /// motorway ("Take the exit toward Kassel") often carry no number.
-    public static func classify(_ instruction: String, countryCode: String?, length: Double) -> RoadClass {
-        let road = classify(instruction, countryCode: countryCode)
-        guard road == .other else { return road }
-        if length >= 10_000 { return .motorway }
-        if length >= 4_000 { return .major }
-        return .other
-    }
-
-    public static func classify(_ instruction: String, countryCode: String?) -> RoadClass {
-        // The first road number names the road turned onto; later ones are usually directions.
-        if let number = roadNumber(in: instruction) {
-            let prefix = String(number.prefix { $0.isLetter })
-            // In Britain A roads are main roads, motorways are M roads. "М" is the Cyrillic M of the
-            // highways in Russia and its neighbours; their Cyrillic А and Р roads count as main roads.
-            let british = ["GB", "IM", "JE", "GG"].contains(countryCode?.uppercased() ?? "")
-            let motorways: Set<String> = british ? ["M", "E"] : ["A", "AP", "BAB", "E", "I", "M", "\u{041C}"]
-            return motorways.contains(prefix) ? .motorway : .major
-        }
-        if instruction.range(
-            of: #"\b(autobahn|interstate|motorway|freeway|autoroute|autostrada|autopista|autoestrada|snelweg)\b"#,
-            options: [.regularExpression, .caseInsensitive]) != nil {
-            return .motorway
-        }
-        if instruction.range(of: #"\b(Route|Highway|Hwy)\s\d{1,4}\b"#, options: .regularExpression) != nil {
-            return .major
-        }
-        return .other
-    }
-}
-
 /// A part of a route on one road, as Apple Maps lists it.
 public struct RouteLeg: Sendable {
     public var points: [GeoPoint]

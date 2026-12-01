@@ -196,6 +196,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.",
+      "comment": "What's New page: the Questions & Ideas link in Settings",
+      "translation": "Stel een vraag of deel een idee in GitHub Discussions, in elke taal, via Instellingen. Berichten daar zijn openbaar."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Auto",
       "comment": "Port field placeholder: the port is found automatically",
       "translation": "Automatisch"
@@ -232,6 +238,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break Over",
+      "comment": "Notification title: the required break of routes is over",
+      "translation": "Pauze voorbij"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "By Car",
       "comment": "Route sheet: the route follows roads for cars",
       "translation": "Met de auto"
@@ -257,6 +269,12 @@
       "english": "Check whether a location is simulated",
       "comment": "Shortcuts action summary",
       "translation": "Controleer of een locatie wordt gesimuleerd"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
+      "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
+      "translation": "Kies een snelheid, voer je eigen snelheid in of gebruik ‘Automatisch’, dat zich richt naar de wegen die het kent. Je kunt de route altijd pauzeren of beëindigen."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -356,8 +374,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Connecting needs Wi-Fi, then cellular works too. “Keep Location in Background” keeps the simulated location while LocSim is in the background and sets it again if iOS resets it.",
-      "translation": "Voor het verbinden is wifi nodig, daarna werkt ook mobiel netwerk. ‘Locatie op achtergrond behouden’ houdt de gesimuleerde locatie vast terwijl LocSim op de achtergrond is en stelt hem opnieuw in als iOS de echte locatie terugzet."
+      "english": "Connecting needs Wi-Fi, then cellular works too.",
+      "comment": "Settings: footer of the Connection section",
+      "translation": "Voor het verbinden is wifi nodig, daarna werkt ook mobiel netwerk."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -604,8 +623,8 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "End Route",
-      "comment": "Route bar: ends the route, the location stays where it is",
-      "translation": "Beëindig route"
+      "comment": "Route bar: ends the route, the location stays where it is. One of three buttons in a row: keep it short, the route is named above it",
+      "translation": "Stop"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -704,6 +723,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Help",
+      "comment": "Settings: header of the section with Support and Questions & Ideas",
+      "translation": "Hulp"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hide Until Next Location",
       "translation": "Verberg tot de volgende locatie"
     },
@@ -789,15 +814,15 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Keeps your favorites the same on all devices with your Apple Account, through your iCloud. How often each favorite is used stays on this device.",
-      "comment": "Settings footer under iCloud Sync",
-      "translation": "Houdt je favorieten gelijk op alle apparaten met je Apple Account, via je iCloud. Hoe vaak je elke favoriet gebruikt, blijft op dit apparaat."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Kilometers",
       "comment": "Settings, Units: km and km/h",
       "translation": "Kilometers"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Kilometers or miles, in Settings.",
+      "comment": "What's New page: the Units setting",
+      "translation": "Kilometers of mijlen, in Instellingen."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -808,6 +833,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Later",
       "translation": "Later"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Legal",
+      "comment": "Settings: header of the section with the privacy policy and the open source licenses",
+      "translation": "Juridische informatie"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -874,6 +905,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim could not reach this iPhone in the background, so the real location is back. Open LocSim to set it again.",
+      "comment": "Notification text after Simulated Location Ended; an error code follows in parentheses",
+      "translation": "LocSim kon deze iPhone op de achtergrond niet bereiken, dus de echte locatie is terug. Open LocSim om hem opnieuw in te stellen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again.",
       "translation": "LocSim kon de verbinding met deze iPhone niet starten. Sta de VPN-configuratie toe wanneer iOS erom vraagt en probeer het opnieuw."
     },
@@ -893,6 +930,12 @@
       "english": "LocSim simulates %@.",
       "comment": "Siri and Shortcuts dialog after setting a location",
       "translation": "LocSim simuleert %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.",
+      "comment": "What's New page: the notifications LocSim sends",
+      "translation": "LocSim laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route na de pauze verder kan."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -967,15 +1010,27 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving",
+      "comment": "Route bar title while the route moves toward the pin, whose name the panel shows right above",
+      "translation": "Onderweg"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Moving from %@",
+      "comment": "Route bar title while the route moves toward the pin shown right above: names the place it started at",
+      "translation": "Onderweg vanaf %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Moving to %@",
-      "comment": "Route bar title with the destination name",
+      "comment": "Route bar title when the pin was moved elsewhere during the route: names the destination",
       "translation": "Onderweg naar %@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Moving to the pin",
-      "comment": "Route bar title when the destination has no name",
-      "translation": "Onderweg naar de gemarkeerde locatie"
+      "english": "Moving to the destination",
+      "comment": "Route bar title when the pin was moved elsewhere during the route and the destination has no name",
+      "translation": "Onderweg naar de bestemming"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1050,6 +1105,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Not enough storage",
       "translation": "Niet genoeg opslag"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notifications",
+      "comment": "What's New page: title of the row about notifications",
+      "translation": "Meldingen"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1243,6 +1304,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Recent Locations keeps the last five; turning it off deletes them.",
+      "comment": "Settings: footer of the Map section; Recent Locations is the switch above",
+      "translation": "‘Recente locaties’ onthoudt de laatste vijf; uitschakelen wist ze."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Reconnected",
       "comment": "VoiceOver announcement when the connection is back after reconnecting",
       "translation": "Opnieuw verbonden"
@@ -1350,6 +1417,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route Paused",
+      "comment": "Notification title: the route rests after an hour of movement",
+      "translation": "Route gepauzeerd"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route progress",
+      "comment": "VoiceOver label of the progress bar in the route bar",
+      "translation": "Voortgang van de route"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Route waits for the device",
       "comment": "Route bar title: a point did not reach the device, LocSim retries",
       "translation": "Route wacht op het apparaat"
@@ -1359,6 +1438,12 @@
       "english": "Routes can be up to %@ long.",
       "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
       "translation": "Routes mogen hoogstens %@ lang zijn."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes can move again. Open LocSim to go on.",
+      "comment": "Notification text after Break Over",
+      "translation": "Routes kunnen weer bewegen. Open LocSim om verder te gaan."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1488,11 +1573,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Set on Selection sends a choice right away. Recent Locations keeps the last five; turning it off deletes them. The last location stays for the map and Set Last Location.",
-      "translation": "‘Instellen bij selectie’ verstuurt een keuze meteen. ‘Recente locaties’ onthoudt de laatste vijf; uitschakelen wist ze. De laatste locatie blijft bewaard voor de kaart en voor ‘Stel laatste locatie in’."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Settings",
       "translation": "Instellingen"
     },
@@ -1505,6 +1585,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Setup Steps",
       "translation": "Configuratiestappen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Share all favorites as a GPX file, or a single one with Share… in its menu.",
+      "comment": "What's New page: GPX export in Favorites; Share… is the menu item of a favorite",
+      "translation": "Deel alle favorieten als GPX-bestand, of één favoriet via ‘Deel…’ in het bijbehorende menu."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1548,6 +1634,12 @@
       "english": "Shows the question again.",
       "comment": "VoiceOver hint of the status line when it shows an open question",
       "translation": "Toont de vraag opnieuw."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Simulated Location Ended",
+      "comment": "Notification title: LocSim gave up in the background",
+      "translation": "Gesimuleerde locatie beëindigd"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1719,6 +1811,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To go on, allow location access for LocSim in Settings.",
+      "comment": "Route bar, paused route: Resume needs location access, given in the iOS Settings",
+      "translation": "Sta locatietoegang toe voor LocSim in Instellingen om verder te gaan."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To go on, turn on Keep Location in Background in Settings.",
+      "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
+      "translation": "Zet ‘Locatie op achtergrond behouden’ aan in Instellingen om verder te gaan."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Try Without a Device",
       "translation": "Probeer zonder apparaat"
     },
@@ -1778,8 +1882,26 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New",
+      "comment": "Settings row and title of the page with the new features of this version",
+      "translation": "Wat is er nieuw"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What's New in LocSim",
+      "comment": "Title of the page with new features, shown once after an update",
+      "translation": "Nieuw in LocSim"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "Wanneer je voor het eerst een locatie instelt, vraagt iOS om een VPN-configuratie toe te voegen. LocSim gebruikt deze alleen om deze iPhone te bereiken. Er verlaat geen verkeer het apparaat via deze configuratie. Als er een ander VPN is geselecteerd, schakelt iOS dat uit. iOS kan ook om toegang tot je locatie vragen, zodat de gesimuleerde locatie behouden blijft terwijl LocSim op de achtergrond is."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
+      "comment": "What's New page: the Move Here button; use the same button name as there",
+      "translation": "Is er een locatie ingesteld, markeer dan een andere plek en tik op ‘Beweeg hierheen’. De locatie beweegt erheen in een rechte lijn of langs wegen, met de auto of te voet."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1800,6 +1922,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Zoom on Selection",
       "translation": "Zoom bij selectie"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "“Questions & Ideas” opens GitHub Discussions. Posts there are public.",
+      "comment": "Settings: footer of the Help section; use the same name as the row above it",
+      "translation": "‘Vragen en ideeën’ opent GitHub Discussions. Berichten daar zijn openbaar."
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",

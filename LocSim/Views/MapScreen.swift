@@ -21,6 +21,7 @@ struct MapScreen: View {
     @State private var camera: MapCameraPosition = .automatic
     @State private var showSettings = false
     @State private var showWelcome = false
+    @State private var showWhatsNew = false
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
@@ -111,7 +112,8 @@ struct MapScreen: View {
                 // Saved before names were kept, or set from a Shortcut with bare coordinates.
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
-                if !session.hasPairing { showWelcome = true }
+                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
+                askForNotificationsIfFree()
                 showDemo()
             }
     }
@@ -330,6 +332,8 @@ struct MapScreen: View {
         content
         .sensoryFeedback(trigger: session.setCount) { _, _ in haptics ? .success : nil }
         .onChange(of: session.setCount) { _, _ in
+            // Its plan starts at the place before; a Set from a widget or Shortcut makes it outdated.
+            showRoute = false
             // With the place: another announcement right after would otherwise cut it short.
             let place = session.announcedPlace
             let spokenPlace = place.map { $0.name ?? CoordinateParser.spoken($0.coordinate) }
@@ -359,7 +363,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute {
                     deferredQuestion = error
                 } else {
                     question = error
@@ -400,6 +404,7 @@ struct MapScreen: View {
         }
         .onChange(of: session.active == nil) { _, idle in
             if idle {
+                showRoute = false
                 showRealPositionIfAllowed()
             } else {
                 showsUserLocation = false
@@ -410,11 +415,24 @@ struct MapScreen: View {
 
     private func withPresentations(_ content: some View) -> some View {
         content
-        .sheet(isPresented: $showWelcome, onDismiss: runDeferredRequest) {
+        .sheet(isPresented: $showWelcome, onDismiss: {
+            // New users see the new features once set up, or in the preview.
+            if deferredRequest == nil, deferredQuestion == nil, session.hasPairing || session.isPreview {
+                showWhatsNewIfDue()
+                askForNotificationsIfFree()
+            }
+            runDeferredRequest()
+        }) {
             WelcomeView().environmentObject(session)
         }
+        .sheet(isPresented: $showWhatsNew, onDismiss: {
+            askForNotificationsIfFree()
+            runDeferredRequest()
+        }) {
+            WhatsNewView()
+        }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
-        .sheet(isPresented: $showRoute) {
+        .sheet(isPresented: $showRoute, onDismiss: runDeferredRequest) {
             if let active = session.active {
                 RouteSheet(start: active, destination: session.target, name: session.targetName)
                     .environmentObject(session)
@@ -1633,6 +1651,8 @@ struct MapScreen: View {
     private func select(_ coordinate: CLLocationCoordinate2D, name: String?, apply: Bool = false) {
         cancelSearch()
         locateTask?.cancel()
+        // The map goes to the chosen place; following the route would pull it back within a second.
+        route.follow = false
         session.target = coordinate
         session.targetName = name ?? session.knownName(for: coordinate)
         searchFocused = false
@@ -1653,10 +1673,12 @@ struct MapScreen: View {
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || deferredRequest != nil {
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || showRoute || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
+            showWhatsNew = false
+            showRoute = false
             webPage = nil
             return
         }
@@ -1703,6 +1725,18 @@ struct MapScreen: View {
             }
             await session.apply()
         }
+    }
+
+    /// Once after an update, never over another sheet or a question.
+    private func showWhatsNewIfDue() {
+        guard WhatsNew.isDue, question == nil, !showSettings, !showFavorites, webPage == nil else { return }
+        showWhatsNew = true
+    }
+
+    /// Once, at launch: after the setup and What's New, so the question does not cover them.
+    private func askForNotificationsIfFree() {
+        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew else { return }
+        Notifier.askOnce()
     }
 
     private func showDemo() {
