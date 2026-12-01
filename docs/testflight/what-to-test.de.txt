@@ -1,23 +1,25 @@
-Build 11 ist ein Test-Build für Early Access und Development. Er bringt eine erste Version von Routen und behebt, was eine Prüfung von Build 10 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 12 bringt Routen, Mitteilungen und eine Seite „Neue Funktionen“ und behebt, was eine Prüfung von Build 11 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
 
 Neu, bitte testen:
-- Hierhin bewegen: Ort setzen, die Markierung woanders hinsetzen und „Hierhin bewegen“ tippen. „Gerade Linie“, „Mit dem Auto“ oder „Zu Fuß“ und ein Tempo wählen. „Automatisch“ (mit dem Auto) richtet sich nach den Straßen: 120 km/h auf Autobahnen, 80 auf anderen nummerierten Straßen, sonst 50; es kann sich irren. Die Karte folgt dem wandernden Punkt; der Standortknopf schaltet das aus und ein, der Markierungsknopf zeigt das Ziel. „Pausieren“, „Tempo“ und „Route beenden“ stehen in der Leiste unten. Bis 100 km und 200 km/h; nach einer Stunde Bewegung ist eine Pause nötig. „Standort im Hintergrund halten“ muss an sein, und eine Route braucht mehr Akku.
+- Hierhin bewegen: Ort setzen, den markierten Ort woanders hinsetzen und „Hierhin bewegen“ tippen. „Gerade Linie“, „Mit dem Auto“ oder „Zu Fuß“ und ein Tempo wählen. „Automatisch“ (mit dem Auto) richtet sich nach den Straßennummern, die es erkennt, in vielen Ländern: 120 km/h auf Autobahnen, 80 auf anderen Hauptstraßen, sonst 50 (70/50/30 mph); ein langer Abschnitt ohne Nummer zählt nach seiner Länge. Es kann sich irren. Die Karte folgt dem wandernden Punkt; der Standortknopf schaltet das aus und ein, der Knopf „Markierten Ort anzeigen“ zeigt das Ziel. „Pausieren“, „Tempo“ und „Beenden“ stehen in der Leiste unten. Bis 100 km und 200 km/h; nach einer Stunde Bewegung ist eine Pause nötig. „Standort im Hintergrund halten“ muss an sein, und eine Route braucht mehr Akku.
 - Die Live-Aktivität zeigt Fortschritt, Ankunft, Reststrecke und Tempo.
 - Getestete Apps sehen den Ort wandern, aber iOS gibt ihnen bei simulierten Orten kein Tempo und keine Richtung, wie bei Xcode.
+- Mitteilungen: LocSim fragt einmal. Es meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route für ihre Pause anhält und weiterfahren darf.
 - „Favoriten exportieren“ teilt alle Favoriten als GPX-Datei, „Teilen …“ im Menü eines Favoriten einen.
-- Einstellungen: „Einheiten“ (Kilometer oder Meilen) und „Fragen & Ideen“ (GitHub Discussions).
-- Debug-Infos: in den Einstellungen siebenmal schnell auf „Commit“ tippen. Bitte bei Feedback zu Routen hineinkopieren.
+- Einstellungen: „Einheiten“ (automatisch, Kilometer oder Meilen), „Neue Funktionen“ und „Hilfe“ mit „Fragen & Ideen“ (GitHub Discussions; Beiträge dort sind öffentlich).
+- Debug-Infos: in den Einstellungen innerhalb von 3 Sekunden siebenmal auf „Commit“ tippen und bei Feedback zu Routen hineinkopieren. Wenn du nicht so schnell tippen kannst, kopiere stattdessen Einstellungen > Protokoll.
 
-Behoben:
-- Der VPN-Hinweis (LS-209) kommt immer, wenn die Konfiguration von LocSim fehlt, auch nachdem du sie gelöscht oder die iOS-Abfrage abgelehnt hast.
-- „Zurücksetzen“ beendet eine offene Rückfrage; die Statuszeile bietet die Rückfrage nur an, solange sie offen ist.
+Geändert seit Build 11 (Early Access und Development):
+- Straßennummern werden je nach Land gelesen, und jeder Abschnitt richtet sich nach dem Hinweis davor.
+- Ein Ort, der per Widget, Kurzbefehl oder Kontrollzentrum gesetzt wird, schließt „Hierhin bewegen“. „Fortfahren“ bei einer Rückfrage lässt die Route weiterfahren. Ohne „Standort im Hintergrund halten“ pausiert eine Route im Hintergrund.
+- Die Ankunft zählt wie ein gesetzter Ort, die Pause gilt auch nach einem Neustart, ein Neuverbinden lässt die Route nicht mehr springen, und VoiceOver sagt Start, Ende und Pause an.
+
+Behoben seit Build 10:
+- Der VPN-Hinweis (LS-209) kommt immer, wenn die Konfiguration von LocSim fehlt.
 - Eine alte Kopie der Pairing-Datei in Dateien, auch umbenannt, ersetzt die aktuelle nicht mehr.
-- Nach einem nicht abgeschlossenen Zurücksetzen zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet.
-- Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch erhalten; die Hinweise stehen auch in den Einstellungen und Kurzbefehlen.
-- Vor einem DDI-Download werden Images für andere iOS-Versionen entfernt.
+- „Zurücksetzen“ beendet eine offene Rückfrage; nach einem nicht abgeschlossenen Zurücksetzen zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet.
+- Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch erhalten.
 - Einfügen: Namen mit Schrägstrich in Links, typografische Anführungszeichen, „Lat. 48.85“ und „48.13 / 11.57“.
 - Langes Wischen entfernt einen Favoriten nicht mehr ohne Rückfrage.
-- „Bis zum nächsten Ort ausblenden“ endet bei einem Ort in einer anderen Zeitzone.
-- „Details kopieren“ enthält den iOS-Build, die Port-Einstellung und „Automatisch einbinden“.
 
 Wenn etwas nicht klappt, tippe auf die Statuszeile, wähle „Details kopieren“ und schick sie mit deinem Feedback.
