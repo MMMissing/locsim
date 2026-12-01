@@ -1790,7 +1790,7 @@ struct MapScreen: View {
             search.query = Demo.query
         case .favorites:
             showFavorites = true
-        case .map, .recents, .live, nil:
+        case .map, .recents, .live, .route, .routelive, nil:
             break
         }
     }
