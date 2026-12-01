@@ -2,6 +2,40 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (12), 1 December 2026
+
+New:
+
+- Move Here for all testers, see build 11. Automatic reads road numbers by the country of
+  the start, in many countries and scripts, and takes each stretch from the instruction
+  that leads onto it; a route Apple Maps reports without highways has no motorway stretch.
+  US streets such as "E 42nd St" no longer count as a motorway
+- Notifications: LocSim asks once, then tells when the simulated location ended in the
+  background, when a route pauses for its break and when it may go on
+- What's New: a page that shows once after an update; in Settings at the top for the
+  first sessions, then under About
+- Settings sorted into Help (Support, Questions & Ideas), About and Legal
+
+Fixes from a review of build 11:
+
+- A location set from a widget, a Shortcut, Control Center or a Clear closes Move Here;
+  a route only starts where its plan begins
+- Keep Location in Background turned on in the Move Here sheet takes effect; without it a
+  route pauses in the background and Resume waits for it
+- Continue or Download on a question during a route lets the route go on
+- Arrival counts as a Set (Set Last Location, the time in the Live Activity); the break
+  after an hour holds across restarts, a Clear and clock changes; a reconnect no longer
+  makes the route jump
+- Choosing a place while following a route stops following; the map turns north after a
+  route; the send time is hidden while the route moves
+- VoiceOver announces the start, the end, the break and the route found; the route bar
+  buttons drop their symbols or stack when the words need the room
+- Live Activity: the bar no longer jumps back on Pause and stands still when outdated;
+  the destination reads "Destination"
+- Route points per second from the debug screen only apply in test builds
+- Translations: shorter End Route, no plural verb before "1 min" in Spanish, Italian and
+  Portuguese
+
 ## 1.0 (11), 30 November 2026
 
 New:

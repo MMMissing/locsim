@@ -1,23 +1,25 @@
-Build 11 is a test build for Early Access and Development. It brings a first version of routes and fixes what a review of build 10 found. Your favorites and settings are kept.
+Build 12 brings routes, notifications and a What's New page, and fixes what a review of build 11 found. Your favorites and settings are kept.
 
 New, please test:
-- Move Here: set a location, put the pin elsewhere and tap Move Here. Choose Straight Line, By Car or On Foot and a speed. Automatic (by car) follows the roads: 120 km/h on motorways, 80 on other numbered roads, 50 elsewhere; it can be wrong. The map follows the moving point; the location button turns that off and on, the pin button shows the destination. Pause, Speed and End Route are in the bar below. Up to 100 km and 200 km/h; after an hour of movement a break is needed. Keep Location in Background has to be on, and a route uses more battery.
+- Move Here: set a location, put the pin elsewhere and tap Move Here. Choose Straight Line, By Car or On Foot and a speed. Automatic (by car) goes by the road numbers it recognizes, in many countries: 120 km/h on motorways, 80 on other main roads, 50 elsewhere (70/50/30 mph); a long stretch without a number counts by its length. It can be wrong. The map follows the moving point; the location button turns that off and on, the pin button shows the destination. Pause, Speed and End Route are in the bar below. Up to 100 km and 200 km/h; after an hour of movement a break is needed. Keep Location in Background has to be on, and a route uses more battery.
 - The Live Activity shows progress, arrival, distance left and speed.
 - Apps under test see the location move, but iOS gives them no speed or course for simulated locations, as with Xcode.
+- Notifications: LocSim asks once. It tells you when the simulated location ended in the background, and when a route pauses for its break and may go on.
 - Export Favorites shares all favorites as a GPX file; Share… in a favorite's menu shares one.
-- Settings: Units (kilometers or miles) and Questions & Ideas (GitHub Discussions).
-- Debug Info: tap Commit in Settings seven times quickly. Please copy it into feedback about routes.
+- Settings: Units (automatic, kilometers or miles), What's New, and Help with Questions & Ideas (GitHub Discussions; posts there are public).
+- Debug Info: tap Commit in Settings seven times within 3 seconds and copy it into feedback about routes. If you cannot tap that quickly, copy Settings > Log instead.
 
-Fixed:
-- The VPN notice (LS-209) appears whenever LocSim's configuration is missing, also after deleting it or declining the iOS prompt.
-- Clear ends an open question; the status line offers the question only while it is open.
+Changed since build 11 (Early Access and Development):
+- Road numbers are read by country, and each stretch goes by the instruction before it.
+- A location set from a widget, a Shortcut or Control Center closes Move Here. Continue on a question lets the route go on. Without Keep Location in Background, a route pauses in the background.
+- Arrival counts as a Set, the break holds across restarts, a reconnect no longer makes the route jump, and VoiceOver announces start, end and the break.
+
+Fixed since build 10:
+- The VPN notice (LS-209) appears whenever LocSim's configuration is missing.
 - An old copy of the pairing file in Files, even renamed, no longer replaces the current one.
-- After a Clear that did not finish, the Live Activity and the widget turn outdated after about two minutes.
-- A port that worked is kept after a failed attempt; the hints also show in Settings and Shortcuts.
-- Before a DDI download, images for other iOS versions are removed.
+- Clear ends an open question; after a Clear that did not finish, the Live Activity and the widget turn outdated after about two minutes.
+- A port that worked is kept after a failed attempt.
 - Pasting: names with a slash in links, typographic quotes, "Lat. 48.85" and "48.13 / 11.57".
 - A long swipe no longer removes a favorite without asking.
-- "Hide Until Next Location" ends with a place in another time zone.
-- Copy Details adds the iOS build, the port setting and Mount Automatically.
 
 If something fails, tap the status line, choose Copy Details and send it with your feedback.

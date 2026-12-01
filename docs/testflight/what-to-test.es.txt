@@ -1,23 +1,25 @@
-La build 11 es una build de prueba para Early Access y Development. Trae una primera versión de rutas y corrige lo que encontró una revisión de la build 10. Tus favoritos y ajustes se conservan.
+La build 12 trae rutas, notificaciones y una página de novedades, y corrige lo que encontró una revisión de la build 11. Tus favoritos y ajustes se conservan.
 
-Novedades, prueba:
-- Mover aquí: establece una ubicación, marca otro lugar en el mapa y toca “Mover aquí”. Elige “Línea recta”, “En coche” o “A pie” y una velocidad. “Automático” (en coche) se guía por las carreteras: 120 km/h en autopistas, 80 en otras carreteras numeradas y 50 en el resto; puede equivocarse. El mapa sigue el punto en movimiento; el botón de ubicación lo activa y desactiva, el botón del lugar marcado muestra el destino. “Pausar”, “Velocidad” y “Terminar ruta” están en la barra de abajo. Hasta 100 km y 200 km/h; tras una hora de movimiento hace falta una pausa. “Mantener la ubicación en segundo plano” debe estar activado, y una ruta gasta más batería.
+Novedades para probar:
+- Mover aquí: establece una ubicación, marca otro lugar en el mapa y toca “Mover aquí”. Elige “Línea recta”, “En coche” o “A pie” y una velocidad. “Automático” (en coche) se guía por los números de carretera que reconoce, en muchos países: 120 km/h en autopistas, 80 en otras carreteras principales y 50 en el resto (70/50/30 mph); un tramo largo sin número cuenta según su longitud. Puede equivocarse. El mapa sigue el punto en movimiento; el botón de ubicación lo activa y desactiva, el botón “Mostrar ubicación marcada” muestra el destino. “Pausar”, “Velocidad” y “Terminar” están en la barra de abajo. Hasta 100 km y 200 km/h; tras una hora de movimiento hace falta una pausa. “Mantener la ubicación en segundo plano” debe estar activado, y una ruta gasta más batería.
 - La actividad en directo muestra el progreso, la llegada, la distancia restante y la velocidad.
 - Las apps que pruebas ven moverse la ubicación, pero iOS no les da velocidad ni rumbo con ubicaciones simuladas, igual que con Xcode.
+- Notificaciones: LocSim pregunta una vez. Te avisa cuando la ubicación simulada terminó en segundo plano y cuando una ruta se detiene para su pausa y puede seguir.
 - “Exportar favoritos” comparte todos los favoritos como archivo GPX; “Compartir…” en el menú de un favorito comparte uno.
-- Ajustes: “Unidades” (kilómetros o millas) y “Preguntas e ideas” (GitHub Discussions).
-- Información de depuración: toca “Commit” en Ajustes siete veces seguidas. Cópiala en tus comentarios sobre rutas.
+- Ajustes: “Unidades” (automático, kilómetros o millas), “Novedades” y “Ayuda” con “Preguntas e ideas” (GitHub Discussions; lo que publiques allí es público).
+- Información de depuración: toca rápidamente siete veces “Commit” en Ajustes, en menos de 3 segundos, y cópiala en tus comentarios sobre rutas. Si no puedes tocar tan rápido, copia Ajustes > Registro.
 
-Corregido:
-- El aviso de VPN (LS-209) aparece siempre que falta la configuración de LocSim, también después de eliminarla o rechazar la solicitud de iOS.
-- “Restablecer” termina una pregunta abierta; la línea de estado solo ofrece la pregunta mientras está abierta.
+Cambios desde la build 11 (Early Access y Development):
+- Los números de carretera se leen según el país, y cada tramo se guía por la indicación anterior.
+- Una ubicación establecida desde un widget, un atajo o el centro de control cierra “Mover aquí”. “Continuar” en una pregunta deja que la ruta siga. Sin “Mantener la ubicación en segundo plano”, una ruta se pausa en segundo plano.
+- La llegada cuenta como una ubicación establecida, la pausa se mantiene tras reiniciar, una reconexión ya no hace saltar la ruta y VoiceOver anuncia el inicio, el final y la pausa.
+
+Corregido desde la build 10:
+- El aviso de VPN (LS-209) aparece siempre que falta la configuración de LocSim.
 - Una copia antigua del archivo de emparejamiento en Archivos, aunque tenga otro nombre, ya no sustituye al actual.
-- Si un restablecimiento no termina, la actividad en directo y el widget muestran el lugar como desactualizado después de unos dos minutos.
-- Un puerto que funcionó se conserva tras un intento fallido; las indicaciones también aparecen en Ajustes y en Atajos.
-- Antes de una descarga del DDI se eliminan las imágenes de otras versiones de iOS.
+- “Restablecer” termina una pregunta abierta; si un restablecimiento no termina, la actividad en directo y el widget muestran el lugar como desactualizado después de unos dos minutos.
+- Un puerto que funcionó se conserva tras un intento fallido.
 - Pegar: nombres con barra en enlaces, comillas tipográficas, “Lat. 48.85” y “48.13 / 11.57”.
 - Deslizar del todo ya no quita un favorito sin preguntar.
-- “Ocultar hasta la próxima ubicación” termina con un lugar en otra zona horaria.
-- “Copiar detalles” incluye la build de iOS, el ajuste del puerto y “Montar automáticamente”.
 
 Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios.

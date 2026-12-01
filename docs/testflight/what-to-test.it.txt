@@ -1,23 +1,25 @@
-La build 11 è una build di prova per Early Access e Development. Porta una prima versione dei percorsi e corregge ciò che ha trovato una revisione della build 10. Preferiti e impostazioni restano.
+La build 12 porta i percorsi, le notifiche e una pagina delle novità, e corregge ciò che ha trovato una revisione della build 11. Preferiti e impostazioni restano.
 
 Novità da provare:
-- Spostati qui: imposta una posizione, metti il segnaposto altrove e tocca “Spostati qui”. Scegli “Linea retta”, “In auto” o “A piedi” e una velocità. “Automatico” (in auto) segue le strade: 120 km/h in autostrada, 80 sulle altre strade numerate, 50 altrove; può sbagliare. La mappa segue il punto in movimento; il pulsante della posizione lo attiva e disattiva, il pulsante del segnaposto mostra la destinazione. “Pausa”, “Velocità” e “Termina percorso” sono nella barra in basso. Fino a 100 km e 200 km/h; dopo un’ora di movimento serve una pausa. “Mantieni la posizione in background” deve essere attivo, e un percorso consuma più batteria.
+- Spostati qui: imposta una posizione, metti il segnaposto altrove e tocca “Spostati qui”. Scegli “Linea retta”, “In auto” o “A piedi” e una velocità. “Automatico” (in auto) si regola sui numeri di strada che riconosce, in molti paesi: 120 km/h in autostrada, 80 sulle altre strade principali, 50 altrove (70/50/30 mph); un tratto lungo senza numero conta in base alla lunghezza. Può sbagliare. La mappa segue il punto in movimento; il pulsante della posizione lo attiva e disattiva, il pulsante “Mostra segnaposto” mostra la destinazione. “Pausa”, “Velocità” e “Termina” sono nella barra in basso. Fino a 100 km e 200 km/h; dopo un’ora di movimento serve una pausa. “Mantieni la posizione in background” deve essere attivo, e un percorso consuma più batteria.
 - L’attività in tempo reale mostra avanzamento, arrivo, distanza rimanente e velocità.
 - Le app che testi vedono la posizione muoversi, ma iOS non dà loro velocità né direzione per le posizioni simulate, come con Xcode.
+- Notifiche: LocSim chiede una volta. Ti avvisa quando la posizione simulata è terminata in background e quando un percorso si ferma per la pausa e può ripartire.
 - “Esporta preferiti” condivide tutti i preferiti come file GPX; “Condividi…” nel menu di un preferito ne condivide uno.
-- Impostazioni: “Unità” (chilometri o miglia) e “Domande e idee” (GitHub Discussions).
-- Info di debug: tocca sette volte di seguito “Commit” in Impostazioni. Copiale nel feedback sui percorsi.
+- Impostazioni: “Unità” (automatico, chilometri o miglia), “Novità” e “Aiuto” con “Domande e idee” (GitHub Discussions; i messaggi lì sono pubblici).
+- Info di debug: tocca rapidamente sette volte “Commit” in Impostazioni, entro 3 secondi, e copiale nel feedback sui percorsi. Se non riesci a toccare così in fretta, copia invece Impostazioni > Registro.
 
-Corretto:
-- L’avviso VPN (LS-209) compare ogni volta che manca la configurazione di LocSim, anche dopo averla eliminata o aver rifiutato la richiesta di iOS.
-- “Ripristina” chiude una domanda aperta; la riga di stato offre la domanda solo finché è aperta.
+Cambiato dalla build 11 (Early Access e Development):
+- I numeri di strada vengono letti in base al paese, e ogni tratto segue l’indicazione precedente.
+- Una posizione impostata da un widget, un comando rapido o il Centro di Controllo chiude “Spostati qui”. “Continua” su una domanda lascia proseguire il percorso. Senza “Mantieni la posizione in background”, un percorso va in pausa in background.
+- L’arrivo conta come una posizione impostata, la pausa vale anche dopo un riavvio, una riconnessione non fa più saltare il percorso e VoiceOver annuncia inizio, fine e pausa.
+
+Corretto dalla build 10:
+- L’avviso VPN (LS-209) compare ogni volta che manca la configurazione di LocSim.
 - Una vecchia copia del file di abbinamento in File, anche rinominata, non sostituisce più quello attuale.
-- Se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti.
-- Una porta che ha funzionato resta salvata dopo un tentativo fallito; i suggerimenti compaiono anche in Impostazioni e in Comandi.
-- Prima di un download del DDI vengono rimosse le immagini per altre versioni di iOS.
+- “Ripristina” chiude una domanda aperta; se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti.
+- Una porta che ha funzionato resta salvata dopo un tentativo fallito.
 - Incollare: nomi con barra nei link, virgolette tipografiche, “Lat. 48.85” e “48.13 / 11.57”.
 - Uno scorrimento completo non rimuove più un preferito senza chiedere.
-- “Nascondi fino alla prossima posizione” termina con un luogo in un altro fuso orario.
-- “Copia dettagli” include la build di iOS, l’impostazione della porta e “Monta automaticamente”.
 
 Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e inviali con il tuo feedback.

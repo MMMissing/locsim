@@ -1,23 +1,25 @@
-A build 11 é uma build de teste para Early Access e Development. Ela traz uma primeira versão de rotas e corrige o que uma revisão da build 10 encontrou. Seus favoritos e ajustes são mantidos.
+A build 12 traz rotas, notificações e uma página de novidades, e corrige o que uma revisão da build 11 encontrou. Seus favoritos e ajustes são mantidos.
 
-Novidades, teste:
-- Mover até Aqui: defina uma localização, marque outro lugar no mapa e toque em “Mover até Aqui”. Escolha “Linha Reta”, “De Carro” ou “A Pé” e uma velocidade. “Automático” (de carro) segue as vias: 120 km/h em rodovias expressas, 80 em outras estradas numeradas e 50 no resto; pode errar. O mapa acompanha o ponto em movimento; o botão de localização liga e desliga isso, o botão do local marcado mostra o destino. “Pausar”, “Velocidade” e “Encerrar Rota” ficam na barra embaixo. Até 100 km e 200 km/h; depois de uma hora de movimento é preciso uma pausa. “Manter Localização em Segundo Plano” precisa estar ativado, e uma rota gasta mais bateria.
+Novidades para testar:
+- Mover até Aqui: defina uma localização, marque outro lugar no mapa e toque em “Mover até Aqui”. Escolha “Linha Reta”, “De Carro” ou “A Pé” e uma velocidade. “Automático” (de carro) se orienta pelos números de via que reconhece, em muitos países: 120 km/h em rodovias expressas, 80 em outras vias principais e 50 no resto (70/50/30 mph); um trecho longo sem número conta pelo comprimento. Pode errar. O mapa acompanha o ponto em movimento; o botão de localização liga e desliga isso, o botão “Mostrar local marcado” mostra o destino. “Pausar”, “Velocidade” e “Encerrar” ficam na barra embaixo. Até 100 km e 200 km/h; depois de uma hora de movimento é preciso uma pausa. “Manter Localização em Segundo Plano” precisa estar ativado, e uma rota gasta mais bateria.
 - A Atividade ao Vivo mostra o progresso, a chegada, a distância restante e a velocidade.
 - Os apps testados veem a localização se mover, mas o iOS não lhes dá velocidade nem direção em localizações simuladas, como no Xcode.
+- Notificações: o LocSim pergunta uma vez. Ele avisa quando a localização simulada terminou em segundo plano e quando uma rota para para a pausa e pode continuar.
 - “Exportar Favoritos” compartilha todos os favoritos como arquivo GPX; “Compartilhar…” no menu de um favorito compartilha um.
-- Ajustes: “Unidades” (quilômetros ou milhas) e “Perguntas e Ideias” (GitHub Discussions).
-- Informações de Depuração: toque sete vezes seguidas em “Commit” em Ajustes. Copie-as no seu feedback sobre rotas.
+- Ajustes: “Unidades” (automático, quilômetros ou milhas), “Novidades” e “Ajuda” com “Perguntas e Ideias” (GitHub Discussions; as publicações lá são públicas).
+- Informações de Depuração: toque rapidamente sete vezes em “Commit” em Ajustes, em menos de 3 segundos, e copie-as no seu feedback sobre rotas. Se não conseguir tocar tão rápido, copie Ajustes > Registro.
 
-Corrigido:
-- O aviso de VPN (LS-209) aparece sempre que a configuração do LocSim não existe, também depois de apagá-la ou recusar o pedido do iOS.
-- “Redefinir” encerra uma pergunta aberta; a linha de status só oferece a pergunta enquanto ela está aberta.
+Mudou desde a build 11 (Early Access e Development):
+- Os números de via são lidos conforme o país, e cada trecho segue a indicação anterior.
+- Uma localização definida por um widget, um atalho ou a Central de Controle fecha “Mover até Aqui”. “Continuar” em uma pergunta deixa a rota seguir. Sem “Manter Localização em Segundo Plano”, uma rota pausa em segundo plano.
+- A chegada conta como uma localização definida, a pausa vale também depois de reiniciar, uma reconexão não faz mais a rota pular, e o VoiceOver anuncia início, fim e pausa.
+
+Corrigido desde a build 10:
+- O aviso de VPN (LS-209) aparece sempre que a configuração do LocSim não existe.
 - Uma cópia antiga do arquivo de emparelhamento no app Arquivos, mesmo renomeada, não substitui mais o atual.
-- Se uma redefinição não terminar, a Atividade ao Vivo e o widget mostram o lugar como desatualizado depois de uns dois minutos.
-- Uma porta que funcionou continua salva depois de uma tentativa que falhou; as dicas também aparecem em Ajustes e no app Atalhos.
-- Antes de um download do DDI, as imagens de outras versões do iOS são removidas.
+- “Redefinir” encerra uma pergunta aberta; se uma redefinição não terminar, a Atividade ao Vivo e o widget mostram o lugar como desatualizado depois de uns dois minutos.
+- Uma porta que funcionou continua salva depois de uma tentativa que falhou.
 - Colar: nomes com barra em links, aspas tipográficas, “Lat. 48.85” e “48.13 / 11.57”.
 - Deslizar até o fim não remove mais um favorito sem perguntar.
-- “Ocultar até a Próxima Localização” termina com um lugar em outro fuso horário.
-- “Copiar Detalhes” inclui a build do iOS, o ajuste da porta e “Montar Automaticamente”.
 
 Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback.
