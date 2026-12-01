@@ -130,14 +130,17 @@ struct SimulationLiveActivity: Widget {
                                 .font(.headline)
                                 .lineLimit(1)
                             if let route = context.state.route {
-                                RouteBar(route: route)
+                                RouteBar(route: route, stale: context.isStale)
                                     .padding(.top, 4)
-                                if let detail = route.detail {
+                                // Outdated, distance and speed may no longer be true.
+                                if let detail = route.detail, !context.isStale {
                                     Text(detail)
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.primary.opacity(0.8))
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.7)
+                                        // Read with the bar.
+                                        .accessibilityHidden(true)
                                 }
                             } else {
                                 Text(context.state.coordinate)
@@ -218,7 +221,7 @@ private struct LockScreenView: View {
                 .accessibilityElement(children: .combine)
                 HStack(alignment: .center) {
                     if let route = context.state.route {
-                        RouteBar(route: route)
+                        RouteBar(route: route, stale: context.isStale)
                     } else {
                         Text(context.state.coordinate)
                             .accessibilityLabel(Text(context.state.spokenCoordinate ?? context.state.coordinate))
@@ -233,12 +236,15 @@ private struct LockScreenView: View {
                     ClearButton()
                 }
                 .padding(.top, 4)
-                if let detail = context.state.route?.detail {
+                // Outdated, distance and speed may no longer be true.
+                if let detail = context.state.route?.detail, !context.isStale {
                     Text(detail)
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(dimmed ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
+                        // Read with the bar, before the Clear button.
+                        .accessibilityHidden(true)
                 }
             }
         }
@@ -342,31 +348,44 @@ private struct ClearButton: View {
     }
 }
 
-/// On a route the name is the destination.
+/// On a route the name is the destination. A label, so that a place without a name reads well too.
 private func placeName(_ state: SimulationActivityAttributes.ContentState) -> String {
-    state.route == nil ? state.name : String(localized: "To \(state.name)", comment: "Destination of a route in the Live Activity")
+    guard state.route != nil else { return state.name }
+    return String(localized: "Destination: \(state.name)",
+                  comment: "Destination of a route in the Live Activity, e.g. Destination: Berlin")
 }
 
-/// Fills on its own from two dates while moving, so the app needs no update per point.
+/// Fills on its own from two dates while moving, so the app needs no update per point. Outdated,
+/// it stands still: LocSim may have ended, and the location with it.
 private struct RouteBar: View {
     let route: SimulationActivityAttributes.ContentState.Route
+    let stale: Bool
     @Environment(\.isLuminanceReduced) private var dimmed
 
     var body: some View {
         Group {
-            if let start = route.start, let end = route.end, start < end {
+            if !stale, let start = route.start, let end = route.end, start < end {
                 ProgressView(timerInterval: start...end, countsDown: false) {
                     EmptyView()
                 } currentValueLabel: {
                     EmptyView()
                 }
             } else {
-                ProgressView(value: min(max(route.done, 0), 1))
+                ProgressView(value: done)
             }
         }
         .progressViewStyle(.linear)
         .tint(dimmed ? .white : .blue)
-        .frame(minHeight: 30)
+        .accessibilityLabel(Text("Route progress", comment: "VoiceOver label of the progress bar in the Live Activity"))
+        .accessibilityValue(spokenValue)
+    }
+
+    private var done: Double { min(max(route.done, 0), 1) }
+
+    /// Distance left and speed, from the line below the bar, which VoiceOver skips.
+    private var spokenValue: Text {
+        if !stale, let detail = route.detail { return Text(detail) }
+        return Text(done, format: .percent.precision(.fractionLength(0)))
     }
 }
 

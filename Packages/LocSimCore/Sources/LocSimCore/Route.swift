@@ -402,7 +402,7 @@ public struct MovementLimit: Codable, Equatable, Sendable {
 
     /// Seconds of movement since the last rest.
     public func usedTime(at now: Date) -> TimeInterval {
-        if let movingSince { return used + max(0, now.timeIntervalSince(movingSince)) }
+        if let movingSince { return used + Self.seconds(since: movingSince, to: now) }
         return rested(at: now) ? 0 : used
     }
 
@@ -412,15 +412,33 @@ public struct MovementLimit: Codable, Equatable, Sendable {
     /// Seconds until the location may move again; 0 when it may.
     public func restLeft(at now: Date) -> TimeInterval {
         guard movingSince == nil, usedTime(at: now) >= Self.maxMoving else { return 0 }
-        var left = Self.standingRest - now.timeIntervalSince(standingSince ?? now)
-        if let realSince { left = min(left, Self.realRest - now.timeIntervalSince(realSince)) }
-        return max(0, left)
+        var left = Self.standingRest - Self.seconds(since: standingSince ?? now, to: now)
+        if let realSince { left = min(left, Self.realRest - Self.seconds(since: realSince, to: now)) }
+        return min(Self.standingRest, max(0, left))
     }
 
     private func rested(at now: Date) -> Bool {
-        if let realSince, now.timeIntervalSince(realSince) >= Self.realRest { return true }
-        if let standingSince, now.timeIntervalSince(standingSince) >= Self.standingRest { return true }
+        if let realSince, Self.seconds(since: realSince, to: now) >= Self.realRest { return true }
+        if let standingSince, Self.seconds(since: standingSince, to: now) >= Self.standingRest { return true }
         return false
+    }
+
+    /// A date after `now` is left by a clock set back; it counts as `now`.
+    private static func seconds(since date: Date, to now: Date) -> TimeInterval {
+        max(0, now.timeIntervalSince(date))
+    }
+
+    /// Stores the time it was saved. Dates after `now` move back to `now`, so a rest after the clock
+    /// was set back counts from here instead of waiting for the clock to catch up.
+    public mutating func noteSaved(at now: Date) {
+        settle(at: now)
+        savedAt = now
+    }
+
+    private mutating func settle(at now: Date) {
+        if let movingSince, movingSince > now { self.movingSince = now }
+        if let standingSince, standingSince > now { self.standingSince = now }
+        if let realSince, realSince > now { self.realSince = now }
     }
 
     public mutating func startMoving(at now: Date) {
@@ -444,19 +462,22 @@ public struct MovementLimit: Codable, Equatable, Sendable {
         if realSince == nil { realSince = now }
     }
 
-    /// A location is simulated again. A rest already reached still counts.
+    /// A location is simulated again. A rest already reached still counts, and so does the
+    /// standing still before the real location came back.
     public mutating func simulated(at now: Date) {
         guard realSince != nil else { return }
         if rested(at: now) { used = 0 }
         realSince = nil
-        standingSince = now
+        standingSince = standingSince ?? now
     }
 
     /// For a stored state: if the process ended while moving, movement and simulation ended
     /// when it was last stored.
-    public mutating func resumeAfterLaunch() {
+    public mutating func resumeAfterLaunch(at now: Date = Date()) {
         guard let savedAt else { return }
-        if movingSince != nil { stopMoving(at: savedAt) }
-        realLocation(at: savedAt)
+        let end = min(savedAt, now)
+        settle(at: end)
+        if movingSince != nil { stopMoving(at: end) }
+        realLocation(at: end)
     }
 }

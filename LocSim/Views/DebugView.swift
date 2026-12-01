@@ -6,6 +6,7 @@ struct DebugView: View {
     @EnvironmentObject private var session: SimulationSession
     @AppStorage(SettingsKey.routeRate) private var routeRate = RoutePlayer.defaultRate
     @AppStorage(SettingsKey.haptics) private var haptics = true
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var sampler = ProcessSampler()
     @State private var copied = 0
     @State private var copiedAt: Date?
@@ -50,6 +51,10 @@ struct DebugView: View {
         .sensoryFeedback(trigger: copied) { _, _ in haptics ? .success : nil }
         .onAppear { sampler.start() }
         .onDisappear { sampler.stop() }
+        // In the background it would wake LocSim every second and add to the CPU of a route.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { sampler.stop() } else if phase == .active { sampler.start() }
+        }
     }
 
     private var lines: [String] {

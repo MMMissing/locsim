@@ -261,6 +261,12 @@ final class SimulationSession: ObservableObject {
             Task { await self?.tunnelDropped(removed: removed) }
         }
         tunnel.log = { [weak self] line in self?.write(line) }
+        // The real location is back when LocSim ends, not at the last save; the rest after routes counts from then.
+        _ = NotificationCenter.default.addObserver(
+            forName: UIApplication.willTerminateNotification, object: nil, queue: nil
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.saveLimitIfDue(force: true) }
+        }
         // iOS can keep the tunnel running after the app was closed. A Shortcut that launched the
         // app may already be starting it; that start wins.
         let token = tunnel.startCount
@@ -919,9 +925,10 @@ final class SimulationSession: ObservableObject {
         !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
     }
 
+    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`.
     func startRoute(
-        _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, to name: String?, mode: RoutePlayer.Mode,
-        roads: String?
+        _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, isAutomatic: Bool, to name: String?,
+        mode: RoutePlayer.Mode, roads: String?
     ) {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
               routeRestLeft == 0 else { return }
@@ -936,13 +943,16 @@ final class SimulationSession: ObservableObject {
         // The route sends every second; the resends rest meanwhile.
         resendTask?.cancel()
         resendTask = nil
-        route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic)
+        // The time on the way is no use of the favorite it started at.
+        if !isSimulated { FavoriteUsage.end() }
+        route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic,
+                    isAutomatic: isAutomatic)
         // A new route shows again in a Live Activity that was swiped away.
         liveActivity.resetDismissal()
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
         route.follow = true
         routeSpeedNoted = route.currentSpeed
-        let speed = profile == automatic
+        let speed = route.isAutomatic
             ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
         if let roads { write("route roads: \(roads)") }
@@ -967,6 +977,8 @@ final class SimulationSession: ObservableObject {
         guard let position = route.stop() else { return }
         logRouteTimes()
         moveActive(to: position)
+        // A point still on its way may be one step further; the device gets this point right after it.
+        if busy { resendAfterWork = true }
         write("route ended at \(CoordinateParser.format(position))")
         lastSent = sentAt
         if active != nil, !isSimulated, resendTask == nil { startResend() }
@@ -976,7 +988,8 @@ final class SimulationSession: ObservableObject {
     /// One point of a route: like a resend, but without a log line and without changing the simulated place.
     private func sendRoutePoint(_ point: CLLocationCoordinate2D) async -> RoutePlayer.SendResult {
         if isSimulated { return .sent }
-        guard active != nil, !busy, !clearing else { return .skipped }
+        guard active != nil, !clearing else { return .skipped }
+        guard !busy else { return .busy }
         busy = true
         defer { finishWork() }
         let started = generation
@@ -995,13 +1008,14 @@ final class SimulationSession: ObservableObject {
             noteRouteSpeed()
             // Distance left in the Live Activity every 20 seconds; the bar moves on its own in between.
             if Date().timeIntervalSince(routeActivityAt) >= 20 { syncActivity() }
-            if limit.movingLeft(at: Date()) <= 0 {
+            // At the last point the route arrives instead.
+            if limit.movingLeft(at: Date()) <= 0, !route.progress.isFinished(at: route.now) {
                 // A testing tool, not a way to travel: after an hour the location has to rest.
                 write("route paused after an hour of movement")
                 route.pause()
                 Notifier.routePaused(restLeft: routeRestLeft)
-            } else if Date().timeIntervalSince(limit.savedAt ?? .distantPast) > 30 {
-                saveLimit()
+            } else {
+                saveLimitIfDue()
             }
             return .sent
         } catch {
@@ -1039,6 +1053,8 @@ final class SimulationSession: ObservableObject {
 
     private func routeArrived(at point: CLLocationCoordinate2D, name: String?) {
         logRouteTimes()
+        // The pin may have been renamed or saved as a favorite on the way.
+        let name = target.distance(to: point) < 1 ? targetName : name
         // As after a Set of the destination: the Live Activity, the widget and Recents follow.
         activeName = name
         active = point
@@ -1081,10 +1097,18 @@ final class SimulationSession: ObservableObject {
     }
 
     private func saveLimit() {
-        limit.savedAt = Date()
+        limit.noteSaved(at: Date())
         if let data = try? JSONEncoder().encode(limit) {
             UserDefaults.standard.set(data, forKey: SettingsKey.routeLimit)
         }
+    }
+
+    /// While routes moved since the last rest, at most every 30 seconds unless `force`: a restart
+    /// counts the real location from about when LocSim ended. A clock set back makes it due too.
+    private func saveLimitIfDue(force: Bool = false) {
+        guard !isSimulated, limit.usedTime(at: Date()) > 0 else { return }
+        let since = Date().timeIntervalSince(limit.savedAt ?? .distantPast)
+        if force || since > 30 || since < 0 { saveLimit() }
     }
 
     /// Technical state for the debug screen of test builds; no coordinates or names.
@@ -1124,20 +1148,23 @@ final class SimulationSession: ObservableObject {
     /// Distance and speed are text and only change when the app updates them.
     private func activityRoute(_ current: RoutePlayer.Route) -> SimulationActivityAttributes.ContentState.Route {
         let length = current.path.length
-        let done = length > 0 ? min(1, route.traveled / length) : 1
         let unit = RouteText.unit
         let left = RouteText.distance(max(0, length - route.traveled), unit)
         let speed = RouteText.speed(metersPerSecond: route.currentSpeed, unit)
         let detail = String(localized: "\(left) left · \(speed)",
                             comment: "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h")
         routeActivityAt = Date()
-        guard route.isMoving else { return .init(start: nil, end: nil, done: done, detail: detail) }
-        // By time, which with speeds by road differs a little from the share of the way.
+        // By time, which with speeds by road differs a little from the share of the way; also while
+        // it stands, so the bar does not jump on Pause or while waiting for the device.
         let clock = route.now
+        let elapsed = route.progress.elapsed(at: clock)
+        let remaining = route.progress.remaining(at: clock)
+        let done = elapsed + remaining > 0 ? min(1, elapsed / (elapsed + remaining)) : 1
+        guard route.isMoving else { return .init(start: nil, end: nil, done: done, detail: detail) }
         let now = Date()
         return .init(
-            start: now.addingTimeInterval(-route.progress.elapsed(at: clock)),
-            end: now.addingTimeInterval(route.progress.remaining(at: clock)),
+            start: now.addingTimeInterval(-elapsed),
+            end: now.addingTimeInterval(remaining),
             done: done, detail: detail)
     }
     private var routeActivityAt = Date.distantPast
@@ -1446,6 +1473,8 @@ final class SimulationSession: ObservableObject {
             // After the state: the Live Activity gets "active" from the state change; an update sent
             // before it could arrive after it and leave "Reconnecting" on screen.
             keepActivityFresh()
+            // Standing still after routes counts toward their rest, not as the real location after a restart.
+            saveLimitIfDue()
             // A route that waited for the device goes on from where it stood.
             route.deviceBack()
         } catch {

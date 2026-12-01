@@ -41,19 +41,19 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ left · %@",
       "comment": "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
-      "translation": "Mancano %1$@ · %2$@"
+      "translation": "Ancora %1$@ · %2$@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ of %@ · %@ left",
       "comment": "Route progress, e.g. 1.2 km of 3.4 km · 4 min left",
-      "translation": "%1$@ di %2$@ · mancano %3$@"
+      "translation": "%1$@ di %2$@ · ancora %3$@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ of %@ · %@ left · arrival %@",
       "comment": "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32",
-      "translation": "%1$@ di %2$@ · mancano %3$@ · arrivo %4$@"
+      "translation": "%1$@ di %2$@ · ancora %3$@ · arrivo %4$@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -241,6 +241,12 @@
       "english": "Break Over",
       "comment": "Notification title: the required break of routes is over",
       "translation": "Pausa finita"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break over. Routes can move again.",
+      "comment": "VoiceOver announcement when the break of routes after an hour of movement ends",
+      "translation": "Pausa finita. I percorsi possono ripartire."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -634,7 +640,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Enter a speed from %lld to %@.",
-      "comment": "Route speed: allowed range, e.g. from 1 to 300 km/h",
+      "comment": "Route speed: allowed range, e.g. from 1 to 200 km/h",
       "translation": "Inserisci una velocità da %lld a %@."
     },
     {
@@ -817,12 +823,6 @@
       "english": "Kilometers",
       "comment": "Settings, Units: km and km/h",
       "translation": "Chilometri"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Kilometers or miles, in Settings.",
-      "comment": "What's New page: the Units setting",
-      "translation": "Chilometri o miglia, in Impostazioni."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1411,6 +1411,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route ended",
+      "comment": "VoiceOver announcement after End Route",
+      "translation": "Percorso terminato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route found: %@",
+      "comment": "VoiceOver after By Car or On Foot found a route: its length, e.g. Route found: 12.3 km",
+      "translation": "Percorso trovato: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Route paused",
       "comment": "Route bar title",
       "translation": "Percorso in pausa"
@@ -1420,6 +1432,12 @@
       "english": "Route Paused",
       "comment": "Notification title: the route rests after an hour of movement",
       "translation": "Percorso in pausa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route paused for a break. Possible again in %@.",
+      "comment": "VoiceOver announcement when a route pauses after an hour of movement, e.g. Possible again in 15 min",
+      "translation": "Percorso fermo, serve una pausa. Di nuovo possibile tra %@."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1646,6 +1664,12 @@
       "english": "Speed",
       "comment": "Route sheet section, route speed menu and its alert",
       "translation": "Velocità"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Speed: %@",
+      "comment": "VoiceOver after a speed of one's own was saved, e.g. Speed: 50 km/h",
+      "translation": "Velocità: %@"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1964,6 +1988,12 @@
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Destination: %@",
+      "comment": "Destination of a route in the Live Activity, e.g. Destination: Berlin",
+      "translation": "Destinazione: %@"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Ends the simulated location and restores the real one.",
       "translation": "Termina la posizione simulata e ripristina quella reale."
     },
@@ -2029,6 +2059,12 @@
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",
+      "english": "Route progress",
+      "comment": "VoiceOver label of the progress bar in the Live Activity",
+      "translation": "Avanzamento del percorso"
+    },
+    {
+      "catalog": "LocSimWidgets/Localizable.xcstrings",
       "english": "Set Last Location",
       "comment": "Control Center button and its intent: sets the location simulated last",
       "translation": "Imposta l’ultima posizione"
@@ -2085,12 +2121,6 @@
       "english": "The real location is in use.",
       "comment": "Widget: below Not simulated",
       "translation": "È in uso la posizione reale."
-    },
-    {
-      "catalog": "LocSimWidgets/Localizable.xcstrings",
-      "english": "To %@",
-      "comment": "Destination of a route in the Live Activity",
-      "translation": "Destinazione: %@"
     },
     {
       "catalog": "LocSim/InfoPlist.xcstrings",

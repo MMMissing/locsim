@@ -53,13 +53,10 @@ enum ProcessStats {
         return "memory \(memoryText), cpu \(cpu), thermal \(thermal), low power \(lowPower)"
     }
 
+    /// Like the device line of Copy Details, with the iOS build that tells a beta apart.
     static var appLine: String {
-        var info = utsname()
-        uname(&info)
-        let model = withUnsafeBytes(of: &info.machine) { raw in
-            String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self)
-        }
-        return "LocSim \(AppLinks.version) \(AppLinks.commit), iOS \(UIDevice.current.systemVersion), \(model)"
+        let build = AppError.osBuild.map { " (\($0))" } ?? ""
+        return "LocSim \(AppLinks.version) \(AppLinks.commit), iOS \(UIDevice.current.systemVersion)\(build), \(AppError.model)"
     }
 
     /// Debug builds and an attached debugger use far more CPU and memory than a TestFlight build.
