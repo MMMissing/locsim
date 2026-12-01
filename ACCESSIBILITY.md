@@ -11,7 +11,8 @@ supported, what is known not to work well, and how to report a barrier.
 - **Actions instead of gestures:** *Drop Pin at Map Center* replaces the long press on
   the map, and *Copy Coordinates* is a VoiceOver action on favorites. A place can also be
   set by search or by typing coordinates.
-- **Dynamic Type** up to the largest accessibility sizes. At those sizes the buttons stack
+- **Dynamic Type:** sheets and Settings use all sizes; on the map screen, text grows up to
+  the second accessibility size so the map stays visible. At those sizes the buttons stack
   and long titles move into the content.
 - **Reduce Motion:** the map jumps to a place instead of flying there.
 - Light and dark appearance; haptic feedback can be turned off in Settings.
@@ -27,6 +28,6 @@ supported, what is known not to work well, and how to report a barrier.
 
 ## Report a barrier
 
-Open an issue and add the label `accessibility`, or write to
+Open an issue and say that it is about accessibility, or write to
 [locsim@rockykln.com](mailto:locsim@rockykln.com). Please say what you tried, which
 assistive technology and iOS version you use, and what happened.

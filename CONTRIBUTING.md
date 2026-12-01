@@ -26,9 +26,17 @@ checked it.
   issue with the screen and the text.
 - A new language: say so in the same discussion.
 - As a pull request: the texts per language are in `translations/<language>.json` on the
-  `preview` branch. Change `translation`, keep placeholders such as `%@` and `%lld`.
-  `python3 tools/l10n.py import <language>` shows what the file changes and refuses
-  changed placeholders.
+  `preview` branch. Change `translation` and keep placeholders such as `%@` and `%lld`,
+  each exactly once; to change their order, number them (`%2$@ … %1$lld`). Then:
+  1. `python3 tools/l10n.py import <language>` shows what the file changes and refuses
+     changed placeholders.
+  2. `python3 tools/l10n.py import <language> --apply` writes it into the String Catalogs.
+  3. `python3 tools/l10n.py export` writes the file again from the catalogs.
+  4. `python3 tools/l10n.py check` has to pass; CI runs it too.
+
+  Commit the catalogs together with the file. When `check` or `export` says that a file
+  differs from the catalogs, step 2 keeps your translations and `export --discard` drops
+  them. Texts with plural forms are edited in Xcode.
 
 ## Code
 
@@ -37,8 +45,9 @@ checked it.
 - Building: see [Building](README.md#building). Logic that needs neither UIKit nor the
   device goes into `Packages/LocSimCore`, with tests that also run on Linux:
   `swift test --package-path Packages/LocSimCore`.
-- Every text the user sees exists in all languages. After adding texts in Xcode, run
-  `python3 tools/l10n.py export`; CI checks that nothing is missing.
+- Every text the user sees exists in all languages. After adding or changing texts in
+  Xcode, run `python3 tools/l10n.py export` (after correcting a translation in Xcode,
+  `export --discard`); CI checks that nothing is missing.
 - Keep to the style of the app: native iOS controls, plain wording, short comments only
   where the code does not explain itself.
 - Changes to the connection, the tunnel or the location need a test on a device; say in
