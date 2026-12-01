@@ -19,7 +19,20 @@ enum WhatsNew {
 
     static func markSeen() {
         shownThisLaunch = true
+        // A build from Xcode shares its data with the TestFlight build on the same iPhone; what it
+        // has seen must not count there.
+        #if !DEBUG
         UserDefaults.standard.set(version, forKey: SettingsKey.whatsNewSeen)
+        #endif
+    }
+
+    // Builds from Xcode count their sessions apart from the TestFlight build on the same iPhone.
+    private static func key(_ name: String) -> String {
+        #if DEBUG
+        return name + ".debug"
+        #else
+        return name
+        #endif
     }
 
     /// For the first sessions after an update What's New stands at the top of Settings, then under About.
@@ -27,26 +40,26 @@ enum WhatsNew {
     // Switching to the app under test and back is part of one session.
     private static let sessionGap: TimeInterval = 30 * 60
 
-    static var sessions: Int { UserDefaults.standard.integer(forKey: SettingsKey.whatsNewSessions) }
+    static var sessions: Int { UserDefaults.standard.integer(forKey: key(SettingsKey.whatsNewSessions)) }
     static var isOnTop: Bool { sessions <= topSessions }
 
     /// LocSim came to the front: a new version starts the count again, a return after a while counts.
     static func noteForeground() {
         let defaults = UserDefaults.standard
-        if defaults.string(forKey: SettingsKey.whatsNewBuild) != AppLinks.version {
-            defaults.set(AppLinks.version, forKey: SettingsKey.whatsNewBuild)
-            defaults.set(0, forKey: SettingsKey.whatsNewSessions)
-            defaults.removeObject(forKey: SettingsKey.whatsNewLastSeen)
+        if defaults.string(forKey: key(SettingsKey.whatsNewBuild)) != AppLinks.version {
+            defaults.set(AppLinks.version, forKey: key(SettingsKey.whatsNewBuild))
+            defaults.set(0, forKey: key(SettingsKey.whatsNewSessions))
+            defaults.removeObject(forKey: key(SettingsKey.whatsNewLastSeen))
         }
-        let lastSeen = defaults.object(forKey: SettingsKey.whatsNewLastSeen) as? Date
+        let lastSeen = defaults.object(forKey: key(SettingsKey.whatsNewLastSeen)) as? Date
         if lastSeen.map({ Date().timeIntervalSince($0) > sessionGap }) ?? true {
-            defaults.set(sessions + 1, forKey: SettingsKey.whatsNewSessions)
+            defaults.set(sessions + 1, forKey: key(SettingsKey.whatsNewSessions))
         }
-        defaults.set(Date(), forKey: SettingsKey.whatsNewLastSeen)
+        defaults.set(Date(), forKey: key(SettingsKey.whatsNewLastSeen))
     }
 
     static func noteBackground() {
-        UserDefaults.standard.set(Date(), forKey: SettingsKey.whatsNewLastSeen)
+        UserDefaults.standard.set(Date(), forKey: key(SettingsKey.whatsNewLastSeen))
     }
 }
 
