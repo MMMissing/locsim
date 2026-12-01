@@ -18,7 +18,10 @@ struct MapScreen: View {
     @State private var suspendTask: Task<Void, Never>?
     // Kept from the last camera change, so following a route keeps the zoom.
     @State private var cameraDistance: Double = 1500
+    // From the last camera change too; a route that turned the map turns it back to north.
+    @State private var cameraHeading: Double = 0
     @State private var camera: MapCameraPosition = .automatic
+    @AccessibilityFocusState private var routeTitleFocused: Bool
     @State private var showSettings = false
     @State private var showWelcome = false
     @State private var showWhatsNew = false
@@ -115,6 +118,13 @@ struct MapScreen: View {
                 if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
                 askForNotificationsIfFree()
                 showDemo()
+            }
+            // Here, not on the map: a route often ends in the background, when the map is taken out.
+            .onChange(of: route.isActive) { _, active in
+                guard !active else { return }
+                routeTitleFocused = false
+                // After the other changes of this update: an arrival out of view flies there, north up already.
+                Task { @MainActor in turnNorthAfterRoute() }
             }
     }
 
@@ -432,7 +442,11 @@ struct MapScreen: View {
             WhatsNewView()
         }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
-        .sheet(isPresented: $showRoute, onDismiss: runDeferredRequest) {
+        .sheet(isPresented: $showRoute, onDismiss: {
+            // Closed by Start: VoiceOver goes to the title of the route, which says where it goes.
+            if route.isActive { focusRouteTitle() }
+            runDeferredRequest()
+        }) {
             if let active = session.active {
                 RouteSheet(start: active, destination: session.target, name: session.targetName)
                     .environmentObject(session)
@@ -614,6 +628,7 @@ struct MapScreen: View {
             }
             .onMapCameraChange(frequency: .onEnd) { context in
                 cameraDistance = context.camera.distance
+                cameraHeading = context.camera.heading
                 search.bias(to: context.region)
                 // The camera centers in the area the panel leaves free; the region covers the whole view.
                 mapCenter = context.camera.centerCoordinate
@@ -1159,6 +1174,34 @@ struct MapScreen: View {
         }
     }
 
+    /// Following turned the map in the direction of travel; once the route is over, north is up
+    /// again, at the same place and zoom.
+    private func turnNorthAfterRoute() {
+        // A flight started meanwhile, e.g. to an arrival out of view, turns north by itself.
+        guard !route.isActive, Date() >= flyingUntil else { return }
+        // Set by following; after the user moved the map only the last camera change knows it.
+        let current = camera.camera
+        guard abs((current?.heading ?? cameraHeading).remainder(dividingBy: 360)) >= 1,
+              let center = current?.centerCoordinate ?? mapCenter else { return }
+        let target = MapCameraPosition.camera(
+            MapCamera(centerCoordinate: center, distance: current?.distance ?? cameraDistance, heading: 0, pitch: 0))
+        if reduceMotion {
+            camera = target
+        } else {
+            withAnimation(.smooth(duration: 0.6)) { camera = target }
+        }
+    }
+
+    /// After the route sheet closed with Start. As after the file picker in the welcome sheet,
+    /// VoiceOver first settles on the screen below.
+    private func focusRouteTitle() {
+        routeTitleFocused = false
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            if route.isActive { routeTitleFocused = true }
+        }
+    }
+
     // Only read for its authorization status; one instance instead of a new one per state change.
     private static let locationManager = CLLocationManager()
 
@@ -1378,7 +1421,7 @@ struct MapScreen: View {
             }
 
             if route.isActive {
-                RouteBar()
+                RouteBar(titleFocus: $routeTitleFocused)
             } else if canMoveHere {
                 Button {
                     showRoute = true
@@ -1488,8 +1531,10 @@ struct MapScreen: View {
         .transaction { $0.animation = nil }
     }
 
+    // Not while a route moves: the session does not publish the time of each point, so it would stand still.
     private var statusTime: String? {
-        guard let sent = session.lastSent, session.state == .active, !session.isClearing else { return nil }
+        guard let sent = session.lastSent, session.state == .active, !session.isClearing, !route.isMoving
+        else { return nil }
         return sent.formatted(date: .omitted, time: .standard)
     }
 
@@ -1595,7 +1640,7 @@ struct MapScreen: View {
             parts.append("\(title)  ·  \(error.code)")
         case .failed(let error): parts.append("\(error.title)  ·  \(error.code)")
         }
-        if time, let sent = session.lastSent, session.state == .active {
+        if time, let sent = session.lastSent, session.state == .active, !route.isMoving {
             parts.append(sent.formatted(date: .omitted, time: .standard))
         }
         return parts.joined(separator: "  ·  ")

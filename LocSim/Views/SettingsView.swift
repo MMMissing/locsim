@@ -235,6 +235,8 @@ struct SettingsView: View {
             } label: {
                 item("Units", "ruler", .teal)
             }
+            // The Live Activity of a route shows distance and speed; a standing route sends it nothing new.
+            .onChange(of: units) { _, _ in session.liveActivityChanged() }
             Toggle(isOn: $autoApply) {
                 item("Set on Selection", "location.fill", .red)
             }
