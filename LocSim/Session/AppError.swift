@@ -60,7 +60,7 @@ struct AppError: Error, Equatable {
     }
 
     /// The iOS build, e.g. 23C5027a, which tells a beta apart from a release.
-    private static var osBuild: String? {
+    static var osBuild: String? {
         var size = 0
         guard sysctlbyname("kern.osversion", nil, &size, nil, 0) == 0, size > 0 else { return nil }
         var buffer = [CChar](repeating: 0, count: size)
@@ -69,7 +69,7 @@ struct AppError: Error, Equatable {
     }
 
     /// The model identifier, e.g. iPhone18,3.
-    private static var model: String {
+    static var model: String {
         var info = utsname()
         uname(&info)
         return withUnsafeBytes(of: &info.machine) { raw in

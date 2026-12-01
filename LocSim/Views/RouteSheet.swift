@@ -37,7 +37,9 @@ enum RouteText {
     static func distance(_ meters: Double, _ unit: RouteSpeed.Unit = RouteText.unit) -> String {
         switch unit {
         case .kilometersPerHour:
-            if meters < 1000 { return format(Measurement(value: meters.rounded(), unit: UnitLength.meters), decimals: 0...0) }
+            // Compared after rounding: 999.6 m is "1 km", not "1,000 m".
+            let rounded = meters.rounded()
+            if rounded < 1000 { return format(Measurement(value: rounded, unit: UnitLength.meters), decimals: 0...0) }
             return format(Measurement(value: meters / 1000, unit: UnitLength.kilometers), decimals: 0...1)
         case .milesPerHour:
             let miles = meters / 1609.344
@@ -62,9 +64,9 @@ enum RouteText {
             .units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 
-    /// Why a route cannot move now, and for how long.
+    /// Why a route cannot move now, and for how long. Rounded up, so it never says "0 sec".
     static func restHint(_ seconds: TimeInterval) -> String {
-        String(localized: "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in \(duration(seconds)).")
+        String(localized: "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in \(duration(seconds.rounded(.up))).")
     }
 
     /// A typed speed in `unit`, with a dot or a comma.
@@ -74,12 +76,47 @@ enum RouteText {
         return value
     }
 
-    /// "Enter a speed from 1 to 300 km/h."
+    /// "Enter a speed from 1 to 200 km/h."
     static func rangeHint(_ unit: RouteSpeed.Unit) -> String {
         let range = RouteSpeed.range(unit)
         return String(localized: "Enter a speed from \(Int(range.lowerBound)) to \(speed(range.upperBound, unit)).")
     }
 
+}
+
+/// VoiceOver announcements about routes, which change the screen without moving the focus.
+@MainActor
+enum RouteSpeech {
+    /// Right after an alert closes or the focused button disappears, VoiceOver would cut an
+    /// announcement short, so it comes this much later there.
+    static let afterChange = Duration.milliseconds(600)
+
+    static var breakOver: String {
+        String(localized: "Break over. Routes can move again.",
+               comment: "VoiceOver announcement when the break of routes after an hour of movement ends")
+    }
+
+    /// Only while LocSim is in front; in the background a notification says it.
+    static func announce(_ text: String, after delay: Duration = .zero) {
+        Task { @MainActor in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            guard UIApplication.shared.applicationState == .active else { return }
+            AccessibilityNotification.Announcement(text).post()
+        }
+    }
+
+    /// Waits while the break after an hour of movement lasts. True once a running break is over;
+    /// false when there was none or the wait was cancelled.
+    static func breakEnded(_ session: SimulationSession) async -> Bool {
+        var left = session.routeRestLeft
+        guard left > 0 else { return false }
+        while left > 0 {
+            try? await Task.sleep(for: .seconds(left))
+            guard !Task.isCancelled else { return false }
+            left = session.routeRestLeft
+        }
+        return true
+    }
 }
 
 /// Starts a route from the simulated place to the pin.
@@ -107,6 +144,8 @@ struct RouteSheet: View {
     @State private var roads: String?
     @State private var finding = false
     @State private var notFound = false
+    /// The break ended while the sheet was open; Start is possible from that moment.
+    @State private var breakOver = false
     private let unit = RouteText.unit
 
     var body: some View {
@@ -122,7 +161,7 @@ struct RouteSheet: View {
                     .foregroundStyle(.secondary)
                 }
                 Section {
-                    GlassSegments(title: "Way", selection: $mode, options: [
+                    GlassSegments(title: "Way", selection: wayBinding, options: [
                         (value: RoutePlayer.Mode.straight, label: "Straight Line"),
                         (value: RoutePlayer.Mode.driving, label: "By Car"),
                         (value: RoutePlayer.Mode.walking, label: "On Foot"),
@@ -137,7 +176,7 @@ struct RouteSheet: View {
                 if session.routeNeedsBackground {
                     backgroundSection
                 }
-                if session.routeRestLeft > 0 {
+                if !breakOver, session.routeRestLeft > 0 {
                     Section {
                         // Counts down on its own while the sheet is open.
                         TimelineView(.periodic(from: .now, by: 15)) { _ in
@@ -163,15 +202,32 @@ struct RouteSheet: View {
                 }
             }
             .task(id: mode) { await findPath() }
-            .onChange(of: mode) { _, newMode in
-                switch newMode {
-                case .driving: choice = .automatic
-                case .walking: if choice != .custom { choice = .preset(0) }
-                case .straight: if choice == .automatic { choice = .preset(3) }
-                }
+            // Start is possible the moment the break ends, not only at the next redraw.
+            .task {
+                guard await RouteSpeech.breakEnded(session) else { return }
+                breakOver = true
+                RouteSpeech.announce(RouteSpeech.breakOver)
             }
         }
         .presentationDetents([.custom(RouteSheetHeight.self), .large])
+    }
+
+    /// Way and speed change together: changed afterwards, the speed menu would for a moment hold
+    /// a choice it does not list, such as Automatic, which only routes by car have.
+    private var wayBinding: Binding<RoutePlayer.Mode> {
+        Binding(get: { mode }, set: { newMode in
+            guard newMode != mode else { return }
+            choice = Self.speedChoice(choice, for: newMode)
+            mode = newMode
+        })
+    }
+
+    private static func speedChoice(_ choice: SpeedChoice, for mode: RoutePlayer.Mode) -> SpeedChoice {
+        switch mode {
+        case .driving: return .automatic
+        case .walking: return choice == .custom ? .custom : .preset(0)
+        case .straight: return choice == .automatic ? .preset(3) : choice
+        }
     }
 
     @ViewBuilder
@@ -280,11 +336,23 @@ struct RouteSheet: View {
             roads = plan.roads
             // Filled only in test builds.
             session.noteRoute(plan.debug)
+            // Only after a search: Straight Line needs none and is the way the sheet opens with.
+            if mode != .straight { RouteSpeech.announce(searchResult(plan.path)) }
         } catch {
             guard !Task.isCancelled else { return }
             notFound = true
+            if mode != .straight { RouteSpeech.announce(String(localized: "No route found. Try Straight Line.")) }
         }
         finding = false
+    }
+
+    /// What the summary shows once a route is found, for VoiceOver.
+    private func searchResult(_ path: RoutePath) -> String {
+        if path.length > MovementLimit.maxLength {
+            return String(localized: "Routes can be up to \(RouteText.distance(MovementLimit.maxLength, unit)) long.")
+        }
+        return String(localized: "Route found: \(RouteText.distance(path.length, unit))",
+                      comment: "VoiceOver after By Car or On Foot found a route: its length, e.g. Route found: 12.3 km")
     }
 
     private func startRoute() {
@@ -307,11 +375,21 @@ struct RouteBar: View {
     @EnvironmentObject private var session: SimulationSession
     @ObservedObject private var route = RoutePlayer.shared
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Set by the map once a route started, so VoiceOver reads where it goes.
+    private let titleFocus: AccessibilityFocusState<Bool>.Binding
     @State private var askingSpeed = false
     @State private var speedText = ""
+    /// Counts the breaks that ended while the bar was shown.
+    @State private var breaksOver = 0
     private let unit = RouteText.unit
 
+    init(titleFocus: AccessibilityFocusState<Bool>.Binding) {
+        self.titleFocus = titleFocus
+    }
+
     var body: some View {
+        // Read here, so Resume is possible the moment a break ends, not only at the next tick.
+        let _ = breaksOver
         if let current = route.route {
             // Also redraws now and then while the route stands, for the break countdown.
             TimelineView(.periodic(from: .now, by: 15)) { _ in
@@ -319,6 +397,19 @@ struct RouteBar: View {
             }
             // The moving point glides in an animation; the numbers must not fade along with it.
             .transaction { $0.animation = nil }
+            // The pause after an hour of movement changes only the title and the buttons.
+            .onChange(of: route.phase) { old, new in
+                let left = session.routeRestLeft
+                guard old == .moving, new == .paused, left > 0 else { return }
+                RouteSpeech.announce(String(
+                    localized: "Route paused for a break. Possible again in \(RouteText.duration(left.rounded(.up))).",
+                    comment: "VoiceOver announcement when a route pauses after an hour of movement, e.g. Possible again in 15 min"))
+            }
+            .task(id: route.phase) {
+                guard route.phase == .paused, await RouteSpeech.breakEnded(session) else { return }
+                breaksOver += 1
+                RouteSpeech.announce(RouteSpeech.breakOver)
+            }
         }
     }
 
@@ -331,6 +422,7 @@ struct RouteBar: View {
                 Text(title(current))
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
+                    .accessibilityFocused(titleFocus)
                 Spacer(minLength: 8)
                 Text(speedLabel(current))
                     .font(.caption.monospacedDigit())
@@ -379,6 +471,16 @@ struct RouteBar: View {
             Button("Save") {
                 if let value = RouteText.parse(speedText, unit) {
                     session.setRouteSpeed(RouteSpeed.metersPerSecond(value, unit))
+                    RouteSpeech.announce(
+                        String(localized: "Speed: \(RouteText.speed(value, unit))",
+                               comment: "VoiceOver after a speed of one's own was saved, e.g. Speed: 50 km/h"),
+                        after: RouteSpeech.afterChange)
+                } else if !speedText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    // Not taken: asked again with the text kept, under the message with the range.
+                    Task { @MainActor in
+                        try? await Task.sleep(for: RouteSpeech.afterChange)
+                        askingSpeed = true
+                    }
                 }
             }
             Button("Cancel", role: .cancel) {}
@@ -432,6 +534,9 @@ struct RouteBar: View {
             .secondaryButton()
             Button {
                 session.endRoute()
+                // The button goes with the bar; said a moment later, VoiceOver does not cut it short.
+                RouteSpeech.announce(String(localized: "Route ended", comment: "VoiceOver announcement after End Route"),
+                                     after: RouteSpeech.afterChange)
             } label: {
                 label("End Route", "stop.fill", icons: icons)
                     .frame(maxWidth: .infinity)
