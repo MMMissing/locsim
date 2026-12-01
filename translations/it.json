@@ -238,6 +238,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Break Over",
+      "comment": "Notification title: the required break of routes is over",
+      "translation": "Pausa finita"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "By Car",
       "comment": "Route sheet: the route follows roads for cars",
       "translation": "In auto"
@@ -899,6 +905,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim could not reach this iPhone in the background, so the real location is back. Open LocSim to set it again.",
+      "comment": "Notification text after Simulated Location Ended; an error code follows in parentheses",
+      "translation": "LocSim non è riuscito a raggiungere questo iPhone in background, quindi è tornata la posizione reale. Apri LocSim per impostarla di nuovo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again.",
       "translation": "LocSim non è riuscito ad avviare la connessione a questo iPhone. Consenti la configurazione VPN quando iOS lo chiede e riprova."
     },
@@ -918,6 +930,12 @@
       "english": "LocSim simulates %@.",
       "comment": "Siri and Shortcuts dialog after setting a location",
       "translation": "LocSim simula %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.",
+      "comment": "What's New page: the notifications LocSim sends",
+      "translation": "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1087,6 +1105,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Not enough storage",
       "translation": "Spazio insufficiente"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Notifications",
+      "comment": "What's New page: title of the row about notifications",
+      "translation": "Notifiche"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1393,6 +1417,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Route Paused",
+      "comment": "Notification title: the route rests after an hour of movement",
+      "translation": "Percorso in pausa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Route progress",
       "comment": "VoiceOver label of the progress bar in the route bar",
       "translation": "Avanzamento del percorso"
@@ -1408,6 +1438,12 @@
       "english": "Routes can be up to %@ long.",
       "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
       "translation": "I percorsi possono essere lunghi al massimo %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes can move again. Open LocSim to go on.",
+      "comment": "Notification text after Break Over",
+      "translation": "I percorsi possono ripartire. Apri LocSim per proseguire."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1598,6 +1634,12 @@
       "english": "Shows the question again.",
       "comment": "VoiceOver hint of the status line when it shows an open question",
       "translation": "Mostra di nuovo la domanda."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Simulated Location Ended",
+      "comment": "Notification title: LocSim gave up in the background",
+      "translation": "Posizione simulata terminata"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

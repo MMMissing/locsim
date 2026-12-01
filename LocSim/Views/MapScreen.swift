@@ -113,6 +113,7 @@ struct MapScreen: View {
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
                 if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
+                askForNotificationsIfFree()
                 showDemo()
             }
     }
@@ -418,12 +419,16 @@ struct MapScreen: View {
             // New users see the new features once set up, or in the preview.
             if deferredRequest == nil, deferredQuestion == nil, session.hasPairing || session.isPreview {
                 showWhatsNewIfDue()
+                askForNotificationsIfFree()
             }
             runDeferredRequest()
         }) {
             WelcomeView().environmentObject(session)
         }
-        .sheet(isPresented: $showWhatsNew, onDismiss: runDeferredRequest) {
+        .sheet(isPresented: $showWhatsNew, onDismiss: {
+            askForNotificationsIfFree()
+            runDeferredRequest()
+        }) {
             WhatsNewView()
         }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
@@ -1726,6 +1731,12 @@ struct MapScreen: View {
     private func showWhatsNewIfDue() {
         guard WhatsNew.isDue, question == nil, !showSettings, !showFavorites, webPage == nil else { return }
         showWhatsNew = true
+    }
+
+    /// Once, at launch: after the setup and What's New, so the question does not cover them.
+    private func askForNotificationsIfFree() {
+        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew else { return }
+        Notifier.askOnce()
     }
 
     private func showDemo() {

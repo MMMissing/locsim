@@ -1674,6 +1674,47 @@
         }
       }
     },
+    "Break Over" : {
+      "comment" : "Notification title: the required break of routes is over",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause vorbei"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa terminada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause terminée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa finita"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauze voorbij"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa Encerrada"
+          }
+        }
+      }
+    },
     "By Car" : {
       "comment" : "Route sheet: the route follows roads for cars",
       "localizations" : {
@@ -6560,6 +6601,47 @@
         }
       }
     },
+    "LocSim could not reach this iPhone in the background, so the real location is back. Open LocSim to set it again." : {
+      "comment" : "Notification text after Simulated Location Ended; an error code follows in parentheses",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim hat dieses iPhone im Hintergrund nicht mehr erreicht, deshalb gilt wieder der echte Standort. Öffne LocSim, um ihn erneut zu setzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim no pudo acceder a este iPhone en segundo plano, así que ha vuelto la ubicación real. Abre LocSim para establecerla de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim n’a pas pu joindre cet iPhone en arrière-plan, la position réelle est donc revenue. Ouvrez LocSim pour la définir à nouveau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim non è riuscito a raggiungere questo iPhone in background, quindi è tornata la posizione reale. Apri LocSim per impostarla di nuovo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim kon deze iPhone op de achtergrond niet bereiken, dus de echte locatie is terug. Open LocSim om hem opnieuw in te stellen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim não conseguiu alcançar este iPhone em segundo plano, então a localização real voltou. Abra o LocSim para defini-la de novo."
+          }
+        }
+      }
+    },
     "LocSim could not start its connection to this iPhone. Allow the VPN configuration when iOS asks and try again." : {
       "localizations" : {
         "de" : {
@@ -6718,6 +6800,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O LocSim simula %@."
+          }
+        }
+      }
+    },
+    "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break." : {
+      "comment" : "What's New page: the notifications LocSim sends",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route nach ihrer Pause weiterfahren kann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim te avisa cuando la ubicación simulada terminó en segundo plano y cuando una ruta puede seguir tras su pausa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim vous prévient quand la position simulée a pris fin en arrière-plan et quand un itinéraire peut reprendre après sa pause."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route na de pauze verder kan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim avisa quando a localização simulada terminou em segundo plano e quando uma rota pode continuar depois da pausa."
           }
         }
       }
@@ -7972,6 +8095,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Armazenamento insuficiente"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "comment" : "What's New page: title of the row about notifications",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações"
           }
         }
       }
@@ -10214,6 +10378,47 @@
         }
       }
     },
+    "Route Paused" : {
+      "comment" : "Notification title: the route rests after an hour of movement",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route pausiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta en pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire en pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorso in pausa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route gepauzeerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rota Pausada"
+          }
+        }
+      }
+    },
     "Route progress" : {
       "comment" : "VoiceOver label of the progress bar in the route bar",
       "localizations" : {
@@ -10333,6 +10538,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As rotas podem ter no máximo %@."
+          }
+        }
+      }
+    },
+    "Routes can move again. Open LocSim to go on." : {
+      "comment" : "Notification text after Break Over",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen können wieder fahren. Öffne LocSim, um weiterzumachen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas pueden volver a moverse. Abre LocSim para continuar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les itinéraires peuvent reprendre. Ouvrez LocSim pour continuer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I percorsi possono ripartire. Apri LocSim per proseguire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routes kunnen weer bewegen. Open LocSim om verder te gaan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As rotas podem se mover de novo. Abra o LocSim para continuar."
           }
         }
       }
@@ -11748,6 +11994,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra a pergunta de novo."
+          }
+        }
+      }
+    },
+    "Simulated Location Ended" : {
+      "comment" : "Notification title: LocSim gave up in the background",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulierter Standort beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación simulada finalizada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position simulée terminée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posizione simulata terminata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesimuleerde locatie beëindigd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localização Simulada Encerrada"
           }
         }
       }

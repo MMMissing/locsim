@@ -95,6 +95,8 @@ struct WhatsNewView: View {
                     "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.")
                 row("Speed", "speedometer", .orange,
                     "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.")
+                row("Notifications", "bell.badge.fill", .red,
+                    "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.")
                 row("Export Favorites", "square.and.arrow.up", .indigo,
                     "Share all favorites as a GPX file, or a single one with Share… in its menu.")
                 row("Units", "ruler", .gray,

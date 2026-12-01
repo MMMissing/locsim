@@ -755,6 +755,7 @@ final class SimulationSession: ObservableObject {
     /// Sends right away after returning to the app instead of waiting for the next interval.
     func becameActive() async {
         adoptDroppedPairing()
+        Notifier.removeDelivered()
         lastSent = sentAt
         TimeZoneWatch.shared.check()
         // A reload asked for in the background may never have happened; in the foreground it is free.
@@ -926,6 +927,7 @@ final class SimulationSession: ObservableObject {
         }
         // Moves only while LocSim may run in the background; the setting alone does not start it.
         keepAlive.start()
+        Notifier.cancelBreakOver()
         // The route sends every second; the resends rest meanwhile.
         resendTask?.cancel()
         resendTask = nil
@@ -946,6 +948,7 @@ final class SimulationSession: ObservableObject {
 
     func resumeRoute() {
         guard routeRestLeft == 0, !routeNeedsBackground else { return }
+        Notifier.cancelBreakOver()
         route.resume()
     }
 
@@ -991,6 +994,7 @@ final class SimulationSession: ObservableObject {
                 // A testing tool, not a way to travel: after an hour the location has to rest.
                 write("route paused after an hour of movement")
                 route.pause()
+                Notifier.routePaused(restLeft: routeRestLeft)
             } else if Date().timeIntervalSince(limit.savedAt ?? .distantPast) > 30 {
                 saveLimit()
             }
@@ -1488,6 +1492,8 @@ final class SimulationSession: ObservableObject {
         guard started == generation else { return }
         fail(error, about: place)
         write("stopped reconnecting")
+        // The app under test is in front and sees the real location now; say so.
+        if place != nil { Notifier.simulationEnded(code: AppError(error).code) }
         // In the background iOS may suspend LocSim soon; the activity must be gone by then.
         await liveActivity.waitForEnd()
     }
