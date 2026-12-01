@@ -106,6 +106,8 @@ final class RoutePlayer: ObservableObject {
     static let defaultRate = 2
 
     private var maxRate: Double {
+        // A value chosen in a test build stays saved; an App Store build has no way to change it back.
+        guard ProcessStats.isTestBuild else { return Double(Self.defaultRate) }
         let stored = UserDefaults.standard.integer(forKey: SettingsKey.routeRate)
         return Double(Self.rates.contains(stored) ? stored : Self.defaultRate)
     }

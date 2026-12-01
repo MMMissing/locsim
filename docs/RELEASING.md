@@ -132,17 +132,23 @@ Access requests for Early Access and development builds arrive at locsim@rockykl
 - The packet tunnel makes App Review treat LocSim as a possible VPN app (guideline 5.4,
   organization accounts only). The review notes must explain that it only reaches the
   device itself, and China should stay excluded from availability.
-- Debug info (seven taps on Commit in Settings) only exists in TestFlight and Xcode builds,
-  not in App Store builds, so no hidden feature reaches the store (guideline 2.3.1). Say so in
-  the TestFlight review notes.
+- Debug info (seven taps on Commit in Settings) only exists in TestFlight and Xcode builds;
+  App Store customers cannot reach it (guideline 2.3.1). It is recognized by the sandbox
+  receipt, which App Review's install may have too: say "TestFlight and Xcode builds", not
+  "never in a build App Review sees". Say so in the TestFlight review notes.
 - Move Here (routes): the review notes should say that it is a testing tool like a GPX
-  file in Xcode, only in the app (no Shortcut or link starts it), always shown in the Live
-  Activity, at most 100 km and 200 km/h, with a required rest after an hour of movement.
+  file in Xcode, only in the app (no Shortcut or link starts it), at most 100 km and
+  200 km/h, with a required rest after an hour of movement. The Live Activity shows it when
+  Live Activities are on (the default), not in Try Without a Device; do not write "always".
+  Name the new features of the build under "New" (guideline 2.3.1(a)).
 - Background location: say it as the review notes do: LocSim uses it only while a location
   is simulated, to notice when iOS resets the simulation and to set it again. Fixes are
   compared with the simulated location and not stored, and it can be turned off (Keep
-  Location in Background). Avoid "to keep running": that is the pattern guideline 2.5.4
-  rejects.
+  Location in Background). For routes, describe the feature, not the process: "During Move
+  Here the simulated location itself keeps moving while the app under test is in front;
+  routes cannot start or go on with Keep Location in Background off." Do not claim that fixes
+  are compared during a route; they are not. Avoid "to keep running": that is the pattern
+  guideline 2.5.4 rejects.
 
 ## Setup guide
 

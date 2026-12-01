@@ -52,8 +52,9 @@ private enum Status {
         }
     }
 
-    /// Nothing is set yet while connecting, and an outdated start time says nothing.
-    var showsTime: Bool { self != .connecting && self != .stale }
+    /// Nothing is set yet while connecting, an outdated start time says nothing, and a paused route
+    /// stands at a point set long after that time.
+    var showsTime: Bool { self != .connecting && self != .stale && self != .paused }
 
     /// These captions are long in some languages and may take two lines.
     var captionLines: Int { self == .stale || self == .connecting ? 2 : 1 }

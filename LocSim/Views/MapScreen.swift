@@ -331,6 +331,8 @@ struct MapScreen: View {
         content
         .sensoryFeedback(trigger: session.setCount) { _, _ in haptics ? .success : nil }
         .onChange(of: session.setCount) { _, _ in
+            // Its plan starts at the place before; a Set from a widget or Shortcut makes it outdated.
+            showRoute = false
             // With the place: another announcement right after would otherwise cut it short.
             let place = session.announcedPlace
             let spokenPlace = place.map { $0.name ?? CoordinateParser.spoken($0.coordinate) }
@@ -360,7 +362,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute {
                     deferredQuestion = error
                 } else {
                     question = error
@@ -401,6 +403,7 @@ struct MapScreen: View {
         }
         .onChange(of: session.active == nil) { _, idle in
             if idle {
+                showRoute = false
                 showRealPositionIfAllowed()
             } else {
                 showsUserLocation = false
@@ -424,7 +427,7 @@ struct MapScreen: View {
             WhatsNewView()
         }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
-        .sheet(isPresented: $showRoute) {
+        .sheet(isPresented: $showRoute, onDismiss: runDeferredRequest) {
             if let active = session.active {
                 RouteSheet(start: active, destination: session.target, name: session.targetName)
                     .environmentObject(session)
@@ -1643,6 +1646,8 @@ struct MapScreen: View {
     private func select(_ coordinate: CLLocationCoordinate2D, name: String?, apply: Bool = false) {
         cancelSearch()
         locateTask?.cancel()
+        // The map goes to the chosen place; following the route would pull it back within a second.
+        route.follow = false
         session.target = coordinate
         session.targetName = name ?? session.knownName(for: coordinate)
         searchFocused = false
@@ -1663,11 +1668,12 @@ struct MapScreen: View {
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || showWhatsNew || deferredRequest != nil {
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || showRoute || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
             showWhatsNew = false
+            showRoute = false
             webPage = nil
             return
         }

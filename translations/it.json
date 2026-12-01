@@ -616,8 +616,8 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "End Route",
-      "comment": "Route bar: ends the route, the location stays where it is",
-      "translation": "Termina percorso"
+      "comment": "Route bar: ends the route, the location stays where it is. One of three buttons in a row: keep it short, the route is named above it",
+      "translation": "Termina"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1740,6 +1740,18 @@
       "english": "Time Zone Changed",
       "comment": "Notification and alert title: the device's time zone moved with the simulated place",
       "translation": "Fuso orario cambiato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To go on, allow location access for LocSim in Settings.",
+      "comment": "Route bar, paused route: Resume needs location access, given in the iOS Settings",
+      "translation": "Per proseguire, consenti a LocSim l’accesso alla posizione in Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "To go on, turn on Keep Location in Background in Settings.",
+      "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
+      "translation": "Per proseguire, attiva “Mantieni la posizione in background” in Impostazioni."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

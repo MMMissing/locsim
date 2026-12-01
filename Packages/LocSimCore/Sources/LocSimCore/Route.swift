@@ -309,8 +309,19 @@ public enum RoadClass: Sendable {
         guard let match = instruction.range(
             of: #"(?<![\p{L}\p{N}])\p{Lu}{1,3}[\s\-\u2010-\u2015]?\d{1,4}(?![\p{N}])"#, options: .regularExpression)
         else { return nil }
-        return String(instruction[match])
+        let number = String(instruction[match])
+        // US streets start with a direction: "E 42nd St", "S 700 E". That is no road number, and the step
+        // goes by its length; a later number ("toward I-95") names another road.
+        let rest = instruction[match.upperBound...]
+        if directions.contains(String(number.prefix { $0.isLetter })),
+           rest.range(of: #"^(st|nd|rd|th)\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+            || rest.range(of: #"^\s[NSEW]\b"#, options: .regularExpression) != nil {
+            return nil
+        }
+        return number
     }
+
+    private static let directions: Set<String> = ["N", "S", "E", "W", "NE", "NW", "SE", "SW"]
 
     /// A step without a road number by its length as well: only motorways run 10 km and more
     /// without a turn, main roads several kilometers. Apple's exit and interchange steps on a

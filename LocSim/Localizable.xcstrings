@@ -4457,42 +4457,42 @@
       }
     },
     "End Route" : {
-      "comment" : "Route bar: ends the route, the location stays where it is",
+      "comment" : "Route bar: ends the route, the location stays where it is. One of three buttons in a row: keep it short, the route is named above it",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Route beenden"
+            "value" : "Beenden"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminar ruta"
+            "value" : "Terminar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminer l’itinéraire"
+            "value" : "Terminer"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Termina percorso"
+            "value" : "Termina"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beëindig route"
+            "value" : "Stop"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encerrar Rota"
+            "value" : "Encerrar"
           }
         }
       }
@@ -12835,6 +12835,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuso Horário Alterado"
+          }
+        }
+      }
+    },
+    "To go on, allow location access for LocSim in Settings." : {
+      "comment" : "Route bar, paused route: Resume needs location access, given in the iOS Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube LocSim zum Weiterfahren den Standortzugriff in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, permite el acceso a la ubicación para LocSim en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour continuer, autorisez l’accès à la position pour LocSim dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per proseguire, consenti a LocSim l’accesso alla posizione in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta locatietoegang toe voor LocSim in Instellingen om verder te gaan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, permita o acesso à localização para o LocSim em Ajustes."
+          }
+        }
+      }
+    },
+    "To go on, turn on Keep Location in Background in Settings." : {
+      "comment" : "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte zum Weiterfahren „Standort im Hintergrund halten“ in den Einstellungen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, activa “Mantener la ubicación en segundo plano” en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour continuer, activez « Garder la position en arrière-plan » dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per proseguire, attiva “Mantieni la posizione in background” in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet ‘Locatie op achtergrond behouden’ aan in Instellingen om verder te gaan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para continuar, ative “Manter Localização em Segundo Plano” em Ajustes."
           }
         }
       }
