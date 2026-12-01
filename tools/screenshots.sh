@@ -187,6 +187,23 @@ route_ready() {
     fi
 }
 
+# After a restart, and after a change of appearance, the Simulator can take about a minute
+# before it draws the app; every shot in between is white (about 70 KB, a drawn map is over a
+# megabyte). Waits until a test shot is that large, up to two minutes.
+wait_drawn() {
+    i=0
+    while [ "$i" -lt 120 ]; do
+        if xcrun simctl io "$UDID" screenshot --type=png "$BUILD/drawn.png" >/dev/null 2>&1 &&
+            [ "$(wc -c < "$BUILD/drawn.png")" -gt 300000 ]; then
+            echo "  drawing after ${i}s"
+            return 0
+        fi
+        sleep 2
+        i=$((i + 2))
+    done
+    echo "  the Simulator still draws nothing after 120s; check the shots of $lang" >&2
+}
+
 launch() {
     xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" \
         -demo "$1" -AppleLanguages "($lang)" -AppleLocale "$(locale_for "$lang")" >/dev/null ||
@@ -342,13 +359,16 @@ for lang in $LANGS; do
     for theme in light dark; do
         xcrun simctl ui "$UDID" appearance "$theme"
         mkdir -p "$OUT/$lang/$theme"
+        echo "$lang $theme: waiting until the Simulator draws"
+        launch map
+        wait_drawn
         if [ "$first" = 1 ]; then
             # After a restart the first map takes longer to load its tiles, and iOS starts no
             # Live Activity yet.
-            echo "$lang: warming up the map"
-            launch map
             sleep 15
             first=0
+        else
+            sleep 5
         fi
         for shot in $SHOTS; do
             screen=${shot%%:*}
@@ -377,6 +397,7 @@ for lang in $LANGS; do
         xcrun simctl ui "$UDID" appearance light
         echo "$lang: Lock Screen with the Live Activity ($screen)"
         launch "$screen"
+        wait_drawn
         # The demo starts the Live Activity after a second, and iOS takes a while to draw it.
         sleep 23
         lock_screen
