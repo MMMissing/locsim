@@ -23,7 +23,7 @@ enum WhatsNew {
     }
 
     /// For the first sessions after an update What's New stands at the top of Settings, then under About.
-    static let topSessions = 25
+    static let topSessions = 10
     // Switching to the app under test and back is part of one session.
     private static let sessionGap: TimeInterval = 30 * 60
 
