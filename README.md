@@ -70,7 +70,7 @@ computer.
 - A notice, and in the background a notification, when the device's time zone follows
   the simulated place, with the setting that stops it
 - Move Here: moves the location from the simulated place to the pin with up to two points
-  a second (about 3 m apart when slow, farther apart when fast), in a straight line or
+  a second (about 3 m apart at moderate speed, farther apart when fast), in a straight line or
   along roads by car or on foot (route from Apple Maps), at a preset or own speed. By car,
   Automatic takes the speed from the road numbers and names: motorways 120, other numbered
   roads 80, other roads 50 km/h. Each stretch goes by the instruction that leads onto it (the
@@ -256,11 +256,21 @@ language can be reviewed and corrected without Xcode:
 ```
 python3 tools/l10n.py export              # after texts changed in Xcode
 python3 tools/l10n.py import de           # shows what translations/de.json changes
-python3 tools/l10n.py import de --apply   # writes it into the catalogs
+python3 tools/l10n.py import de --apply   # writes it into the catalogs, then run export
+python3 tools/l10n.py export --discard    # drops translations that differ in the files
 python3 tools/l10n.py check               # also run by CI
 ```
 
-Import never adds, removes or empties a text and refuses changed placeholders.
+Export writes new texts and languages and changed English texts without asking. A
+translation that differs between a file and the catalogs would be lost, so `export` lists
+it and writes nothing, and `check` names both ways: `import <language> --apply` and then
+`export` to take the file's translation into the catalogs, or `export --discard` to keep
+the catalog's, e.g. after a correction in Xcode.
+
+Import never adds, removes or empties a text, leaves texts with plural or device
+variations to Xcode, and refuses changed placeholders: each `%@` or `%lld` of the English
+text has to come exactly once and with the same kind; to change their order, number them
+(`%2$@ … %1$lld`).
 
 ## Project layout
 
@@ -270,13 +280,16 @@ LocSim/
   Intents/    Shortcuts actions and Siri phrases
   Device/     idevice bridge, port discovery, pairing and DDI storage
   Session/    Simulation state, keep-alive, search, settings, widget sync,
-              quick actions, favorite use counts
-  Views/      SwiftUI screens
+              quick actions, favorite use counts, routes (planning with Apple
+              Maps, playback), GPX export of favorites, notifications
+  Views/      SwiftUI screens, among them the route sheet and bar, What's New
+              and the debug info of TestFlight builds
 LocSimTunnel/ Packet tunnel extension
 LocSimWidgets/ Live Activity, widgets and Control Center controls (extension)
 LiveActivity/ Code shared by the app and the extension: activity attributes,
               intents, widget snapshot
-Packages/     LocSimCore: parser, tunnel packets, ports, error codes, with unit tests
+Packages/     LocSimCore: parser, tunnel packets, ports, error codes, route math,
+              road classes from road numbers, GPX writer, with unit tests
 translations/ App texts per language, made from the String Catalogs
 Config/       Shared xcconfig, local overrides are git-ignored
 docs/         Release process, roadmap, TestFlight notes, README images

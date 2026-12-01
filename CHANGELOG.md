@@ -16,7 +16,7 @@ New:
   arrival, the Live Activity the progress, the arrival, the distance left and the speed.
   Up to 100 km and 200 km/h; after an hour of movement the location has to stand still for
   15 minutes or be the real one for 5 minutes. iOS gives simulated locations no speed, so
-  apps that read it show 0
+  apps that read it see no speed
 - Settings > Units: kilometers or miles for routes, or by region
 - TestFlight builds: seven quick taps on Commit in Settings show debug info (memory, CPU,
   connection, route) to copy, until LocSim ends

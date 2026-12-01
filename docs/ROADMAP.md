@@ -7,8 +7,8 @@ Effort: S = up to a day, M = a few days, L = a week or more.
 
 | # | Item | Effort | Status |
 | --- | --- | --- | --- |
-| 5 | Route simulation | L | Proposed |
-| 6 | GPX import and export | M | Proposed |
+| 5 | Route simulation | L | Partly done; drawn or imported routes proposed |
+| 6 | GPX import | M | Proposed |
 | 13 | iPad layout | M | Approved |
 | 15 | More languages | S each | Approved |
 | 18 | iPhone Duo screenshots | S | Approved |
@@ -19,14 +19,18 @@ Effort: S = up to a day, M = a few days, L = a week or more.
 ### 5. Route simulation
 
 Move along a path at a chosen speed instead of jumping to one point, for testing
-navigation and geofencing. The route is drawn on the map or imported (see 6).
+navigation and geofencing.
+
+Done in build 11: Move Here, from the simulated place to the pin in a straight line or
+along roads by car or on foot. Open: a route drawn on the map or imported (see 6).
 
 Note: the location service only takes latitude and longitude, so movement is
 simulated by sending points in short intervals.
 
-### 6. GPX import and export
+### 6. GPX import
 
-Import waypoints and tracks as favorites or routes; export favorites to share them.
+Import waypoints and tracks as favorites or routes. The export of favorites is done
+(build 11).
 
 ### 23. Siri AI tools
 
