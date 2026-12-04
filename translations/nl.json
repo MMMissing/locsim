@@ -238,6 +238,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "As Recorded, %lld× · %@",
+      "comment": "Route bar of a GPX track at its recorded speeds played faster, with the factor and the speed now, e.g. As Recorded, 4× · 72 km/h",
+      "translation": "Zoals opgenomen, %lld× · %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "As Recorded, 2× Faster",
       "comment": "Speed choice for a GPX track: the recorded speeds, twice as fast",
       "translation": "Zoals opgenomen, 2× sneller"

@@ -512,7 +512,7 @@ struct RouteBar: View {
             .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0) || needsBackground)
             Menu {
                 if current.automatic != nil {
-                    Button(current.mode == .track ? "As Recorded" : "Automatic") {
+                    Button(automaticTitle(current)) {
                         session.setRouteAutomatic()
                     }
                 }
@@ -578,7 +578,18 @@ struct RouteBar: View {
     private func speedLabel(_ current: RoutePlayer.Route) -> String {
         let speed = RouteText.speed(metersPerSecond: route.currentSpeed, unit)
         guard route.isAutomatic else { return speed }
-        return current.mode == .track ? String(localized: "As Recorded · \(speed)") : String(localized: "Automatic · \(speed)")
+        guard current.mode == .track else { return String(localized: "Automatic · \(speed)") }
+        return current.factor > 1 ? String(localized: "As Recorded, \(current.factor)× · \(speed)")
+                                  : String(localized: "As Recorded · \(speed)")
+    }
+
+    private func automaticTitle(_ current: RoutePlayer.Route) -> String {
+        guard current.mode == .track else { return String(localized: "Automatic") }
+        switch current.factor {
+        case 2: return String(localized: "As Recorded, 2× Faster")
+        case 4: return String(localized: "As Recorded, 4× Faster")
+        default: return String(localized: "As Recorded")
+        }
     }
 
     private func detail(traveled: Double, length: Double) -> String {

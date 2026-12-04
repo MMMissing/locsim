@@ -8,6 +8,8 @@ struct TrackStart {
     let profile: SpeedProfile
     /// The speeds from the file, so the route bar can go back to them.
     let recorded: SpeedProfile?
+    /// How many times faster than recorded `recorded` plays.
+    let factor: Int
     let name: String
 }
 
@@ -223,8 +225,14 @@ struct GPXImportView: View {
         guard let profile = profile(plan) else { return }
         // The route bar offers the recorded speeds as they were chosen here, or as recorded.
         let recorded: SpeedProfile?
-        if case .recorded = choice { recorded = profile } else { recorded = plan.recorded() }
-        onPlay(TrackStart(path: plan.path, profile: profile, recorded: recorded, name: track.name))
+        var factor = 1
+        if case .recorded(let chosen) = choice {
+            recorded = profile
+            factor = chosen
+        } else {
+            recorded = plan.recorded()
+        }
+        onPlay(TrackStart(path: plan.path, profile: profile, recorded: recorded, factor: factor, name: track.name))
     }
 
     // MARK: - Places

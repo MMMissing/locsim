@@ -1674,6 +1674,47 @@
         }
       }
     },
+    "As Recorded, %lld× · %@" : {
+      "comment" : "Route bar of a GPX track at its recorded speeds played faster, with the factor and the speed now, e.g. As Recorded, 4× · 72 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aufgezeichnet, %lld× · %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como se grabó, %lld× · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme enregistré, %lld× · %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come registrato, %lld× · %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoals opgenomen, %lld× · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como gravado, %lld× · %@"
+          }
+        }
+      }
+    },
     "As Recorded, 2× Faster" : {
       "comment" : "Speed choice for a GPX track: the recorded speeds, twice as fast",
       "localizations" : {
