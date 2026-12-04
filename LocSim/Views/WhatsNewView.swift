@@ -108,12 +108,6 @@ struct WhatsNewView: View {
                     "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file.")
                 row("Play Tracks", "play.fill", .teal,
                     "Play a track or route from a GPX file at the speeds it was recorded at, 2× or 4× faster, or at a speed you choose.")
-                row("Move Here", "point.topleft.down.to.point.bottomright.curvepath", .blue,
-                    "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.")
-                row("Speed", "speedometer", .orange,
-                    "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.")
-                row("Notifications", "bell.badge.fill", .red,
-                    "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.")
                 row("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green,
                     "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.")
             }

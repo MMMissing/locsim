@@ -2369,47 +2369,6 @@
         }
       }
     },
-    "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time." : {
-      "comment" : "What's New page: speeds of Move Here; Automatic is the speed option of that name",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle ein Tempo, gib ein eigenes ein oder nimm „Automatisch“, das sich nach den bekannten Straßen richtet. Du kannst die Route jederzeit pausieren oder beenden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una velocidad, introduce la tuya o usa “Automático”, que se guía por las carreteras que conoce. Puedes pausar o terminar la ruta en cualquier momento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez une vitesse, saisissez la vôtre ou utilisez « Automatique », qui se base sur les routes qu’il connaît. Vous pouvez mettre en pause ou terminer l’itinéraire à tout moment."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli una velocità, inseriscine una tua o usa “Automatico”, che si regola sulle strade che conosce. Puoi mettere in pausa o terminare il percorso in qualsiasi momento."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kies een snelheid, voer je eigen snelheid in of gebruik ‘Automatisch’, dat zich richt naar de wegen die het kent. Je kunt de route altijd pauzeren of beëindigen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha uma velocidade, digite a sua ou use “Automático”, que se orienta pelas vias que conhece. Você pode pausar ou encerrar a rota a qualquer momento."
-          }
-        }
-      }
-    },
     "Choose Favorites" : {
       "comment" : "Widget settings: title",
       "localizations" : {
@@ -7378,47 +7337,6 @@
         }
       }
     },
-    "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break." : {
-      "comment" : "What's New page: the notifications LocSim sends",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route nach ihrer Pause weiterfahren kann."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim te avisa cuando la ubicación simulada terminó en segundo plano y cuando una ruta puede seguir tras su pausa."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim vous prévient quand la position simulée a pris fin en arrière-plan et quand un itinéraire peut reprendre après sa pause."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route na de pauze verder kan."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O LocSim avisa quando a localização simulada terminou em segundo plano e quando uma rota pode continuar depois da pausa."
-          }
-        }
-      }
-    },
     "LocSim's local connection is based on StosVPN." : {
       "localizations" : {
         "de" : {
@@ -8710,47 +8628,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada para importar"
-          }
-        }
-      }
-    },
-    "Notifications" : {
-      "comment" : "What's New page: title of the row about notifications",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mitteilungen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notificaciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notifications"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notifiche"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meldingen"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notificações"
           }
         }
       }
@@ -15536,47 +15413,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na primeira vez que você define uma localização, o iOS pede para adicionar uma configuração de VPN. O LocSim a usa apenas para alcançar este iPhone. Nenhum tráfego sai do dispositivo por ela. Se outra VPN estiver selecionada, o iOS a desativa. O iOS também pode pedir acesso à sua localização, para que a localização simulada se mantenha enquanto o LocSim está em segundo plano."
-          }
-        }
-      }
-    },
-    "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot." : {
-      "comment" : "What's New page: the Move Here button; use the same button name as there",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ist ein Standort gesetzt, markiere einen anderen Ort und tippe auf „Hierhin bewegen“. Der Standort bewegt sich dorthin, in gerader Linie oder entlang von Straßen, mit dem Auto oder zu Fuß."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con una ubicación establecida, marca otro lugar y toca “Mover aquí”. La ubicación se mueve hasta allí en línea recta o por carretera, en coche o a pie."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une fois la position définie, marquez un autre lieu et touchez « Se déplacer ici ». La position s’y rend en ligne droite ou par la route, en voiture ou à pied."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con una posizione impostata, metti un segnaposto e tocca “Spostati qui”. La posizione si sposta lì in linea retta o lungo le strade, in auto o a piedi."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Is er een locatie ingesteld, markeer dan een andere plek en tik op ‘Beweeg hierheen’. De locatie beweegt erheen in een rechte lijn of langs wegen, met de auto of te voet."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Com uma localização definida, marque outro local e toque em “Mover até Aqui”. A localização se move até lá em linha reta ou pelas ruas, de carro ou a pé."
           }
         }
       }

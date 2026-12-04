@@ -338,12 +338,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
-      "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
-      "translation": "Scegli una velocità, inseriscine una tua o usa “Automatico”, che si regola sulle strade che conosce. Puoi mettere in pausa o terminare il percorso in qualsiasi momento."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Choose Favorites",
       "comment": "Widget settings: title",
       "translation": "Scegli i preferiti"
@@ -1017,12 +1011,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.",
-      "comment": "What's New page: the notifications LocSim sends",
-      "translation": "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim's local connection is based on StosVPN.",
       "translation": "La connessione locale di LocSim si basa su StosVPN."
     },
@@ -1195,12 +1183,6 @@
       "english": "Nothing to Import",
       "comment": "GPX import: title when the file holds nothing LocSim can use",
       "translation": "Niente da importare"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Notifications",
-      "comment": "What's New page: title of the row about notifications",
-      "translation": "Notifiche"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2131,12 +2113,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "La prima volta che imposti una posizione, iOS chiede di aggiungere una configurazione VPN. LocSim la usa solo per raggiungere questo iPhone. Nessun traffico esce dal dispositivo attraverso di essa. Se è selezionata un’altra VPN, iOS la disattiva. iOS potrebbe chiedere anche l’accesso alla posizione, così la posizione simulata resta attiva mentre LocSim è in background."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
-      "comment": "What's New page: the Move Here button; use the same button name as there",
-      "translation": "Con una posizione impostata, metti un segnaposto e tocca “Spostati qui”. La posizione si sposta lì in linea retta o lungo le strade, in auto o a piedi."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
