@@ -159,6 +159,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Add to Favorites",
+      "comment": "GPX import: button while no place is chosen or all are saved already",
+      "translation": "Añadir a favoritos"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Added %lld places to Favorites.",
       "comment": "GPX import: after adding, also read by VoiceOver, e.g. Added 12 places to Favorites.",
       "translation": "Se añadieron %lld lugares a favoritos."
@@ -1353,9 +1359,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Playing sets the first point of the track, then moves along it. Time spent standing is left out.",
+      "english": "Playing sets the first point of the track, then moves along it.",
       "comment": "GPX import: what Play Track does",
-      "translation": "Al reproducir, primero se establece el primer punto del track y luego se recorre. Se omite el tiempo detenido."
+      "translation": "Al reproducir, primero se establece el primer punto del track y luego se recorre."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1983,6 +1989,12 @@
       "english": "This is not a GPX file.",
       "comment": "GPX import: why the file was not opened",
       "translation": "No es un archivo GPX."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Time spent standing is left out.",
+      "comment": "GPX import: a track with times plays without its stops",
+      "translation": "Se omite el tiempo detenido."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

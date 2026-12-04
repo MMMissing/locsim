@@ -62,7 +62,9 @@ final class GPXImport: ObservableObject {
         case .success(let read):
             document = read
         }
-        let title = String((document.name ?? fileName).prefix(nameLimit))
+        // Without a name of its own, a file with one track or route is called after it.
+        let single = document.tracks.count == 1 ? document.tracks[0].name : nil
+        let title = String((document.name ?? single ?? fileName).prefix(nameLimit))
         let encoder = JSONEncoder()
         // Unnamed places get the name of the file when they are its only place, else their coordinates.
         let places = document.waypoints.map { point in

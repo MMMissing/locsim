@@ -88,9 +88,8 @@ struct GPXImportView: View {
                 .pickerStyle(.menu)
             }
             LabeledContent("Distance", value: RouteText.distance(plan.length, unit))
-            if let duration = duration(plan) {
-                LabeledContent("Duration", value: RouteText.duration(duration))
-            }
+            // Always there, so the speed field below does not move once a valid speed is typed.
+            LabeledContent("Duration", value: duration(plan).map(RouteText.duration) ?? "–")
             speedPicker(plan)
             if choice == .custom {
                 HStack {
@@ -132,13 +131,20 @@ struct GPXImportView: View {
             }
         }
         Section {
+            let enabled = canPlay(plan)
             Button {
                 play()
             } label: {
                 Label("Play Track", systemImage: "play.fill")
+                    .foregroundStyle(Self.buttonStyle(enabled))
             }
-            .disabled(!canPlay(plan))
+            .disabled(!enabled)
         }
+    }
+
+    /// In a form a disabled button keeps its colors; it is greyed out here so it looks unavailable.
+    private static func buttonStyle(_ enabled: Bool) -> AnyShapeStyle {
+        enabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary)
     }
 
     private func speedPicker(_ plan: TrackPlan) -> some View {
@@ -163,7 +169,8 @@ struct GPXImportView: View {
             track.plan.hasTimes ? nil : String(localized: "The file has no times, so choose a speed."),
             track.segments > 1
                 ? String(localized: "Gaps between the parts of the track are crossed in a straight line.") : nil,
-            String(localized: "Playing sets the first point of the track, then moves along it. Time spent standing is left out."),
+            String(localized: "Playing sets the first point of the track, then moves along it."),
+            track.plan.hasTimes ? String(localized: "Time spent standing is left out.") : nil,
         ].compactMap { $0 }.joined(separator: " ")
     }
 
@@ -237,9 +244,8 @@ struct GPXImportView: View {
                 Button {
                     add(chosen.prefix(fitting).map { favorite(places[$0]) })
                 } label: {
-                    Label(fitting == 1 ? String(localized: "Add 1 Place to Favorites")
-                                       : String(localized: "Add \(fitting) Places to Favorites"),
-                          systemImage: "star.fill")
+                    Label(addTitle(fitting), systemImage: "star.fill")
+                        .foregroundStyle(Self.buttonStyle(fitting > 0))
                 }
                 .disabled(fitting == 0)
             } else {
@@ -254,6 +260,14 @@ struct GPXImportView: View {
             } else if fitting < chosen.count {
                 Text("Only \(fitting) of \(chosen.count) places fit in Favorites.")
             }
+        }
+    }
+
+    private func addTitle(_ count: Int) -> String {
+        switch count {
+        case 0: return String(localized: "Add to Favorites")
+        case 1: return String(localized: "Add 1 Place to Favorites")
+        default: return String(localized: "Add \(count) Places to Favorites")
         }
     }
 

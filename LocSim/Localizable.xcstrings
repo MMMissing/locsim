@@ -1105,6 +1105,47 @@
         }
       }
     },
+    "Add to Favorites" : {
+      "comment" : "GPX import: button while no place is chosen or all are saved already",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Favoriten hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter aux favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi ai preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toevoegen aan favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar aos favoritos"
+          }
+        }
+      }
+    },
     "Added %lld places to Favorites." : {
       "comment" : "GPX import: after adding, also read by VoiceOver, e.g. Added 12 places to Favorites.",
       "localizations" : {
@@ -9849,43 +9890,43 @@
         }
       }
     },
-    "Playing sets the first point of the track, then moves along it. Time spent standing is left out." : {
+    "Playing sets the first point of the track, then moves along it." : {
       "comment" : "GPX import: what Play Track does",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beim Abspielen wird zuerst der erste Punkt des Tracks gesetzt, dann geht es den Track entlang. Standzeiten werden ausgelassen."
+            "value" : "Beim Abspielen wird zuerst der erste Punkt des Tracks gesetzt, dann geht es den Track entlang."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Al reproducir, primero se establece el primer punto del track y luego se recorre. Se omite el tiempo detenido."
+            "value" : "Al reproducir, primero se establece el primer punto del track y luego se recorre."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La lecture définit d’abord le premier point de la trace, puis la suit. Les temps d’arrêt sont ignorés."
+            "value" : "La lecture définit d’abord le premier point de la trace, puis la suit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La riproduzione imposta prima il primo punto della traccia, poi la percorre. Le soste vengono saltate."
+            "value" : "La riproduzione imposta prima il primo punto della traccia, poi la percorre."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bij afspelen wordt eerst het eerste punt van de track ingesteld, daarna volgt de locatie de track. Stilstand wordt overgeslagen."
+            "value" : "Bij afspelen wordt eerst het eerste punt van de track ingesteld, daarna volgt de locatie de track."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ao reproduzir, o primeiro ponto da trilha é definido e depois a trilha é percorrida. O tempo parado é ignorado."
+            "value" : "Ao reproduzir, o primeiro ponto da trilha é definido e depois a trilha é percorrida."
           }
         }
       }
@@ -14478,6 +14519,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este não é um arquivo GPX."
+          }
+        }
+      }
+    },
+    "Time spent standing is left out." : {
+      "comment" : "GPX import: a track with times plays without its stops",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standzeiten werden ausgelassen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se omite el tiempo detenido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps d’arrêt sont ignorés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le soste vengono saltate."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stilstand wordt overgeslagen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O tempo parado é ignorado."
           }
         }
       }
