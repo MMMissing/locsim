@@ -12,6 +12,8 @@ final class RoutePlayer: ObservableObject {
 
     enum Mode: String, CaseIterable, Identifiable {
         case straight, driving, walking
+        /// A track from a GPX file; `automatic` holds its recorded speeds.
+        case track
         var id: Self { self }
     }
 
@@ -22,7 +24,7 @@ final class RoutePlayer: ObservableObject {
         let origin: String?
         let destination: String?
         let mode: Mode
-        /// Speeds by road, for the automatic mode; only on roads by car.
+        /// Speeds by road, for the automatic mode; only on roads by car. For a track, the recorded speeds.
         let automatic: SpeedProfile?
         /// The path with only the points needed to draw it.
         let line: [CLLocationCoordinate2D]

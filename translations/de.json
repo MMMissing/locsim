@@ -147,6 +147,30 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Add %lld Places to Favorites",
+      "comment": "GPX import: button, several places chosen, e.g. Add 12 Places to Favorites",
+      "translation": "%lld Orte zu Favoriten hinzufügen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Add 1 Place to Favorites",
+      "comment": "GPX import: button, one place chosen",
+      "translation": "1 Ort zu Favoriten hinzufügen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Added %lld places to Favorites.",
+      "comment": "GPX import: after adding, also read by VoiceOver, e.g. Added 12 places to Favorites.",
+      "translation": "%lld Orte zu den Favoriten hinzugefügt."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Added 1 place to Favorites.",
+      "comment": "GPX import: after adding, also read by VoiceOver",
+      "translation": "1 Ort zu den Favoriten hinzugefügt."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Adjusts the speed to the roads it recognizes. It can be wrong.",
       "comment": "Route sheet footer for the automatic speed",
       "translation": "Passt das Tempo an die Straßen an, die es erkennt. Dabei kann es sich auch irren."
@@ -179,6 +203,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Already in Favorites",
+      "comment": "GPX import: a place of the file that is saved already",
+      "translation": "Schon in den Favoriten"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Another VPN is selected",
       "translation": "Anderes VPN ausgewählt"
     },
@@ -187,6 +217,30 @@
       "english": "Apple Maps finds the route and receives the start and the destination.",
       "comment": "Route sheet footer for routes on roads",
       "translation": "Apple Karten sucht die Route und erhält dafür Start und Ziel."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "As Recorded",
+      "comment": "Speed choice for a GPX track: the speeds from the time stamps in the file",
+      "translation": "Wie aufgezeichnet"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "As Recorded · %@",
+      "comment": "Route bar of a GPX track at its recorded speeds, with the speed now, e.g. As Recorded · 12 km/h",
+      "translation": "Wie aufgezeichnet · %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "As Recorded, 2× Faster",
+      "comment": "Speed choice for a GPX track: the recorded speeds, twice as fast",
+      "translation": "Wie aufgezeichnet, 2× schneller"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "As Recorded, 4× Faster",
+      "comment": "Speed choice for a GPX track: the recorded speeds, four times as fast",
+      "translation": "Wie aufgezeichnet, 4× schneller"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -253,6 +307,12 @@
       "english": "By Car",
       "comment": "Route sheet: the route follows roads for cars",
       "translation": "Mit dem Auto"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Can't Open File",
+      "comment": "GPX import: title when the file could not be opened",
+      "translation": "Datei kann nicht geöffnet werden"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -662,6 +722,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Export or Import",
+      "comment": "Favorites: menu button with Export Favorites and Import GPX File",
+      "translation": "Exportieren oder importieren"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Favorite",
       "comment": "App Intent parameter and entity type",
       "translation": "Favorit"
@@ -704,6 +770,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Free up storage on this iPhone, then try again.",
       "translation": "Gib Speicher auf diesem iPhone frei und versuche es dann erneut."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Gaps between the parts of the track are crossed in a straight line.",
+      "comment": "GPX import: the track has several segments",
+      "translation": "Lücken zwischen den Teilen des Tracks werden in gerader Linie überbrückt."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -765,6 +837,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
       "translation": "Fehlt in den Einstellungen bei LocSim die Option „Sprache“, füge zuerst unter Einstellungen > Allgemein > Sprache & Region eine weitere Sprache hinzu."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Import GPX File",
+      "comment": "Favorites: opens the file picker for a GPX file",
+      "translation": "GPX-Datei importieren"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1108,6 +1186,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Nothing to Import",
+      "comment": "GPX import: title when the file holds nothing LocSim can use",
+      "translation": "Nichts zu importieren"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Notifications",
       "comment": "What's New page: title of the row about notifications",
       "translation": "Mitteilungen"
@@ -1127,6 +1211,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "On the computer, turn on Show this iPhone when on Wi-Fi in Finder or the Apple Devices app.",
       "translation": "Aktiviere am Computer im Finder oder in der App „Apple Geräte“ die Option „Bei verfügbarem WLAN dieses iPhone anzeigen“."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Only %lld of %lld places fit in Favorites.",
+      "comment": "GPX import: the favorites list has a size limit, e.g. Only 40 of 120 places fit in Favorites.",
+      "translation": "Nur %lld von %lld Orten passen in die Favoriten."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1236,6 +1326,36 @@
       "english": "Place or coordinates",
       "comment": "Short search placeholder for narrow screens",
       "translation": "Ort oder Koordinaten"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Places",
+      "comment": "GPX import: section with the waypoints of the file",
+      "translation": "Orte"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Play Track",
+      "comment": "GPX import: button that sets the first point of the track and moves along it",
+      "translation": "Track abspielen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Playing %@",
+      "comment": "Route bar title while a GPX track plays, with its name",
+      "translation": "Wiedergabe: %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Playing sets the first point of the track, then moves along it. Time spent standing is left out.",
+      "comment": "GPX import: what Play Track does",
+      "translation": "Beim Abspielen wird zuerst der erste Punkt des Tracks gesetzt, dann geht es den Track entlang. Standzeiten werden ausgelassen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Playing Track",
+      "comment": "Route bar title while a GPX track without a name plays",
+      "translation": "Track wird abgespielt"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1502,8 +1622,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Save a place with the star next to its coordinates.",
-      "translation": "Sichere einen Ort mit dem Stern neben den Koordinaten."
+      "english": "Save a place with the star next to its coordinates, or import a GPX file.",
+      "comment": "Favorites, when there are none",
+      "translation": "Sichere einen Ort mit dem Stern neben den Koordinaten oder importiere eine GPX-Datei."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1759,8 +1880,32 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file could not be read.",
+      "comment": "GPX import: why the file was not opened",
+      "translation": "Die Datei konnte nicht gelesen werden."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "The file could not be read. Create a new one with the setup script.",
       "translation": "Die Datei konnte nicht gelesen werden. Erstelle eine neue mit dem Setup-Skript."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file has more than 50,000 points.",
+      "comment": "GPX import: why the file was not opened",
+      "translation": "Die Datei hat mehr als 50.000 Punkte."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file has no times, so choose a speed.",
+      "comment": "GPX import: the track has no time stamps to take its speeds from",
+      "translation": "Die Datei enthält keine Zeiten, wähle also ein Tempo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The file is larger than 10 MB.",
+      "comment": "GPX import: why the file was not opened",
+      "translation": "Die Datei ist größer als 10 MB."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1818,6 +1963,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This GPX file has no places, routes or tracks.",
+      "comment": "GPX import: the file holds nothing LocSim can use",
+      "translation": "Diese GPX-Datei enthält keine Orte, Routen oder Tracks."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "This iPhone",
       "comment": "VPN settings: where the tunnel goes",
       "translation": "Dieses iPhone"
@@ -1826,6 +1977,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script.",
       "translation": "Dies ist eine Lockdown-Pairing-Datei. LocSim benötigt die RPPairing-Datei aus dem Setup-Skript."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This is not a GPX file.",
+      "comment": "GPX import: why the file was not opened",
+      "translation": "Das ist keine GPX-Datei."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1847,6 +2004,36 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Track",
+      "comment": "GPX import: section with the one track of the file, and the menu to pick one of several",
+      "translation": "Track"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Track %lld",
+      "comment": "Name of an unnamed track in a GPX file, e.g. Track 2",
+      "translation": "Track %lld"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Tracks",
+      "comment": "GPX import: section when the file has several tracks",
+      "translation": "Tracks"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Tracks can be up to %@ long.",
+      "comment": "GPX import: the track is longer than allowed, e.g. 100 km",
+      "translation": "Tracks können höchstens %@ lang sein."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Tracks can move for up to %@. Choose a faster speed.",
+      "comment": "GPX import: the track would move longer than allowed, e.g. 1 hr",
+      "translation": "Tracks dürfen höchstens %@ in Bewegung sein. Wähle ein schnelleres Tempo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Try Without a Device",
       "translation": "Ohne Gerät ausprobieren"
     },
@@ -1859,6 +2046,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Turn off Recent Locations?",
       "translation": "„Letzte Orte“ ausschalten?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Undo",
+      "comment": "GPX import: removes the favorites just added from the file",
+      "translation": "Widerrufen"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

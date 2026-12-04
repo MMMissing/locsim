@@ -89,32 +89,38 @@ final class GPXReaderTests: XCTestCase {
         // 0.001° of latitude is about 111 m.
         let plan = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 10), (0.002, 0, 20), (0.003, 0, 25)])))
         XCTAssertEqual(plan.path.points.count, 4)
-        let profile = try XCTUnwrap(plan.recorded)
+        let profile = try XCTUnwrap(plan.recorded())
         XCTAssertEqual(profile.speed(at: 50), 11.12, accuracy: 0.05)
         XCTAssertEqual(profile.speed(at: 250), 22.24, accuracy: 0.05)
-        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration), 25, accuracy: 0.1)
+        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration()), 25, accuracy: 0.1)
         // Twice as fast, but never over 200 km/h.
-        let double = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 10), (0.002, 0, 20), (0.003, 0, 25)]), factor: 2))
-        XCTAssertEqual(try XCTUnwrap(double.recordedDuration), 12.5, accuracy: 0.1)
+        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration(factor: 2)), 12.5, accuracy: 0.1)
+        // The last stretch would be 320 km/h at 4x: it stays at 200, 2 s instead of 1.25 s.
+        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration(factor: 4)), 7.0, accuracy: 0.05)
         let fast = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.01, 0, 1)])))
-        XCTAssertEqual(try XCTUnwrap(fast.recorded).speed(at: 0), 200 / 3.6, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(fast.recorded()).speed(at: 0), 200 / 3.6, accuracy: 0.001)
+        // 40 km/h recorded: 2x is 80, 4x would be 160, 8x stops at 200.
+        let car = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.01, 0, 100)])))
+        XCTAssertEqual(try XCTUnwrap(car.recorded(factor: 8)).speed(at: 0), 200 / 3.6, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(car.recorded(factor: 2)).speed(at: 0), 2 * 1111.95 / 100, accuracy: 0.05)
     }
 
     func testStopsAreLeftOut() throws {
         // A minute at the same place, then on: the minute is not part of the route.
         let plan = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 10), (0.001, 0, 70), (0.002, 0, 80)])))
         XCTAssertEqual(plan.path.points.count, 3)
-        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration), 20, accuracy: 0.1)
+        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration()), 20, accuracy: 0.1)
     }
 
     func testWithoutTimes() throws {
         let plan = try XCTUnwrap(TrackPlan(track([(0, 0, nil), (0.001, 0, nil), (0.002, 0, nil)])))
-        XCTAssertNil(plan.recorded)
-        XCTAssertNil(plan.recordedDuration)
+        XCTAssertFalse(plan.hasTimes)
+        XCTAssertNil(plan.recorded())
+        XCTAssertNil(plan.recordedDuration())
         XCTAssertEqual(plan.length, 222.4, accuracy: 0.5)
         // Times for only a small part of the way say little about the speed.
         let sparse = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.0001, 0, 5), (0.01, 0, nil)])))
-        XCTAssertNil(sparse.recorded)
+        XCTAssertNil(sparse.recorded())
         XCTAssertNil(TrackPlan(track([(1, 1, 0), (1, 1, 5)])))
         XCTAssertNil(TrackPlan(track([(1, 1, nil)])))
     }

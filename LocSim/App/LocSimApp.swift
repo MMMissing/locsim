@@ -21,8 +21,10 @@ struct LocSimApp: App {
                 .environmentObject(session)
                 .environmentObject(favorites)
                 .environmentObject(session.recents)
-                // Favorites tapped in the Home Screen widget.
-                .onOpenURL { url in WidgetSync.open(url) }
+                // GPX files from Files, AirDrop and the share sheet; favorites tapped in the widget.
+                .onOpenURL { url in
+                    if url.isFileURL { GPXImport.shared.open(url) } else { WidgetSync.open(url) }
+                }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {

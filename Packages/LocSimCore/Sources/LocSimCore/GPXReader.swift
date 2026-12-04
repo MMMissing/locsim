@@ -212,14 +212,14 @@ public enum GPXReader {
 /// A GPX track as a route: its path and, from its time stamps, the speeds it was recorded at.
 public struct TrackPlan: Equatable, Sendable {
     public let path: RoutePath
-    /// The recorded speeds at the chosen factor; nil without usable time stamps.
-    public let recorded: SpeedProfile?
+    /// Recorded speeds by distance, before any factor or limit; empty without usable time stamps.
+    private let pieces: [SpeedProfile.Piece]
 
     /// Slower than this is GPS noise while standing, not a speed to play.
     static let minimumSpeed = 0.3
 
     /// nil when the track has fewer than two distinct points.
-    public init?(_ track: GPXReader.Track, factor: Double = 1) {
+    public init?(_ track: GPXReader.Track) {
         // A stop shows as the same place several times: arriving at its first time, leaving at its last.
         var stops: [Stop] = []
         for point in track.points {
@@ -235,7 +235,23 @@ public struct TrackPlan: Equatable, Sendable {
         let path = RoutePath(stops.map(\.place))
         guard path.points.count >= 2, path.points.count == stops.count else { return nil }
         self.path = path
-        self.recorded = Self.profile(stops, offsets: path.offsets, factor: max(factor, 0.1))
+        self.pieces = Self.pieces(stops, offsets: path.offsets)
+    }
+
+    public var length: Double { path.length }
+    public var hasTimes: Bool { !pieces.isEmpty }
+
+    /// The recorded speeds, `factor` times faster, at most 200 km/h; nil without usable time stamps.
+    public func recorded(factor: Double = 1) -> SpeedProfile? {
+        guard !pieces.isEmpty else { return nil }
+        let fastest = RouteSpeed.metersPerSecond(RouteSpeed.range(.kilometersPerHour).upperBound, .kilometersPerHour)
+        let factor = max(factor, 0.1)
+        return SpeedProfile(pieces.map { .init(start: $0.start, speed: min($0.speed * factor, fastest)) })
+    }
+
+    /// Seconds of movement at the recorded speeds; nil without them.
+    public func recordedDuration(factor: Double = 1) -> Double? {
+        recorded(factor: factor).map { $0.time(from: 0, to: length) }
     }
 
     private struct Stop {
@@ -244,16 +260,10 @@ public struct TrackPlan: Equatable, Sendable {
         var left: Date?
     }
 
-    public var length: Double { path.length }
-
-    /// Seconds of movement at the recorded speeds; nil without them.
-    public var recordedDuration: Double? { recorded.map { $0.time(from: 0, to: length) } }
-
-    /// Speeds between consecutive points with time stamps, at most 200 km/h; time spent standing
-    /// is left out, a route moves all the time. Stretches without times take the speed of the
-    /// stretch before; without enough usable stretches there is no profile.
-    private static func profile(_ points: [Stop], offsets: [Double], factor: Double) -> SpeedProfile? {
-        let fastest = RouteSpeed.metersPerSecond(RouteSpeed.range(.kilometersPerHour).upperBound, .kilometersPerHour)
+    /// Speeds between consecutive points with time stamps; time spent standing is left out, a route
+    /// moves all the time. Stretches without times take the speed of the stretch before; without
+    /// times for most of the way there are no speeds.
+    private static func pieces(_ points: [Stop], offsets: [Double]) -> [SpeedProfile.Piece] {
         var pieces: [SpeedProfile.Piece] = []
         var measured = 0.0
         for i in 1..<points.count {
@@ -261,14 +271,14 @@ public struct TrackPlan: Equatable, Sendable {
             let seconds = t1.timeIntervalSince(t0)
             let meters = offsets[i] - offsets[i - 1]
             guard seconds > 0, meters > 0 else { continue }
-            let speed = min(meters / seconds * factor, fastest)
+            let speed = meters / seconds
             guard speed >= minimumSpeed else { continue }
             pieces.append(.init(start: offsets[i - 1], speed: speed))
             measured += meters
         }
-        // Most of the way needs times; a few stamps in a long track say little about its speed.
-        guard !pieces.isEmpty, measured >= 0.5 * (offsets.last ?? 0) else { return nil }
-        return SpeedProfile(pieces)
+        // A few stamps in a long track say little about its speed.
+        guard measured >= 0.5 * (offsets.last ?? 0) else { return [] }
+        return pieces
     }
 
     private static func geo(_ point: GPXReader.Point) -> GeoPoint {

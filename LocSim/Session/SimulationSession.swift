@@ -965,6 +965,25 @@ final class SimulationSession: ObservableObject {
         syncActivity()
     }
 
+    /// A track from a GPX file: its first point is set like any other place, then it plays as a
+    /// route. A Set that fails or asks a question first shows as usual, and the track does not start.
+    func playTrack(_ track: TrackStart) async {
+        guard let start = track.path.start?.coordinate, !Demo.isOn else { return }
+        if active.map({ $0.distance(to: start) >= 1 }) ?? true {
+            guard case .set = await setAndWait(start, name: track.name) else {
+                write("track not started: its first point was not set")
+                return
+            }
+        }
+        // The Set may still be finishing its bookkeeping.
+        for _ in 0..<20 where !canStartRoute {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        let recorded = track.recorded.map { $0 == track.profile } ?? false
+        startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
+                   to: track.name, mode: .track, roads: nil)
+    }
+
     func pauseRoute() { route.pause() }
 
     func resumeRoute() {

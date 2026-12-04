@@ -226,7 +226,7 @@ struct RouteSheet: View {
         switch mode {
         case .driving: return .automatic
         case .walking: return choice == .custom ? .custom : .preset(0)
-        case .straight: return choice == .automatic ? .preset(3) : choice
+        case .straight, .track: return choice == .automatic ? .preset(3) : choice
         }
     }
 
@@ -512,7 +512,7 @@ struct RouteBar: View {
             .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0) || needsBackground)
             Menu {
                 if current.automatic != nil {
-                    Button("Automatic") {
+                    Button(current.mode == .track ? "As Recorded" : "Automatic") {
                         session.setRouteAutomatic()
                     }
                 }
@@ -562,6 +562,9 @@ struct RouteBar: View {
         case .paused: return String(localized: "Route paused")
         case .waiting: return String(localized: "Route waits for the device")
         case .moving:
+            if current.mode == .track {
+                return current.destination.map { String(localized: "Playing \($0)") } ?? String(localized: "Playing Track")
+            }
             // The panel names the pin right above; while it is the destination, the start is the news.
             if let end = current.path.end?.coordinate, session.target.distance(to: end) < 1 {
                 if let origin = current.origin { return String(localized: "Moving from \(origin)") }
@@ -574,7 +577,8 @@ struct RouteBar: View {
 
     private func speedLabel(_ current: RoutePlayer.Route) -> String {
         let speed = RouteText.speed(metersPerSecond: route.currentSpeed, unit)
-        return route.isAutomatic ? String(localized: "Automatic · \(speed)") : speed
+        guard route.isAutomatic else { return speed }
+        return current.mode == .track ? String(localized: "As Recorded · \(speed)") : String(localized: "Automatic · \(speed)")
     }
 
     private func detail(traveled: Double, length: Double) -> String {
