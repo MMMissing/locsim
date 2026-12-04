@@ -2,8 +2,9 @@
 """Discord link previews with buttons (component embeds) for every page of the website.
 
 Writes <script id="discord:component-embed" type="application/json"> into the <head> of each
-page in site/public, built from the page's own og:title and og:description and the link texts
-of its language, so all languages are covered without new translations. Running it again
+page in site/public, built from the page's own og:title, og:description and og:image (the
+social preview) and the link texts of its language, so all languages are covered without new
+translations. Running it again
 replaces the block it wrote before. The Open Graph tags stay as the fallback.
 
   python3 tools/discord-embed.py           write the pages
@@ -19,15 +20,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "site" / "public"
 SITE = "https://locsim.rockykln.com"
-ICON = f"{SITE}/apple-touch-icon.png"
 BETA = "https://testflight.apple.com/join/vyrbctky"
 REPO = "https://github.com/Rockykln/locsim"
 # The site's accent in the light appearance.
 ACCENT = 0xC7362B
 # Discord refuses a larger payload, escapes counted in full.
 LIMIT = 3000
-# The phones of the home page, light versions.
-GALLERY = ["1-map", "6-route", "2-search"]
 LANGS = ["", "de", "fr", "es", "it", "nl", "pt"]
 BLOCK = re.compile(r'\n?<script id="discord:component-embed" type="application/json">.*?</script>', re.S)
 
@@ -60,7 +58,6 @@ def labels(lang):
     return {
         "beta": (text_of(beta.group(1)), BETA),
         "setup": (link_text(home, f"{prefix}/setup/"), f"{SITE}{prefix}/setup/"),
-        "support": (link_text(home, f"{prefix}/support/"), f"{SITE}{prefix}/support/"),
         "github": ("GitHub", REPO),
     }
 
@@ -68,15 +65,10 @@ def labels(lang):
 def payload(page, lang, kind):
     title = meta(page, "og:title")
     description = meta(page, "og:description")
-    parts = [{
-        "type": 9,
-        "components": [{"type": 10, "content": f"## {title}\n{description}"}],
-        "accessory": {"type": 11, "media": {"url": ICON}, "description": "LocSim"},
-    }]
-    if kind == "home":
-        code = lang or "en"
-        parts.append({"type": 12, "items": [
-            {"media": {"url": f"{SITE}/img/phone-{name}-{code}-light.webp"}} for name in GALLERY]})
+    parts = [
+        {"type": 10, "content": f"## {title}\n{description}"},
+        {"type": 12, "items": [{"media": {"url": meta(page, "og:image")}, "description": title}]},
+    ]
     buttons = [label for key, label in labels(lang).items() if key != kind]
     parts.append({"type": 1, "components": [
         {"type": 2, "style": 5, "label": text, "url": url} for text, url in buttons]})
