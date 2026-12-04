@@ -22,8 +22,9 @@ PUBLIC = ROOT / "site" / "public"
 SITE = "https://locsim.rockykln.com"
 BETA = "https://testflight.apple.com/join/vyrbctky"
 REPO = "https://github.com/Rockykln/locsim"
-# The site's accent in the light appearance.
-ACCENT = 0xC7362B
+# The lavender at the top of the social preview (design/mockups/render.py, SOCIAL_SKY), so the
+# bar next to the picture matches it.
+ACCENT = 0xB8ABEF
 # Discord refuses a larger payload, escapes counted in full.
 LIMIT = 3000
 LANGS = ["", "de", "fr", "es", "it", "nl", "pt"]
