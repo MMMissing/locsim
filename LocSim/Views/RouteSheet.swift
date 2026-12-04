@@ -51,6 +51,8 @@ enum RouteText {
     private static func format<U: Dimension>(_ value: Measurement<U>, decimals: ClosedRange<Int>) -> String {
         value.formatted(.measurement(width: .abbreviated, usage: .asProvided,
                                      numberFormatStyle: .number.precision(.fractionLength(decimals))))
+            // Number and unit stay on one line when a label wraps.
+            .replacingOccurrences(of: " ", with: "\u{00A0}")
     }
 
     /// Whole minutes, seconds only under a minute: "33 min", "1 hr, 5 min", "40 sec".
