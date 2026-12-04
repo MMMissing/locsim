@@ -986,7 +986,8 @@ final class SimulationSession: ObservableObject {
         // instead of offering Move Here back to the start.
         if route.isActive, let end = track.path.end?.coordinate {
             target = end
-            targetName = track.name
+            // A favorite at the end keeps its name, as when the pin is put there by hand.
+            targetName = knownName(for: end) ?? track.name
         }
     }
 
