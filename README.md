@@ -86,6 +86,10 @@ computer.
   minutes. iOS gives simulated locations no speed or course (as with Xcode), so apps that
   read them see none; apps that work them out from the positions see the movement
 - Favorites as a GPX file: all of them or one, through the share sheet
+- GPX files from Files, AirDrop, the share sheet or Import in Favorites: add their places to
+  Favorites, or play a track or route like Move Here, starting at its first point, at the
+  speeds it was recorded at (also 2× or 4× faster) or at a chosen speed. The same limits
+  apply; time spent standing is left out. Files stay on the device
 - Clear, or closing LocSim, restores the real location
 
 **Under the hood**
@@ -281,7 +285,7 @@ LocSim/
   Device/     idevice bridge, port discovery, pairing and DDI storage
   Session/    Simulation state, keep-alive, search, settings, widget sync,
               quick actions, favorite use counts, routes (planning with Apple
-              Maps, playback), GPX export of favorites, notifications
+              Maps, playback), GPX import and export, notifications
   Views/      SwiftUI screens, among them the route sheet and bar, What's New
               and the debug info of TestFlight builds
 LocSimTunnel/ Packet tunnel extension
@@ -289,7 +293,7 @@ LocSimWidgets/ Live Activity, widgets and Control Center controls (extension)
 LiveActivity/ Code shared by the app and the extension: activity attributes,
               intents, widget snapshot
 Packages/     LocSimCore: parser, tunnel packets, ports, error codes, route math,
-              road classes from road numbers, GPX writer, with unit tests
+              road classes from road numbers, GPX reader and writer, with unit tests
 translations/ App texts per language, made from the String Catalogs
 Config/       Shared xcconfig, local overrides are git-ignored
 docs/         Release process, roadmap, TestFlight notes, README images

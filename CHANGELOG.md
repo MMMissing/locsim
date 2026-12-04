@@ -2,6 +2,15 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (13), not released yet
+
+New:
+
+- GPX files: LocSim opens them from Files, AirDrop and the share sheet, and with Import GPX
+  File in Favorites. Their places can be added to Favorites (those already saved are marked,
+  Undo takes them out again); a track or route plays like Move Here, from its first point,
+  at its recorded speeds, 2× or 4× faster, or at a chosen speed, with the same limits
+
 ## 1.0 (12), 1 December 2026
 
 New:
