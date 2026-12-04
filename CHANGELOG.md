@@ -15,6 +15,8 @@ Fixes:
 
 - LocSim no longer stays white at launch while iOS's notification service is slow to answer,
   e.g. right after a restart
+- Favorites or Settings no longer open again after closing, when the other one was tapped while
+  the first was still being swiped away
 
 ## 1.0 (12), 1 December 2026
 
