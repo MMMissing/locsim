@@ -3,7 +3,7 @@ import SwiftUI
 /// When the page of new features shows by itself.
 enum WhatsNew {
     /// Raise when the page gets new features: everyone sees it once more.
-    static let version = 1
+    static let version = 2
 
     // Builds run from Xcode show it on every launch, to try it out.
     private static var shownThisLaunch = false
@@ -104,14 +104,16 @@ struct WhatsNewView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             Section {
+                row("GPX Files", "square.and.arrow.down", .indigo,
+                    "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file.")
+                row("Play Tracks", "play.fill", .teal,
+                    "Play a track or route from a GPX file at the speeds it was recorded at, 2× or 4× faster, or at a speed you choose.")
                 row("Move Here", "point.topleft.down.to.point.bottomright.curvepath", .blue,
                     "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.")
                 row("Speed", "speedometer", .orange,
                     "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.")
                 row("Notifications", "bell.badge.fill", .red,
                     "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.")
-                row("Export Favorites", "square.and.arrow.up", .indigo,
-                    "Share all favorites as a GPX file, or a single one with Share… in its menu.")
                 row("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green,
                     "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.")
             }
