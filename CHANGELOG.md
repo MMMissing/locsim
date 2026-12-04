@@ -11,6 +11,11 @@ New:
   Undo takes them out again); a track or route plays like Move Here, from its first point,
   at its recorded speeds, 2× or 4× faster, or at a chosen speed, with the same limits
 
+Fixes:
+
+- LocSim no longer stays white at launch while iOS's notification service is slow to answer,
+  e.g. right after a restart
+
 ## 1.0 (12), 1 December 2026
 
 New:
