@@ -10,6 +10,7 @@ New:
   File in Favorites. Their places can be added to Favorites (those already saved are marked,
   Undo takes them out again); a track or route plays like Move Here, from its first point,
   at its recorded speeds, 2× or 4× faster, or at a chosen speed, with the same limits
+- What's New also lists the features of the page before for whoever did not see it
 
 Fixes:
 

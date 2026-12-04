@@ -29,6 +29,8 @@ enum SettingsKey {
     static let routeRate = "routePointsPerSecond"
     /// The last version of the What's New page that showed by itself.
     static let whatsNewSeen = "whatsNewSeen"
+    /// The version seen before the last one; the page shows what came after it.
+    static let whatsNewSince = "whatsNewSince"
     /// Sessions since the version below arrived; What's New stands at the top of Settings at first.
     static let whatsNewSessions = "whatsNewSessions"
     /// The version and build the sessions are counted for; a new one starts again from zero.

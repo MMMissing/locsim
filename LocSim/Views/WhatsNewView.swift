@@ -22,7 +22,25 @@ enum WhatsNew {
         // A build from Xcode shares its data with the TestFlight build on the same iPhone; what it
         // has seen must not count there.
         #if !DEBUG
-        UserDefaults.standard.set(version, forKey: SettingsKey.whatsNewSeen)
+        let defaults = UserDefaults.standard
+        let seen = defaults.integer(forKey: SettingsKey.whatsNewSeen)
+        if seen < version {
+            defaults.set(seen, forKey: SettingsKey.whatsNewSince)
+            defaults.set(version, forKey: SettingsKey.whatsNewSeen)
+        }
+        #endif
+    }
+
+    /// The page shows the features of the versions after this one: whoever missed a page sees
+    /// its features too. Builds from Xcode show all of them.
+    static var since: Int {
+        #if DEBUG
+        return 0
+        #else
+        let defaults = UserDefaults.standard
+        let seen = defaults.integer(forKey: SettingsKey.whatsNewSeen)
+        if seen < version { return seen }
+        return defaults.object(forKey: SettingsKey.whatsNewSince) as? Int ?? version - 1
         #endif
     }
 
@@ -104,30 +122,59 @@ struct WhatsNewView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             Section {
-                row("GPX Files", "square.and.arrow.down", .indigo,
-                    "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file.")
-                row("Play Tracks", "play.fill", .teal,
-                    "Play a track or route from a GPX file at the speeds it was recorded at, 2× or 4× faster, or at a speed you choose.")
-                row("Questions & Ideas", "bubble.left.and.bubble.right.fill", .green,
-                    "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.")
+                ForEach(Self.items.indices.filter { Self.items[$0].version > WhatsNew.since }, id: \.self) { index in
+                    row(Self.items[index])
+                }
             }
         }
     }
 
-    private func row(_ title: LocalizedStringKey, _ symbol: String, _ color: Color, _ text: LocalizedStringKey) -> some View {
+    private struct Item {
+        /// The version of the page the feature came with.
+        let version: Int
+        let title: LocalizedStringKey
+        let symbol: String
+        let color: Color
+        let text: LocalizedStringKey
+    }
+
+    private static let items = [
+        Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
+             text: "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file."),
+        Item(version: 2, title: "Play Tracks", symbol: "play.fill", color: .teal,
+             text: "Play a track or route from a GPX file at the speeds it was recorded at, 2× or 4× faster, or at a speed you choose."),
+        Item(version: 1, title: "Move Here", symbol: "point.topleft.down.to.point.bottomright.curvepath", color: .blue,
+             text: "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot."),
+        Item(version: 1, title: "Speed", symbol: "speedometer", color: .orange,
+             text: "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time."),
+        Item(version: 1, title: "Notifications", symbol: "bell.badge.fill", color: .red,
+             text: "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break."),
+        Item(version: 2, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public."),
+    ]
+
+    private func row(_ item: Item) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol)
+            Image(systemName: item.symbol)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 32, height: 32)
-                .background(color.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .background(item.color.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title)
+                Text(item.title)
                     .font(.headline)
-                Text(text)
+                Text(item.text)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                #if DEBUG
+                if item.version < WhatsNew.version {
+                    // Only in builds from Xcode, which show every row.
+                    Text(verbatim: "From page \(item.version): shown only to people who did not see it")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+                #endif
             }
         }
         .padding(.vertical, 4)

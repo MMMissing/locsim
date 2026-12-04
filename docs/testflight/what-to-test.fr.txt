@@ -4,6 +4,8 @@ Nouveau, à tester :
 - Ouvrez un fichier GPX depuis Fichiers, AirDrop ou la feuille de partage, ou avec « Importer un fichier GPX » dans les favoris (derrière le bouton de partage en haut, ou dans la liste vide).
 - Traces et itinéraires : « Lire la trace » définit le premier point, puis suit la trace. Si le fichier contient des heures, elle suit les vitesses enregistrées, « Comme enregistré », 2× ou 4× plus vite ; sans heures, vous choisissez une vitesse. Les temps d’arrêt sont ignorés. Les limites de « Se déplacer ici » s’appliquent : jusqu’à 100 km et une heure de mouvement ; une trace plus longue n’est pas lue. La barre en bas affiche le nom de la trace, et « Vitesse » permet de revenir à « Comme enregistré ».
 - Lieux : ceux déjà dans les favoris sont marqués ; décochez ce que vous ne voulez pas, puis ajoutez. « Annuler » les retire tant que la feuille est ouverte. Avec la synchronisation iCloud, vérifiez qu’ils arrivent sur vos autres appareils.
-- La page des nouveautés s’affiche encore une fois avec ces fonctions.
+- La page des nouveautés s’affiche encore une fois avec ces fonctions ; si vous avez manqué la précédente, ses fonctions y figurent aussi.
+
+Corrigé : LocSim ne reste plus blanc à l’ouverture juste après un redémarrage, et les favoris ou les réglages ne se rouvrent plus après leur fermeture.
 
 Dites-nous si un fichier ne s’ouvre pas ou se lit bizarrement, et quelle app l’a créé. Les infos de débogage (touchez Commit sept fois dans les réglages) après la lecture d’une trace nous aident.
