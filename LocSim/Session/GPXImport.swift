@@ -50,7 +50,7 @@ final class GPXImport: ObservableObject {
         }
     }
 
-    static let nameLimit = 200
+    nonisolated static let nameLimit = 200
 
     nonisolated private static func prepare(
         _ content: Result<GPXReader.Document, GPXReader.Failure>, fileName: String

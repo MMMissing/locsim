@@ -2311,6 +2311,12 @@
     },
     {
       "catalog": "LocSim/InfoPlist.xcstrings",
+      "english": "GPX File",
+      "comment": "Kind of document LocSim opens, as the system shows it",
+      "translation": "GPX-bestand"
+    },
+    {
+      "catalog": "LocSim/InfoPlist.xcstrings",
       "key": "NSLocalNetworkUsageDescription",
       "english": "Finds the Remote Pairing service of this device.",
       "translation": "Zoekt de Remote Pairing-dienst van dit apparaat."
