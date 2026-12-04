@@ -12,6 +12,8 @@ final class RoutePlayer: ObservableObject {
 
     enum Mode: String, CaseIterable, Identifiable {
         case straight, driving, walking
+        /// A track from a GPX file; `automatic` holds its recorded speeds.
+        case track
         var id: Self { self }
     }
 
@@ -22,8 +24,10 @@ final class RoutePlayer: ObservableObject {
         let origin: String?
         let destination: String?
         let mode: Mode
-        /// Speeds by road, for the automatic mode; only on roads by car.
+        /// Speeds by road, for the automatic mode; only on roads by car. For a track, the recorded speeds.
         let automatic: SpeedProfile?
+        /// For a track: how many times faster than recorded `automatic` plays.
+        let factor: Int
         /// The path with only the points needed to draw it.
         let line: [CLLocationCoordinate2D]
 
@@ -126,14 +130,14 @@ final class RoutePlayer: ObservableObject {
 
     func start(
         _ path: RoutePath, origin: String?, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?,
-        isAutomatic: Bool
+        isAutomatic: Bool, factor: Int = 1
     ) {
         stop()
         movingCPU = 0
         movingTime = 0
         lastCPU = nil
         route = Route(path: path, origin: origin, destination: destination, mode: mode, automatic: automatic,
-                      line: path.simplified().map(\.coordinate))
+                      factor: factor, line: path.simplified().map(\.coordinate))
         self.isAutomatic = isAutomatic && automatic != nil
         position = path.start.map(\.coordinate)
         shownPosition = position

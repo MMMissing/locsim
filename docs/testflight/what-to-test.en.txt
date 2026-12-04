@@ -1,25 +1,9 @@
-Build 12 brings routes, notifications and a What's New page, and fixes what a review of build 11 found. Your favorites and settings are kept.
+Build 13 opens GPX files. It goes to Early Access and Development first; build 14 follows for everyone. Your favorites and settings are kept.
 
 New, please test:
-- Move Here: set a location, put the pin elsewhere and tap Move Here. Choose Straight Line, By Car or On Foot and a speed. Automatic (by car) goes by the road numbers it recognizes, in many countries: 120 km/h on motorways, 80 on other main roads, 50 elsewhere (70/50/30 mph); a long stretch without a number counts by its length. It can be wrong. The map follows the moving point; the location button turns that off and on, the pin button shows the destination. Pause, Speed and End Route are in the bar below. Up to 100 km and 200 km/h; after an hour of movement a break is needed. Keep Location in Background has to be on, and a route uses more battery.
-- The Live Activity shows progress, arrival, distance left and speed.
-- Apps under test see the location move, but iOS gives them no speed or course for simulated locations, as with Xcode.
-- Notifications: LocSim asks once. It tells you when the simulated location ended in the background, and when a route pauses for its break and may go on.
-- Export Favorites shares all favorites as a GPX file; Share… in a favorite's menu shares one.
-- Settings: Units (automatic, kilometers or miles), What's New, and Help with Questions & Ideas (GitHub Discussions; posts there are public).
-- Debug Info: tap Commit in Settings seven times within 3 seconds and copy it into feedback about routes. If you cannot tap that quickly, copy Settings > Log instead.
+- Open a GPX file from Files, AirDrop or the share sheet, or with Import GPX File in Favorites (behind the share button at the top, or in the empty list).
+- Tracks and routes: Play Track sets the first point, then moves along the track. With times in the file it goes at the recorded speeds, As Recorded, 2× or 4× faster; without times you choose a speed. Time spent standing is left out. The limits of Move Here apply: up to 100 km and an hour of movement; a longer track does not play. The bar below shows the track's name, and Speed can go back to As Recorded.
+- Places: those already in Favorites are marked; untick what you do not want, then Add. Undo takes them out again while the sheet is open. With iCloud Sync on, check that they arrive on your other devices.
+- What's New shows once more with these features.
 
-Changed since build 11 (Early Access and Development):
-- Road numbers are read by country, and each stretch goes by the instruction before it.
-- A location set from a widget, a Shortcut or Control Center closes Move Here. Continue on a question lets the route go on. Without Keep Location in Background, a route pauses in the background.
-- Arrival counts as a Set, the break holds across restarts, a reconnect no longer makes the route jump, and VoiceOver announces start, end and the break.
-
-Fixed since build 10:
-- The VPN notice (LS-209) appears whenever LocSim's configuration is missing.
-- An old copy of the pairing file in Files, even renamed, no longer replaces the current one.
-- Clear ends an open question; after a Clear that did not finish, the Live Activity and the widget turn outdated after about two minutes.
-- A port that worked is kept after a failed attempt.
-- Pasting: names with a slash in links, typographic quotes, "Lat. 48.85" and "48.13 / 11.57".
-- A long swipe no longer removes a favorite without asking.
-
-If something fails, tap the status line, choose Copy Details and send it with your feedback.
+Please tell us when a file does not open or plays oddly, and which app made it. Debug Info (tap Commit in Settings seven times) after playing a track helps.

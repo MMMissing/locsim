@@ -1,25 +1,9 @@
-A build 12 traz rotas, notificações e uma página de novidades, e corrige o que uma revisão da build 11 encontrou. Seus favoritos e ajustes são mantidos.
+O build 13 abre arquivos GPX. Ele vai primeiro para Early Access e Development; o build 14 vem para todos. Seus favoritos e ajustes são mantidos.
 
-Novidades para testar:
-- Mover até Aqui: defina uma localização, marque outro lugar no mapa e toque em “Mover até Aqui”. Escolha “Linha Reta”, “De Carro” ou “A Pé” e uma velocidade. “Automático” (de carro) se orienta pelos números de via que reconhece, em muitos países: 120 km/h em rodovias expressas, 80 em outras vias principais e 50 no resto (70/50/30 mph); um trecho longo sem número conta pelo comprimento. Pode errar. O mapa acompanha o ponto em movimento; o botão de localização liga e desliga isso, o botão “Mostrar local marcado” mostra o destino. “Pausar”, “Velocidade” e “Encerrar” ficam na barra embaixo. Até 100 km e 200 km/h; depois de uma hora de movimento é preciso uma pausa. “Manter Localização em Segundo Plano” precisa estar ativado, e uma rota gasta mais bateria.
-- A Atividade ao Vivo mostra o progresso, a chegada, a distância restante e a velocidade.
-- Os apps testados veem a localização se mover, mas o iOS não lhes dá velocidade nem direção em localizações simuladas, como no Xcode.
-- Notificações: o LocSim pergunta uma vez. Ele avisa quando a localização simulada terminou em segundo plano e quando uma rota para para a pausa e pode continuar.
-- “Exportar Favoritos” compartilha todos os favoritos como arquivo GPX; “Compartilhar…” no menu de um favorito compartilha um.
-- Ajustes: “Unidades” (automático, quilômetros ou milhas), “Novidades” e “Ajuda” com “Perguntas e Ideias” (GitHub Discussions; as publicações lá são públicas).
-- Informações de Depuração: toque rapidamente sete vezes em “Commit” em Ajustes, em menos de 3 segundos, e copie-as no seu feedback sobre rotas. Se não conseguir tocar tão rápido, copie Ajustes > Registro.
+Novo, teste por favor:
+- Abra um arquivo GPX pelo app Arquivos, pelo AirDrop ou pela planilha de compartilhamento, ou com “Importar arquivo GPX” nos Favoritos (atrás do botão de compartilhar no topo, ou na lista vazia).
+- Trilhas e rotas: “Reproduzir trilha” define o primeiro ponto e depois percorre a trilha. Com horários no arquivo, segue as velocidades gravadas, “Como gravado”, 2× ou 4× mais rápido; sem horários, você escolhe uma velocidade. O tempo parado é ignorado. Valem os limites de “Mover até Aqui”: até 100 km e uma hora de movimento; uma trilha mais longa não é reproduzida. A barra embaixo mostra o nome da trilha, e em “Velocidade” dá para voltar a “Como gravado”.
+- Locais: os que já estão nos favoritos aparecem marcados; desmarque o que não quiser e adicione. “Desfazer” os remove enquanto a janela estiver aberta. Com a sincronização do iCloud, confira se chegam aos seus outros aparelhos.
+- A página de novidades aparece mais uma vez com estas funções.
 
-Mudou desde a build 11 (Early Access e Development):
-- Os números de via são lidos conforme o país, e cada trecho segue a indicação anterior.
-- Uma localização definida por um widget, um atalho ou a Central de Controle fecha “Mover até Aqui”. “Continuar” em uma pergunta deixa a rota seguir. Sem “Manter Localização em Segundo Plano”, uma rota pausa em segundo plano.
-- A chegada conta como uma localização definida, a pausa vale também depois de reiniciar, uma reconexão não faz mais a rota pular, e o VoiceOver anuncia início, fim e pausa.
-
-Corrigido desde a build 10:
-- O aviso de VPN (LS-209) aparece sempre que a configuração do LocSim não existe.
-- Uma cópia antiga do arquivo de emparelhamento no app Arquivos, mesmo renomeada, não substitui mais o atual.
-- “Redefinir” encerra uma pergunta aberta; se uma redefinição não terminar, a Atividade ao Vivo e o widget mostram o lugar como desatualizado depois de uns dois minutos.
-- Uma porta que funcionou continua salva depois de uma tentativa que falhou.
-- Colar: nomes com barra em links, aspas tipográficas, “Lat. 48.85” e “48.13 / 11.57”.
-- Deslizar até o fim não remove mais um favorito sem perguntar.
-
-Se algo falhar, toque na linha de status, escolha “Copiar Detalhes” e envie com o seu feedback.
+Avise se um arquivo não abrir ou for reproduzido de forma estranha, e qual app o criou. As informações de depuração (toque em Commit sete vezes nos Ajustes) depois de reproduzir uma trilha ajudam.

@@ -1023,6 +1023,211 @@
         }
       }
     },
+    "Add %lld Places to Favorites" : {
+      "comment" : "GPX import: button, several places chosen, e.g. Add 12 Places to Favorites",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Orte zu Favoriten hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir %lld lugares a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter %lld lieux aux favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi %lld luoghi ai preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld plaatsen toevoegen aan favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar %lld locais aos favoritos"
+          }
+        }
+      }
+    },
+    "Add 1 Place to Favorites" : {
+      "comment" : "GPX import: button, one place chosen",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Ort zu Favoriten hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir 1 lugar a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter 1 lieu aux favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi 1 luogo ai preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 plaats toevoegen aan favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar 1 local aos favoritos"
+          }
+        }
+      }
+    },
+    "Add to Favorites" : {
+      "comment" : "GPX import: button while no place is chosen or all are saved already",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Favoriten hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter aux favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi ai preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toevoegen aan favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar aos favoritos"
+          }
+        }
+      }
+    },
+    "Added %lld places to Favorites." : {
+      "comment" : "GPX import: after adding, also read by VoiceOver, e.g. Added 12 places to Favorites.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Orte zu den Favoriten hinzugefügt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se añadieron %lld lugares a favoritos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld lieux ajoutés aux favoris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld luoghi aggiunti ai preferiti."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld plaatsen toegevoegd aan favorieten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld locais adicionados aos favoritos."
+          }
+        }
+      }
+    },
+    "Added 1 place to Favorites." : {
+      "comment" : "GPX import: after adding, also read by VoiceOver",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Ort zu den Favoriten hinzugefügt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se añadió 1 lugar a favoritos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 lieu ajouté aux favoris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 luogo aggiunto ai preferiti."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 plaats toegevoegd aan favorieten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 local adicionado aos favoritos."
+          }
+        }
+      }
+    },
     "Adjusts the speed to the roads it recognizes. It can be wrong." : {
       "comment" : "Route sheet footer for the automatic speed",
       "localizations" : {
@@ -1265,6 +1470,47 @@
         }
       }
     },
+    "Already in Favorites" : {
+      "comment" : "GPX import: a place of the file that is saved already",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schon in den Favoriten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya está en favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà dans les favoris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Già nei preferiti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al in favorieten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já está nos favoritos"
+          }
+        }
+      }
+    },
     "Another VPN is selected" : {
       "localizations" : {
         "de" : {
@@ -1342,6 +1588,211 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Apple Maps encontra a rota e recebe o início e o destino."
+          }
+        }
+      }
+    },
+    "As Recorded" : {
+      "comment" : "Speed choice for a GPX track: the speeds from the time stamps in the file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aufgezeichnet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como se grabó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme enregistré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come registrato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoals opgenomen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como gravado"
+          }
+        }
+      }
+    },
+    "As Recorded · %@" : {
+      "comment" : "Route bar of a GPX track at its recorded speeds, with the speed now, e.g. As Recorded · 12 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aufgezeichnet · %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como se grabó · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme enregistré · %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come registrato · %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoals opgenomen · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como gravado · %@"
+          }
+        }
+      }
+    },
+    "As Recorded, %lld× · %@" : {
+      "comment" : "Route bar of a GPX track at its recorded speeds played faster, with the factor and the speed now, e.g. As Recorded, 4× · 72 km/h",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aufgezeichnet, %lld× · %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como se grabó, %lld× · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme enregistré, %lld× · %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come registrato, %lld× · %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoals opgenomen, %lld× · %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como gravado, %lld× · %@"
+          }
+        }
+      }
+    },
+    "As Recorded, 2× Faster" : {
+      "comment" : "Speed choice for a GPX track: the recorded speeds, twice as fast",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aufgezeichnet, 2× schneller"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como se grabó, 2× más rápido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme enregistré, 2× plus vite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come registrato, 2× più veloce"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoals opgenomen, 2× sneller"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como gravado, 2× mais rápido"
+          }
+        }
+      }
+    },
+    "As Recorded, 4× Faster" : {
+      "comment" : "Speed choice for a GPX track: the recorded speeds, four times as fast",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie aufgezeichnet, 4× schneller"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como se grabó, 4× más rápido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme enregistré, 4× plus vite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come registrato, 4× più veloce"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoals opgenomen, 4× sneller"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como gravado, 4× mais rápido"
           }
         }
       }
@@ -1797,6 +2248,47 @@
         }
       }
     },
+    "Can't Open File" : {
+      "comment" : "GPX import: title when the file could not be opened",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei kann nicht geöffnet werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede abrir el archivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir le fichier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire il file"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan bestand niet openen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível abrir o arquivo"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "de" : {
@@ -1955,47 +2447,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificar se uma localização está sendo simulada"
-          }
-        }
-      }
-    },
-    "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time." : {
-      "comment" : "What's New page: speeds of Move Here; Automatic is the speed option of that name",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle ein Tempo, gib ein eigenes ein oder nimm „Automatisch“, das sich nach den bekannten Straßen richtet. Du kannst die Route jederzeit pausieren oder beenden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una velocidad, introduce la tuya o usa “Automático”, que se guía por las carreteras que conoce. Puedes pausar o terminar la ruta en cualquier momento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez une vitesse, saisissez la vôtre ou utilisez « Automatique », qui se base sur les routes qu’il connaît. Vous pouvez mettre en pause ou terminer l’itinéraire à tout moment."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli una velocità, inseriscine una tua o usa “Automatico”, che si regola sulle strade che conosce. Puoi mettere in pausa o terminare il percorso in qualsiasi momento."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kies een snelheid, voer je eigen snelheid in of gebruik ‘Automatisch’, dat zich richt naar de wegen die het kent. Je kunt de route altijd pauzeren of beëindigen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha uma velocidade, digite a sua ou use “Automático”, que se orienta pelas vias que conhece. Você pode pausar ou encerrar a rota a qualquer momento."
           }
         }
       }
@@ -4783,6 +5234,47 @@
         }
       }
     },
+    "Export or Import" : {
+      "comment" : "Favorites: menu button with Export Favorites and Import GPX File",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren oder importieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar o importar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter ou importer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esporta o importa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteren of importeren"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar ou importar"
+          }
+        }
+      }
+    },
     "Favorite" : {
       "comment" : "App Intent parameter and entity type",
       "localizations" : {
@@ -5108,6 +5600,47 @@
         }
       }
     },
+    "Gaps between the parts of the track are crossed in a straight line." : {
+      "comment" : "GPX import: the track has several segments",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lücken zwischen den Teilen des Tracks werden in gerader Linie überbrückt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los huecos entre las partes del track se recorren en línea recta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les écarts entre les parties de la trace sont franchis en ligne droite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli spazi tra le parti della traccia vengono percorsi in linea retta."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaten tussen de delen van de track worden in een rechte lijn overbrugd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os intervalos entre as partes da trilha são percorridos em linha reta."
+          }
+        }
+      }
+    },
     "Get Simulated Location" : {
       "comment" : "Shortcuts action title",
       "localizations" : {
@@ -5226,6 +5759,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obter a localização simulada"
+          }
+        }
+      }
+    },
+    "GPX Files" : {
+      "comment" : "What's New: title of the row about opening GPX files",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-Dateien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos GPX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichiers GPX"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File GPX"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-bestanden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos GPX"
           }
         }
       }
@@ -5550,6 +6124,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se Ajustes não mostrar a opção Idioma para o LocSim, adicione antes outro idioma em Geral > Idioma e Região."
+          }
+        }
+      }
+    },
+    "Import GPX File" : {
+      "comment" : "Favorites: opens the file picker for a GPX file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-Datei importieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar archivo GPX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer un fichier GPX"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa file GPX"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-bestand importeren"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar arquivo GPX"
           }
         }
       }
@@ -6800,47 +7415,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O LocSim simula %@."
-          }
-        }
-      }
-    },
-    "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break." : {
-      "comment" : "What's New page: the notifications LocSim sends",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route nach ihrer Pause weiterfahren kann."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim te avisa cuando la ubicación simulada terminó en segundo plano y cuando una ruta puede seguir tras su pausa."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim vous prévient quand la position simulée a pris fin en arrière-plan et quand un itinéraire peut reprendre après sa pause."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim ti avvisa quando la posizione simulata è terminata in background e quando un percorso può ripartire dopo la pausa."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LocSim laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route na de pauze verder kan."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O LocSim avisa quando a localização simulada terminou em segundo plano e quando uma rota pode continuar depois da pausa."
           }
         }
       }
@@ -8099,43 +8673,43 @@
         }
       }
     },
-    "Notifications" : {
-      "comment" : "What's New page: title of the row about notifications",
+    "Nothing to Import" : {
+      "comment" : "GPX import: title when the file holds nothing LocSim can use",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitteilungen"
+            "value" : "Nichts zu importieren"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notificaciones"
+            "value" : "Nada que importar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notifications"
+            "value" : "Rien à importer"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notifiche"
+            "value" : "Niente da importare"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meldingen"
+            "value" : "Niets om te importeren"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notificações"
+            "value" : "Nada para importar"
           }
         }
       }
@@ -8257,6 +8831,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No computador, ative “Mostrar este iPhone quando houver conexão Wi-Fi” no Finder ou no app Dispositivos Apple."
+          }
+        }
+      }
+    },
+    "Only %lld of %lld places fit in Favorites." : {
+      "comment" : "GPX import: the favorites list has a size limit, e.g. Only 40 of 120 places fit in Favorites.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur %lld von %lld Orten passen in die Favoriten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo caben %lld de %lld lugares en favoritos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls %lld lieux sur %lld tiennent dans les favoris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo %lld luoghi su %lld entrano nei preferiti."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slechts %lld van %lld plaatsen passen in favorieten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só cabem %lld de %lld locais nos favoritos."
+          }
+        }
+      }
+    },
+    "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file." : {
+      "comment" : "What's New: opening GPX files",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne GPX-Dateien aus „Dateien“, per AirDrop oder mit „GPX-Datei importieren“ in den Favoriten und übernimm ihre Orte in deine Favoriten. „Favoriten exportieren“ teilt deine als GPX-Datei."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre archivos GPX desde Archivos, AirDrop o “Importar archivo GPX” en Favoritos y añade sus lugares a tus favoritos. “Exportar favoritos” comparte los tuyos como archivo GPX."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez des fichiers GPX depuis Fichiers, AirDrop ou « Importer un fichier GPX » dans les favoris, et ajoutez leurs lieux à vos favoris. « Exporter les favoris » partage les vôtres en fichier GPX."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri file GPX da File, AirDrop o “Importa file GPX” nei preferiti e aggiungi i loro luoghi ai tuoi preferiti. “Esporta preferiti” condivide i tuoi come file GPX."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open GPX-bestanden vanuit Bestanden, AirDrop of ‘GPX-bestand importeren’ in favorieten en voeg hun plaatsen toe aan je favorieten. ‘Exporteer favorieten’ deelt de jouwe als GPX-bestand."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra arquivos GPX do app Arquivos, pelo AirDrop ou com “Importar arquivo GPX” nos Favoritos e adicione os locais aos seus favoritos. “Exportar Favoritos” compartilha os seus como arquivo GPX."
           }
         }
       }
@@ -9066,6 +9722,293 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lugar ou coordenadas"
+          }
+        }
+      }
+    },
+    "Places" : {
+      "comment" : "GPX import: section with the waypoints of the file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lugares"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieux"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luoghi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaatsen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locais"
+          }
+        }
+      }
+    },
+    "Play a track or route from a GPX file at the speeds it was recorded at, 2× or 4× faster, or at a speed you choose." : {
+      "comment" : "What's New: playing GPX tracks",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiel einen Track oder eine Route aus einer GPX-Datei im aufgezeichneten Tempo ab, 2× oder 4× schneller oder in einem Tempo deiner Wahl."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduce un track o una ruta de un archivo GPX a las velocidades con que se grabó, 2× o 4× más rápido, o a la velocidad que elijas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisez une trace ou un itinéraire d’un fichier GPX aux vitesses enregistrées, 2× ou 4× plus vite, ou à la vitesse de votre choix."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci una traccia o un percorso da un file GPX alle velocità registrate, 2× o 4× più veloce, o alla velocità che scegli."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speel een track of route uit een GPX-bestand af met de opgenomen snelheden, 2× of 4× sneller, of met een snelheid naar keuze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduza uma trilha ou rota de um arquivo GPX nas velocidades gravadas, 2× ou 4× mais rápido, ou na velocidade que você escolher."
+          }
+        }
+      }
+    },
+    "Play Track" : {
+      "comment" : "GPX import: button that sets the first point of the track and moves along it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track abspielen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir track"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la trace"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci traccia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track afspelen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir trilha"
+          }
+        }
+      }
+    },
+    "Play Tracks" : {
+      "comment" : "What's New: title of the row about playing GPX tracks",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks abspielen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir tracks"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire des traces"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci tracce"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks afspelen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzir trilhas"
+          }
+        }
+      }
+    },
+    "Playing %@" : {
+      "comment" : "Route bar title while a GPX track plays, with its name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduciendo %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In riproduzione: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afspelen: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzindo %@"
+          }
+        }
+      }
+    },
+    "Playing sets the first point of the track, then moves along it." : {
+      "comment" : "GPX import: what Play Track does",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Abspielen wird zuerst der erste Punkt des Tracks gesetzt, dann geht es den Track entlang."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al reproducir, primero se establece el primer punto del track y luego se recorre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lecture définit d’abord le premier point de la trace, puis la suit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La riproduzione imposta prima il primo punto della traccia, poi la percorre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij afspelen wordt eerst het eerste punt van de track ingesteld, daarna volgt de locatie de track."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao reproduzir, o primeiro ponto da trilha é definido e depois a trilha é percorrida."
+          }
+        }
+      }
+    },
+    "Playing Track" : {
+      "comment" : "Route bar title while a GPX track without a name plays",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track wird abgespielt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduciendo track"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de la trace"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traccia in riproduzione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track wordt afgespeeld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzindo trilha"
           }
         }
       }
@@ -10988,42 +11931,43 @@
         }
       }
     },
-    "Save a place with the star next to its coordinates." : {
+    "Save a place with the star next to its coordinates, or import a GPX file." : {
+      "comment" : "Favorites, when there are none",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sichere einen Ort mit dem Stern neben den Koordinaten."
+            "value" : "Sichere einen Ort mit dem Stern neben den Koordinaten oder importiere eine GPX-Datei."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda un lugar con la estrella junto a sus coordenadas."
+            "value" : "Guarda un lugar con la estrella junto a sus coordenadas o importa un archivo GPX."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrez un lieu avec l’étoile à côté de ses coordonnées."
+            "value" : "Enregistrez un lieu avec l’étoile à côté de ses coordonnées ou importez un fichier GPX."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salva un luogo con la stella accanto alle sue coordinate."
+            "value" : "Salva un luogo con la stella accanto alle sue coordinate o importa un file GPX."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewaar een plaats met de ster naast de coördinaten."
+            "value" : "Bewaar een plaats met de ster naast de coördinaten of importeer een GPX-bestand."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salve um lugar com a estrela ao lado das coordenadas."
+            "value" : "Salve um lugar com a estrela ao lado das coordenadas ou importe um arquivo GPX."
           }
         }
       }
@@ -11753,47 +12697,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etapas de Configuração"
-          }
-        }
-      }
-    },
-    "Share all favorites as a GPX file, or a single one with Share… in its menu." : {
-      "comment" : "What's New page: GPX export in Favorites; Share… is the menu item of a favorite",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teile alle Favoriten als GPX-Datei oder einen einzelnen über „Teilen …“ in seinem Menü."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comparte todos los favoritos como archivo GPX, o uno solo con “Compartir…” en su menú."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partagez tous les favoris dans un fichier GPX, ou un seul avec « Partager… » dans son menu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Condividi tutti i preferiti come file GPX, o uno solo con “Condividi…” nel suo menu."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deel alle favorieten als GPX-bestand, of één favoriet via ‘Deel…’ in het bijbehorende menu."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartilhe todos os favoritos como arquivo GPX, ou só um com “Compartilhar…” no menu dele."
           }
         }
       }
@@ -12890,6 +13793,47 @@
         }
       }
     },
+    "The file could not be read." : {
+      "comment" : "GPX import: why the file was not opened",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei konnte nicht gelesen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer el archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire le fichier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere il file."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand kan niet worden gelezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o arquivo."
+          }
+        }
+      }
+    },
     "The file could not be read. Create a new one with the setup script." : {
       "localizations" : {
         "de" : {
@@ -12926,6 +13870,129 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível ler o arquivo. Crie um novo com o script de configuração."
+          }
+        }
+      }
+    },
+    "The file has more than 50,000 points." : {
+      "comment" : "GPX import: why the file was not opened",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei hat mehr als 50.000 Punkte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo tiene más de 50.000 puntos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier contient plus de 50 000 points."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file contiene più di 50.000 punti."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand heeft meer dan 50.000 punten."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo tem mais de 50.000 pontos."
+          }
+        }
+      }
+    },
+    "The file has no times, so choose a speed." : {
+      "comment" : "GPX import: the track has no time stamps to take its speeds from",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei enthält keine Zeiten, wähle also ein Tempo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo no tiene horas, así que elige una velocidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier ne contient pas d’heures, choisissez donc une vitesse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file non contiene orari, quindi scegli una velocità."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand bevat geen tijden, dus kies een snelheid."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo não tem horários, então escolha uma velocidade."
+          }
+        }
+      }
+    },
+    "The file is larger than 10 MB." : {
+      "comment" : "GPX import: why the file was not opened",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei ist größer als 10 MB."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo supera los 10 MB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier dépasse 10 Mo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file supera i 10 MB."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand is groter dan 10 MB."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo tem mais de 10 MB."
           }
         }
       }
@@ -13334,6 +14401,47 @@
         }
       }
     },
+    "This GPX file has no places, routes or tracks." : {
+      "comment" : "GPX import: the file holds nothing LocSim can use",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese GPX-Datei enthält keine Orte, Routen oder Tracks."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo GPX no tiene lugares, rutas ni tracks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier GPX ne contient ni lieux, ni itinéraires, ni traces."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo file GPX non contiene luoghi, percorsi o tracce."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit GPX-bestand bevat geen plaatsen, routes of tracks."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este arquivo GPX não tem locais, rotas nem trilhas."
+          }
+        }
+      }
+    },
     "This iPhone" : {
       "comment" : "VPN settings: where the tunnel goes",
       "localizations" : {
@@ -13411,6 +14519,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este é um arquivo de emparelhamento lockdown. O LocSim precisa do arquivo RPPairing criado pelo script de configuração."
+          }
+        }
+      }
+    },
+    "This is not a GPX file." : {
+      "comment" : "GPX import: why the file was not opened",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist keine GPX-Datei."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es un archivo GPX."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’est pas un fichier GPX."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è un file GPX."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit is geen GPX-bestand."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este não é um arquivo GPX."
+          }
+        }
+      }
+    },
+    "Time spent standing is left out." : {
+      "comment" : "GPX import: a track with times plays without its stops",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standzeiten werden ausgelassen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se omite el tiempo detenido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps d’arrêt sont ignorés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le soste vengono saltate."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stilstand wordt overgeslagen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O tempo parado é ignorado."
           }
         }
       }
@@ -13538,6 +14728,211 @@
         }
       }
     },
+    "Track" : {
+      "comment" : "GPX import: section with the one track of the file, and the menu to pick one of several",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trace"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traccia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilha"
+          }
+        }
+      }
+    },
+    "Track %lld" : {
+      "comment" : "Name of an unnamed track in a GPX file, e.g. Track 2",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trace %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traccia %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilha %lld"
+          }
+        }
+      }
+    },
+    "Tracks" : {
+      "comment" : "GPX import: section when the file has several tracks",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traces"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracce"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilhas"
+          }
+        }
+      }
+    },
+    "Tracks can be up to %@ long." : {
+      "comment" : "GPX import: the track is longer than allowed, e.g. 100 km",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks können höchstens %@ lang sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tracks pueden tener como máximo %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une trace peut faire au plus %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tracce possono essere lunghe al massimo %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks mogen hoogstens %@ lang zijn."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As trilhas podem ter no máximo %@."
+          }
+        }
+      }
+    },
+    "Tracks can move for up to %@. Choose a faster speed." : {
+      "comment" : "GPX import: the track would move longer than allowed, e.g. 1 hr",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks dürfen höchstens %@ in Bewegung sein. Wähle ein schnelleres Tempo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un track puede moverse como máximo %@. Elige una velocidad mayor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une trace peut durer au plus %@. Choisissez une vitesse plus élevée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una traccia può muoversi al massimo per %@. Scegli una velocità maggiore."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een track mag hoogstens %@ bewegen. Kies een hogere snelheid."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma trilha pode se mover por no máximo %@. Escolha uma velocidade maior."
+          }
+        }
+      }
+    },
     "Try Without a Device" : {
       "localizations" : {
         "de" : {
@@ -13654,6 +15049,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar “Locais Recentes”?"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "comment" : "GPX import: removes the favorites just added from the file",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deshacer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desfazer"
           }
         }
       }
@@ -14100,47 +15536,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na primeira vez que você define uma localização, o iOS pede para adicionar uma configuração de VPN. O LocSim a usa apenas para alcançar este iPhone. Nenhum tráfego sai do dispositivo por ela. Se outra VPN estiver selecionada, o iOS a desativa. O iOS também pode pedir acesso à sua localização, para que a localização simulada se mantenha enquanto o LocSim está em segundo plano."
-          }
-        }
-      }
-    },
-    "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot." : {
-      "comment" : "What's New page: the Move Here button; use the same button name as there",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ist ein Standort gesetzt, markiere einen anderen Ort und tippe auf „Hierhin bewegen“. Der Standort bewegt sich dorthin, in gerader Linie oder entlang von Straßen, mit dem Auto oder zu Fuß."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con una ubicación establecida, marca otro lugar y toca “Mover aquí”. La ubicación se mueve hasta allí en línea recta o por carretera, en coche o a pie."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une fois la position définie, marquez un autre lieu et touchez « Se déplacer ici ». La position s’y rend en ligne droite ou par la route, en voiture ou à pied."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con una posizione impostata, metti un segnaposto e tocca “Spostati qui”. La posizione si sposta lì in linea retta o lungo le strade, in auto o a piedi."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Is er een locatie ingesteld, markeer dan een andere plek en tik op ‘Beweeg hierheen’. De locatie beweegt erheen in een rechte lijn of langs wegen, met de auto of te voet."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Com uma localização definida, marque outro local e toque em “Mover até Aqui”. A localização se move até lá em linha reta ou pelas ruas, de carro ou a pé."
           }
         }
       }

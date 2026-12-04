@@ -1,25 +1,9 @@
-Build 12 brengt routes, meldingen en een pagina met nieuwe functies, en verhelpt wat een controle van build 11 aan het licht bracht. Je favorieten en instellingen blijven bewaard.
+Build 13 opent GPX-bestanden. Hij gaat eerst naar Early Access en Development; build 14 volgt voor iedereen. Je favorieten en instellingen blijven bewaard.
 
-Nieuw, test graag:
-- Beweeg hierheen: stel een locatie in, markeer een andere plek op de kaart en tik op ‘Beweeg hierheen’. Kies ‘Rechte lijn’, ‘Met de auto’ of ‘Te voet’ en een snelheid. ‘Automatisch’ (met de auto) volgt de wegnummers die het herkent, in veel landen: 120 km/u op snelwegen, 80 op andere hoofdwegen, elders 50 (70/50/30 mph); een lang stuk zonder nummer telt naar zijn lengte. Het kan zich vergissen. De kaart volgt het bewegende punt; de locatieknop zet dat aan en uit, de knop ‘Toon gemarkeerde locatie’ toont de bestemming. ‘Pauzeer’, ‘Snelheid’ en ‘Stop’ staan in de balk onderaan. Tot 100 km en 200 km/u; na een uur bewegen is een pauze nodig. ‘Locatie op achtergrond behouden’ moet aan staan, en een route verbruikt meer batterij.
-- De live-activiteit toont de voortgang, de aankomst, de resterende afstand en de snelheid.
-- Geteste apps zien de locatie bewegen, maar iOS geeft ze bij gesimuleerde locaties geen snelheid of richting, net als bij Xcode.
-- Meldingen: LocSim vraagt het één keer. Het laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route voor de pauze stopt en weer verder mag.
-- ‘Exporteer favorieten’ deelt alle favorieten als GPX-bestand; ‘Deel…’ in het menu van een favoriet deelt er één.
-- Instellingen: ‘Eenheden’ (automatisch, kilometers of mijlen), ‘Wat is er nieuw’ en ‘Hulp’ met ‘Vragen en ideeën’ (GitHub Discussions; berichten daar zijn openbaar).
-- Debuginfo: tik in Instellingen binnen 3 seconden zeven keer op ‘Commit’ en kopieer die in je feedback over routes. Lukt dat niet zo snel, kopieer dan Instellingen > Log.
+Nieuw, test dit:
+- Open een GPX-bestand vanuit Bestanden, AirDrop of het deelmenu, of met ‘GPX-bestand importeren’ in favorieten (achter de deelknop bovenaan, of in de lege lijst).
+- Tracks en routes: ‘Track afspelen’ stelt het eerste punt in en volgt daarna de track. Met tijden in het bestand gaat hij met de opgenomen snelheden, ‘Zoals opgenomen’, 2× of 4× sneller; zonder tijden kies je een snelheid. Stilstand wordt overgeslagen. De grenzen van ‘Beweeg hierheen’ gelden: tot 100 km en een uur beweging; een langere track wordt niet afgespeeld. De balk onderin toont de naam van de track, en via ‘Snelheid’ ga je terug naar ‘Zoals opgenomen’.
+- Plaatsen: wat al in favorieten staat, is gemarkeerd; haal het vinkje weg bij wat je niet wilt en voeg toe. ‘Herstel’ haalt ze weer weg zolang het venster open is. Met iCloud-synchronisatie: controleer of ze op je andere apparaten aankomen.
+- De pagina met nieuwe functies verschijnt nog één keer met deze functies.
 
-Veranderd sinds build 11 (Early Access en Development):
-- Wegnummers worden per land gelezen, en elk stuk volgt de aanwijzing ervoor.
-- Een locatie die via een widget, een opdracht of het bedieningspaneel wordt ingesteld, sluit ‘Beweeg hierheen’. ‘Ga door’ bij een vraag laat de route doorgaan. Zonder ‘Locatie op achtergrond behouden’ pauzeert een route op de achtergrond.
-- Aankomst telt als een ingestelde locatie, de pauze blijft gelden na een herstart, opnieuw verbinden laat de route niet meer verspringen, en VoiceOver meldt start, einde en pauze.
-
-Opgelost sinds build 10:
-- De VPN-melding (LS-209) verschijnt telkens als de configuratie van LocSim ontbreekt.
-- Een oude kopie van het koppelingsbestand in Bestanden, ook met een andere naam, vervangt het huidige niet meer.
-- ‘Herstel’ beëindigt een open vraag; wordt een herstel niet afgerond, dan tonen de live-activiteit en de widget de plaats na ongeveer twee minuten als verouderd.
-- Een poort die werkte, blijft na een mislukte poging bewaard.
-- Plakken: namen met een schuine streep in links, typografische aanhalingstekens, ‘Lat. 48.85’ en ‘48.13 / 11.57’.
-- Een lange veeg verwijdert een favoriet niet meer zonder te vragen.
-
-Als iets misgaat, tik op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback.
+Laat het ons weten als een bestand niet opent of vreemd afspeelt, en met welke app het is gemaakt. De debuginfo (tik in Instellingen zeven keer op Commit) na het afspelen van een track helpt.

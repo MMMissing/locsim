@@ -140,7 +140,8 @@ Access requests for Early Access and development builds arrive at locsim@rockykl
   file in Xcode, only in the app (no Shortcut or link starts it), at most 100 km and
   200 km/h, with a required rest after an hour of movement. The Live Activity shows it when
   Live Activities are on (the default), not in Try Without a Device; do not write "always".
-  Name the new features of the build under "New" (guideline 2.3.1(a)).
+  Name the new features of the build under "New" (guideline 2.3.1(a)). GPX tracks (build
+  13) play the same way and under the same limits; they start from a file the person opens.
 - Background location: say it as the review notes do: LocSim uses it only while a location
   is simulated, to notice when iOS resets the simulation and to set it again. Fixes are
   compared with the simulated location and not stored, and it can be turned off (Keep

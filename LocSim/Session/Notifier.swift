@@ -41,20 +41,33 @@ enum Notifier {
 
     /// A route moves again, or a new one started: the break is over already.
     static func cancelBreakOver() {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [breakOver])
+        let id = breakOver
+        withCenter { $0.removePendingNotificationRequests(withIdentifiers: [id]) }
     }
 
     /// The app shows the state itself once it is in front.
     static func removeDelivered() {
-        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [ended, paused, breakOver])
+        let ids = [ended, paused, breakOver]
+        withCenter { $0.removeDeliveredNotifications(withIdentifiers: ids) }
     }
 
-    private static func post(_ id: String, title: String, body: String, after seconds: TimeInterval? = nil) {
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = .default
-        let trigger = seconds.map { UNTimeIntervalNotificationTrigger(timeInterval: max(1, $0), repeats: false) }
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    static func post(_ id: String, title: String, body: String, sound: Bool = true, after seconds: TimeInterval? = nil) {
+        withCenter { center in
+            let content = UNMutableNotificationContent()
+            content.title = title
+            content.body = body
+            if sound { content.sound = .default }
+            let trigger = seconds.map { UNTimeIntervalNotificationTrigger(timeInterval: max(1, $0), repeats: false) }
+            center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
+    }
+
+    // In order, on one queue.
+    nonisolated private static let queue = DispatchQueue(label: "com.rockykln.locsim.notifications", qos: .utility)
+
+    /// The notification center can wait a long time for its system service, e.g. right after a
+    /// restart; on the main thread that kept the first frame of the app white.
+    nonisolated static func withCenter(_ work: @escaping @Sendable (UNUserNotificationCenter) -> Void) {
+        queue.async { work(UNUserNotificationCenter.current()) }
     }
 }

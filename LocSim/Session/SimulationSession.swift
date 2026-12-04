@@ -934,7 +934,7 @@ final class SimulationSession: ObservableObject {
     /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`.
     func startRoute(
         _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, isAutomatic: Bool, to name: String?,
-        mode: RoutePlayer.Mode, roads: String?
+        mode: RoutePlayer.Mode, roads: String?, factor: Int = 1
     ) {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
               routeRestLeft == 0 else { return }
@@ -952,7 +952,7 @@ final class SimulationSession: ObservableObject {
         // The time on the way is no use of the favorite it started at.
         if !isSimulated { FavoriteUsage.end() }
         route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic,
-                    isAutomatic: isAutomatic)
+                    isAutomatic: isAutomatic, factor: factor)
         // A new route shows again in a Live Activity that was swiped away.
         liveActivity.resetDismissal()
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
@@ -963,6 +963,32 @@ final class SimulationSession: ObservableObject {
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
         if let roads { write("route roads: \(roads)") }
         syncActivity()
+    }
+
+    /// A track from a GPX file: its first point is set like any other place, then it plays as a
+    /// route. A Set that fails or asks a question first shows as usual, and the track does not start.
+    func playTrack(_ track: TrackStart) async {
+        guard let start = track.path.start?.coordinate, !Demo.isOn else { return }
+        if active.map({ $0.distance(to: start) >= 1 }) ?? true {
+            guard case .set = await setAndWait(start, name: track.name) else {
+                write("track not started: its first point was not set")
+                return
+            }
+        }
+        // The Set may still be finishing its bookkeeping.
+        for _ in 0..<20 where !canStartRoute {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        let recorded = track.recorded.map { $0 == track.profile } ?? false
+        startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
+                   to: track.name, mode: .track, roads: nil, factor: track.factor)
+        // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
+        // instead of offering Move Here back to the start.
+        if route.isActive, let end = track.path.end?.coordinate {
+            target = end
+            // A favorite at the end keeps its name, as when the pin is put there by hand.
+            targetName = knownName(for: end) ?? track.name
+        }
     }
 
     func pauseRoute() { route.pause() }
@@ -993,7 +1019,11 @@ final class SimulationSession: ObservableObject {
 
     /// One point of a route: like a resend, but without a log line and without changing the simulated place.
     private func sendRoutePoint(_ point: CLLocationCoordinate2D) async -> RoutePlayer.SendResult {
-        if isSimulated { return .sent }
+        if isSimulated {
+            // The preview shows the time of its last point, as the device shows its last send; the demo keeps its fixed time.
+            if !Demo.isOn { sentAt = Date() }
+            return .sent
+        }
         guard active != nil, !clearing else { return .skipped }
         guard !busy else { return .busy }
         busy = true

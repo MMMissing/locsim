@@ -27,6 +27,10 @@ struct MapScreen: View {
     @State private var showWhatsNew = false
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
+    @ObservedObject private var gpx = GPXImport.shared
+    @State private var showImport = false
+    /// Played once the import sheet has closed, like a favorite picked in Favorites.
+    @State private var trackPick: TrackStart?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
     @State private var deferredRequest: ExternalRequests.Kind?
     @State private var naming = false
@@ -456,6 +460,21 @@ struct MapScreen: View {
             SettingsView()
                 .environmentObject(session)
                 .environmentObject(recents)
+        }
+        .sheet(isPresented: $showImport, onDismiss: {
+            runDeferredRequest()
+            guard let track = trackPick else { return }
+            trackPick = nil
+            play(track)
+        }) {
+            if let opened = gpx.opened {
+                GPXImportView(opened: opened) { track in
+                    trackPick = track
+                    showImport = false
+                }
+                .environmentObject(session)
+                .environmentObject(favorites)
+            }
         }
         // The pick is applied once the sheet is gone: a setup sheet opened while this one
         // is still closing would not appear.
@@ -1718,12 +1737,14 @@ struct MapScreen: View {
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || showWhatsNew || showRoute || deferredRequest != nil {
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || showRoute || showImport
+            || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
             showWhatsNew = false
             showRoute = false
+            showImport = false
             webPage = nil
             return
         }
@@ -1736,6 +1757,32 @@ struct MapScreen: View {
                 try? await Task.sleep(for: .milliseconds(350))
                 searchFocused = true
             }
+        case .gpx:
+            // The setup steps stay open; the file waits until they are done.
+            if showWelcome {
+                deferredRequest = kind
+                return
+            }
+            if gpx.opened != nil { showImport = true }
+        }
+    }
+
+    /// Sets the first point of the track, as a tap on Set Location would, then plays it.
+    private func play(_ track: TrackStart) {
+        guard let start = track.path.start?.coordinate else { return }
+        guard session.hasPairing else {
+            showWelcome = true
+            return
+        }
+        select(start, name: track.name, apply: false)
+        setFromApp = start
+        Task {
+            if await session.needsVPNNotice() {
+                vpnNotice = true
+                return
+            }
+            await session.playTrack(track)
+            if route.isActive { focusRouteTitle() }
         }
     }
 

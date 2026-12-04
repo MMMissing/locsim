@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 // Equatable: the map screen redraws on every resend and would otherwise rebuild this list with it.
 struct FavoritesView: View, Equatable {
@@ -9,6 +10,7 @@ struct FavoritesView: View, Equatable {
     @State private var newName = ""
     @State private var copied = 0
     @State private var exportFailed = false
+    @State private var importing = false
     // Held here, so the button that closes the sheet can step aside while the list is edited.
     @State private var editMode: EditMode = .inactive
     @AppStorage(SettingsKey.haptics) private var haptics = true
@@ -20,10 +22,13 @@ struct FavoritesView: View, Equatable {
         NavigationStack {
             withToolbar(Group {
                 if favorites.items.isEmpty {
-                    ContentUnavailableView(
-                        "No Favorites",
-                        systemImage: "star",
-                        description: Text("Save a place with the star next to its coordinates."))
+                    ContentUnavailableView {
+                        Label("No Favorites", systemImage: "star")
+                    } description: {
+                        Text("Save a place with the star next to its coordinates, or import a GPX file.")
+                    } actions: {
+                        Button("Import GPX File") { importing = true }
+                    }
                 } else {
                     list
                 }
@@ -43,6 +48,10 @@ struct FavoritesView: View, Equatable {
             .alert("Export Failed", isPresented: $exportFailed) {
                 Button("OK", role: .cancel) {}
             }
+            // The map screen closes this sheet and shows what the file holds.
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.gpx, .xml]) { result in
+                if case .success(let url) = result { GPXImport.shared.open(url) }
+            }
         }
         // Scene changes report keyboard frames without a keyboard, which would shift the rows.
         .ignoresSafeArea(.keyboard)
@@ -60,7 +69,7 @@ struct FavoritesView: View, Equatable {
                 // EditButton shows "Done" while editing; a second "Done" would close the sheet.
                 if !editMode.isEditing {
                     if !favorites.items.isEmpty {
-                        ToolbarItem(placement: .topBarTrailing) { exportButton }
+                        ToolbarItem(placement: .topBarTrailing) { transferMenu }
                         ToolbarSpacer(.fixed, placement: .topBarTrailing)
                     }
                     ToolbarItem(placement: .topBarTrailing) { doneButton }
@@ -80,7 +89,7 @@ struct FavoritesView: View, Equatable {
         // EditButton shows "Done" while editing; a second "Done" would close the sheet.
         if !editMode.isEditing {
             if !favorites.items.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) { exportButton }
+                ToolbarItem(placement: .topBarTrailing) { transferMenu }
             }
             ToolbarItem(placement: .topBarTrailing) { doneButton }
         }
@@ -93,11 +102,21 @@ struct FavoritesView: View, Equatable {
         }
     }
 
-    private var exportButton: some View {
-        Button {
-            share { try FavoriteExport.all(favorites.items) }
+    /// Export and import in one button, so the bar keeps room for the title.
+    private var transferMenu: some View {
+        Menu {
+            Button {
+                share { try FavoriteExport.all(favorites.items) }
+            } label: {
+                Label("Export Favorites", systemImage: "square.and.arrow.up")
+            }
+            Button {
+                importing = true
+            } label: {
+                Label("Import GPX File", systemImage: "square.and.arrow.down")
+            }
         } label: {
-            Label("Export Favorites", systemImage: "square.and.arrow.up")
+            Label("Export or Import", systemImage: "square.and.arrow.up.on.square")
         }
     }
 
