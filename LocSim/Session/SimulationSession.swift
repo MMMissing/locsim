@@ -982,6 +982,12 @@ final class SimulationSession: ObservableObject {
         let recorded = track.recorded.map { $0 == track.profile } ?? false
         startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
                    to: track.name, mode: .track, roads: nil)
+        // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
+        // instead of offering Move Here back to the start.
+        if route.isActive, let end = track.path.end?.coordinate {
+            target = end
+            targetName = track.name
+        }
     }
 
     func pauseRoute() { route.pause() }
