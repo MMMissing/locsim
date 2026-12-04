@@ -1019,7 +1019,11 @@ final class SimulationSession: ObservableObject {
 
     /// One point of a route: like a resend, but without a log line and without changing the simulated place.
     private func sendRoutePoint(_ point: CLLocationCoordinate2D) async -> RoutePlayer.SendResult {
-        if isSimulated { return .sent }
+        if isSimulated {
+            // The preview shows the time of its last point, as the device shows its last send; the demo keeps its fixed time.
+            if !Demo.isOn { sentAt = Date() }
+            return .sent
+        }
         guard active != nil, !clearing else { return .skipped }
         guard !busy else { return .busy }
         busy = true
