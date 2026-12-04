@@ -74,9 +74,11 @@ final class TimeZoneWatch: ObservableObject {
     }
 
     private static func removeNotification() {
-        let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [notificationID])
-        center.removeDeliveredNotifications(withIdentifiers: [notificationID])
+        let id = notificationID
+        Notifier.withCenter { center in
+            center.removePendingNotificationRequests(withIdentifiers: [id])
+            center.removeDeliveredNotifications(withIdentifiers: [id])
+        }
     }
 
     /// Also run when the app comes to the foreground, in case the change came while suspended.
@@ -131,10 +133,7 @@ final class TimeZoneWatch: ObservableObject {
     }
 
     private func notify(_ zone: TimeZone) {
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "Time Zone Changed")
-        content.body = Self.help(for: zone)
-        let request = UNNotificationRequest(identifier: Self.notificationID, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request)
+        Notifier.post(Self.notificationID, title: String(localized: "Time Zone Changed"), body: Self.help(for: zone),
+                      sound: false)
     }
 }
