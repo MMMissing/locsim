@@ -4,6 +4,8 @@ New, please test:
 - Open a GPX file from Files, AirDrop or the share sheet, or with Import GPX File in Favorites (behind the share button at the top, or in the empty list).
 - Tracks and routes: Play Track sets the first point, then moves along the track. With times in the file it goes at the recorded speeds, As Recorded, 2× or 4× faster; without times you choose a speed. Time spent standing is left out. The limits of Move Here apply: up to 100 km and an hour of movement; a longer track does not play. The bar below shows the track's name, and Speed can go back to As Recorded.
 - Places: those already in Favorites are marked; untick what you do not want, then Add. Undo takes them out again while the sheet is open. With iCloud Sync on, check that they arrive on your other devices.
-- What's New shows once more with these features.
+- What's New shows once more with these features; if you missed the last one, its features are listed too.
+
+Fixed: LocSim no longer stays white at launch right after a restart, and Favorites or Settings no longer open again after closing.
 
 Please tell us when a file does not open or plays oddly, and which app made it. Debug Info (tap Commit in Settings seven times) after playing a track helps.

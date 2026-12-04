@@ -4,6 +4,8 @@ Nuevo, por favor prueba:
 - Abre un archivo GPX desde Archivos, AirDrop o la hoja de compartir, o con “Importar archivo GPX” en Favoritos (tras el botón de compartir de arriba o en la lista vacía).
 - Tracks y rutas: “Reproducir track” establece el primer punto y luego recorre el track. Si el archivo tiene horas, va a las velocidades grabadas, “Como se grabó”, 2× o 4× más rápido; sin horas eliges una velocidad. Se omite el tiempo detenido. Se aplican los límites de “Mover aquí”: hasta 100 km y una hora de movimiento; un track más largo no se reproduce. La barra de abajo muestra el nombre del track, y en “Velocidad” puedes volver a “Como se grabó”.
 - Lugares: los que ya están en favoritos aparecen marcados; desmarca lo que no quieras y añade. “Deshacer” los quita mientras la hoja está abierta. Con la sincronización de iCloud, comprueba que llegan a tus otros dispositivos.
-- La página de novedades se muestra otra vez con estas funciones.
+- La página de novedades se muestra otra vez con estas funciones; si te perdiste la anterior, también aparecen sus funciones.
+
+Corregido: LocSim ya no se queda en blanco al abrirse justo después de reiniciar, y Favoritos o Ajustes ya no se vuelven a abrir tras cerrarlos.
 
 Avísanos si un archivo no se abre o se reproduce de forma rara, y qué app lo creó. La información de depuración (toca Commit siete veces en Ajustes) tras reproducir un track ayuda.

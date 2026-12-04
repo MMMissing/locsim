@@ -4,6 +4,8 @@ Nieuw, test dit:
 - Open een GPX-bestand vanuit Bestanden, AirDrop of het deelmenu, of met ‘GPX-bestand importeren’ in favorieten (achter de deelknop bovenaan, of in de lege lijst).
 - Tracks en routes: ‘Track afspelen’ stelt het eerste punt in en volgt daarna de track. Met tijden in het bestand gaat hij met de opgenomen snelheden, ‘Zoals opgenomen’, 2× of 4× sneller; zonder tijden kies je een snelheid. Stilstand wordt overgeslagen. De grenzen van ‘Beweeg hierheen’ gelden: tot 100 km en een uur beweging; een langere track wordt niet afgespeeld. De balk onderin toont de naam van de track, en via ‘Snelheid’ ga je terug naar ‘Zoals opgenomen’.
 - Plaatsen: wat al in favorieten staat, is gemarkeerd; haal het vinkje weg bij wat je niet wilt en voeg toe. ‘Herstel’ haalt ze weer weg zolang het venster open is. Met iCloud-synchronisatie: controleer of ze op je andere apparaten aankomen.
-- De pagina met nieuwe functies verschijnt nog één keer met deze functies.
+- De pagina met nieuwe functies verschijnt nog één keer met deze functies; heb je de vorige gemist, dan staan die functies er ook in.
+
+Opgelost: LocSim blijft direct na een herstart niet meer wit bij het openen, en Favorieten of Instellingen gaan na het sluiten niet meer opnieuw open.
 
 Laat het ons weten als een bestand niet opent of vreemd afspeelt, en met welke app het is gemaakt. De debuginfo (tik in Instellingen zeven keer op Commit) na het afspelen van een track helpt.
