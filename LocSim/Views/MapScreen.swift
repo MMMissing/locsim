@@ -737,9 +737,16 @@ struct MapScreen: View {
 
     // MARK: - Search bar
 
+    /// A tap that reaches the bar while a sheet is still up, e.g. beside a half-height sheet,
+    /// would queue a second sheet; SwiftUI then showed the first one again after the second closed.
+    private var sheetShown: Bool {
+        showSettings || showFavorites || showImport || showWelcome || showWhatsNew || showRoute || webPage != nil
+    }
+
     private var topBar: some View {
         HStack(spacing: 8) {
             iconButton("globe", label: "Website") {
+                guard !sheetShown else { return }
                 webPage = WebPage(url: AppLinks.website)
             }
             searchField
@@ -748,8 +755,8 @@ struct MapScreen: View {
                 // Otherwise the spacer takes half the room and the field ends short of the dropdown.
                 .layoutPriority(1)
             if phoneLandscape { Spacer(minLength: 8) }
-            iconButton("star", label: "Favorites") { showFavorites = true }
-            iconButton("gearshape", label: "Settings") { showSettings = true }
+            iconButton("star", label: "Favorites") { if !sheetShown { showFavorites = true } }
+            iconButton("gearshape", label: "Settings") { if !sheetShown { showSettings = true } }
         }
         .padding(.horizontal, Metrics.margin)
         // When the status bar sits at the side (iPhone Duo cover screen), iOS leaves almost no
