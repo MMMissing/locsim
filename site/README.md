@@ -2,7 +2,7 @@
 
 Static pages for the product, setup guide, support, FAQ, privacy policy and imprint, served by a
 Cloudflare Worker with static assets. Its script (`src/`) only answers `/api/survey`, the survey
-in the app, and deletes old answers once a day; the pages never reach it. Setup, evaluation and
+in the app, and deletes old answers every hour; the pages never reach it. Setup, evaluation and
 deletion of the survey are in `docs/RELEASING.md`. It takes answers only with Apple's
 DeviceCheck, whose key is a Worker secret. Tests: `node --test site/test/*.test.mjs`.
 
