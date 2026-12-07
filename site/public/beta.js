@@ -110,15 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
     dialog.addEventListener("click", function (event) {
       var target = event.target.closest("[data-go], [data-close]");
       if (target && target.hasAttribute("data-close")) dialog.close();
-      else if (target) {
-        // Early Access and development builds share the form; the button sets title and email text.
-        if (target.hasAttribute("data-subject")) {
-          form.setAttribute("data-subject", target.getAttribute("data-subject"));
-          form.setAttribute("data-intro", target.getAttribute("data-intro"));
-          dialog.querySelector('[data-step="form"] h2').textContent = target.getAttribute("data-title");
-        }
-        show(target.getAttribute("data-go"));
-      }
+      else if (target) show(target.getAttribute("data-go"));
       else if (event.target === dialog && pressedOutside && outside(event)) dialog.close();
     });
 

@@ -413,10 +413,8 @@ dialog:not([open]) { display: none; }
 .beta-option h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
 .badge { padding: 0.1rem 0.5rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; }
 .beta-option p { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.beta-option .beta-note { margin-top: -0.5rem; font-size: 0.85rem; }
 .beta-option .button { min-height: 42px; }
-.beta-dialog .beta-more { margin: 1.35rem 0.25rem 0; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
-.beta-link { padding: 0; font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; cursor: pointer; }
-.beta-link:hover { text-decoration: underline; text-underline-offset: 2px; }
 .beta-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
 .beta-back svg { width: 15px; height: 15px; }
 .beta-back { display: inline-flex; align-items: center; gap: 0.2rem; margin: 0 0 0 -0.2rem; padding: 0; font: inherit; font-size: 0.95rem; color: var(--accent); background: none; border: 0; cursor: pointer; }
