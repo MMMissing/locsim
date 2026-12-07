@@ -5,6 +5,7 @@ New, please test:
 - Import Disk Image… in Settings > Developer Disk Image: with a Mac with Xcode, put the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI into Files on your iPhone (e.g. through iCloud Drive) and import it. LocSim then installs it instead of the download, without asking; restart the iPhone and check that Set Location still works. Remove Imported Disk Image goes back to the download.
 - What's New shows once more and asks for translators. If you speak a language LocSim does not have yet, or see a wrong text, tap Help Translate (GitHub Discussions; posts there are public).
 - LocSim is now also in Simplified Chinese. If you read Chinese, please report anything that sounds wrong through Help Translate.
+- If StosVPN or LocalDevVPN is connected, LocSim now uses it instead of turning it off for its own VPN. If you use one of them, connect it, set a location and check that the other VPN stays on, also after Clear.
 
 Fixed: on an iPhone in China, a route to or from a place outside mainland China now says that Apple Maps in China finds routes only within mainland China; failed route searches are logged. LS-203 no longer suggests a new pairing file after an iOS update. Several fixes for routes and GPX tracks (Play Track during a route, Pause and Resume, tracks with several points a second, End Route), favorites in iCloud, Recent Locations, map links and Shortcuts.
 
