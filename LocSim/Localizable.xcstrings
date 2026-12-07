@@ -14534,42 +14534,42 @@
         }
       }
     },
-    "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after the iPhone was reset." : {
+    "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after clearing trusted computers." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Gerät hat die Pairing-Datei nicht akzeptiert. Prüfe, ob der Hostname in den Einstellungen von LocSim mit dem im Setup-Skript übereinstimmt, oder erstelle eine neue Datei, zum Beispiel nachdem das iPhone zurückgesetzt wurde."
+            "value" : "Das Gerät hat die Pairing-Datei nicht akzeptiert. Prüfe, ob der Hostname in den Einstellungen von LocSim mit dem im Setup-Skript übereinstimmt, oder erstelle eine neue Datei, zum Beispiel nach dem Löschen vertrauenswürdiger Computer."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El dispositivo no ha aceptado el archivo de emparejamiento. Comprueba que el nombre de host de los ajustes de LocSim coincide con el del script de configuración o crea un archivo nuevo, por ejemplo, tras restablecer el iPhone."
+            "value" : "El dispositivo no ha aceptado el archivo de emparejamiento. Comprueba que el nombre de host de los ajustes de LocSim coincide con el del script de configuración o crea un archivo nuevo, por ejemplo, tras borrar los ordenadores de confianza."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’appareil n’a pas accepté le fichier de jumelage. Vérifiez que le nom d’hôte dans les réglages de LocSim correspond à celui du script de configuration, ou créez un nouveau fichier, par exemple après une réinitialisation de l’iPhone."
+            "value" : "L’appareil n’a pas accepté le fichier de jumelage. Vérifiez que le nom d’hôte dans les réglages de LocSim correspond à celui du script de configuration, ou créez un nouveau fichier, par exemple après l’effacement des ordinateurs de confiance."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il dispositivo non ha accettato il file di abbinamento. Verifica che il nome host nelle impostazioni di LocSim corrisponda a quello usato dallo script di configurazione, oppure crea un nuovo file, ad esempio dopo un ripristino dell’iPhone."
+            "value" : "Il dispositivo non ha accettato il file di abbinamento. Verifica che il nome host nelle impostazioni di LocSim corrisponda a quello usato dallo script di configurazione, oppure crea un nuovo file, ad esempio dopo la cancellazione dei computer autorizzati."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het apparaat heeft het koppelingsbestand niet geaccepteerd. Controleer of de hostnaam in de instellingen van LocSim overeenkomt met die van het configuratiescript, of maak een nieuw bestand aan, bijvoorbeeld nadat de iPhone is gereset."
+            "value" : "Het apparaat heeft het koppelingsbestand niet geaccepteerd. Controleer of de hostnaam in de instellingen van LocSim overeenkomt met die van het configuratiescript, of maak een nieuw bestand aan, bijvoorbeeld na het wissen van vertrouwde computers."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O dispositivo não aceitou o arquivo de emparelhamento. Verifique se o nome do host nos ajustes do LocSim corresponde ao usado pelo script de configuração ou crie um novo arquivo, por exemplo após redefinir o iPhone."
+            "value" : "O dispositivo não aceitou o arquivo de emparelhamento. Verifique se o nome do host nos ajustes do LocSim corresponde ao usado pelo script de configuração ou crie um novo arquivo, por exemplo depois de limpar os computadores confiáveis."
           }
         }
       }

@@ -163,7 +163,8 @@ While it stays open, new locations can be set without Wi-Fi. After *Clear* or
 closing the app, the next connection needs Wi-Fi again.
 
 After a restart or an iOS update, nothing has to be set up again. A new pairing file is
-only needed after the iPhone was reset or its trusted computers were cleared.
+needed after clearing trusted computers or Reset Location & Privacy; after erasing the
+iPhone, the whole setup starts again.
 
 ## How it works
 
