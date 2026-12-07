@@ -33,8 +33,11 @@ enum MapOffset {
         case automatic, offset, notOffset
     }
 
+    /// Only in test builds: a choice made there must not stay in force in the App Store build,
+    /// which has no debug screen to undo it.
     static var override: Override {
-        Override(rawValue: UserDefaults.standard.string(forKey: SettingsKey.mapOffsetOverride) ?? "") ?? .automatic
+        guard ProcessStats.isTestBuild else { return .automatic }
+        return Override(rawValue: UserDefaults.standard.string(forKey: SettingsKey.mapOffsetOverride) ?? "") ?? .automatic
     }
 
     /// Whether map positions in mainland China are offset on this iPhone.
