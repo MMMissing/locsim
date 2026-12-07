@@ -140,8 +140,16 @@ struct WhatsNewView: View {
     }
 
     private static let items = [
+        Item(version: 3, title: "Maps in China", symbol: "map.fill", color: .red,
+             text: "On iPhones in mainland China, Apple Maps shows places a few hundred meters from their GPS position. With location access, LocSim notices this and sets the location where the map shows it."),
+        Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
+             text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings."),
+        Item(version: 3, title: "StosVPN and LocalDevVPN", symbol: "network", color: .teal,
+             text: "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN."),
+        Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,
+             text: "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app."),
         Item(version: 3, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
-             text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge. Posts in GitHub Discussions are public.",
+             text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
              link: (title: "Help Translate", url: AppLinks.translationDiscussion)),
         Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
              text: "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file."),
@@ -154,7 +162,7 @@ struct WhatsNewView: View {
         Item(version: 1, title: "Notifications", symbol: "bell.badge.fill", color: .red,
              text: "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break."),
         Item(version: 2, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
-             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public."),
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings."),
     ]
 
     private func row(_ item: Item) -> some View {
