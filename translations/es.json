@@ -1136,7 +1136,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "iPad layout",
-      "comment": "Survey: answer to “What would you like most?”",
+      "comment": "Survey: answer to “What would you like?”",
       "translation": "Diseño para iPad"
     },
     {
@@ -1372,7 +1372,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "More languages",
-      "comment": "Survey: an answer to What would you like most?",
+      "comment": "Survey: an answer to What would you like?",
       "translation": "Más idiomas"
     },
     {
@@ -2018,7 +2018,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Routes drawn on the map",
-      "comment": "Survey: answer to “What would you like most?”",
+      "comment": "Survey: answer to “What would you like?”",
       "translation": "Rutas dibujadas en el mapa"
     },
     {
@@ -2072,7 +2072,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Saved routes to play again",
-      "comment": "Survey: answer to “What would you like most?”",
+      "comment": "Survey: answer to “What would you like?”",
       "translation": "Rutas guardadas para reproducir de nuevo"
     },
     {
@@ -2699,20 +2699,20 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What else would you like?",
+      "comment": "Survey: page after Something else in the wishes",
+      "translation": "¿Qué más te gustaría?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What was the hardest part of the setup?",
       "comment": "Survey: question",
       "translation": "¿Qué fue lo más difícil de la configuración?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What would you like most?",
-      "comment": "Survey: question about the most wanted feature",
-      "translation": "¿Qué te gustaría más?"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What would you like?",
-      "comment": "Survey: page after Something else in the wishes",
+      "comment": "Survey: question about wishes, several answers possible",
       "translation": "¿Qué te gustaría?"
     },
     {

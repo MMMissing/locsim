@@ -1136,7 +1136,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "iPad layout",
-      "comment": "Survey: answer to “What would you like most?”",
+      "comment": "Survey: answer to “What would you like?”",
       "translation": "iPad 布局"
     },
     {
@@ -1372,7 +1372,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "More languages",
-      "comment": "Survey: an answer to What would you like most?",
+      "comment": "Survey: an answer to What would you like?",
       "translation": "更多语言"
     },
     {
@@ -2018,7 +2018,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Routes drawn on the map",
-      "comment": "Survey: answer to “What would you like most?”",
+      "comment": "Survey: answer to “What would you like?”",
       "translation": "在地图上绘制路线"
     },
     {
@@ -2072,7 +2072,7 @@
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Saved routes to play again",
-      "comment": "Survey: answer to “What would you like most?”",
+      "comment": "Survey: answer to “What would you like?”",
       "translation": "保存路线以便再次播放"
     },
     {
@@ -2699,21 +2699,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What else would you like?",
+      "comment": "Survey: page after Something else in the wishes",
+      "translation": "你还希望增加什么？"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What was the hardest part of the setup?",
       "comment": "Survey: question",
       "translation": "配置中最难的是哪一步？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "What would you like most?",
-      "comment": "Survey: question about the most wanted feature",
-      "translation": "你最希望增加什么？"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What would you like?",
-      "comment": "Survey: page after Something else in the wishes",
-      "translation": "你希望有什么？"
+      "comment": "Survey: question about wishes, several answers possible",
+      "translation": "你希望增加什么？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
