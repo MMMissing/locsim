@@ -115,7 +115,8 @@ Access requests for Early Access and development builds arrive at locsim@rockykl
   Connect for each build. Apple asks for documents only for distribution in France, so France
   is excluded from availability until a French declaration is filed.
 - If the Developer Disk Image is missing, the app downloads it from a public GitHub
-  repository and verifies it by SHA-256. Mention this in the review notes.
+  repository and verifies it by SHA-256. Mention this in the review notes. Users can import
+  their own copy (e.g. from Xcode) instead; it has no hash check, the device verifies its signature.
 - Testers need the same prerequisites as for a source build: Developer Mode and their
   own pairing file.
 - Build 5 and later need Xcode 27.1 or later (iOS 27.1 SDK), also on the CI runner. The

@@ -1464,14 +1464,22 @@ final class SimulationSession: ObservableObject {
             return
         }
         let method = DDIMethod.current
-        guard DDIStore.isDownloaded(method) || UserDefaults.standard.bool(forKey: SettingsKey.ddiDownloadAllowed) else {
+        // An imported image is the user's choice: no download, no question, no hash check.
+        let imported = DDIStore.imported(method)
+        guard imported != nil || DDIStore.isDownloaded(method)
+                || UserDefaults.standard.bool(forKey: SettingsKey.ddiDownloadAllowed) else {
             throw DeviceError(.ddiConsent, "DDI not mounted and not downloaded")
         }
-        write("DDI not mounted, installing (\(method.rawValue))")
+        write("DDI not mounted, installing (\(method.rawValue)\(imported != nil ? ", imported" : ""))")
         defer { connectStep = nil }
-        if !DDIStore.isDownloaded(method) { connectStep = String(localized: "Downloading Developer Disk Image") }
-        let dir = try await prepareDDI(method)
-        try ensureCurrent(started)
+        let dir: URL
+        if let imported {
+            dir = imported
+        } else {
+            if !DDIStore.isDownloaded(method) { connectStep = String(localized: "Downloading Developer Disk Image") }
+            dir = try await prepareDDI(method)
+            try ensureCurrent(started)
+        }
         connectStep = String(localized: "Installing Developer Disk Image")
         try await link.mountDDI(from: dir, method: method)
         try ensureCurrent(started)
@@ -1714,7 +1722,31 @@ final class SimulationSession: ObservableObject {
             throw error
         }
         write("DDI downloaded")
-        // The question of the last Set is answered; the next Set mounts the image.
+        ddiQuestionAnswered()
+    }
+
+    /// Takes a folder or files picked in Settings; connecting then installs them instead of the download.
+    func importDDI(_ urls: [URL]) async throws {
+        let method = DDIMethod.current
+        do {
+            try await Task.detached(priority: .userInitiated) {
+                try DDIStore.importImage(from: urls, for: method)
+            }.value
+        } catch {
+            write("DDI import failed: \(error)")
+            throw error
+        }
+        write("DDI imported (\(method.rawValue))")
+        ddiQuestionAnswered()
+    }
+
+    func removeImportedDDI() {
+        DDIStore.removeImported()
+        write("imported DDI removed")
+    }
+
+    // The question of the last Set is answered; the next Set mounts the image.
+    private func ddiQuestionAnswered() {
         if state.error?.code == AppError.ddiConsentCode, active == nil {
             askedCode = nil
             askedFor = nil

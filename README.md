@@ -96,7 +96,9 @@ computer.
 
 - Its own local tunnel; no other app is needed
 - Installs the Developer Disk Image when iOS has not mounted it, after asking before the
-  download (about 16 MB); it can also be downloaded in advance in Settings
+  download (about 16 MB); it can also be downloaded in advance in Settings. Instead of the
+  download, a copy from a Mac with Xcode can be imported in Settings: the Restore folder in
+  `/Library/Developer/DeveloperDiskImages/iOS_DDI`
 - Reconnects on its own after network changes
 - Portrait and landscape on iPhone; on the iPhone Duo a layout for the cover screen and,
   unfolded, search and panel in a sidebar next to the map
@@ -202,7 +204,8 @@ often each favorite was used is counted on the device only. Only with iCloud Syn
 on are the favorites also kept in the user's iCloud, for their other devices; LocSim
 runs no server. Notifications are made on the device. LocSim only talks to Apple Maps
 for map tiles, search and routes on roads, to GitHub when the Developer Disk Image has
-to be downloaded, and to Apple's signing server when it is installed. Details:
+to be downloaded, and to Apple's signing server when it is installed. A Developer Disk Image
+imported in Settings is used instead of the download, so GitHub is not contacted. Details:
 [privacy policy](https://locsim.rockykln.com/privacy/).
 
 ## Building

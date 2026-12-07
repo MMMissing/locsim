@@ -37,6 +37,11 @@ struct SettingsView: View {
     @State private var ddiFiles = false
     @State private var ddiLoading = false
     @State private var ddiError: String?
+    @State private var ddiImported: Date?
+    @State private var importingDDI = false
+    @State private var ddiImporting = false
+    @State private var ddiImportError: String?
+    @State private var confirmRemoveImportedDDI = false
     @State private var showWelcome = false
     @State private var confirmRemove = false
     @State private var confirmRecentsOff = false
@@ -126,6 +131,16 @@ struct SettingsView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("About 16 MB. LocSim asks again before it downloads them.")
+            }
+            .alert("Remove the imported disk image?", isPresented: $confirmRemoveImportedDDI) {
+                Button("Remove Imported Disk Image", role: .destructive) {
+                    session.removeImportedDDI()
+                    ddiImportError = nil
+                    readFiles()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("LocSim then uses the download from GitHub again.")
             }
         }
     }
@@ -337,41 +352,98 @@ struct SettingsView: View {
 
     private var ddiSection: some View {
         Section {
-            item("Files", "externaldrive.fill", .purple,
-                 value: ddiDownloaded ? String(localized: "Downloaded") : String(localized: "Not downloaded"))
+            item("Files", "externaldrive.fill", .purple, value: ddiState)
             Toggle(isOn: $autoMount) {
                 item("Mount Automatically", "arrow.down.circle.fill", .purple)
             }
-            // Also images for another iOS version, which the current one does not use.
-            if ddiFiles {
+            if ddiImported != nil {
                 Button(role: .destructive) {
-                    confirmDeleteDDI = true
+                    confirmRemoveImportedDDI = true
                 } label: {
-                    item("Delete DDI Files", "trash.fill", .red)
+                    item("Remove Imported Disk Image", "trash.fill", .red)
                 }
                 .foregroundStyle(.red)
-                // A connection may be about to mount them, or the button below is downloading.
-                .disabled(ddiLoading || session.ddiDownloading || session.state == .connecting
-                          || session.state.isReconnecting)
-            }
-            if !ddiDownloaded {
-                Button {
-                    downloadDDI()
-                } label: {
-                    HStack {
-                        item("Download DDI Files", "arrow.down.to.line", .purple)
-                        if ddiLoading || session.ddiDownloading { ProgressView() }
+                .disabled(ddiBusy)
+            } else {
+                // Also images for another iOS version, which the current one does not use.
+                if ddiFiles {
+                    Button(role: .destructive) {
+                        confirmDeleteDDI = true
+                    } label: {
+                        item("Delete DDI Files", "trash.fill", .red)
                     }
+                    .foregroundStyle(.red)
+                    .disabled(ddiBusy)
                 }
-                .disabled(ddiLoading || session.ddiDownloading)
+                if !ddiDownloaded {
+                    Button {
+                        downloadDDI()
+                    } label: {
+                        HStack {
+                            item("Download DDI Files", "arrow.down.to.line", .purple)
+                            if ddiLoading || session.ddiDownloading { ProgressView() }
+                        }
+                    }
+                    .disabled(ddiLoading || session.ddiDownloading)
+                }
+            }
+            Button {
+                importingDDI = true
+            } label: {
+                HStack {
+                    item("Import Disk Image…", "square.and.arrow.down.fill", .purple)
+                    if ddiImporting { ProgressView() }
+                }
+            }
+            .disabled(ddiBusy)
+            // Kept off the form, which already has the pairing file importer.
+            .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
+                          allowsMultipleSelection: true) { result in
+                if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
             }
         } header: {
             Text("Developer Disk Image")
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
                 if let ddiError { ErrorFooter(ddiError) }
-                Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                if let ddiImportError { ErrorFooter(ddiImportError) }
+                if ddiImported != nil {
+                    Text("LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.")
+                } else {
+                    Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                    Text("Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.")
+                }
             }
+        }
+    }
+
+    private var ddiState: String {
+        if let ddiImported {
+            return String(localized: "Imported \(ddiImported.formatted(date: .abbreviated, time: .omitted))",
+                          comment: "Developer Disk Image files; %@ is the date they were imported")
+        }
+        return ddiDownloaded ? String(localized: "Downloaded") : String(localized: "Not downloaded")
+    }
+
+    // A connection may be about to mount the files, or they are being downloaded or imported.
+    private var ddiBusy: Bool {
+        ddiLoading || ddiImporting || session.ddiDownloading || session.state == .connecting
+            || session.state.isReconnecting
+    }
+
+    private func importDDI(_ urls: [URL]) {
+        ddiImporting = true
+        ddiImportError = nil
+        Task {
+            defer { ddiImporting = false }
+            do {
+                try await session.importDDI(urls)
+                announce(String(localized: "Developer Disk Image imported"))
+            } catch {
+                ddiImportError = (error as? DDIStore.ImportFailure ?? .unreadable).message
+                announce(ddiImportError)
+            }
+            readFiles()
         }
     }
 
@@ -489,6 +561,7 @@ struct SettingsView: View {
         refreshPairing()
         ddiDownloaded = DDIStore.isDownloaded(DDIMethod.current)
         ddiFiles = DDIStore.hasFiles
+        ddiImported = DDIStore.importedDate(DDIMethod.current)
         // A download that failed here may have worked since, e.g. while connecting.
         if ddiDownloaded { ddiError = nil }
     }

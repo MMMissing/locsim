@@ -16,10 +16,14 @@ enum DDIStore {
     private static let baseURL = URL(
         string: "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages")!
 
-    static func directory(for method: DDIMethod) -> URL {
+    /// Downloaded and imported images.
+    static var root: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("DDI", isDirectory: true)
-            .appendingPathComponent("\(commit.prefix(10))-\(method.rawValue)", isDirectory: true)
+    }
+
+    static func directory(for method: DDIMethod) -> URL {
+        root.appendingPathComponent("\(commit.prefix(10))-\(method.rawValue)", isDirectory: true)
     }
 
     static func isDownloaded(_ method: DDIMethod) -> Bool {
@@ -58,7 +62,7 @@ enum DDIStore {
 
         // Images for another method (an iOS update switched it) or an older commit are not used
         // again. Removed first, so a download that fails for lack of space does not keep them too.
-        removeOthers(than: dir)
+        removeOthers(than: [dir, importedDirectory(method)])
 
         for file in method.files {
             let target = dir.appendingPathComponent(file.name)
@@ -92,11 +96,11 @@ enum DDIStore {
         return dir
     }
 
-    private static func removeOthers(than dir: URL) {
+    private static func removeOthers(than kept: [URL]) {
         let fm = FileManager.default
-        let root = dir.deletingLastPathComponent()
+        let names = Set(kept.map(\.lastPathComponent))
         for other in (try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
-        where other.lastPathComponent != dir.lastPathComponent {
+        where !names.contains(other.lastPathComponent) {
             try? fm.removeItem(at: other)
         }
     }
@@ -110,7 +114,6 @@ enum DDIStore {
 
     /// Any images on the device, also for another method than the current one.
     static var hasFiles: Bool {
-        let root = directory(for: .cryptex).deletingLastPathComponent()
         // An empty folder left by a failed first download does not count.
         guard let items = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else {
             return false
@@ -121,7 +124,7 @@ enum DDIStore {
     }
 
     static func remove() {
-        try? FileManager.default.removeItem(at: directory(for: .cryptex).deletingLastPathComponent())
+        try? FileManager.default.removeItem(at: root)
     }
 
     // Hashing the image (about 16 MB) off the main actor keeps the UI responsive.
@@ -135,7 +138,7 @@ enum DDIStore {
         return digest == sha256
     }
 
-    private static func size(of url: URL) -> Int {
+    static func size(of url: URL) -> Int {
         (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
     }
 }

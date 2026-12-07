@@ -7,6 +7,9 @@ What changed in each version that testers received through TestFlight.
 New:
 
 - What's New asks for translators, with a link to the discussion about translations
+- Import Disk Image in Settings: the Developer Disk Image can come from a Mac with Xcode
+  (the Restore folder in /Library/Developer/DeveloperDiskImages/iOS_DDI) instead of the
+  download from GitHub; Remove Imported Disk Image goes back to the download
 
 Fixes:
 
