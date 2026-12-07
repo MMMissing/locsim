@@ -60,6 +60,11 @@ struct SurveyInviteView: View {
                 } label: {
                     Label("Privacy Policy", systemImage: "arrow.up.right")
                 }
+                if !fromSettings {
+                    Text("You can also take part later in Settings, until \(Survey.lastDay.formatted(Self.dayStyle)).")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 8)
@@ -69,7 +74,6 @@ struct SurveyInviteView: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 10) {
                 Button {
-                    Survey.begin()
                     onTakePart()
                     if !fromSettings { dismiss() }
                 } label: {
@@ -82,10 +86,6 @@ struct SurveyInviteView: View {
                 if !fromSettings {
                     Button("Not Now") { dismiss() }
                         .padding(.vertical, 4)
-                    Text("You can also take part later in Settings, until \(Survey.lastDay.formatted(Self.dayStyle)).")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
                 }
             }
             .padding()

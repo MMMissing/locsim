@@ -93,12 +93,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "A joystick to walk around",
-      "comment": "Survey: answer to “What would you like most?”",
-      "translation": "Un joystick pour se déplacer"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A location is simulated.",
       "comment": "Shortcuts result",
       "translation": "Une position est simulée."
@@ -248,6 +242,12 @@
       "english": "Already in Favorites",
       "comment": "GPX import: a place of the file that is saved already",
       "translation": "Déjà dans les favoris"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Already Sent",
+      "comment": "Survey: title when this iPhone sent before",
+      "translation": "Déjà envoyé"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1108,6 +1108,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "In your own words, in any language.",
+      "comment": "Survey: hint on the pages for own words",
+      "translation": "Avec vos propres mots, dans n’importe quelle langue."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Installing Developer Disk Image",
       "translation": "Installation du Developer Disk Image"
     },
@@ -1368,6 +1374,12 @@
       "english": "Missing",
       "comment": "Pairing file state",
       "translation": "Manquant"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "More languages",
+      "comment": "Survey: an answer to What would you like most?",
+      "translation": "Plus de langues"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2527,6 +2539,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This iPhone has already sent its answers. Thank you!",
+      "comment": "Survey: text when this iPhone sent before",
+      "translation": "Cet iPhone a déjà envoyé ses réponses. Merci !"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script.",
       "translation": "Il s’agit d’un fichier de jumelage lockdown. LocSim a besoin du fichier RPPairing créé par le script de configuration."
     },
@@ -2675,9 +2693,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What did you need help with?",
+      "comment": "Survey: page after I needed help",
+      "translation": "Pour quoi avez-vous eu besoin d’aide ?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What do you use LocSim for?",
       "comment": "Survey: question",
       "translation": "À quoi vous sert LocSim ?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What else do you use LocSim for?",
+      "comment": "Survey: page after Something else in the first question",
+      "translation": "À quoi d’autre vous sert LocSim ?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2690,6 +2720,12 @@
       "english": "What would you like most?",
       "comment": "Survey: question about the most wanted feature",
       "translation": "Qu’aimeriez-vous le plus ?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What would you like?",
+      "comment": "Survey: page after Something else in the wishes",
+      "translation": "Qu’aimeriez-vous ?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2707,6 +2743,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "La première fois que vous définissez une position, iOS demande d’ajouter une configuration VPN. LocSim l’utilise uniquement pour joindre cet iPhone. Aucun trafic ne quitte l’appareil par ce biais. Si un autre VPN est sélectionné, iOS le désactive. iOS peut aussi demander l’accès à votre position, pour que la position simulée soit conservée pendant que LocSim est en arrière-plan."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Which languages would you like?",
+      "comment": "Survey: page after More languages",
+      "translation": "Quelles langues aimeriez-vous ?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

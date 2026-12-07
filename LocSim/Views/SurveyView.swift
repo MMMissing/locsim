@@ -4,6 +4,7 @@ import SwiftUI
 struct SurveyView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(SettingsKey.haptics) private var haptics = true
 
     @State private var answers = Survey.draft
@@ -13,10 +14,26 @@ struct SurveyView: View {
     @State private var outcome: Survey.Outcome?
     @State private var success = 0
     @FocusState private var writing: Bool
+    @AccessibilityFocusState private var headingFocused: Bool
 
-    private enum Page: Int, CaseIterable {
-        case uses, setup, hardest, ratings, price, wish, feedback
+    /// In the order shown. The pages for own words follow their question only when its "Something
+    /// else", "I needed help" or "More languages" is chosen.
+    private enum Page: CaseIterable {
+        case uses, usesOther, setup, setupHelp, hardest, ratings, price, wish, wishText, feedback
     }
+
+    private var pages: [Page] {
+        Page.allCases.filter { page in
+            switch page {
+            case .usesOther: answers.uses.contains("other")
+            case .setupHelp: answers.setup == "help"
+            case .wishText: SurveyAnswers.wishesWithText.contains(answers.wish ?? "")
+            default: true
+            }
+        }
+    }
+
+    private var index: Int { pages.firstIndex(of: step) ?? 0 }
 
     var body: some View {
         NavigationStack {
@@ -25,6 +42,9 @@ struct SurveyView: View {
                 case .sent:
                     finished(symbol: "checkmark.seal.fill", color: .green, title: Text("Thank You!"),
                              text: Text("Your answers were sent. They help shape LocSim for the App Store."))
+                case .alreadySent:
+                    finished(symbol: "checkmark.circle.fill", color: .green, title: Text("Already Sent"),
+                             text: Text("This iPhone has already sent its answers. Thank you!"))
                 case .closed:
                     finished(symbol: "calendar.badge.exclamationmark", color: .orange, title: Text("The Survey Has Ended"),
                              text: Text("Thank you for your interest."))
@@ -36,14 +56,17 @@ struct SurveyView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    if outcome != .sent, outcome != .closed {
+                    if outcome == nil || outcome == .failed {
                         Button("Close", systemImage: "xmark") { dismiss() }
+                            .disabled(sending)
                     }
                 }
             }
         }
+        // Closing while sending would hide whether it worked.
+        .interactiveDismissDisabled(sending)
         .onChange(of: answers) { _, new in Survey.draft = new }
-        .sensoryFeedback(.selection, trigger: answers) { old, new in haptics && old.feedback == new.feedback }
+        .sensoryFeedback(.selection, trigger: answers) { old, new in haptics && old.sameChoices(as: new) == false }
         .sensoryFeedback(trigger: success) { _, _ in haptics ? .success : nil }
     }
 
@@ -62,6 +85,7 @@ struct SurveyView: View {
             .id(step)
             .transition(pageTransition)
         }
+        .disabled(sending)
         .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .bottom) { controls }
     }
@@ -80,9 +104,15 @@ struct SurveyView: View {
                         }
                     }
                 }
+            case .usesOther:
+                heading(Text("What else do you use LocSim for?"), hint: Text("In your own words, in any language."))
+                textField($answers.usesOther, limit: SurveyAnswers.shortTextLimit)
             case .setup:
                 heading(Text("How did the setup go?"))
                 single(SurveyQuestions.setup, $answers.setup)
+            case .setupHelp:
+                heading(Text("What did you need help with?"), hint: Text("In your own words, in any language."))
+                textField($answers.setupHelp, limit: SurveyAnswers.shortTextLimit)
             case .hardest:
                 heading(Text("What was the hardest part of the setup?"))
                 single(SurveyQuestions.hardest, $answers.hardest)
@@ -98,10 +128,23 @@ struct SurveyView: View {
             case .wish:
                 heading(Text("What would you like most?"))
                 single(SurveyQuestions.wish, $answers.wish)
+            case .wishText:
+                if answers.wish == "languages" {
+                    heading(Text("Which languages would you like?"))
+                } else {
+                    heading(Text("What would you like?"), hint: Text("In your own words, in any language."))
+                }
+                textField($answers.wishText, limit: SurveyAnswers.shortTextLimit)
             case .feedback:
                 heading(Text("Anything else?"),
                         hint: Text("Feedback, problems or ideas, in any language."))
-                feedbackField
+                textField($answers.feedback, limit: SurveyAnswers.feedbackLimit)
+                (answers.isEmpty
+                    ? Text("Answer at least one question to send.")
+                    : Text("Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey."))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -112,6 +155,7 @@ struct SurveyView: View {
                 .font(.title2.bold())
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($headingFocused)
             if let hint {
                 hint
                     .foregroundStyle(.secondary)
@@ -144,7 +188,7 @@ struct SurveyView: View {
                       ? (multiple ? "checkmark.square.fill" : "checkmark.circle.fill")
                       : (multiple ? "square" : "circle"))
                     .font(.title3)
-                    .foregroundStyle(selected ? Color.accentColor : Color.secondary.opacity(0.5))
+                    .foregroundStyle(selected ? Color.accentColor : Color(.systemGray))
                     .accessibilityHidden(true)
             }
             .padding(12)
@@ -158,28 +202,42 @@ struct SurveyView: View {
 
     private func rating(_ item: SurveyQuestions.Option) -> some View {
         let value = answers.ratings[item.key]
+        let notUsed = Button {
+            answers.ratings[item.key] = value == 0 ? nil : 0
+        } label: {
+            Text("Not used")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(value == 0 ? Color.white : Color.secondary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(value == 0 ? Color.accentColor : Color(.tertiarySystemFill), in: Capsule())
+                .fixedSize()
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("\(item.title): not used"))
+        .accessibilityAddTraits(value == 0 ? .isSelected : [])
+        // The stars and Not used carry the name for VoiceOver.
+        let title = Text(item.title)
+            .font(.headline)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityHidden(true)
         return VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 12) {
-                icon(item.symbol, item.color)
-                Text(item.title)
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Button {
-                    answers.ratings[item.key] = value == 0 ? nil : 0
-                } label: {
-                    Text("Not used")
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(value == 0 ? Color.white : Color.secondary)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(value == 0 ? Color.accentColor : Color(.tertiarySystemFill), in: Capsule())
-                        .fixedSize()
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
+            // At accessibility sizes the name gets its own line, so long words are not broken.
+            if dynamicTypeSize.isAccessibilitySize {
+                HStack(spacing: 12) {
+                    icon(item.symbol, item.color)
+                    Spacer(minLength: 0)
+                    notUsed
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("\(item.title): not used"))
-                .accessibilityAddTraits(value == 0 ? .isSelected : [])
+                title
+            } else {
+                HStack(spacing: 12) {
+                    icon(item.symbol, item.color)
+                    title.frame(maxWidth: .infinity, alignment: .leading)
+                    notUsed
+                }
             }
             HStack(spacing: 0) {
                 ForEach(1...5, id: \.self) { star in
@@ -189,13 +247,14 @@ struct SurveyView: View {
                     } label: {
                         Image(systemName: (value ?? 0) >= star ? "star.fill" : "star")
                             .font(.title2)
-                            .foregroundStyle((value ?? 0) >= star ? Color.yellow : Color.secondary.opacity(0.4))
+                            .foregroundStyle((value ?? 0) >= star ? Color.yellow : Color(.systemGray))
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                 }
             }
+            .opacity(value == 0 ? 0.4 : 1)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(item.title))
             .accessibilityValue(Self.ratingText(value))
@@ -220,22 +279,20 @@ struct SurveyView: View {
         }
     }
 
-    private var feedbackField: some View {
+    private func textField(_ text: Binding<String>, limit: Int) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            TextField("Your text", text: $answers.feedback, axis: .vertical)
-                .lineLimit(6...14)
+            TextField("Your text", text: text, axis: .vertical)
+                .lineLimit(3...8)
                 .focused($writing)
                 .padding(12)
                 .background(Color(.secondarySystemGroupedBackground), in: card)
-                .onChange(of: answers.feedback) { _, text in
-                    if text.count > SurveyAnswers.feedbackLimit {
-                        answers.feedback = String(text.prefix(SurveyAnswers.feedbackLimit))
-                    }
+                .onChange(of: text.wrappedValue) { _, new in
+                    if new.count > limit { text.wrappedValue = String(new.prefix(limit)) }
                 }
             HStack(alignment: .firstTextBaseline) {
                 Text("Please don't enter personal data.")
                 Spacer()
-                Text(verbatim: "\(answers.feedback.count)/\(SurveyAnswers.feedbackLimit)")
+                Text(verbatim: "\(text.wrappedValue.count)/\(limit)")
                     .monospacedDigit()
             }
             .font(.footnote)
@@ -263,26 +320,22 @@ struct SurveyView: View {
                     .font(.footnote)
                     .foregroundStyle(.red)
                     .frame(maxWidth: .infinity, alignment: .leading)
-            } else if step == .feedback {
-                (answers.isEmpty
-                    ? Text("Answer at least one question to send.")
-                    : Text("Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey."))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Question \(step.rawValue + 1) of \(Page.allCases.count)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                ProgressView(value: Double(step.rawValue + 1), total: Double(Page.allCases.count))
-                    .accessibilityHidden(true)
+            // Room for the text while the keyboard is up.
+            if !writing {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Question \(index + 1) of \(pages.count)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    ProgressView(value: Double(index + 1), total: Double(pages.count))
+                        .accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
             }
-            .accessibilityElement(children: .combine)
             HStack(spacing: 12) {
-                if step != .uses {
+                if index > 0 {
                     Button {
-                        move(to: Page(rawValue: step.rawValue - 1))
+                        move(by: -1)
                     } label: {
                         Label("Back", systemImage: "chevron.left")
                             .labelStyle(.iconOnly)
@@ -291,12 +344,13 @@ struct SurveyView: View {
                             .padding(.vertical, 6)
                     }
                     .secondaryButton()
+                    .disabled(sending)
                 }
                 Button {
                     if step == .feedback {
                         Task { await send() }
                     } else {
-                        move(to: Page(rawValue: step.rawValue + 1))
+                        move(by: 1)
                     }
                 } label: {
                     HStack(spacing: 8) {
@@ -325,12 +379,15 @@ struct SurveyView: View {
     private func isAnswered(_ page: Page) -> Bool {
         switch page {
         case .uses: !answers.uses.isEmpty
+        case .usesOther: !answers.usesOther.isBlank
         case .setup: answers.setup != nil
+        case .setupHelp: !answers.setupHelp.isBlank
         case .hardest: answers.hardest != nil
         case .ratings: !answers.ratings.isEmpty
         case .price: answers.price != nil
         case .wish: answers.wish != nil
-        case .feedback: !answers.feedback.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .wishText: !answers.wishText.isBlank
+        case .feedback: !answers.feedback.isBlank
         }
     }
 
@@ -341,14 +398,19 @@ struct SurveyView: View {
             .combined(with: .opacity)
     }
 
-    private func move(to page: Page?) {
-        guard let page else { return }
+    private func move(by offset: Int) {
+        let target = index + offset
+        guard pages.indices.contains(target) else { return }
+        let page = pages[target]
         writing = false
         if outcome == .failed { outcome = nil }
         // The direction first, so the page that leaves slides the right way.
-        forward = page.rawValue > step.rawValue
+        forward = offset > 0
         Task { @MainActor in
             withAnimation(.snappy) { step = page }
+            // VoiceOver reads the new question instead of staying on the button.
+            try? await Task.sleep(for: .milliseconds(400))
+            headingFocused = true
         }
     }
 
@@ -391,9 +453,13 @@ struct SurveyView: View {
         let result = await Survey.send(answers)
         sending = false
         withAnimation { outcome = result }
-        if result == .sent {
+        if result == .sent || result == .alreadySent {
             success += 1
             AccessibilityNotification.Announcement(String(localized: "Sent")).post()
         }
     }
+}
+
+private extension String {
+    var isBlank: Bool { trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 }

@@ -93,12 +93,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "A joystick to walk around",
-      "comment": "Survey: answer to “What would you like most?”",
-      "translation": "用摇杆四处走动"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A location is simulated.",
       "comment": "Shortcuts result",
       "translation": "正在模拟位置。"
@@ -248,6 +242,12 @@
       "english": "Already in Favorites",
       "comment": "GPX import: a place of the file that is saved already",
       "translation": "已在个人收藏中"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Already Sent",
+      "comment": "Survey: title when this iPhone sent before",
+      "translation": "已发送"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1108,6 +1108,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "In your own words, in any language.",
+      "comment": "Survey: hint on the pages for own words",
+      "translation": "用你自己的话，任何语言均可。"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Installing Developer Disk Image",
       "translation": "正在安装开发者磁盘映像"
     },
@@ -1368,6 +1374,12 @@
       "english": "Missing",
       "comment": "Pairing file state",
       "translation": "缺失"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "More languages",
+      "comment": "Survey: an answer to What would you like most?",
+      "translation": "更多语言"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2527,6 +2539,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This iPhone has already sent its answers. Thank you!",
+      "comment": "Survey: text when this iPhone sent before",
+      "translation": "此 iPhone 已发送过回答。谢谢！"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script.",
       "translation": "这是 Lockdown 配对文件。LocSim 需要配置脚本生成的 RPPairing 文件。"
     },
@@ -2675,9 +2693,21 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What did you need help with?",
+      "comment": "Survey: page after I needed help",
+      "translation": "你在哪方面需要帮助？"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What do you use LocSim for?",
       "comment": "Survey: question",
       "translation": "你用 LocSim 做什么？"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What else do you use LocSim for?",
+      "comment": "Survey: page after Something else in the first question",
+      "translation": "你还用 LocSim 做什么？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2690,6 +2720,12 @@
       "english": "What would you like most?",
       "comment": "Survey: question about the most wanted feature",
       "translation": "你最希望增加什么？"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What would you like?",
+      "comment": "Survey: page after Something else in the wishes",
+      "translation": "你希望有什么？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2707,6 +2743,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "When you first set a location, iOS asks to add a VPN configuration. LocSim only uses it to reach this iPhone; no traffic leaves the device through it. If another VPN is selected, iOS turns it off. iOS may also ask for location access, so the simulated location holds while LocSim is in the background.",
       "translation": "首次设定位置时，iOS 会询问是否添加 VPN 配置。LocSim 仅用它来连接此 iPhone，不会有任何流量经由它离开设备。如果已选择其他 VPN，iOS 会将其关闭。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Which languages would you like?",
+      "comment": "Survey: page after More languages",
+      "translation": "你希望增加哪些语言？"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

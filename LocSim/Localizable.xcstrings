@@ -709,53 +709,6 @@
         }
       }
     },
-    "A joystick to walk around" : {
-      "comment" : "Survey: answer to “What would you like most?”",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Joystick zum Herumlaufen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un joystick para moverse"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un joystick pour se déplacer"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un joystick per muoversi"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Een joystick om rond te lopen"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um joystick para andar por aí"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用摇杆四处走动"
-          }
-        }
-      }
-    },
     "A location is simulated." : {
       "comment" : "Shortcuts result",
       "localizations" : {
@@ -2011,6 +1964,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已在个人收藏中"
+          }
+        }
+      }
+    },
+    "Already Sent" : {
+      "comment" : "Survey: title when this iPhone sent before",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya enviada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà envoyé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Già inviato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al verstuurd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já enviada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已发送"
           }
         }
       }
@@ -9047,6 +9047,53 @@
         }
       }
     },
+    "In your own words, in any language." : {
+      "comment" : "Survey: hint on the pages for own words",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In deinen eigenen Worten, in jeder Sprache."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con tus propias palabras, en cualquier idioma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec vos propres mots, dans n’importe quelle langue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con parole tue, in qualsiasi lingua."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In je eigen woorden, in elke taal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com suas próprias palavras, em qualquer idioma."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用你自己的话，任何语言均可。"
+          }
+        }
+      }
+    },
     "Installing Developer Disk Image" : {
       "localizations" : {
         "de" : {
@@ -11274,6 +11321,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缺失"
+          }
+        }
+      }
+    },
+    "More languages" : {
+      "comment" : "Survey: an answer to What would you like most?",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr Sprachen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más idiomas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de langues"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più lingue"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer talen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais idiomas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多语言"
           }
         }
       }
@@ -20849,6 +20943,53 @@
         }
       }
     },
+    "This iPhone has already sent its answers. Thank you!" : {
+      "comment" : "Survey: text when this iPhone sent before",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses iPhone hat seine Antworten bereits gesendet. Danke!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este iPhone ya ha enviado sus respuestas. ¡Gracias!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet iPhone a déjà envoyé ses réponses. Merci !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo iPhone ha già inviato le sue risposte. Grazie!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze iPhone heeft zijn antwoorden al verstuurd. Bedankt!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este iPhone já enviou suas respostas. Obrigado!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 iPhone 已发送过回答。谢谢！"
+          }
+        }
+      }
+    },
     "This is a lockdown pairing file. LocSim needs the RPPairing file from the setup script." : {
       "localizations" : {
         "de" : {
@@ -22063,6 +22204,53 @@
         }
       }
     },
+    "What did you need help with?" : {
+      "comment" : "Survey: page after I needed help",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wobei hast du Hilfe gebraucht?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Con qué necesitaste ayuda?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour quoi avez-vous eu besoin d’aide ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per cosa ti è servito aiuto?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarmee had je hulp nodig?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com o que você precisou de ajuda?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在哪方面需要帮助？"
+          }
+        }
+      }
+    },
     "What do you use LocSim for?" : {
       "comment" : "Survey: question",
       "localizations" : {
@@ -22106,6 +22294,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你用 LocSim 做什么？"
+          }
+        }
+      }
+    },
+    "What else do you use LocSim for?" : {
+      "comment" : "Survey: page after Something else in the first question",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wofür nutzt du LocSim noch?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Para qué más usas LocSim?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À quoi d’autre vous sert LocSim ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per cos’altro usi LocSim?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarvoor gebruik je LocSim nog meer?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para que mais você usa o LocSim?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你还用 LocSim 做什么？"
           }
         }
       }
@@ -22200,6 +22435,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你最希望增加什么？"
+          }
+        }
+      }
+    },
+    "What would you like?" : {
+      "comment" : "Survey: page after Something else in the wishes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was wünschst du dir?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué te gustaría?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’aimeriez-vous ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa vorresti?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat zou je graag willen?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você gostaria?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你希望有什么？"
           }
         }
       }
@@ -22340,6 +22622,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "首次设定位置时，iOS 会询问是否添加 VPN 配置。LocSim 仅用它来连接此 iPhone，不会有任何流量经由它离开设备。如果已选择其他 VPN，iOS 会将其关闭。iOS 也可能请求位置访问权限，以便 LocSim 在后台时模拟位置保持不变。"
+          }
+        }
+      }
+    },
+    "Which languages would you like?" : {
+      "comment" : "Survey: page after More languages",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Sprachen wünschst du dir?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué idiomas te gustaría?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelles langues aimeriez-vous ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quali lingue vorresti?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welke talen zou je graag willen?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quais idiomas você gostaria?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你希望增加哪些语言？"
           }
         }
       }
