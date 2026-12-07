@@ -110,6 +110,41 @@ final class GPXReaderTests: XCTestCase {
         let plan = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 10), (0.001, 0, 70), (0.002, 0, 80)])))
         XCTAssertEqual(plan.path.points.count, 3)
         XCTAssertEqual(try XCTUnwrap(plan.recordedDuration()), 20, accuracy: 0.1)
+        // Arrived within the same second as the point before, then a minute at the same place.
+        let quick = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 0), (0.001, 0, 60), (0.002, 0, 70), (0.003, 0, 80)])))
+        XCTAssertEqual(try XCTUnwrap(quick.recordedDuration()), 30, accuracy: 0.1)
+    }
+
+    func testEqualTimes() throws {
+        // Two points a second, stamped in whole seconds; 0.0001° is about 11.1 m, so 80 km/h.
+        let two = try XCTUnwrap(TrackPlan(track([
+            (0, 0, 0), (0.0001, 0, 0), (0.0002, 0, 1), (0.0003, 0, 1), (0.0004, 0, 2), (0.0005, 0, 2), (0.0006, 0, 3),
+        ])))
+        XCTAssertEqual(try XCTUnwrap(two.recordedDuration()), 3, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(two.recorded()).speed(at: 30), 22.24, accuracy: 0.05)
+        // Three a second: most stretches have no time of their own.
+        let three = try XCTUnwrap(TrackPlan(track([
+            (0, 0, 0), (0.0001, 0, 0), (0.0002, 0, 0), (0.0003, 0, 1), (0.0004, 0, 1), (0.0005, 0, 1), (0.0006, 0, 2),
+        ])))
+        XCTAssertTrue(three.hasTimes)
+        XCTAssertEqual(try XCTUnwrap(three.recordedDuration()), 2, accuracy: 0.01)
+        // Two points with the same time share the span to the next one.
+        let pair = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 10), (0.002, 0, 10), (0.003, 0, 20)])))
+        XCTAssertEqual(try XCTUnwrap(pair.recordedDuration()), 20, accuracy: 0.1)
+        XCTAssertEqual(try XCTUnwrap(pair.recorded()).speed(at: 150), 22.24, accuracy: 0.05)
+        // All at the same time: no speeds.
+        XCTAssertFalse(try XCTUnwrap(TrackPlan(track([(0, 0, 5), (0.001, 0, 5), (0.002, 0, 5)]))).hasTimes)
+    }
+
+    func testTimesOutOfOrder() throws {
+        // A point stamped before the one ahead of it: the way from 10 s to 20 s takes those 10 s.
+        let plan = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, 10), (0.002, 0, 5), (0.003, 0, 20)])))
+        XCTAssertEqual(try XCTUnwrap(plan.recordedDuration()), 20, accuracy: 0.1)
+        XCTAssertEqual(try XCTUnwrap(plan.recorded()).speed(at: 50), 11.12, accuracy: 0.05)
+        XCTAssertEqual(try XCTUnwrap(plan.recorded()).speed(at: 250), 22.24, accuracy: 0.05)
+        // The first point later than the second.
+        let first = try XCTUnwrap(TrackPlan(track([(0, 0, 10), (0.001, 0, 0), (0.002, 0, 20), (0.003, 0, 30)])))
+        XCTAssertEqual(try XCTUnwrap(first.recordedDuration()), 20, accuracy: 0.1)
     }
 
     func testWithoutTimes() throws {
@@ -121,6 +156,9 @@ final class GPXReaderTests: XCTestCase {
         // Times for only a small part of the way say little about the speed.
         let sparse = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.0001, 0, 5), (0.01, 0, nil)])))
         XCTAssertNil(sparse.recorded())
+        // A point without a time between two with times shares their span.
+        let gap = try XCTUnwrap(TrackPlan(track([(0, 0, 0), (0.001, 0, nil), (0.002, 0, 20)])))
+        XCTAssertEqual(try XCTUnwrap(gap.recordedDuration()), 20, accuracy: 0.1)
         XCTAssertNil(TrackPlan(track([(1, 1, 0), (1, 1, 5)])))
         XCTAssertNil(TrackPlan(track([(1, 1, nil)])))
     }

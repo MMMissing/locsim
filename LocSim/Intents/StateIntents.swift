@@ -52,8 +52,10 @@ struct GetSimulatedLocationIntent: AppIntent {
         let c = place.coordinate
         let name = place.name ?? CoordinateParser.format(c)
         // A placemark, so Shortcuts treats it as a location: latitude, longitude, name, maps.
+        // Its position is the one the device reports, a GPS position also where the map is offset.
+        let gps = MapOffset.device(c)
         let placemark = CLPlacemark(
-            location: CLLocation(latitude: c.latitude, longitude: c.longitude), name: name, postalAddress: nil)
+            location: CLLocation(latitude: gps.latitude, longitude: gps.longitude), name: name, postalAddress: nil)
         if session.simulatedPlace == nil {
             return .result(value: placemark, dialog: "Clearing the location did not finish. The device may still simulate \(name).")
         }

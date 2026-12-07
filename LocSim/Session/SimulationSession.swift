@@ -419,6 +419,11 @@ final class SimulationSession: ObservableObject {
         }
     }
 
+    /// Set Location: the pin as it was when tapped.
+    func apply(at coordinate: CLLocationCoordinate2D, name: String?) async {
+        await apply(coordinate, name: name)
+    }
+
     /// For Shortcuts: sets the location and waits for this Set to end, also when it was queued.
     /// The Set runs on its own: if iOS stops the Shortcut, it still finishes, like a tap in the app.
     func setAndWait(_ coordinate: CLLocationCoordinate2D, name: String?) async -> SetOutcome {
@@ -949,17 +954,18 @@ final class SimulationSession: ObservableObject {
         !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
     }
 
-    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`.
+    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`. Returns whether it started.
+    @discardableResult
     func startRoute(
         _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, isAutomatic: Bool, to name: String?,
         mode: RoutePlayer.Mode, roads: String?, factor: Int = 1
-    ) {
+    ) -> Bool {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
-              routeRestLeft == 0 else { return }
+              routeRestLeft == 0 else { return false }
         // A plan made before a Set from a widget, Shortcut or Control Center would jump back to its old start.
         guard let active, let start = path.start?.coordinate, active.distance(to: start) < 1 else {
             write("route not started: the location changed since it was planned")
-            return
+            return false
         }
         // Moves only while LocSim may run in the background; the setting alone does not start it.
         keepAlive.start()
@@ -976,18 +982,23 @@ final class SimulationSession: ObservableObject {
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
         route.follow = true
         routeSpeedNoted = route.currentSpeed
+        routeSpeedNotedAt = Date()
         let speed = route.isAutomatic
             ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
         if let roads { write("route roads: \(roads)") }
         syncActivity()
+        return true
     }
 
     /// A track from a GPX file: its first point is set like any other place, then it plays as a
     /// route. A Set that fails or asks a question first shows as usual, and the track does not start.
     func playTrack(_ track: TrackStart) async {
         guard let start = track.path.start?.coordinate, !Demo.isOn else { return }
-        if active.map({ $0.distance(to: start) >= 1 }) ?? true {
+        // Without a Set only when it can start right away; a Set also ends a route that runs,
+        // e.g. this track played again.
+        let atStart = active.map { $0.distance(to: start) < 1 } ?? false
+        if !(canStartRoute && atStart) {
             guard case .set = await setAndWait(start, name: track.name) else {
                 write("track not started: its first point was not set")
                 return
@@ -998,11 +1009,11 @@ final class SimulationSession: ObservableObject {
             try? await Task.sleep(for: .milliseconds(100))
         }
         let recorded = track.recorded.map { $0 == track.profile } ?? false
-        startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
-                   to: track.name, mode: .track, roads: nil, factor: track.factor)
+        let started = startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
+                                 to: track.name, mode: .track, roads: nil, factor: track.factor)
         // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
         // instead of offering Move Here back to the start.
-        if route.isActive, let end = track.path.end?.coordinate {
+        if started, let end = track.path.end?.coordinate {
             target = end
             // A favorite at the end keeps its name, as when the pin is put there by hand.
             targetName = knownName(for: end) ?? track.name
@@ -1026,7 +1037,13 @@ final class SimulationSession: ObservableObject {
     func endRoute() {
         guard let position = route.stop() else { return }
         logRouteTimes()
+        let moved = active.map { $0.distance(to: position) >= 1 } ?? false
         moveActive(to: position)
+        if moved, !isSimulated {
+            // As at arrival: Recents, Set Last Location and the pin after a restart go to where it ended.
+            recents.add(position, name: nil)
+            LastCoordinate.save(position, name: nil)
+        }
         // A point still on its way may be one step further; the device gets this point right after it.
         if busy { resendAfterWork = true }
         write("route ended at \(CoordinateParser.format(position))")
@@ -1136,13 +1153,20 @@ final class SimulationSession: ObservableObject {
     /// Each change of speed, by hand or by the road in the automatic mode.
     private func noteRouteSpeed() {
         let speed = route.currentSpeed
-        guard abs(speed - routeSpeedNoted) > 0.05 else { return }
+        let change = abs(speed - routeSpeedNoted)
+        guard change > 0.05 else { return }
+        // Recorded speeds differ on nearly every stretch: only clear changes, at most every 20 seconds.
+        if route.route?.mode == .track, route.isAutomatic {
+            guard change > 0.1 * routeSpeedNoted, Date().timeIntervalSince(routeSpeedNotedAt) >= 20 else { return }
+        }
         routeSpeedNoted = speed
+        routeSpeedNotedAt = Date()
         write("route speed \(Int((speed * 3.6).rounded())) km/h\(route.isAutomatic ? " (automatic)" : "")")
         // The Live Activity shows the speed and the arrival, which both change with it.
         syncActivity()
     }
     private var routeSpeedNoted = 0.0
+    private var routeSpeedNotedAt = Date.distantPast
 
     private func routeMovingChanged(_ moving: Bool) {
         guard !isSimulated else { return }
@@ -1241,8 +1265,9 @@ final class SimulationSession: ObservableObject {
                 liveActivity.keepFresh()
                 WidgetSync.keepFresh()
             } else {
-                // Without it iOS suspends LocSim, and a moving route would jump ahead on return.
-                if route.isMoving, !isSimulated {
+                // Without it iOS suspends LocSim, and a moving route would jump ahead on return; one
+                // waiting for the device would go on once it answers.
+                if route.isActive, route.phase != .paused, !isSimulated {
                     write("route paused: no location in the background")
                     route.pause()
                 }
