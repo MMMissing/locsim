@@ -18,6 +18,8 @@ Fixes:
   coordinates there are GPS or Chinese map coordinates
 - Favorites in iCloud: a device that turned it on before the others no longer undoes the first
   rename or deletion made on another device
+- A Google Maps link with a place name and a map view (maps?q=Eiffel+Tower&ll=…) now finds
+  the place instead of setting the middle of the map
 
 ## 1.0 (13), not released yet
 

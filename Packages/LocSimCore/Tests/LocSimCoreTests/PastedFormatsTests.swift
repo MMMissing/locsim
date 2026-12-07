@@ -193,6 +193,19 @@ final class PastedFormatsTests: XCTestCase {
         XCTAssertEqual(parse("https://maps.apple.com/?daddr=Eiffel+Tower&ll=48.8566,2.3522"), paris)
     }
 
+    func testGoogleLinkSearchesTheNameInQ() throws {
+        // ll is only the map view; the name in q is searched instead of the view.
+        let link = "https://maps.google.com/maps?q=Eiffel+Tower&ll=48.87,2.33&z=12"
+        XCTAssertNil(parse(link))
+        XCTAssertEqual(MapLink.placeName(try XCTUnwrap(URL(string: link))), "Eiffel Tower")
+        XCTAssertNil(parse("https://www.google.com/maps?query=10+Downing+Street&ll=51.5,-0.12"))
+        // Coordinates in q still win; Apple links keep reading ll.
+        XCTAssertEqual(parse("https://maps.google.com/maps?q=48.8566,2.3522&ll=45.0,-30.0"), paris)
+        XCTAssertEqual(parse("https://maps.google.com/maps?q=48%C2%B051'23.8%22N+2%C2%B021'07.9%22E&ll=45.0,-30.0")?
+            .latitude ?? 0, 48.8566, accuracy: 1e-4)
+        XCTAssertEqual(parse("https://maps.apple.com/?q=Eiffel+Tower&ll=48.8566,2.3522"), paris)
+    }
+
     func testSlashAndPlusInLinkNames() throws {
         let route = try XCTUnwrap(URL(string: "https://www.google.com/maps/dir/Prague+Castle/Karlova+186%2F25,+Praha/@50.08,14.41,15z"))
         XCTAssertEqual(MapLink.placeName(route), "Karlova 186/25, Praha")

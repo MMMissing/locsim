@@ -287,11 +287,12 @@ public enum CoordinateText {
         let keys = google
             ? ["q", "query", "daddr", "destination", "coordinate", "ll"]
             : ["ll", "coordinate", "q", "query", "daddr", "destination"]
-        var namedDestination = false
+        var namedPlace = false
         for key in keys {
             guard let value = MapLink.value(key, in: url) else { continue }
-            // Google's old route links, daddr=<name>&ll=…: ll is only the map view, the destination is searched.
-            if key == "ll", google, namedDestination { continue }
+            // Google's q=<name>&ll=… and old route links, daddr=<name>&ll=…: ll is only the map view,
+            // the place or destination is searched.
+            if key == "ll", google, namedPlace { continue }
             // "48.85,2.35 (Cafe)": the label in brackets is not part of the coordinates.
             let bare = String(value.prefix { $0 != "(" }).trimmingCharacters(in: .whitespaces)
             // A search term such as "7 11" is a name; only a view or pin may be whole numbers.
@@ -300,7 +301,7 @@ public enum CoordinateText {
             if bare.range(of: #"\d"#, options: .regularExpression) != nil, let c = parseText(bare, oIsWest: oIsWest) {
                 return c
             }
-            if ["daddr", "destination"].contains(key), !bare.isEmpty { namedDestination = true }
+            if ["q", "query", "daddr", "destination"].contains(key), !bare.isEmpty { namedPlace = true }
         }
         // Bing: cp=48.85~2.35
         if let cp = MapLink.value("cp", in: url), let c = pair(cp.replacingOccurrences(of: "~", with: ",")) {
