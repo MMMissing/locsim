@@ -124,7 +124,7 @@ them with `npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FR
 Once, before the build with the survey goes out (from the `site/` folder):
 
 ```
-npx wrangler@4 d1 create locsim-survey      # put the database_id into wrangler.jsonc
+npx wrangler@4 d1 create locsim-survey --jurisdiction=eu --update-config=false   # database_id into wrangler.jsonc
 npx wrangler@4 d1 execute locsim-survey --remote --file schema.sql
 ```
 
