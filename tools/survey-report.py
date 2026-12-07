@@ -23,6 +23,15 @@ QUESTIONS = [
 RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"]
 
 
+# Own words after a choice, then the last question.
+TEXTS = [
+    ("usesOther", "Uses: something else"),
+    ("setupHelp", "Setup: what they needed help with"),
+    ("wishText", "Wishes: which languages [languages] or what else [other]"),
+    ("feedback", "Free texts"),
+]
+
+
 def rows_from(data):
     # wrangler prints a list of results, each with its own rows.
     if isinstance(data, list):
@@ -81,13 +90,17 @@ def main():
         average = f"{sum(stars) / len(stars):.1f}" if stars else "–"
         print(f"  {item:<12} {cells}  {average:>4}  {given.count(0):>8}")
 
-    texts = [(row.get("received", ""), a.get("feedback", "").strip()) for row, a in answers]
-    texts = [t for t in texts if t[1]]
-    print(f"\nFree texts ({len(texts)})")
-    for day, text in sorted(texts):
-        print(f"\n  {day}")
-        for line in text.splitlines():
-            print(f"    {line}")
+    for key, title in TEXTS:
+        texts = [(row.get("received", ""), str(a.get(key, "")).strip(), a.get("wish")) for row, a in answers]
+        texts = [t for t in texts if t[1]]
+        if not texts:
+            continue
+        print(f"\n{title} ({len(texts)})")
+        for day, text, wish in sorted(texts):
+            label = f"  [{wish}]" if key == "wishText" else ""
+            print(f"\n  {day}{label}")
+            for line in text.splitlines():
+                print(f"    {line}")
 
 
 if __name__ == "__main__":
