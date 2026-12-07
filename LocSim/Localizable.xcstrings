@@ -1592,6 +1592,47 @@
         }
       }
     },
+    "Apple Maps in China finds routes only within mainland China. Try Straight Line." : {
+      "comment" : "Route sheet: no route, on an iPhone in China, with a point outside mainland China (Hong Kong, Macau, Taiwan and other countries are outside)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Karten findet in China nur Routen innerhalb Festlandchinas. Versuch es mit „Gerade Linie“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En China, Mapas de Apple solo encuentra rutas dentro de China continental. Prueba con “Línea recta”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Chine, Plans d’Apple ne trouve des itinéraires qu’en Chine continentale. Essayez « Ligne droite »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Cina, Mappe di Apple trova percorsi solo all’interno della Cina continentale. Prova “Linea retta”."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Kaarten vindt in China alleen routes binnen het Chinese vasteland. Probeer ‘Rechte lijn’."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na China, o Apple Maps só encontra rotas dentro da China continental. Tente “Linha Reta”."
+          }
+        }
+      }
+    },
     "As Recorded" : {
       "comment" : "Speed choice for a GPX track: the speeds from the time stamps in the file",
       "localizations" : {

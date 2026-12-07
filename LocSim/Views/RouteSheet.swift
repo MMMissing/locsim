@@ -146,6 +146,8 @@ struct RouteSheet: View {
     @State private var roads: String?
     @State private var finding = false
     @State private var notFound = false
+    /// Not found on an iPhone in China, with a point outside mainland China.
+    @State private var onlyInMainland = false
     /// The break ended while the sheet was open; Start is possible from that moment.
     @State private var breakOver = false
     private let unit = RouteText.unit
@@ -241,7 +243,7 @@ struct RouteSheet: View {
                     .foregroundStyle(.secondary)
             }
         } else if notFound {
-            Text("No route found. Try Straight Line.")
+            Text(notFoundText)
                 .foregroundStyle(.secondary)
         } else if let path {
             LabeledContent("Distance", value: RouteText.distance(path.length, unit))
@@ -342,10 +344,18 @@ struct RouteSheet: View {
             if mode != .straight { RouteSpeech.announce(searchResult(plan.path)) }
         } catch {
             guard !Task.isCancelled else { return }
+            onlyInMainland = RoutePlanner.onlyInMainland(from: start, to: destination)
             notFound = true
-            if mode != .straight { RouteSpeech.announce(String(localized: "No route found. Try Straight Line.")) }
+            session.noteRoute([RoutePlanner.failureLine(error, from: start, to: destination, mode: mode)])
+            if mode != .straight { RouteSpeech.announce(notFoundText) }
         }
         finding = false
+    }
+
+    private var notFoundText: String {
+        onlyInMainland
+            ? String(localized: "Apple Maps in China finds routes only within mainland China. Try Straight Line.")
+            : String(localized: "No route found. Try Straight Line.")
     }
 
     /// What the summary shows once a route is found, for VoiceOver.
