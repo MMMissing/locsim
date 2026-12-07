@@ -568,6 +568,100 @@
         }
       }
     },
+    "%@: not used" : {
+      "comment" : "Survey, VoiceOver: the Not used button of a feature; %@ is the feature, e.g. Routes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: nicht genutzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: no lo uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ : pas utilisé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: non usato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: niet gebruikt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: não uso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：未使用"
+          }
+        }
+      }
+    },
+    "%lld of 5 stars" : {
+      "comment" : "Survey, VoiceOver: the rating of a feature, e.g. 4 of 5 stars",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von 5 Sternen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de 5 estrellas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sur 5 étoiles"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld su 5 stelle"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld van 5 sterren"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de 5 estrelas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 星（满分 5 星）"
+          }
+        }
+      }
+    },
     "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@." : {
       "comment" : "Routes: after an hour of movement the location has to rest; the time left until it may move again",
       "localizations" : {
@@ -1967,6 +2061,53 @@
         }
       }
     },
+    "Answer at least one question to send." : {
+      "comment" : "Survey: below the last question while nothing is answered",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beantworte mindestens eine Frage, um zu senden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responde al menos una pregunta para enviar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répondez à au moins une question pour envoyer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rispondi ad almeno una domanda per inviare."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beantwoord minstens één vraag om te versturen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responda pelo menos uma pergunta para enviar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请至少回答一个问题后再发送。"
+          }
+        }
+      }
+    },
     "Anything else?" : {
       "comment" : "Survey: free text question",
       "localizations" : {
@@ -2104,6 +2245,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在中国，Apple 地图只能查找中国大陆境内的路线。请尝试“直线”。"
+          }
+        }
+      }
+    },
+    "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers." : {
+      "comment" : "Survey invitation: DeviceCheck; keep the name DeviceCheck",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apples DeviceCheck bestätigt, dass die Antworten von einem echten iPhone kommen, sodass jedes iPhone einmal senden kann. Apple sieht deine Antworten nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone puede enviarlas una vez. Apple no ve tus respuestas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DeviceCheck d’Apple confirme que les réponses proviennent d’un vrai iPhone ; chaque iPhone peut ainsi les envoyer une fois. Apple ne voit pas vos réponses."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DeviceCheck di Apple conferma che le risposte provengono da un vero iPhone, così ogni iPhone può inviarle una volta. Apple non vede le tue risposte."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apples DeviceCheck bevestigt dat de antwoorden van een echte iPhone komen, zodat elke iPhone één keer kan versturen. Apple ziet je antwoorden niet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O DeviceCheck da Apple confirma que as respostas vêm de um iPhone real, assim cada iPhone pode enviá-las uma vez. A Apple não vê suas respostas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 的 DeviceCheck 会确认回答来自真实的 iPhone，因此每台 iPhone 只能发送一次。Apple 看不到你的回答。"
           }
         }
       }
@@ -2574,6 +2762,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自动 · %@"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Survey: goes to the previous question",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terug"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        }
+      }
+    },
+    "Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, one at a time, about two minutes. Every question is optional." : {
+      "comment" : "Survey invitation: introduction",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevor LocSim in den App Store kommt, möchten wir wissen, wie es bei dir funktioniert: sieben kurze Fragen, eine nach der anderen, etwa zwei Minuten. Jede Frage ist freiwillig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de que LocSim llegue al App Store, nos gustaría saber qué tal te funciona: siete preguntas breves, una a una, unos dos minutos. Todas las preguntas son opcionales."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous : sept questions courtes, une à la fois, environ deux minutes. Chaque question est facultative."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima che LocSim arrivi sull’App Store, vorremmo sapere come funziona per te: sette domande brevi, una alla volta, circa due minuti. Ogni domanda è facoltativa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voordat LocSim in de App Store komt, willen we graag weten hoe het voor jou werkt: zeven korte vragen, één voor één, ongeveer twee minuten. Elke vraag is optioneel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de o LocSim chegar à App Store, queremos saber como ele funciona para você: sete perguntas curtas, uma de cada vez, cerca de dois minutos. Todas as perguntas são opcionais."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 LocSim 上架 App Store 之前，我们想了解它对你来说效果如何：七个简短问题，逐一回答，大约两分钟。每个问题都可以不答。"
           }
         }
       }
@@ -3896,6 +4178,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "位置未能清除完成。设备可能仍在模拟该位置。"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Closes the survey or its invitation",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
           }
         }
       }
@@ -6988,49 +7317,49 @@
         }
       }
     },
-    "Feedback, problems, ideas" : {
-      "comment" : "Survey: placeholder of the free text field",
+    "Feedback, problems or ideas, in any language." : {
+      "comment" : "Survey: hint for the free text",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feedback, Probleme, Ideen"
+            "value" : "Feedback, Probleme oder Ideen, in jeder Sprache."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comentarios, problemas, ideas"
+            "value" : "Comentarios, problemas o ideas, en cualquier idioma."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avis, problèmes, idées"
+            "value" : "Avis, problèmes ou idées, dans n’importe quelle langue."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feedback, problemi, idee"
+            "value" : "Feedback, problemi o idee, in qualsiasi lingua."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feedback, problemen, ideeën"
+            "value" : "Feedback, problemen of ideeën, in elke taal."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feedback, problemas, ideias"
+            "value" : "Feedback, problemas ou ideias, em qualquer idioma."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "反馈、问题、想法"
+            "value" : "反馈、问题或想法，任何语言均可。"
           }
         }
       }
@@ -7783,49 +8112,49 @@
         }
       }
     },
-    "Help shape LocSim before its App Store release: a few short questions, about two minutes. Every question is optional." : {
-      "comment" : "Survey: introduction",
+    "Help Shape LocSim" : {
+      "comment" : "Survey invitation: title",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestalte LocSim vor dem Start im App Store mit: ein paar kurze Fragen, etwa zwei Minuten. Jede Frage ist freiwillig."
+            "value" : "Gestalte LocSim mit"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayuda a dar forma a LocSim antes de su lanzamiento en el App Store: unas pocas preguntas breves, unos dos minutos. Todas las preguntas son opcionales."
+            "value" : "Ayuda a dar forma a LocSim"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aidez à façonner LocSim avant sa sortie sur l’App Store : quelques questions courtes, environ deux minutes. Chaque question est facultative."
+            "value" : "Contribuez à LocSim"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aiuta a dare forma a LocSim prima dell’uscita sull’App Store: poche domande brevi, circa due minuti. Ogni domanda è facoltativa."
+            "value" : "Aiuta a dare forma a LocSim"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Help LocSim vorm te geven vóór de release in de App Store: een paar korte vragen, ongeveer twee minuten. Elke vraag is optioneel."
+            "value" : "Denk mee over LocSim"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajude a moldar o LocSim antes do lançamento na App Store: algumas perguntas curtas, cerca de dois minutos. Todas as perguntas são opcionais."
+            "value" : "Ajude a moldar o LocSim"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 LocSim 登陆 App Store 之前帮助我们完善它：几个简短的问题，大约两分钟。每个问题都可以不答。"
+            "value" : "帮助完善 LocSim"
           }
         }
       }
@@ -9178,6 +9507,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在后台保持"
+          }
+        }
+      }
+    },
+    "Kept 90 Days at Most" : {
+      "comment" : "Survey invitation: point about how long answers are kept",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höchstens 90 Tage gespeichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardan 90 días como máximo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservées 90 jours au plus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservate al massimo 90 giorni"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hooguit 90 dagen bewaard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardadas por no máximo 90 dias"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最多保存 90 天"
           }
         }
       }
@@ -11322,6 +11698,53 @@
         }
       }
     },
+    "Next" : {
+      "comment" : "Survey: goes to the next question after an answer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一题"
+          }
+        }
+      }
+    },
     "No coordinates found in “%@”." : {
       "localizations" : {
         "de" : {
@@ -11502,6 +11925,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前没有模拟位置。"
+          }
+        }
+      }
+    },
+    "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text." : {
+      "comment" : "Survey invitation: what is sent",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version und Sprache. Bitte gib im freien Text keine persönlichen Daten ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin nombre, dirección de correo, ubicación ni identificador del dispositivo. Se envían también la versión de la app, el modelo de iPhone, la versión de iOS y el idioma. No introduzcas datos personales en el texto libre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ni nom, ni adresse e-mail, ni position, ni identifiant d’appareil. Sont envoyés avec : la version de l’app, le modèle d’iPhone, la version d’iOS et la langue. Merci de ne pas saisir de données personnelles dans le texte libre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun nome, indirizzo email, posizione o identificativo del dispositivo. Vengono inviati anche versione dell’app, modello di iPhone, versione di iOS e lingua. Non inserire dati personali nel testo libero."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen naam, e-mailadres, locatie of apparaat-ID. Meegestuurd worden de appversie, het iPhone-model, de iOS-versie en de taal. Vul geen persoonsgegevens in de vrije tekst in."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem nome, endereço de e-mail, localização ou identificador do dispositivo. Também são enviados a versão do app, o modelo do iPhone, a versão do iOS e o idioma. Não insira dados pessoais no texto livre."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本和语言。请勿在自由文本中填写个人信息。"
           }
         }
       }
@@ -11878,6 +12348,53 @@
         }
       }
     },
+    "Not rated" : {
+      "comment" : "Survey, VoiceOver: a feature without stars yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht bewertet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin valorar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas noté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non valutato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet beoordeeld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem avaliação"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未评分"
+          }
+        }
+      }
+    },
     "Not used" : {
       "comment" : "Survey: rating of a feature the person does not use",
       "localizations" : {
@@ -11968,6 +12485,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "都不难"
+          }
+        }
+      }
+    },
+    "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here." : {
+      "comment" : "Survey invitation: consent",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts wird gesendet, bevor du nach der letzten Frage auf „Senden“ tippst. Mit dem Senden willigst du ein, dass deine Antworten wie hier beschrieben genutzt werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se envía nada hasta que tocas Enviar después de la última pregunta. Al enviar, aceptas que tus respuestas se usen como se describe aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est envoyé avant que vous touchiez Envoyer après la dernière question. En envoyant, vous acceptez que vos réponses soient utilisées comme décrit ici."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non viene inviato nulla finché non tocchi Invia dopo l’ultima domanda. Inviando, accetti che le tue risposte vengano usate come descritto qui."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er wordt niets verstuurd tot je na de laatste vraag op Verstuur tikt. Door te versturen ga je ermee akkoord dat je antwoorden worden gebruikt zoals hier beschreven."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é enviado até você tocar em Enviar após a última pergunta. Ao enviar, você concorda que suas respostas sejam usadas como descrito aqui."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处所述使用你的回答。"
           }
         }
       }
@@ -12393,49 +12957,49 @@
         }
       }
     },
-    "Only when you tap Send, your answers go to locsim.rockykln.com without your name, together with the app version, iPhone model, iOS version and language. They are kept 90 days at most." : {
-      "comment" : "Survey: what is sent; “Send” is the button at the end",
+    "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language." : {
+      "comment" : "Survey: below the last question",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erst wenn du auf „Senden“ tippst, gehen deine Antworten ohne deinen Namen an locsim.rockykln.com, zusammen mit App-Version, iPhone-Modell, iOS-Version und Sprache. Sie werden höchstens 90 Tage aufbewahrt."
+            "value" : "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version und Sprache."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo cuando tocas “Enviar”, tus respuestas se envían sin tu nombre a locsim.rockykln.com, junto con la versión de la app, el modelo de iPhone, la versión de iOS y el idioma. Se guardan 90 días como máximo."
+            "value" : "Tus respuestas solo se envían cuando tocas Enviar, con la versión de la app, el modelo de iPhone, la versión de iOS y el idioma."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce n’est que lorsque vous touchez « Envoyer » que vos réponses partent sans votre nom vers locsim.rockykln.com, avec la version de l’app, le modèle d’iPhone, la version d’iOS et la langue. Elles sont conservées 90 jours au maximum."
+            "value" : "Vos réponses ne sont envoyées que lorsque vous touchez Envoyer, avec la version de l’app, le modèle d’iPhone, la version d’iOS et la langue."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo quando tocchi “Invia”, le tue risposte vanno senza il tuo nome a locsim.rockykln.com, insieme alla versione dell’app, al modello di iPhone, alla versione di iOS e alla lingua. Vengono conservate al massimo 90 giorni."
+            "value" : "Le tue risposte vengono inviate solo quando tocchi Invia, con versione dell’app, modello di iPhone, versione di iOS e lingua."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas als je op ‘Verstuur’ tikt, gaan je antwoorden zonder je naam naar locsim.rockykln.com, samen met de appversie, het iPhone-model, de iOS-versie en de taal. Ze worden maximaal 90 dagen bewaard."
+            "value" : "Pas als je op Verstuur tikt, worden je antwoorden verstuurd, met de appversie, het iPhone-model, de iOS-versie en de taal."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só quando você toca em “Enviar”, suas respostas vão sem o seu nome para locsim.rockykln.com, junto com a versão do app, o modelo do iPhone, a versão do iOS e o idioma. Elas são guardadas por no máximo 90 dias."
+            "value" : "Suas respostas só são enviadas quando você toca em Enviar, com a versão do app, o modelo do iPhone, a versão do iOS e o idioma."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只有在你轻点“发送”后，你的回答才会以不含姓名的方式发送到 locsim.rockykln.com，并附带 App 版本、iPhone 机型、iOS 版本和语言。这些数据最多保存 90 天。"
+            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本和语言一起发送。"
           }
         }
       }
@@ -14159,6 +14723,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐私政策"
+          }
+        }
+      }
+    },
+    "Protected Against Misuse" : {
+      "comment" : "Survey invitation: point about DeviceCheck",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschützt vor Missbrauch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protegida contra abusos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protégé contre les abus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protetto dagli abusi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschermd tegen misbruik"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protegida contra abusos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防止滥用"
+          }
+        }
+      }
+    },
+    "Question %lld of %lld" : {
+      "comment" : "Survey: progress, e.g. Question 2 of 7",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage %lld von %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta %lld de %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question %lld sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domanda %lld di %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag %lld van %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunta %lld de %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 题，共 %lld 题"
           }
         }
       }
@@ -17811,6 +18469,53 @@
         }
       }
     },
+    "Skip" : {
+      "comment" : "Survey: goes to the next question without an answer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salta"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overslaan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pular"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳过"
+          }
+        }
+      }
+    },
     "Social or dating apps" : {
       "comment" : "Survey: answer to “What do you use LocSim for?”",
       "localizations" : {
@@ -18232,6 +18937,53 @@
         }
       }
     },
+    "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored." : {
+      "comment" : "Survey invitation: storage and deletion",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In unserem Auftrag bei Cloudflare gespeichert. Jede Antwort wird spätestens nach 90 Tagen gelöscht und alle, sobald LocSim in den App Store kommt. Deine IP-Adresse wird nicht gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardan en Cloudflare por encargo nuestro. Cada respuesta se elimina como muy tarde a los 90 días, y todas cuando LocSim llegue al App Store. Tu dirección IP no se guarda."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stockées chez Cloudflare pour notre compte. Chaque réponse est supprimée au plus tard après 90 jours, et toutes lorsque LocSim arrive sur l’App Store. Votre adresse IP n’est pas stockée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservate presso Cloudflare per nostro conto. Ogni risposta viene cancellata al più tardi dopo 90 giorni, e tutte quando LocSim arriva sull’App Store. Il tuo indirizzo IP non viene conservato."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In onze opdracht opgeslagen bij Cloudflare. Elk antwoord wordt uiterlijk na 90 dagen verwijderd, en alle antwoorden zodra LocSim in de App Store komt. Je IP-adres wordt niet opgeslagen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armazenadas na Cloudflare em nosso nome. Cada resposta é excluída no máximo após 90 dias, e todas quando o LocSim chegar à App Store. Seu endereço IP não é armazenado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Cloudflare 代我们存储。每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会被存储。"
+          }
+        }
+      }
+    },
     "StosVPN and LocalDevVPN" : {
       "comment" : "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
       "localizations" : {
@@ -18466,6 +19218,53 @@
         }
       }
     },
+    "Take Part" : {
+      "comment" : "Survey invitation: button that opens the questions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitmachen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partecipa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doe mee"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参与"
+          }
+        }
+      }
+    },
     "Tap Set Location to connect again." : {
       "localizations" : {
         "de" : {
@@ -18508,6 +19307,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "轻点“设定位置”以重新连接。"
+          }
+        }
+      }
+    },
+    "Tap the stars, or Not used for what you don't use." : {
+      "comment" : "Survey: hint for the star ratings; Not used is the button next to each feature",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf die Sterne oder auf „Nicht genutzt“ bei allem, was du nicht nutzt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca las estrellas, o No lo uso para lo que no usas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez les étoiles, ou Pas utilisé pour ce que vous n’utilisez pas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca le stelle, oppure Non usato per ciò che non usi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op de sterren, of op Niet gebruikt voor wat je niet gebruikt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque nas estrelas, ou em Não uso para o que você não usa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按星级；未使用的功能请点按“未使用”。"
           }
         }
       }
@@ -18559,49 +19405,96 @@
         }
       }
     },
-    "Thank you! Your answers were sent." : {
-      "comment" : "Survey: after sending",
+    "Thank you for your interest." : {
+      "comment" : "Survey: text when it has ended",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Danke! Deine Antworten wurden gesendet."
+            "value" : "Danke für dein Interesse."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¡Gracias! Tus respuestas se han enviado."
+            "value" : "Gracias por tu interés."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merci ! Vos réponses ont été envoyées."
+            "value" : "Merci de votre intérêt."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grazie! Le tue risposte sono state inviate."
+            "value" : "Grazie per l’interesse."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedankt! Je antwoorden zijn verstuurd."
+            "value" : "Bedankt voor je interesse."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obrigado! Suas respostas foram enviadas."
+            "value" : "Obrigado pelo interesse."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "谢谢！你的回答已发送。"
+            "value" : "感谢你的关注。"
+          }
+        }
+      }
+    },
+    "Thank You!" : {
+      "comment" : "Survey: title after sending",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Gracias!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grazie!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedankt!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrigado!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "谢谢！"
           }
         }
       }
@@ -19627,49 +20520,49 @@
         }
       }
     },
-    "The survey has ended. Thank you for your interest." : {
-      "comment" : "Survey: the server no longer takes answers",
+    "The Survey Has Ended" : {
+      "comment" : "Survey: title when the server no longer takes answers",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Umfrage ist beendet. Danke für dein Interesse."
+            "value" : "Die Umfrage ist beendet"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La encuesta ha terminado. Gracias por tu interés."
+            "value" : "La encuesta ha terminado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le sondage est terminé. Merci de votre intérêt."
+            "value" : "Le sondage est terminé"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il sondaggio è terminato. Grazie per l’interesse."
+            "value" : "Il sondaggio è terminato"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De enquête is afgelopen. Bedankt voor je interesse."
+            "value" : "De enquête is afgelopen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A pesquisa terminou. Obrigado pelo interesse."
+            "value" : "A pesquisa terminou"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "问卷调查已结束。感谢你的关注。"
+            "value" : "问卷调查已结束"
           }
         }
       }
@@ -20937,6 +21830,53 @@
         }
       }
     },
+    "Voluntary" : {
+      "comment" : "Survey invitation: point about taking part being voluntary",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freiwillig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voluntario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facultatif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volontario"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrijwillig"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voluntário"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自愿参与"
+          }
+        }
+      }
+    },
     "Walk" : {
       "comment" : "Route speed preset",
       "localizations" : {
@@ -21544,143 +22484,49 @@
         }
       }
     },
-    "Works mostly" : {
-      "comment" : "Survey: rating of a feature",
+    "Without Your Name" : {
+      "comment" : "Survey invitation: point about the answers carrying no name",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funktioniert meistens"
+            "value" : "Ohne deinen Namen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funciona casi siempre"
+            "value" : "Sin tu nombre"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fonctionne la plupart du temps"
+            "value" : "Sans votre nom"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funziona quasi sempre"
+            "value" : "Senza il tuo nome"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werkt meestal"
+            "value" : "Zonder je naam"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funciona na maioria das vezes"
+            "value" : "Sem o seu nome"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "基本可用"
-          }
-        }
-      }
-    },
-    "Works poorly" : {
-      "comment" : "Survey: rating of a feature",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funktioniert schlecht"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona mal"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonctionne mal"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funziona male"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Werkt slecht"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona mal"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不太好用"
-          }
-        }
-      }
-    },
-    "Works well" : {
-      "comment" : "Survey: rating of a feature",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funktioniert gut"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona bien"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonctionne bien"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funziona bene"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Werkt goed"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona bem"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "运行良好"
+            "value" : "不含你的姓名"
           }
         }
       }
@@ -21778,6 +22624,53 @@
         }
       }
     },
+    "You can also take part later in Settings, until %@." : {
+      "comment" : "Survey invitation; %@ is the last day, e.g. 31 January 2027",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst auch später in den Einstellungen mitmachen, bis zum %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También puedes participar más tarde en Ajustes, hasta el %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez aussi participer plus tard dans les Réglages, jusqu’au %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi partecipare anche più tardi nelle Impostazioni, fino al %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt ook later meedoen via Instellingen, tot en met %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você também pode participar depois em Ajustes, até %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你也可以稍后在“设置”中参与，截止日期为 %@。"
+          }
+        }
+      }
+    },
     "You can also tap Clear to try again." : {
       "localizations" : {
         "de" : {
@@ -21820,6 +22713,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你也可以轻点“清除”重试。"
+          }
+        }
+      }
+    },
+    "Your answers were sent. They help shape LocSim for the App Store." : {
+      "comment" : "Survey: text after sending",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Antworten wurden gesendet. Sie helfen, LocSim für den App Store zu gestalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus respuestas se han enviado. Ayudan a dar forma a LocSim para el App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos réponses ont été envoyées. Elles aident à préparer LocSim pour l’App Store."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue risposte sono state inviate. Aiutano a dare forma a LocSim per l’App Store."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je antwoorden zijn verstuurd. Ze helpen LocSim vorm te geven voor de App Store."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas respostas foram enviadas. Elas ajudam a moldar o LocSim para a App Store."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的回答已发送，将帮助我们为 App Store 完善 LocSim。"
+          }
+        }
+      }
+    },
+    "Your text" : {
+      "comment" : "Survey: placeholder of the free text field",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Text"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu texto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre texte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo testo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je tekst"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu texto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的文字"
           }
         }
       }

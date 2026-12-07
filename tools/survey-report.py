@@ -2,9 +2,11 @@
 """Summary of the survey answers.
 
 Input is the JSON that `wrangler d1 execute ... --json` writes (see docs/RELEASING.md).
-Prints counts per question and the free texts; writes nothing.
+Prints counts per question and the free texts; writes nothing. Test answers (from builds run
+from Xcode) are left out, or shown alone with --test.
 
     python3 tools/survey-report.py answers.json
+    python3 tools/survey-report.py answers.json --test
 """
 
 import json
@@ -19,7 +21,6 @@ QUESTIONS = [
     ("wish", "What would you like most?"),
 ]
 RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"]
-RATINGS = ["good", "okay", "poor", "unused"]
 
 
 def rows_from(data):
@@ -37,18 +38,23 @@ def table(title, counter, total):
 
 
 def main():
-    if len(sys.argv) != 2:
+    arguments = sys.argv[1:]
+    tests = "--test" in arguments
+    files = [a for a in arguments if a != "--test"]
+    if len(files) != 1 or len(arguments) - len(files) > 1:
         sys.exit(__doc__)
-    with open(sys.argv[1], encoding="utf-8") as f:
+    with open(files[0], encoding="utf-8") as f:
         rows = rows_from(json.load(f))
     answers = []
     for row in rows:
+        if bool(row.get("test")) != tests:
+            continue
         try:
             answers.append((row, json.loads(row["answers"])))
         except (KeyError, TypeError, ValueError):
             continue
     total = len(answers)
-    print(f"{total} answers")
+    print(f"{total} test answers" if tests else f"{total} answers")
     if not total:
         return
 
@@ -65,11 +71,15 @@ def main():
                 counter[value] += 1
         table(title, counter, total)
 
-    print("\nHow well does it work? (good / okay / poor / unused)")
+    print("\nHow well does it work? (answers with 1 to 5 stars, average, not used)")
+    print(f"  {'':<12} {'1':>4}  {'2':>4}  {'3':>4}  {'4':>4}  {'5':>4}   avg  not used")
     for item in RATED:
-        counter = Counter(a.get("ratings", {}).get(item) for _, a in answers)
-        cells = "  ".join(f"{counter.get(r, 0):>4}" for r in RATINGS)
-        print(f"  {item:<12} {cells}")
+        given = [a.get("ratings", {}).get(item) for _, a in answers]
+        stars = [v for v in given if isinstance(v, int) and 1 <= v <= 5]
+        counter = Counter(stars)
+        cells = "  ".join(f"{counter.get(n, 0):>4}" for n in range(1, 6))
+        average = f"{sum(stars) / len(stars):.1f}" if stars else "–"
+        print(f"  {item:<12} {cells}  {average:>4}  {given.count(0):>8}")
 
     texts = [(row.get("received", ""), a.get("feedback", "").strip()) for row, a in answers]
     texts = [t for t in texts if t[1]]

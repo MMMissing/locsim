@@ -109,13 +109,17 @@ Requests for Early Access arrive at locsim@rockykln.com
 
 ## Survey
 
-Build 14 brings a survey (`LocSim/Session/Survey.swift`, `LocSim/Views/SurveyView.swift`). It
-opens once by itself and stays at the top of Settings until it is sent or ends on 31 January
-2027. The answers go to the website's Worker (`site/src/survey.mjs`, path `/api/survey`), which
+Build 14 brings a survey (`LocSim/Session/Survey.swift`, `LocSim/Views/SurveyInviteView.swift`,
+`LocSim/Views/SurveyView.swift`). Its invitation shows once per installation, about two seconds
+after What's New (or in a later session, once a location was set), and the survey stays at the
+top of Settings until it is sent or ends on 31 January 2027. The answers go to the website's Worker (`site/src/survey.mjs`, path `/api/survey`), which
 keeps them in the D1 database `locsim-survey`: without IP address, with the app version, model
 identifier, iOS version, language and a hash of a random ID that allows one set of answers per
-installation. A daily cron in the same Worker deletes answers 90 days after they arrived. Answers
-from builds run from Xcode are marked as test answers.
+installation. A daily cron in the same Worker deletes answers 90 days after they arrived.
+
+Builds run from Xcode invite on every launch and can send again. Their answers are marked as
+test answers, do not set the iPhone's DeviceCheck bit and are left out of the report; delete
+them with `npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers WHERE test = 1"`.
 
 Once, before the build with the survey goes out (from the `site/` folder):
 
@@ -146,8 +150,8 @@ To evaluate:
 
 ```
 npx wrangler@4 d1 execute locsim-survey --remote --json \
-  --command "SELECT received, app, device, ios, language, answers FROM answers WHERE test = 0" > answers.json
-python3 tools/survey-report.py answers.json
+  --command "SELECT received, app, device, ios, language, test, answers FROM answers" > answers.json
+python3 tools/survey-report.py answers.json          # --test for the test answers alone
 ```
 
 **Before the first App Store release** all answers are deleted (the privacy policy promises it):
