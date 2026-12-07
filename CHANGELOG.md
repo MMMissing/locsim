@@ -20,6 +20,7 @@ Fixes:
   rename or deletion made on another device
 - A Google Maps link with a place name and a map view (maps?q=Eiffel+Tower&ll=…) now finds
   the place instead of setting the middle of the map
+- Set Coordinates in Shortcuts takes whole numbers without a space, such as 35,139
 
 ## 1.0 (13), not released yet
 

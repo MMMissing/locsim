@@ -111,6 +111,19 @@ final class PastedFormatsTests: XCTestCase {
         XCTAssertNil(CoordinateText.parse("91, 0", language: "en", allowWholeNumbers: true))
     }
 
+    func testWholeNumbersWithoutSpaceAreNoThousands() {
+        let pairs: [(String, Double, Double)] = [("35,139", 35, 139), ("-33,151", -33, 151), ("52,100", 52, 100),
+                                                 ("1,103", 1, 103)]
+        for (text, lat, lon) in pairs {
+            XCTAssertEqual(CoordinateText.parse(text, language: "en", allowWholeNumbers: true),
+                           Coordinate(latitude: lat, longitude: lon), text)
+            XCTAssertNil(parse(text), text)
+        }
+        for text in ["1,234.5", "1.000,50", "1,000,000", "1.000.000"] {
+            XCTAssertNil(CoordinateText.parse(text, language: "en", allowWholeNumbers: true), text)
+        }
+    }
+
     func testRouteDestinations() throws {
         let osm = "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car"
             + "&route=52.52%2C13.405%3B48.8566%2C2.3522#map=6/50.68/7.88"

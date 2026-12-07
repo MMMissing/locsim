@@ -168,8 +168,10 @@ public enum CoordinateText {
     /// way to "48,8566 2,3522", "3 4", prices like "1.000,50" and "1,000", and "4.88566E1".
     private static func isRejectedNumber(_ text: String, allowWholeNumbers: Bool) -> Bool {
         let range = NSRange(text.startIndex..., in: text)
-        if !allowWholeNumbers, bareIntegers.firstMatch(in: text, range: range) != nil { return true }
-        if thousands.firstMatch(in: text, range: range) != nil { return true }
+        let wholeNumbers = bareIntegers.firstMatch(in: text, range: range) != nil
+        if !allowWholeNumbers, wholeNumbers { return true }
+        // Where whole numbers count, "35,139" is two of them, not one thousands number.
+        if !wholeNumbers, thousands.firstMatch(in: text, range: range) != nil { return true }
         if joinedByDash.firstMatch(in: text, range: range) != nil { return true }
         // "N48.85E2.35" has a letter for the latitude, so its E is a hemisphere, not an exponent.
         return exponent.firstMatch(in: text, range: range) != nil
