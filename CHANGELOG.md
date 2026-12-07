@@ -31,6 +31,26 @@ Fixes:
   a place name, are no longer saved as the place name, as with Set Coordinates: a named recent
   place there keeps its name, and a new coordinate format applies to them too
 - Recent Locations take the new name of a renamed favorite instead of keeping the old one
+- Play Track while a route runs ends that route and plays the track, also the same track again;
+  before, nothing started and only the pin moved to the end of the track
+- Resume right after Pause, while a point was still on its way, no longer makes the route
+  stand for a few seconds and step back a little
+- A route waiting for the device also pauses when Keep Location in Background is turned off,
+  or LocSim goes to the background without it; before, it went on by itself once the device
+  answered, stopped in the background and jumped ahead on return
+- GPX tracks with several points a second, stamped in whole seconds, play at their recorded
+  speeds; before, two points a second played at half speed, and three or more had no recorded
+  speeds
+- Tracks at their recorded speeds no longer update the Live Activity and write a log line on
+  nearly every point; a new speed shows when it differs clearly, at most every 20 seconds
+- A track played before LocSim has its VPN configuration plays once the notice about it is
+  answered; before, Continue only set the track's first point
+- A question that comes while a GPX file is open, e.g. about another VPN, shows once the file
+  is closed instead of getting lost
+- Set Location sets the place the pin had when it was tapped, also when a Shortcut moves the
+  pin right after
+- End Route counts as a Set of where the route ended, as arrival does: Set Last Location,
+  Recents and the pin after a restart go there instead of back to the start
 
 ## 1.0 (13), not released yet
 

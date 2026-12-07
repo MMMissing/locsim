@@ -260,21 +260,32 @@ public struct TrackPlan: Equatable, Sendable {
         var left: Date?
     }
 
-    /// Speeds between consecutive points with time stamps; time spent standing is left out, a route
-    /// moves all the time. Stretches without times take the speed of the stretch before; without
-    /// times for most of the way there are no speeds.
+    /// Speeds between points with time stamps; time spent standing is left out, a route moves all
+    /// the time. Points with the same time as the one before (several a second, stamped in whole
+    /// seconds), an earlier time or none share the speed from the last point whose time moved on to
+    /// the next later one. Without times for most of the way there are no speeds.
     private static func pieces(_ points: [Stop], offsets: [Double]) -> [SpeedProfile.Piece] {
         var pieces: [SpeedProfile.Piece] = []
         var measured = 0.0
-        for i in 1..<points.count {
-            guard let t0 = points[i - 1].left, let t1 = points[i].arrived else { continue }
-            let seconds = t1.timeIntervalSince(t0)
-            let meters = offsets[i] - offsets[i - 1]
-            guard seconds > 0, meters > 0 else { continue }
-            let speed = meters / seconds
-            guard speed >= minimumSpeed else { continue }
-            pieces.append(.init(start: offsets[i - 1], speed: speed))
-            measured += meters
+        var anchor: (index: Int, time: Date)?
+        for i in points.indices {
+            guard let arrived = points[i].arrived, let left = points[i].left else { continue }
+            guard let from = anchor else {
+                anchor = (i, left)
+                continue
+            }
+            if arrived > from.time {
+                let meters = offsets[i] - offsets[from.index]
+                let speed = meters / arrived.timeIntervalSince(from.time)
+                if meters > 0, speed >= minimumSpeed {
+                    pieces.append(.init(start: offsets[from.index], speed: speed))
+                    measured += meters
+                }
+                anchor = (i, left)
+            } else if left > from.time {
+                // Stood here after arriving within the same second: the standing is left out.
+                anchor = (i, left)
+            }
         }
         // A few stamps in a long track say little about its speed.
         guard measured >= 0.5 * (offsets.last ?? 0) else { return [] }

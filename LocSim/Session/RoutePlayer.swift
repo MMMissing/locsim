@@ -169,10 +169,11 @@ final class RoutePlayer: ObservableObject {
         return held
     }
 
+    /// Also while it waits for the device: the device answering again would let it go on by itself.
     func pause() {
-        guard route != nil, phase == .moving else { return }
+        guard route != nil, phase != .paused else { return }
+        // Kept: a point still on its way finishes, and Resume waits for it.
         task?.cancel()
-        task = nil
         progress.hold(at: sentDistance)
         shownPosition = position
         statusPosition = position
@@ -287,8 +288,11 @@ final class RoutePlayer: ObservableObject {
     }
 
     private func run() {
-        task?.cancel()
+        let previous = task
+        previous?.cancel()
         task = Task { [weak self] in
+            // A point sent before a Pause may still be on its way; until it arrives the device is busy.
+            _ = await previous?.value
             // Planned from a fixed start, so the time each send takes does not add up.
             var next = ContinuousClock.now
             while !Task.isCancelled {
@@ -329,6 +333,10 @@ final class RoutePlayer: ObservableObject {
                 statusPosition = position
                 shownAt = clock
                 statusAt = clock
+            } else if Task.isCancelled, phase == .moving {
+                // Paused and resumed while it was on its way: the route goes on from this point.
+                progress.hold(at: distance)
+                progress.resume(at: clock)
             } else if UIApplication.shared.applicationState != .background {
                 // Each change redraws the map screen. The moving point draws itself from the route's
                 // clock, so the map only needs the position for the camera while following, and for the

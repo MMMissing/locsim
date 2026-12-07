@@ -31,6 +31,8 @@ struct MapScreen: View {
     @State private var showImport = false
     /// Played once the import sheet has closed, like a favorite picked in Favorites.
     @State private var trackPick: TrackStart?
+    /// Played once the notice before the first VPN configuration is answered.
+    @State private var noticeTrack: TrackStart?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
     @State private var deferredRequest: ExternalRequests.Kind?
     @State private var naming = false
@@ -389,7 +391,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute || showImport {
                     deferredQuestion = error
                 } else {
                     question = error
@@ -548,7 +550,12 @@ struct MapScreen: View {
             // Only Continue: a notice before a system prompt must lead to it (guideline 5.1.1).
             Button("Continue") {
                 session.acceptVPNNotice()
-                setLocation()
+                if let track = noticeTrack {
+                    noticeTrack = nil
+                    play(track)
+                } else {
+                    setLocation()
+                }
             }
         } message: {
             Text(AppError(DeviceError(.vpnNotice, "")).message)
@@ -1805,6 +1812,7 @@ struct MapScreen: View {
         setFromApp = start
         Task {
             if await session.needsVPNNotice() {
+                noticeTrack = track
                 vpnNotice = true
                 return
             }
@@ -1836,13 +1844,16 @@ struct MapScreen: View {
             showWelcome = true
             return
         }
-        setFromApp = session.target
+        // The pin as it is now; a Shortcut may move it while the VPN check runs.
+        let coordinate = session.target, name = session.targetName
+        setFromApp = coordinate
         Task {
             if await session.needsVPNNotice() {
+                noticeTrack = nil
                 vpnNotice = true
                 return
             }
-            await session.apply()
+            await session.apply(at: coordinate, name: name)
         }
     }
 
