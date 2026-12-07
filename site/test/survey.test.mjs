@@ -14,7 +14,7 @@ const good = () => ({
   language: "zh-Hans",
   test: false,
   token: TOKEN,
-  answers: { uses: ["games", "privacy"], setup: "effort", ratings: { routes: "good" }, feedback: " Joystick " },
+  answers: { uses: ["games", "privacy"], setup: "effort", ratings: { routes: 4, gpx: 0 }, feedback: " Joystick " },
 });
 
 // A throwaway P-256 key in the format of Apple's .p8 file.
@@ -84,7 +84,7 @@ const now = Date.UTC(2026, 11, 8, 12);
 
 test("takes a complete body and keeps only known answers", () => {
   const entry = validate(good());
-  assert.deepEqual(entry.answers, { uses: ["games", "privacy"], setup: "effort", ratings: { routes: "good" }, feedback: "Joystick" });
+  assert.deepEqual(entry.answers, { uses: ["games", "privacy"], setup: "effort", ratings: { routes: 4, gpx: 0 }, feedback: "Joystick" });
   assert.equal(entry.test, false);
 });
 
@@ -103,8 +103,12 @@ test("rejects unknown fields, values, missing tokens and empty answers", () => {
     (b) => (b.answers.uses = ["games", "games"]),
     (b) => (b.answers.uses = ["hacking"]),
     (b) => (b.answers.setup = "super"),
-    (b) => (b.answers.ratings = { routes: "great" }),
-    (b) => (b.answers.ratings = { map: "good" }),
+    (b) => (b.answers.ratings = { routes: "good" }),
+    (b) => (b.answers.ratings = { routes: 6 }),
+    (b) => (b.answers.ratings = { routes: -1 }),
+    (b) => (b.answers.ratings = { routes: 2.5 }),
+    (b) => (b.answers.ratings = { routes: "3" }),
+    (b) => (b.answers.ratings = { map: 3 }),
     (b) => (b.answers.feedback = "x".repeat(4001)),
     (b) => (b.answers = {}),
     (b) => (b.answers = { feedback: "   " }),
@@ -147,11 +151,18 @@ test("stores once per iPhone, without address or token", async () => {
   assert.ok(apple.calls.every((c) => c.url.startsWith("https://api.devicecheck.apple.com/")));
 });
 
-test("test answers ask Apple's development environment", async () => {
+test("test answers ask Apple's development environment and may come again", async () => {
   const apple = fakeApple();
   const env = { DB: fakeDB(), ...secrets };
   assert.equal((await handleSurvey(post({ ...good(), test: true }), env, now, apple.fetcher)).status, 201);
+  const again = { ...good(), test: true, sender: "1f8fad5b-d9cb-469f-a165-70867728950e" };
+  assert.equal((await handleSurvey(post(again), env, now, apple.fetcher)).status, 201);
   assert.ok(apple.calls.every((c) => c.url.startsWith("https://api.development.devicecheck.apple.com/")));
+  // Never marked, so the iPhone can still send its real answers.
+  assert.ok(apple.calls.every((c) => c.url.endsWith("/v1/query_two_bits")));
+  assert.equal(apple.bits.size, 0);
+  // A fake token is refused there too.
+  assert.equal((await handleSurvey(post({ ...good(), test: true }), env, now, fakeApple({ status: 400 }).fetcher)).status, 403);
 });
 
 test("refuses without DeviceCheck, with a fake token, when Apple fails or the day is full", async () => {

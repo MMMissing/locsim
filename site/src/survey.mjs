@@ -20,7 +20,6 @@ const CHOICES = {
 };
 const USES = ["games", "testing", "social", "privacy", "other"];
 const RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"];
-const RATINGS = ["good", "okay", "poor", "unused"];
 const TOP = ["sender", "app", "device", "ios", "language", "test", "token", "answers"];
 
 const PATTERNS = {
@@ -60,7 +59,8 @@ export function validate(body) {
     if (!isObject(given.ratings)) return null;
     const ratings = {};
     for (const [item, rating] of Object.entries(given.ratings)) {
-      if (!RATED.includes(item) || !RATINGS.includes(rating)) return null;
+      // Stars from 1 to 5; 0 is "not used".
+      if (!RATED.includes(item) || !Number.isInteger(rating) || rating < 0 || rating > 5) return null;
       ratings[item] = rating;
     }
     if (Object.keys(ratings).length) answers.ratings = ratings;
@@ -129,11 +129,13 @@ export async function handleSurvey(request, env, now = Date.now(), fetcher = fet
   const today = await env.DB.prepare("SELECT COUNT(*) AS count FROM answers WHERE received = ?1").bind(received).first();
   if ((today?.count ?? 0) >= DAILY_MAX) return reply(503, "busy");
 
-  // Builds run from Xcode get their device tokens from Apple's development environment.
+  // Builds run from Xcode get their device tokens from Apple's development environment, which
+  // only builds signed by our team reach. They may send again, to try the survey out; their
+  // answers are marked and left out of the report.
   const device = await checkDevice(env, entry.token, entry.test, fetcher, now);
   if (device === "invalid") return reply(403, "not a genuine device");
   if (device === "unavailable") return reply(503, "try again later");
-  if (device === "sent") return reply(409, "already sent");
+  if (device === "sent" && !entry.test) return reply(409, "already sent");
 
   const result = await env.DB.prepare(
     "INSERT INTO answers (sender, received, app, device, ios, language, test, answers) " +
@@ -150,7 +152,7 @@ export async function handleSurvey(request, env, now = Date.now(), fetcher = fet
       JSON.stringify(entry.answers),
     )
     .run();
-  await markDevice(env, entry.token, entry.test, fetcher, now);
+  if (!entry.test) await markDevice(env, entry.token, entry.test, fetcher, now);
   // This installation sent its answers before; the app treats it as sent.
   if (!result.meta || result.meta.changes === 0) return reply(409, "already sent");
   return reply(201, "saved");
