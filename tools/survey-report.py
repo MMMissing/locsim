@@ -18,7 +18,7 @@ QUESTIONS = [
     ("setup", "How did the setup go?"),
     ("hardest", "Hardest part of the setup"),
     ("price", "Would you pay in the App Store?"),
-    ("wish", "What would you like most?"),
+    ("wishes", "What would you like? (several)"),
 ]
 RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"]
 
@@ -27,7 +27,8 @@ RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"]
 TEXTS = [
     ("usesOther", "Uses: something else"),
     ("setupHelp", "Setup: what they needed help with"),
-    ("wishText", "Wishes: which languages [languages] or what else [other]"),
+    ("wishLanguages", "Wishes: which languages"),
+    ("wishOther", "Wishes: what else"),
     ("feedback", "Free texts"),
 ]
 
@@ -91,14 +92,13 @@ def main():
         print(f"  {item:<12} {cells}  {average:>4}  {given.count(0):>8}")
 
     for key, title in TEXTS:
-        texts = [(row.get("received", ""), str(a.get(key, "")).strip(), a.get("wish")) for row, a in answers]
+        texts = [(row.get("received", ""), str(a.get(key, "")).strip()) for row, a in answers]
         texts = [t for t in texts if t[1]]
         if not texts:
             continue
         print(f"\n{title} ({len(texts)})")
-        for day, text, wish in sorted(texts):
-            label = f"  [{wish}]" if key == "wishText" else ""
-            print(f"\n  {day}{label}")
+        for day, text in sorted(texts):
+            print(f"\n  {day}")
             for line in text.splitlines():
                 print(f"    {line}")
 
