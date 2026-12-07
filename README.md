@@ -211,17 +211,20 @@ All codes and what to do are on the [support page](https://locsim.rockykln.com/s
 No account, no analytics, no ads. The pairing file, favorites and recent locations stay
 on the device, and the local tunnel sends nothing off it. The only thing that goes to the
 developer is the optional survey (until 31 January 2027): its answers, the app version, iPhone
-model, iOS version and language, sent only on *Send* and kept 90 days at most. Location fixes are only
+model, iOS version, language and a random number made only for the survey (deleted from the
+iPhone once sent), sent only on *Send* and kept less than 90 days. Apple's DeviceCheck
+confirms that the answers come from a real iPhone and keeps one bit per iPhone that it sent. Location fixes are only
 compared with the simulated location and, in mainland China, with where the map shows the
 iPhone, and never stored; of that comparison LocSim keeps only whether the map is offset.
 For the widgets, the app writes the simulated place and the favorites (name and
 coordinate) into its App Group container on the device, so a widget can list the most
 used ones or the ones chosen for it. How often each favorite was used is counted on the
 device only. Only with iCloud Sync turned on are the favorites also kept in the user's
-iCloud, for their other devices; LocSim runs no server. Notifications are made on the
+iCloud, for their other devices; LocSim runs no server for them. Notifications are made on the
 device. LocSim only talks to Apple Maps for map tiles, search and routes on roads, to
-GitHub when the Developer Disk Image has to be downloaded, and to Apple's signing server
-when it is installed. A Developer Disk Image imported in Settings is used instead of the
+GitHub when the Developer Disk Image has to be downloaded, to Apple's signing server
+when it is installed, and, when the survey is sent, to Apple's DeviceCheck and
+`locsim.rockykln.com/api/survey`. A Developer Disk Image imported in Settings is used instead of the
 download, so GitHub is not contacted. Details:
 [privacy policy](https://locsim.rockykln.com/privacy/).
 

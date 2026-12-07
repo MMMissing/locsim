@@ -1118,9 +1118,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings.",
+      "english": "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings, which shows while no disk image is downloaded.",
       "comment": "What's New: the Developer Disk Image can be imported; “Import Disk Image…” is the button in Settings",
-      "translation": "Statt des Downloads kann LocSim das Developer Disk Image von einem Mac mit Xcode nutzen: in den Einstellungen mit „Disk Image importieren …“ auswählen."
+      "translation": "Statt des Downloads kann LocSim das Developer Disk Image von einem Mac mit Xcode nutzen: in den Einstellungen mit „Disk Image importieren …“ auswählen. Der Button erscheint, solange kein Disk Image geladen ist."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

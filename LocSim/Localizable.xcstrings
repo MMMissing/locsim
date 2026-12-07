@@ -9139,49 +9139,49 @@
         }
       }
     },
-    "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings." : {
+    "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings, which shows while no disk image is downloaded." : {
       "comment" : "What's New: the Developer Disk Image can be imported; “Import Disk Image…” is the button in Settings",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Statt des Downloads kann LocSim das Developer Disk Image von einem Mac mit Xcode nutzen: in den Einstellungen mit „Disk Image importieren …“ auswählen."
+            "value" : "Statt des Downloads kann LocSim das Developer Disk Image von einem Mac mit Xcode nutzen: in den Einstellungen mit „Disk Image importieren …“ auswählen. Der Button erscheint, solange kein Disk Image geladen ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En lugar de la descarga, LocSim puede usar la Developer Disk Image de un Mac con Xcode: elígela con “Importar imagen de disco…” en Ajustes."
+            "value" : "En lugar de la descarga, LocSim puede usar la Developer Disk Image de un Mac con Xcode: elígela con “Importar imagen de disco…” en Ajustes, que aparece mientras no haya ninguna imagen de disco descargada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au lieu du téléchargement, LocSim peut utiliser la Developer Disk Image d’un Mac avec Xcode : choisissez-la avec « Importer une image disque… » dans Réglages."
+            "value" : "Au lieu du téléchargement, LocSim peut utiliser la Developer Disk Image d’un Mac avec Xcode : choisissez-la avec « Importer une image disque… » dans Réglages, visible tant qu’aucune image disque n’est téléchargée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invece del download, LocSim può usare la Developer Disk Image di un Mac con Xcode: sceglila con “Importa immagine disco…” in Impostazioni."
+            "value" : "Invece del download, LocSim può usare la Developer Disk Image di un Mac con Xcode: sceglila con “Importa immagine disco…” in Impostazioni, che compare finché non è scaricata nessuna immagine disco."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In plaats van de download kan LocSim de Developer Disk Image van een Mac met Xcode gebruiken: kies die met ‘Importeer schijfkopie…’ in Instellingen."
+            "value" : "In plaats van de download kan LocSim de Developer Disk Image van een Mac met Xcode gebruiken: kies die met ‘Importeer schijfkopie…’ in Instellingen, zichtbaar zolang er geen schijfkopie is gedownload."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em vez do download, o LocSim pode usar a Developer Disk Image de um Mac com o Xcode: escolha-a em “Importar Imagem de Disco…” nos Ajustes."
+            "value" : "Em vez do download, o LocSim pode usar a Developer Disk Image de um Mac com o Xcode: escolha-a em “Importar Imagem de Disco…” nos Ajustes, que aparece enquanto nenhuma imagem de disco estiver baixada."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "除了下载，LocSim 也可以使用装有 Xcode 的 Mac 上的开发者磁盘映像：在“设置”中通过“导入磁盘映像…”选择即可。"
+            "value" : "除了下载，LocSim 也可以使用装有 Xcode 的 Mac 上的开发者磁盘映像：在“设置”中通过“导入磁盘映像…”选择即可（未下载磁盘映像时才会显示）。"
           }
         }
       }

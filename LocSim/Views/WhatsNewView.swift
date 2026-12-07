@@ -141,7 +141,7 @@ struct WhatsNewView: View {
 
     private static let items = [
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
-             text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings."),
+             text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings, which shows while no disk image is downloaded."),
         Item(version: 3, title: "StosVPN and LocalDevVPN", symbol: "network", color: .teal,
              text: "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN."),
         Item(version: 3, title: "Simplified Chinese", symbol: "character.book.closed.fill", color: .orange,

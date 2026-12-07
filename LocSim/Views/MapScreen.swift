@@ -1362,7 +1362,8 @@ struct MapScreen: View {
         timeout.cancel()
         guard !Task.isCancelled else { return }
         if let coordinate {
-            fly(to: coordinate)
+            // A fix is a GPS position; on an offset map in mainland China the dot is drawn shifted.
+            fly(to: MapOffset.map(fromGPS: coordinate))
         } else if reduceMotion {
             camera = .userLocation(fallback: camera)
         } else {
