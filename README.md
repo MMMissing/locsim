@@ -172,7 +172,9 @@ LocSim ──TCP──▶ 10.7.0.1:<port> ──LocSimTunnel──▶ remotepair
    `10.7.0.1`. It swaps the source and destination of each TCP packet, so the traffic
    reaches this iPhone's own services; anything else is dropped. It has no server and no settings, and stops
    with LocSim, or by itself a few minutes after LocSim was closed (its two-minute
-   timeout only counts while the iPhone is awake).
+   timeout only counts while the iPhone is awake). If StosVPN or LocalDevVPN, which route
+   `10.7.0.1` back to the iPhone the same way, is already connected, LocSim uses that VPN
+   instead of starting its own and leaves it on.
 2. The tunnel is opened on the default RPPairing port 49152. If that fails, the
    port is discovered via Bonjour (`_remotepairing._tcp`), as it can differ on
    some devices.
