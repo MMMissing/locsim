@@ -10,7 +10,8 @@ New:
 - What's New asks for translators, with a link to the discussion about translations
 - Import Disk Image in Settings: the Developer Disk Image can come from a Mac with Xcode
   (the Restore folder in /Library/Developer/DeveloperDiskImages/iOS_DDI) instead of the
-  download from GitHub; Remove Imported Disk Image goes back to the download
+  download from GitHub; Remove Imported Disk Image goes back to the download. Shown only while
+  no disk image is there
 - When StosVPN or LocalDevVPN is connected, LocSim uses it instead of turning it off for its
   own VPN
 - A survey before the App Store release: about two seconds after What's New, an invitation says
