@@ -16,6 +16,8 @@ Fixes:
   location fix put the iPhone; until it knows, nothing changes. GPX files are converted both
   ways, and Coordinates in China in Settings chooses whether typed, pasted and shown
   coordinates there are GPS or Chinese map coordinates
+- Play Track while a route runs ends that route and plays the track, also the same track again;
+  before, nothing started and only the pin moved to the end of the track
 
 ## 1.0 (13), not released yet
 

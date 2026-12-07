@@ -949,17 +949,18 @@ final class SimulationSession: ObservableObject {
         !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
     }
 
-    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`.
+    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`. Returns whether it started.
+    @discardableResult
     func startRoute(
         _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, isAutomatic: Bool, to name: String?,
         mode: RoutePlayer.Mode, roads: String?, factor: Int = 1
-    ) {
+    ) -> Bool {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
-              routeRestLeft == 0 else { return }
+              routeRestLeft == 0 else { return false }
         // A plan made before a Set from a widget, Shortcut or Control Center would jump back to its old start.
         guard let active, let start = path.start?.coordinate, active.distance(to: start) < 1 else {
             write("route not started: the location changed since it was planned")
-            return
+            return false
         }
         // Moves only while LocSim may run in the background; the setting alone does not start it.
         keepAlive.start()
@@ -981,13 +982,17 @@ final class SimulationSession: ObservableObject {
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
         if let roads { write("route roads: \(roads)") }
         syncActivity()
+        return true
     }
 
     /// A track from a GPX file: its first point is set like any other place, then it plays as a
     /// route. A Set that fails or asks a question first shows as usual, and the track does not start.
     func playTrack(_ track: TrackStart) async {
         guard let start = track.path.start?.coordinate, !Demo.isOn else { return }
-        if active.map({ $0.distance(to: start) >= 1 }) ?? true {
+        // Without a Set only when it can start right away; a Set also ends a route that runs,
+        // e.g. this track played again.
+        let atStart = active.map { $0.distance(to: start) < 1 } ?? false
+        if !(canStartRoute && atStart) {
             guard case .set = await setAndWait(start, name: track.name) else {
                 write("track not started: its first point was not set")
                 return
@@ -998,11 +1003,11 @@ final class SimulationSession: ObservableObject {
             try? await Task.sleep(for: .milliseconds(100))
         }
         let recorded = track.recorded.map { $0 == track.profile } ?? false
-        startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
-                   to: track.name, mode: .track, roads: nil, factor: track.factor)
+        let started = startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
+                                 to: track.name, mode: .track, roads: nil, factor: track.factor)
         // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
         // instead of offering Move Here back to the start.
-        if route.isActive, let end = track.path.end?.coordinate {
+        if started, let end = track.path.end?.coordinate {
             target = end
             // A favorite at the end keeps its name, as when the pin is put there by hand.
             targetName = knownName(for: end) ?? track.name
