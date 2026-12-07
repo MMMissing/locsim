@@ -31,7 +31,8 @@ enum Survey {
     /// The invitation shows by itself once per installation, after a location was set: after What's
     /// New, or in a later session. Builds run from Xcode invite on every launch.
     static var isDue: Bool {
-        guard isOpen, !offeredThisLaunch else { return false }
+        // Not in the demo for the screenshots, which runs as a build from Xcode.
+        guard isOpen, !offeredThisLaunch, !Demo.isOn else { return false }
         if canSendAgain { return true }
         return !defaults.bool(forKey: SettingsKey.surveyOffered) && LastCoordinate.isSaved
             && (WhatsNew.shownThisLaunch || WhatsNew.sessions >= 2)
