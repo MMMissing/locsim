@@ -11,6 +11,12 @@ enum SettingsKey {
     static let mapStyle = "mapStyle"
     static let precision = "coordinatePrecision"
     static let coordinateFormat = "coordinateFormat"
+    /// Which system typed and pasted coordinates are in; see EnteredCoordinates.
+    static let enteredCoordinates = "enteredCoordinates"
+    /// What MapOffsetProbe found out about the map's offset in China.
+    static let mapOffsetState = "mapOffsetState"
+    /// Debug screen: automatic, offset or notOffset.
+    static let mapOffsetOverride = "mapOffsetOverride"
     static let zoom = "zoomDistance"
     static let autoApply = "autoApply"
     static let haptics = "haptics"

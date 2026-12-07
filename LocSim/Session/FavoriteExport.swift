@@ -35,8 +35,10 @@ enum FavoriteExport {
             .appendingPathComponent(folderPrefix + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(ExportFileName.make(fileName, fallback: "Favorite") + ".gpx")
+        // GPX files hold GPS positions; see MapOffset.
         let places = favorites.map {
-            GPXWriter.Place(name: $0.name, latitude: $0.latitude, longitude: $0.longitude)
+            let c = MapOffset.device($0.coordinate)
+            return GPXWriter.Place(name: $0.name, latitude: c.latitude, longitude: c.longitude)
         }
         try Data(GPXWriter.document(title: title, places: places).utf8).write(to: url, options: .atomic)
         return url

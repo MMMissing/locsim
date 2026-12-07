@@ -2,6 +2,17 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (14), not released yet
+
+Fixes:
+
+- In mainland China, where Apple Maps shows places offset from their GPS position (GCJ-02),
+  places picked on the map, found in search or in a route now land where the map shows them.
+  LocSim finds out by itself whether the map is offset, by comparing where the map and the
+  location fix put the iPhone; until it knows, nothing changes. GPX files are converted both
+  ways, and Coordinates in China in Settings chooses whether typed, pasted and shown
+  coordinates there are GPS or Chinese map coordinates
+
 ## 1.0 (13), not released yet
 
 New:

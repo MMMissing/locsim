@@ -60,7 +60,7 @@ final class GPXImport: ObservableObject {
         case .failure(let failure):
             return Opened(title: fileName, failure: failure, places: [], tracks: [])
         case .success(let read):
-            document = read
+            document = MapOffset.isActive ? mapPositions(read) : read
         }
         // Without a name of its own, a file with one track or route is called after it.
         let single = document.tracks.count == 1 ? document.tracks[0].name : nil
@@ -81,6 +81,28 @@ final class GPXImport: ObservableObject {
             return Opened.Track(name: name, plan: plan, segments: track.segments.count)
         }
         return Opened(title: title, failure: nil, places: places, tracks: tracks)
+    }
+
+    /// GPX files hold GPS positions; where the map is offset, LocSim works with map positions.
+    nonisolated private static func mapPositions(_ document: GPXReader.Document) -> GPXReader.Document {
+        func map(_ lat: Double, _ lon: Double) -> GeoPoint {
+            ChinaOffset.map(fromGPS: GeoPoint(latitude: lat, longitude: lon))
+        }
+        var document = document
+        document.waypoints = document.waypoints.map { point -> GPXReader.Waypoint in
+            let p = map(point.latitude, point.longitude)
+            return GPXReader.Waypoint(name: point.name, latitude: p.latitude, longitude: p.longitude)
+        }
+        document.tracks = document.tracks.map { track -> GPXReader.Track in
+            let segments = track.segments.map { segment -> [GPXReader.Point] in
+                segment.map { point -> GPXReader.Point in
+                    let p = map(point.latitude, point.longitude)
+                    return GPXReader.Point(latitude: p.latitude, longitude: p.longitude, time: point.time)
+                }
+            }
+            return GPXReader.Track(name: track.name, segments: segments)
+        }
+        return document
     }
 
     nonisolated private static func read(_ url: URL) -> Result<GPXReader.Document, GPXReader.Failure> {

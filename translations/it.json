@@ -350,6 +350,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Chinese Maps (GCJ-02)",
+      "comment": "Settings, Coordinates in China: the coordinate system of map apps in China; keep GCJ-02 as is",
+      "translation": "Mappe cinesi (GCJ-02)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
       "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
       "translation": "Scegli una velocità, inseriscine una tua o usa “Automatico”, che si regola sulle strade che conosce. Puoi mettere in pausa o terminare il percorso in qualsiasi momento."
@@ -498,6 +504,12 @@
       "english": "Coordinates copied",
       "comment": "VoiceOver announcement after Copy Coordinates",
       "translation": "Coordinate copiate"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Coordinates in China",
+      "comment": "Settings: picker for the coordinate system of typed, pasted and shown coordinates in mainland China",
+      "translation": "Coordinate in Cina"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -808,6 +820,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "GPS (WGS-84)",
+      "comment": "Settings, Coordinates in China: the GPS coordinate system; keep WGS-84 as is",
+      "translation": "GPS (WGS-84)"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "GPX Files",
       "comment": "What's New: title of the row about opening GPX files",
       "translation": "File GPX"
@@ -1074,6 +1092,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Map Style",
       "translation": "Stile mappa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.",
+      "comment": "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
+      "translation": "Nella Cina continentale le mappe mostrano i luoghi a 100–700 m dalla loro posizione GPS. Qui scegli quale delle due usano le coordinate digitate, incollate e mostrate. I luoghi scelti sulla mappa o trovati con la ricerca vengono convertiti automaticamente."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

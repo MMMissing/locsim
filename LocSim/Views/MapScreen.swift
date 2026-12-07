@@ -45,6 +45,7 @@ struct MapScreen: View {
     @State private var searchError: String?
     @State private var shownError: AppError?
     @ObservedObject private var timeZone = TimeZoneWatch.shared
+    @ObservedObject private var mapProbe = MapOffsetProbe.shared
     @State private var showTimeZoneHelp = false
     @State private var droppedPins = 0
     @State private var feedback = 0
@@ -111,6 +112,16 @@ struct MapScreen: View {
     // Split in three: as one chain of modifiers the body is too much for the type checker.
     var body: some View {
         withPresentations(withFeedback(layers))
+            // Behind everything and only while the probe runs; see MapOffsetProbe.
+            .background {
+                if mapProbe.isRunning {
+                    MapOffsetProbeView()
+                        .frame(width: 1, height: 1)
+                        .opacity(0.01)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
             .onAppear {
                 let start: MapCameraPosition = Demo.camera
                     ?? .camera(MapCamera(centerCoordinate: session.target, distance: zoom))
@@ -119,6 +130,7 @@ struct MapScreen: View {
                 // Saved before names were kept, or set from a Shortcut with bare coordinates.
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
+                MapOffsetProbe.shared.start()
                 if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
                 askForNotificationsIfFree()
                 showDemo()
@@ -389,8 +401,14 @@ struct MapScreen: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { showsUserLocation = false }
-            if phase == .active { showRealPositionIfAllowed() }
+            if phase == .background {
+                showsUserLocation = false
+                MapOffsetProbe.shared.stop()
+            }
+            if phase == .active {
+                showRealPositionIfAllowed()
+                MapOffsetProbe.shared.start()
+            }
             suspendMapInBackground(phase)
         }
         .onChange(of: session.state) { _, _ in showRealPositionIfAllowed() }

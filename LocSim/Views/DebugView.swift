@@ -6,6 +6,7 @@ struct DebugView: View {
     @EnvironmentObject private var session: SimulationSession
     @AppStorage(SettingsKey.routeRate) private var routeRate = RoutePlayer.defaultRate
     @AppStorage(SettingsKey.haptics) private var haptics = true
+    @AppStorage(SettingsKey.mapOffsetOverride) private var mapOffsetOverride = MapOffset.Override.automatic.rawValue
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var sampler = ProcessSampler()
     @State private var copied = 0
@@ -29,6 +30,21 @@ struct DebugView: View {
                 }
             } footer: {
                 Text(verbatim: "More points move more smoothly in other apps and cost more CPU. A running route uses it from its next point.")
+            }
+            Section {
+                Picker(selection: $mapOffsetOverride) {
+                    ForEach(MapOffset.Override.allCases, id: \.self) { option in
+                        Text(verbatim: option.rawValue).tag(option.rawValue)
+                    }
+                } label: {
+                    Text(verbatim: "Map offset in China")
+                }
+                .onChange(of: mapOffsetOverride) { _, _ in
+                    session.mapOffsetChanged()
+                    session.coordinateFormatChanged()
+                }
+            } footer: {
+                Text(verbatim: "Automatic follows the comparison of map and location fix. Offset converts positions in mainland China as if the map showed GCJ-02.")
             }
             Section {
                 Button {
@@ -58,6 +74,6 @@ struct DebugView: View {
     }
 
     private var lines: [String] {
-        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines()
+        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine]
     }
 }

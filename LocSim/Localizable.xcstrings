@@ -2451,6 +2451,47 @@
         }
       }
     },
+    "Chinese Maps (GCJ-02)" : {
+      "comment" : "Settings, Coordinates in China: the coordinate system of map apps in China; keep GCJ-02 as is",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chinesische Karten (GCJ-02)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas chinos (GCJ-02)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartes chinoises (GCJ-02)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mappe cinesi (GCJ-02)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chinese kaarten (GCJ-02)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas chineses (GCJ-02)"
+          }
+        }
+      }
+    },
     "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time." : {
       "comment" : "What's New page: speeds of Move Here; Automatic is the speed option of that name",
       "localizations" : {
@@ -3528,6 +3569,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coordenadas copiadas"
+          }
+        }
+      }
+    },
+    "Coordinates in China" : {
+      "comment" : "Settings: picker for the coordinate system of typed, pasted and shown coordinates in mainland China",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koordinaten in China"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coordenadas en China"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coordonnées en Chine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coordinate in Cina"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coördinaten in China"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coordenadas na China"
           }
         }
       }
@@ -5804,6 +5886,47 @@
         }
       }
     },
+    "GPS (WGS-84)" : {
+      "comment" : "Settings, Coordinates in China: the GPS coordinate system; keep WGS-84 as is",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gps (WGS-84)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        }
+      }
+    },
     "GPX Files" : {
       "comment" : "What's New: title of the row about opening GPX files",
       "localizations" : {
@@ -7819,6 +7942,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo do Mapa"
+          }
+        }
+      }
+    },
+    "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically." : {
+      "comment" : "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten in Festlandchina zeigen Orte 100 bis 700 m neben ihrer GPS-Position. Hier stellst du ein, welche der beiden eingegebene, eingefügte und angezeigte Koordinaten verwenden. Orte, die du auf der Karte wählst oder suchst, werden automatisch umgerechnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los mapas de China continental muestran los lugares a entre 100 y 700 m de su posición GPS. Aquí eliges cuál de las dos usan las coordenadas que escribes, pegas y ves. Los lugares elegidos en el mapa o encontrados en la búsqueda se convierten automáticamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Chine continentale, les cartes placent les lieux à 100 à 700 m de leur position GPS. Ce réglage choisit laquelle des deux utilisent les coordonnées saisies, collées et affichées. Les lieux choisis sur la carte ou trouvés par la recherche sont convertis automatiquement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nella Cina continentale le mappe mostrano i luoghi a 100–700 m dalla loro posizione GPS. Qui scegli quale delle due usano le coordinate digitate, incollate e mostrate. I luoghi scelti sulla mappa o trovati con la ricerca vengono convertiti automaticamente."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaarten in het Chinese vasteland tonen plaatsen 100 tot 700 m naast hun gps-positie. Hier kies je welke van de twee getypte, geplakte en getoonde coördinaten gebruiken. Plaatsen die je op de kaart kiest of via zoeken vindt, worden automatisch omgerekend."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os mapas da China continental mostram os lugares a 100 a 700 m da posição de GPS. Aqui você escolhe qual das duas as coordenadas digitadas, coladas e exibidas usam. Lugares escolhidos no mapa ou encontrados na busca são convertidos automaticamente."
           }
         }
       }
