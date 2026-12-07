@@ -280,9 +280,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers.",
+      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers.",
       "comment": "Survey invitation: DeviceCheck; keep the name DeviceCheck",
-      "translation": "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone puede enviarlas una vez. Apple no ve tus respuestas."
+      "translation": "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone solo puede enviarlas una vez. Apple no ve tus respuestas."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -822,6 +822,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.",
+      "comment": "Survey invitation: storage and deletion",
+      "translation": "Cada respuesta se elimina como muy tarde a los 90 días, y todas cuando LocSim llegue al App Store. Tu dirección IP no se guarda con las respuestas."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Easy",
       "comment": "Survey: answer to “How did the setup go?”",
       "translation": "Fácil"
@@ -1120,7 +1126,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings.",
       "comment": "What's New: the Developer Disk Image can be imported; “Import Disk Image…” is the button in Settings",
-      "translation": "En lugar de la descarga, LocSim puede usar la Developer Disk Image de un Mac con Xcode: elígela con “Importar imagen de disco…” en Ajustes."
+      "translation": "En lugar de la descarga, LocSim puede usar el Developer Disk Image de un Mac con Xcode: elígelo con “Importar imagen de disco…” en Ajustes."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1156,9 +1162,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Keeping it in the background",
+      "english": "Keeping the location in the background",
       "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
-      "translation": "Mantenerla en segundo plano"
+      "translation": "Mantener la ubicación en segundo plano"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1448,9 +1454,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text.",
+      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.",
       "comment": "Survey invitation: what is sent",
-      "translation": "Sin nombre, dirección de correo, ubicación ni identificador del dispositivo. Se envían también la versión de la app, el modelo de iPhone, la versión de iOS y el idioma. No introduzcas datos personales en el texto libre."
+      "translation": "Sin nombre, dirección de correo, ubicación ni identificador del dispositivo. Se envían también la versión de la app, el modelo de iPhone, la versión de iOS, el idioma y un número aleatorio creado solo para la encuesta. No introduzcas datos personales en el texto libre."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1516,9 +1522,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here.",
+      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.",
       "comment": "Survey invitation: consent",
-      "translation": "No se envía nada hasta que tocas Enviar después de la última pregunta. Al enviar, aceptas que tus respuestas se usen como se describe aquí."
+      "translation": "No se envía nada hasta que toques “Enviar” después de la última pregunta. Al enviar, aceptas que tus respuestas se traten como se describe aquí y en la política de privacidad. Puedes retirar tu consentimiento en cualquier momento."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1574,9 +1580,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language.",
+      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
       "comment": "Survey: below the last question",
-      "translation": "Tus respuestas solo se envían cuando tocas Enviar, con la versión de la app, el modelo de iPhone, la versión de iOS y el idioma."
+      "translation": "Tus respuestas solo se envían cuando tocas “Enviar”, con la versión de la app, el modelo de iPhone, la versión de iOS, el idioma y un número aleatorio creado solo para la encuesta."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2296,12 +2302,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored.",
-      "comment": "Survey invitation: storage and deletion",
-      "translation": "Se guardan en Cloudflare por encargo nuestro. Cada respuesta se elimina como muy tarde a los 90 días, y todas cuando LocSim llegue al App Store. Tu dirección IP no se guarda."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "StosVPN and LocalDevVPN",
       "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
       "translation": "StosVPN y LocalDevVPN"
@@ -2344,7 +2344,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tap the stars, or Not used for what you don't use.",
       "comment": "Survey: hint for the star ratings; Not used is the button next to each feature",
-      "translation": "Toca las estrellas, o No lo uso para lo que no usas."
+      "translation": "Toca las estrellas, o “No lo uso” para lo que no usas."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2378,7 +2378,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The Developer Disk Image",
       "comment": "Survey: answer to “What was the hardest part of the setup?”",
-      "translation": "La Developer Disk Image"
+      "translation": "El Developer Disk Image"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

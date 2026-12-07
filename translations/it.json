@@ -280,9 +280,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers.",
+      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers.",
       "comment": "Survey invitation: DeviceCheck; keep the name DeviceCheck",
-      "translation": "DeviceCheck di Apple conferma che le risposte provengono da un vero iPhone, così ogni iPhone può inviarle una volta. Apple non vede le tue risposte."
+      "translation": "DeviceCheck di Apple conferma che le risposte provengono da un vero iPhone, così ogni iPhone può inviarle una sola volta. Apple non vede le tue risposte."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -822,6 +822,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.",
+      "comment": "Survey invitation: storage and deletion",
+      "translation": "Ogni risposta viene cancellata al più tardi dopo 90 giorni, e tutte quando LocSim arriva sull’App Store. Il tuo indirizzo IP non viene conservato con le risposte."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Easy",
       "comment": "Survey: answer to “How did the setup go?”",
       "translation": "Facile"
@@ -1156,9 +1162,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Keeping it in the background",
+      "english": "Keeping the location in the background",
       "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
-      "translation": "Mantenerla in background"
+      "translation": "Mantenere la posizione in background"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1448,9 +1454,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text.",
+      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.",
       "comment": "Survey invitation: what is sent",
-      "translation": "Nessun nome, indirizzo email, posizione o identificativo del dispositivo. Vengono inviati anche versione dell’app, modello di iPhone, versione di iOS e lingua. Non inserire dati personali nel testo libero."
+      "translation": "Nessun nome, indirizzo email, posizione o identificativo del dispositivo. Vengono inviati anche versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio. Non inserire dati personali nel testo libero."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1516,9 +1522,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here.",
+      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.",
       "comment": "Survey invitation: consent",
-      "translation": "Non viene inviato nulla finché non tocchi Invia dopo l’ultima domanda. Inviando, accetti che le tue risposte vengano usate come descritto qui."
+      "translation": "Non viene inviato nulla finché non tocchi “Invia” dopo l’ultima domanda. Inviando, accetti che le tue risposte vengano trattate come descritto qui e nell’informativa sulla privacy. Puoi revocare il consenso in qualsiasi momento."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1574,9 +1580,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language.",
+      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
       "comment": "Survey: below the last question",
-      "translation": "Le tue risposte vengono inviate solo quando tocchi Invia, con versione dell’app, modello di iPhone, versione di iOS e lingua."
+      "translation": "Le tue risposte vengono inviate solo quando tocchi “Invia”, con versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2296,12 +2302,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored.",
-      "comment": "Survey invitation: storage and deletion",
-      "translation": "Conservate presso Cloudflare per nostro conto. Ogni risposta viene cancellata al più tardi dopo 90 giorni, e tutte quando LocSim arriva sull’App Store. Il tuo indirizzo IP non viene conservato."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "StosVPN and LocalDevVPN",
       "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
       "translation": "StosVPN e LocalDevVPN"
@@ -2344,7 +2344,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tap the stars, or Not used for what you don't use.",
       "comment": "Survey: hint for the star ratings; Not used is the button next to each feature",
-      "translation": "Tocca le stelle, oppure Non usato per ciò che non usi."
+      "translation": "Tocca le stelle, oppure “Non usato” per ciò che non usi."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

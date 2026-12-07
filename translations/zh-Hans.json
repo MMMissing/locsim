@@ -280,7 +280,7 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers.",
+      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers.",
       "comment": "Survey invitation: DeviceCheck; keep the name DeviceCheck",
       "translation": "Apple 的 DeviceCheck 会确认回答来自真实的 iPhone，因此每台 iPhone 只能发送一次。Apple 看不到你的回答。"
     },
@@ -822,6 +822,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.",
+      "comment": "Survey invitation: storage and deletion",
+      "translation": "每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会与回答一起存储。"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Easy",
       "comment": "Survey: answer to “How did the setup go?”",
       "translation": "简单"
@@ -1156,9 +1162,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Keeping it in the background",
+      "english": "Keeping the location in the background",
       "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
-      "translation": "在后台保持"
+      "translation": "在后台保持位置"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1448,9 +1454,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text.",
+      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.",
       "comment": "Survey invitation: what is sent",
-      "translation": "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本和语言。请勿在自由文本中填写个人信息。"
+      "translation": "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1516,9 +1522,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here.",
+      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.",
       "comment": "Survey invitation: consent",
-      "translation": "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处所述使用你的回答。"
+      "translation": "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1574,9 +1580,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language.",
+      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
       "comment": "Survey: below the last question",
-      "translation": "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本和语言一起发送。"
+      "translation": "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2296,12 +2302,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored.",
-      "comment": "Survey invitation: storage and deletion",
-      "translation": "由 Cloudflare 代我们存储。每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会被存储。"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "StosVPN and LocalDevVPN",
       "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
       "translation": "StosVPN 和 LocalDevVPN"
@@ -2344,7 +2344,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tap the stars, or Not used for what you don't use.",
       "comment": "Survey: hint for the star ratings; Not used is the button next to each feature",
-      "translation": "点按星级；未使用的功能请点按“未使用”。"
+      "translation": "轻点星星评分；不使用的功能请轻点“未使用”。"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

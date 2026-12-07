@@ -47,13 +47,13 @@ struct SurveyInviteView: View {
                 }
                 VStack(alignment: .leading, spacing: 20) {
                     point("hand.raised.fill", .blue, "Voluntary",
-                          "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here.")
+                          "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.")
                     point("eye.slash.fill", .indigo, "Without Your Name",
-                          "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text.")
+                          "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.")
                     point("checkmark.shield.fill", .green, "Protected Against Misuse",
-                          "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers.")
+                          "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers.")
                     point("calendar.badge.clock", .orange, "Kept 90 Days at Most",
-                          "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored.")
+                          "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.")
                 }
                 Button {
                     webPage = WebPage(url: AppLinks.surveyPrivacy)

@@ -586,7 +586,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ : pas utilisé"
+            "value" : "%@ : pas utilisé"
           }
         },
         "it" : {
@@ -2126,7 +2126,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autre chose ?"
+            "value" : "Autre chose ?"
           }
         },
         "it" : {
@@ -2220,7 +2220,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Chine, Plans d’Apple ne trouve des itinéraires qu’en Chine continentale. Essayez « Ligne droite »."
+            "value" : "En Chine, Plans d’Apple ne trouve des itinéraires qu’en Chine continentale. Essayez « Ligne droite »."
           }
         },
         "it" : {
@@ -2249,43 +2249,43 @@
         }
       }
     },
-    "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers." : {
+    "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers." : {
       "comment" : "Survey invitation: DeviceCheck; keep the name DeviceCheck",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apples DeviceCheck bestätigt, dass die Antworten von einem echten iPhone kommen, sodass jedes iPhone einmal senden kann. Apple sieht deine Antworten nicht."
+            "value" : "Apples DeviceCheck bestätigt, dass die Antworten von einem echten iPhone kommen, sodass jedes iPhone nur einmal senden kann. Apple sieht deine Antworten nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone puede enviarlas una vez. Apple no ve tus respuestas."
+            "value" : "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone solo puede enviarlas una vez. Apple no ve tus respuestas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DeviceCheck d’Apple confirme que les réponses proviennent d’un vrai iPhone ; chaque iPhone peut ainsi les envoyer une fois. Apple ne voit pas vos réponses."
+            "value" : "DeviceCheck d’Apple confirme que les réponses proviennent d’un vrai iPhone ; chaque iPhone ne peut ainsi les envoyer qu’une fois. Apple ne voit pas vos réponses."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DeviceCheck di Apple conferma che le risposte provengono da un vero iPhone, così ogni iPhone può inviarle una volta. Apple non vede le tue risposte."
+            "value" : "DeviceCheck di Apple conferma che le risposte provengono da un vero iPhone, così ogni iPhone può inviarle una sola volta. Apple non vede le tue risposte."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apples DeviceCheck bevestigt dat de antwoorden van een echte iPhone komen, zodat elke iPhone één keer kan versturen. Apple ziet je antwoorden niet."
+            "value" : "Apples DeviceCheck bevestigt dat de antwoorden van een echte iPhone komen, zodat elke iPhone maar één keer kan versturen. Apple ziet je antwoorden niet."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O DeviceCheck da Apple confirma que as respostas vêm de um iPhone real, assim cada iPhone pode enviá-las uma vez. A Apple não vê suas respostas."
+            "value" : "O DeviceCheck da Apple confirma que as respostas vêm de um iPhone real, assim cada iPhone só pode enviá-las uma vez. A Apple não vê suas respostas."
           }
         },
         "zh-Hans" : {
@@ -2831,7 +2831,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous : sept questions courtes, environ deux minutes. Chaque question est facultative."
+            "value" : "Avant l’arrivée de LocSim sur l’App Store, nous aimerions savoir comment il fonctionne pour vous : sept questions courtes, environ deux minutes. Chaque question est facultative."
           }
         },
         "it" : {
@@ -6711,6 +6711,53 @@
         }
       }
     },
+    "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers." : {
+      "comment" : "Survey invitation: storage and deletion",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Antwort wird spätestens nach 90 Tagen gelöscht und alle, sobald LocSim in den App Store kommt. Deine IP-Adresse wird nicht mit den Antworten gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada respuesta se elimina como muy tarde a los 90 días, y todas cuando LocSim llegue al App Store. Tu dirección IP no se guarda con las respuestas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque réponse est supprimée au plus tard après 90 jours, et toutes lorsque LocSim arrive sur l’App Store. Votre adresse IP n’est pas stockée avec les réponses."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni risposta viene cancellata al più tardi dopo 90 giorni, e tutte quando LocSim arriva sull’App Store. Il tuo indirizzo IP non viene conservato con le risposte."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elk antwoord wordt uiterlijk na 90 dagen verwijderd, en alle antwoorden zodra LocSim in de App Store komt. Je IP-adres wordt niet bij de antwoorden opgeslagen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada resposta é excluída no máximo após 90 dias, e todas quando o LocSim chegar à App Store. Seu endereço IP não é armazenado com as respostas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会与回答一起存储。"
+          }
+        }
+      }
+    },
     "Easy" : {
       "comment" : "Survey: answer to “How did the setup go?”",
       "localizations" : {
@@ -8410,7 +8457,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comment s’est passée la configuration ?"
+            "value" : "Comment s’est passée la configuration ?"
           }
         },
         "it" : {
@@ -8457,7 +8504,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comment cela fonctionne-t-il pour vous ?"
+            "value" : "Comment cela fonctionne-t-il pour vous ?"
           }
         },
         "it" : {
@@ -9151,13 +9198,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En lugar de la descarga, LocSim puede usar la Developer Disk Image de un Mac con Xcode: elígela con “Importar imagen de disco…” en Ajustes."
+            "value" : "En lugar de la descarga, LocSim puede usar el Developer Disk Image de un Mac con Xcode: elígelo con “Importar imagen de disco…” en Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au lieu du téléchargement, LocSim peut utiliser la Developer Disk Image d’un Mac avec Xcode : choisissez-la avec « Importer une image disque… » dans Réglages."
+            "value" : "Au lieu du téléchargement, LocSim peut utiliser le Developer Disk Image d’un Mac avec Xcode : choisissez-le avec « Importer une image disque… » dans Réglages."
           }
         },
         "it" : {
@@ -9464,49 +9511,49 @@
         }
       }
     },
-    "Keeping it in the background" : {
+    "Keeping the location in the background" : {
       "comment" : "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halten im Hintergrund"
+            "value" : "Standort im Hintergrund halten"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantenerla en segundo plano"
+            "value" : "Mantener la ubicación en segundo plano"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La garder en arrière-plan"
+            "value" : "Garder la position en arrière-plan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantenerla in background"
+            "value" : "Mantenere la posizione in background"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behouden op de achtergrond"
+            "value" : "Locatie op achtergrond behouden"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manter em segundo plano"
+            "value" : "Manter a localização em segundo plano"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在后台保持"
+            "value" : "在后台保持位置"
           }
         }
       }
@@ -11096,7 +11143,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karten in Festlandchina zeigen Orte 100 bis 700 m neben ihrer GPS-Position. Hier stellst du ein, welche der beiden eingegebene, eingefügte und angezeigte Koordinaten verwenden. Orte, die du auf der Karte wählst oder suchst, werden automatisch umgerechnet."
+            "value" : "Karten in Festlandchina zeigen Orte 100 bis 700 m neben ihrer GPS-Position. Hier stellst du ein, welches der beiden Systeme eingegebene, eingefügte und angezeigte Koordinaten verwenden. Orte, die du auf der Karte wählst oder suchst, werden automatisch umgerechnet."
           }
         },
         "es" : {
@@ -11108,7 +11155,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Chine continentale, les cartes placent les lieux à 100 à 700 m de leur position GPS. Ce réglage choisit laquelle des deux utilisent les coordonnées saisies, collées et affichées. Les lieux choisis sur la carte ou trouvés par la recherche sont convertis automatiquement."
+            "value" : "En Chine continentale, les cartes placent les lieux entre 100 et 700 m de leur position GPS. Ce réglage choisit laquelle des deux utilisent les coordonnées saisies, collées et affichées. Les lieux choisis sur la carte ou trouvés par la recherche sont convertis automatiquement."
           }
         },
         "it" : {
@@ -11126,7 +11173,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os mapas da China continental mostram os lugares a 100 a 700 m da posição de GPS. Aqui você escolhe qual das duas as coordenadas digitadas, coladas e exibidas usam. Lugares escolhidos no mapa ou encontrados na busca são convertidos automaticamente."
+            "value" : "Os mapas da China continental mostram os lugares a uma distância de 100 a 700 m da posição de GPS. Aqui você escolhe qual das duas as coordenadas digitadas, coladas e exibidas usam. Lugares escolhidos no mapa ou encontrados na busca são convertidos automaticamente."
           }
         },
         "zh-Hans" : {
@@ -11929,49 +11976,49 @@
         }
       }
     },
-    "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text." : {
+    "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text." : {
       "comment" : "Survey invitation: what is sent",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version und Sprache. Bitte gib im freien Text keine persönlichen Daten ein."
+            "value" : "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version, Sprache und eine Zufallszahl, die nur für die Umfrage erzeugt wird. Bitte gib im freien Text keine personenbezogenen Daten ein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin nombre, dirección de correo, ubicación ni identificador del dispositivo. Se envían también la versión de la app, el modelo de iPhone, la versión de iOS y el idioma. No introduzcas datos personales en el texto libre."
+            "value" : "Sin nombre, dirección de correo, ubicación ni identificador del dispositivo. Se envían también la versión de la app, el modelo de iPhone, la versión de iOS, el idioma y un número aleatorio creado solo para la encuesta. No introduzcas datos personales en el texto libre."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ni nom, ni adresse e-mail, ni position, ni identifiant d’appareil. Sont envoyés avec : la version de l’app, le modèle d’iPhone, la version d’iOS et la langue. Merci de ne pas saisir de données personnelles dans le texte libre."
+            "value" : "Ni nom, ni adresse e-mail, ni position, ni identifiant d’appareil. Sont également envoyés : la version de l’app, le modèle d’iPhone, la version d’iOS, la langue et un nombre aléatoire créé uniquement pour le sondage. Merci de ne pas saisir de données personnelles dans le texte libre."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun nome, indirizzo email, posizione o identificativo del dispositivo. Vengono inviati anche versione dell’app, modello di iPhone, versione di iOS e lingua. Non inserire dati personali nel testo libero."
+            "value" : "Nessun nome, indirizzo email, posizione o identificativo del dispositivo. Vengono inviati anche versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio. Non inserire dati personali nel testo libero."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen naam, e-mailadres, locatie of apparaat-ID. Meegestuurd worden de appversie, het iPhone-model, de iOS-versie en de taal. Vul geen persoonsgegevens in de vrije tekst in."
+            "value" : "Geen naam, e-mailadres, locatie of apparaat-ID. Meegestuurd worden de appversie, het iPhone-model, de iOS-versie, de taal en een willekeurig getal dat alleen voor de enquête wordt gemaakt. Vul geen persoonsgegevens in de vrije tekst in."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem nome, endereço de e-mail, localização ou identificador do dispositivo. Também são enviados a versão do app, o modelo do iPhone, a versão do iOS e o idioma. Não insira dados pessoais no texto livre."
+            "value" : "Sem nome, endereço de e-mail, localização ou identificador do dispositivo. Também são enviados a versão do app, o modelo do iPhone, a versão do iOS, o idioma e um número aleatório criado só para a pesquisa. Não insira dados pessoais no texto livre."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本和语言。请勿在自由文本中填写个人信息。"
+            "value" : "不含姓名、电子邮件地址、位置或设备标识符。随附发送的有 App 版本、iPhone 机型、iOS 版本、语言，以及仅为本问卷生成的随机数。请勿在自由文本中填写个人信息。"
           }
         }
       }
@@ -12489,49 +12536,49 @@
         }
       }
     },
-    "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here." : {
+    "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time." : {
       "comment" : "Survey invitation: consent",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nichts wird gesendet, bevor du nach der letzten Frage auf „Senden“ tippst. Mit dem Senden willigst du ein, dass deine Antworten wie hier beschrieben genutzt werden."
+            "value" : "Nichts wird gesendet, bevor du nach der letzten Frage auf „Senden“ tippst. Mit dem Senden willigst du ein, dass deine Antworten wie hier und in der Datenschutzerklärung beschrieben verarbeitet werden. Du kannst die Einwilligung jederzeit widerrufen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se envía nada hasta que tocas Enviar después de la última pregunta. Al enviar, aceptas que tus respuestas se usen como se describe aquí."
+            "value" : "No se envía nada hasta que toques “Enviar” después de la última pregunta. Al enviar, aceptas que tus respuestas se traten como se describe aquí y en la política de privacidad. Puedes retirar tu consentimiento en cualquier momento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien n’est envoyé avant que vous touchiez Envoyer après la dernière question. En envoyant, vous acceptez que vos réponses soient utilisées comme décrit ici."
+            "value" : "Rien n’est envoyé avant que vous touchiez « Envoyer » après la dernière question. En envoyant, vous acceptez que vos réponses soient traitées comme décrit ici et dans la politique de confidentialité. Vous pouvez retirer votre consentement à tout moment."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non viene inviato nulla finché non tocchi Invia dopo l’ultima domanda. Inviando, accetti che le tue risposte vengano usate come descritto qui."
+            "value" : "Non viene inviato nulla finché non tocchi “Invia” dopo l’ultima domanda. Inviando, accetti che le tue risposte vengano trattate come descritto qui e nell’informativa sulla privacy. Puoi revocare il consenso in qualsiasi momento."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er wordt niets verstuurd tot je na de laatste vraag op Verstuur tikt. Door te versturen ga je ermee akkoord dat je antwoorden worden gebruikt zoals hier beschreven."
+            "value" : "Er wordt niets verstuurd tot je na de laatste vraag op ‘Verstuur’ tikt. Door te versturen ga je ermee akkoord dat je antwoorden worden verwerkt zoals hier en in het privacybeleid beschreven. Je kunt je toestemming altijd intrekken."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nada é enviado até você tocar em Enviar após a última pergunta. Ao enviar, você concorda que suas respostas sejam usadas como descrito aqui."
+            "value" : "Nada é enviado até você tocar em “Enviar” após a última pergunta. Ao enviar, você concorda que suas respostas sejam tratadas como descrito aqui e na política de privacidade. Você pode revogar seu consentimento a qualquer momento."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处所述使用你的回答。"
+            "value" : "在你于最后一题后轻点“发送”之前，不会发送任何内容。发送即表示你同意按此处及隐私政策所述处理你的回答。你可以随时撤回同意。"
           }
         }
       }
@@ -12957,49 +13004,49 @@
         }
       }
     },
-    "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language." : {
+    "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey." : {
       "comment" : "Survey: below the last question",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version und Sprache."
+            "value" : "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version, Sprache und einer Zufallszahl, die nur für die Umfrage erzeugt wird."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus respuestas solo se envían cuando tocas Enviar, con la versión de la app, el modelo de iPhone, la versión de iOS y el idioma."
+            "value" : "Tus respuestas solo se envían cuando tocas “Enviar”, con la versión de la app, el modelo de iPhone, la versión de iOS, el idioma y un número aleatorio creado solo para la encuesta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos réponses ne sont envoyées que lorsque vous touchez Envoyer, avec la version de l’app, le modèle d’iPhone, la version d’iOS et la langue."
+            "value" : "Vos réponses ne sont envoyées que lorsque vous touchez « Envoyer », avec la version de l’app, le modèle d’iPhone, la version d’iOS, la langue et un nombre aléatoire créé uniquement pour le sondage."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le tue risposte vengono inviate solo quando tocchi Invia, con versione dell’app, modello di iPhone, versione di iOS e lingua."
+            "value" : "Le tue risposte vengono inviate solo quando tocchi “Invia”, con versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas als je op Verstuur tikt, worden je antwoorden verstuurd, met de appversie, het iPhone-model, de iOS-versie en de taal."
+            "value" : "Pas als je op ‘Verstuur’ tikt, worden je antwoorden verstuurd, met de appversie, het iPhone-model, de iOS-versie, de taal en een willekeurig getal dat alleen voor de enquête wordt gemaakt."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suas respostas só são enviadas quando você toca em Enviar, com a versão do app, o modelo do iPhone, a versão do iOS e o idioma."
+            "value" : "Suas respostas só são enviadas quando você toca em “Enviar”, com a versão do app, o modelo do iPhone, a versão do iOS, o idioma e um número aleatório criado só para a pesquisa."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本和语言一起发送。"
+            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
           }
         }
       }
@@ -13022,7 +13069,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez des fichiers GPX depuis Fichiers, AirDrop ou « Importer un fichier GPX » dans les favoris, et ajoutez leurs lieux à vos favoris. « Exporter les favoris » partage les vôtres en fichier GPX."
+            "value" : "Ouvrez des fichiers GPX depuis Fichiers, AirDrop ou « Importer un fichier GPX » dans les favoris, et ajoutez leurs lieux à vos favoris. « Exporter les favoris » partage les vôtres en fichier GPX."
           }
         },
         "it" : {
@@ -14362,7 +14409,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte gib keine persönlichen Daten ein."
+            "value" : "Bitte gib keine personenbezogenen Daten ein."
           }
         },
         "es" : {
@@ -15552,7 +15599,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprimer l’image disque importée ?"
+            "value" : "Supprimer l’image disque importée ?"
           }
         },
         "it" : {
@@ -18937,53 +18984,6 @@
         }
       }
     },
-    "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored." : {
-      "comment" : "Survey invitation: storage and deletion",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In unserem Auftrag bei Cloudflare gespeichert. Jede Antwort wird spätestens nach 90 Tagen gelöscht und alle, sobald LocSim in den App Store kommt. Deine IP-Adresse wird nicht gespeichert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se guardan en Cloudflare por encargo nuestro. Cada respuesta se elimina como muy tarde a los 90 días, y todas cuando LocSim llegue al App Store. Tu dirección IP no se guarda."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stockées chez Cloudflare pour notre compte. Chaque réponse est supprimée au plus tard après 90 jours, et toutes lorsque LocSim arrive sur l’App Store. Votre adresse IP n’est pas stockée."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conservate presso Cloudflare per nostro conto. Ogni risposta viene cancellata al più tardi dopo 90 giorni, e tutte quando LocSim arriva sull’App Store. Il tuo indirizzo IP non viene conservato."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In onze opdracht opgeslagen bij Cloudflare. Elk antwoord wordt uiterlijk na 90 dagen verwijderd, en alle antwoorden zodra LocSim in de App Store komt. Je IP-adres wordt niet opgeslagen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Armazenadas na Cloudflare em nosso nome. Cada resposta é excluída no máximo após 90 dias, e todas quando o LocSim chegar à App Store. Seu endereço IP não é armazenado."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 Cloudflare 代我们存储。每条回答最迟 90 天后删除，LocSim 上架 App Store 时全部删除。你的 IP 地址不会被存储。"
-          }
-        }
-      }
-    },
     "StosVPN and LocalDevVPN" : {
       "comment" : "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
       "localizations" : {
@@ -19323,37 +19323,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca las estrellas, o No lo uso para lo que no usas."
+            "value" : "Toca las estrellas, o “No lo uso” para lo que no usas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez les étoiles, ou Pas utilisé pour ce que vous n’utilisez pas."
+            "value" : "Touchez les étoiles, ou « Pas utilisé » pour ce que vous n’utilisez pas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocca le stelle, oppure Non usato per ciò che non usi."
+            "value" : "Tocca le stelle, oppure “Non usato” per ciò che non usi."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tik op de sterren, of op Niet gebruikt voor wat je niet gebruikt."
+            "value" : "Tik op de sterren, of op ‘Niet gebruikt’ voor wat je niet gebruikt."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque nas estrelas, ou em Não uso para o que você não usa."
+            "value" : "Toque nas estrelas, ou em “Não uso” para o que você não usa."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "点按星级；未使用的功能请点按“未使用”。"
+            "value" : "轻点星星评分；不使用的功能请轻点“未使用”。"
           }
         }
       }
@@ -19470,7 +19470,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merci !"
+            "value" : "Merci !"
           }
         },
         "it" : {
@@ -19603,13 +19603,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La Developer Disk Image"
+            "value" : "El Developer Disk Image"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La Developer Disk Image"
+            "value" : "Le Developer Disk Image"
           }
         },
         "it" : {
@@ -22081,7 +22081,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À quoi vous sert LocSim ?"
+            "value" : "À quoi vous sert LocSim ?"
           }
         },
         "it" : {
@@ -22128,7 +22128,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qu’est-ce qui a été le plus difficile dans la configuration ?"
+            "value" : "Qu’est-ce qui a été le plus difficile dans la configuration ?"
           }
         },
         "it" : {
@@ -22175,7 +22175,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qu’aimeriez-vous le plus ?"
+            "value" : "Qu’aimeriez-vous le plus ?"
           }
         },
         "it" : {
@@ -22549,7 +22549,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paieriez-vous pour LocSim sur l’App Store ?"
+            "value" : "Paieriez-vous pour LocSim sur l’App Store ?"
           }
         },
         "it" : {

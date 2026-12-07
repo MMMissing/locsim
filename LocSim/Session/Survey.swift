@@ -213,7 +213,7 @@ enum SurveyQuestions {
 
     static var rated: [Option] {
         [Option("setLocation", String(localized: "Setting a location"), "mappin.and.ellipse", .red),
-         Option("background", String(localized: "Keeping it in the background"), "clock.arrow.circlepath", .indigo),
+         Option("background", String(localized: "Keeping the location in the background"), "clock.arrow.circlepath", .indigo),
          Option("routes", String(localized: "Routes"), "point.topleft.down.to.point.bottomright.curvepath", .blue),
          Option("favorites", String(localized: "Favorites"), "list.star", .orange),
          Option("gpx", String(localized: "GPX files"), "doc.text.fill", .teal),

@@ -70,7 +70,7 @@ struct SurveyView: View {
         VStack(alignment: .leading, spacing: 20) {
             switch page {
             case .uses:
-                heading("target", .red, Text("What do you use LocSim for?"), hint: Text("Choose all that apply."))
+                heading(Text("What do you use LocSim for?"), hint: Text("Choose all that apply."))
                 ForEach(SurveyQuestions.uses) { option in
                     choice(option, selected: answers.uses.contains(option.key), multiple: true) {
                         if let index = answers.uses.firstIndex(of: option.key) {
@@ -81,51 +81,44 @@ struct SurveyView: View {
                     }
                 }
             case .setup:
-                heading("wrench.and.screwdriver.fill", .gray, Text("How did the setup go?"))
+                heading(Text("How did the setup go?"))
                 single(SurveyQuestions.setup, $answers.setup)
             case .hardest:
-                heading("mountain.2.fill", .brown, Text("What was the hardest part of the setup?"))
+                heading(Text("What was the hardest part of the setup?"))
                 single(SurveyQuestions.hardest, $answers.hardest)
             case .ratings:
-                heading("star.fill", .yellow, Text("How well does it work for you?"),
+                heading(Text("How well does it work for you?"),
                         hint: Text("Tap the stars, or Not used for what you don't use."))
                 ForEach(SurveyQuestions.rated) { item in
                     rating(item)
                 }
             case .price:
-                heading("tag.fill", .blue, Text("Would you pay for LocSim in the App Store?"))
+                heading(Text("Would you pay for LocSim in the App Store?"))
                 single(SurveyQuestions.price, $answers.price)
             case .wish:
-                heading("wand.and.stars", .purple, Text("What would you like most?"))
+                heading(Text("What would you like most?"))
                 single(SurveyQuestions.wish, $answers.wish)
             case .feedback:
-                heading("text.bubble.fill", .teal, Text("Anything else?"),
+                heading(Text("Anything else?"),
                         hint: Text("Feedback, problems or ideas, in any language."))
                 feedbackField
             }
         }
     }
 
-    private func heading(_ symbol: String, _ color: Color, _ title: Text, hint: Text? = nil) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol)
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(color.gradient, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                title
-                    .font(.title2.bold())
+    private func heading(_ title: Text, hint: Text? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            title
+                .font(.title2.bold())
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if let hint {
+                hint
+                    .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                if let hint {
-                    hint
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom, 4)
     }
 
@@ -273,7 +266,7 @@ struct SurveyView: View {
             } else if step == .feedback {
                 (answers.isEmpty
                     ? Text("Answer at least one question to send.")
-                    : Text("Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language."))
+                    : Text("Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
