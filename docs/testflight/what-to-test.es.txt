@@ -1,25 +1,13 @@
-La build 12 trae rutas, notificaciones y una página de novedades, y corrige lo que encontró una revisión de la build 11. Tus favoritos y ajustes se conservan.
+La build 14 convierte las posiciones del mapa en China continental, puede importar el Developer Disk Image desde un Mac, busca traductores y trae una breve encuesta. Tus favoritos y ajustes se conservan.
 
-Novedades para probar:
-- Mover aquí: establece una ubicación, marca otro lugar en el mapa y toca “Mover aquí”. Elige “Línea recta”, “En coche” o “A pie” y una velocidad. “Automático” (en coche) se guía por los números de carretera que reconoce, en muchos países: 120 km/h en autopistas, 80 en otras carreteras principales y 50 en el resto (70/50/30 mph); un tramo largo sin número cuenta según su longitud. Puede equivocarse. El mapa sigue el punto en movimiento; el botón de ubicación lo activa y desactiva, el botón “Mostrar ubicación marcada” muestra el destino. “Pausar”, “Velocidad” y “Terminar” están en la barra de abajo. Hasta 100 km y 200 km/h; tras una hora de movimiento hace falta una pausa. “Mantener la ubicación en segundo plano” debe estar activado, y una ruta gasta más batería.
-- La actividad en directo muestra el progreso, la llegada, la distancia restante y la velocidad.
-- Las apps que pruebas ven moverse la ubicación, pero iOS no les da velocidad ni rumbo con ubicaciones simuladas, igual que con Xcode.
-- Notificaciones: LocSim pregunta una vez. Te avisa cuando la ubicación simulada terminó en segundo plano y cuando una ruta se detiene para su pausa y puede seguir.
-- “Exportar favoritos” comparte todos los favoritos como archivo GPX; “Compartir…” en el menú de un favorito comparte uno.
-- Ajustes: “Unidades” (automático, kilómetros o millas), “Novedades” y “Ayuda” con “Preguntas e ideas” (GitHub Discussions; lo que publiques allí es público).
-- Información de depuración: toca rápidamente siete veces “Commit” en Ajustes, en menos de 3 segundos, y cópiala en tus comentarios sobre rutas. Si no puedes tocar tan rápido, copia Ajustes > Registro.
+Nuevo, por favor prueba:
+- China continental: en un iPhone en China, Mapas de Apple muestra los lugares a entre 100 y 700 m de su posición GPS. LocSim ahora averigua por sí mismo si tu mapa está desplazado (para eso necesita acceso a la ubicación) y luego envía los lugares elegidos en el mapa, encontrados en la búsqueda o de una ruta a donde el mapa los muestra. Si estás en China, establece lugares y comprueba en otra app que la ubicación está donde LocSim la mostró. Después, Ajustes muestra “Coordenadas en China”: elige si las coordenadas que escribes, pegas y ves allí son “GPS (WGS-84)” o “Mapas chinos (GCJ-02)”. Fuera de China no debería cambiar nada.
+- “Importar imagen de disco…” en Ajustes > Developer Disk Image: con un Mac con Xcode, pon la carpeta Restore de /Library/Developer/DeveloperDiskImages/iOS_DDI en Archivos del iPhone (p. ej., a través de iCloud Drive) e impórtala. LocSim la instala entonces en lugar de la descarga, sin preguntar; reinicia el iPhone y comprueba que “Establecer ubicación” sigue funcionando. “Eliminar imagen de disco importada” vuelve a la descarga. El botón aparece mientras no haya ninguna imagen de disco descargada; “Eliminar archivos DDI” borra una descargada.
+- “Novedades” se muestra otra vez y busca traductores. Si hablas un idioma que LocSim aún no tiene, o ves un texto incorrecto, toca “Ayudar a traducir” (GitHub Discussions).
+- LocSim ahora también está en chino simplificado. Si lees chino, avisa de cualquier cosa que suene mal a través de “Ayudar a traducir”.
+- Si StosVPN o LocalDevVPN está conectado, LocSim ahora lo usa en lugar de desactivarlo para su propia VPN. Si usas uno de ellos, conéctalo, establece una ubicación y comprueba que la otra VPN sigue activa, también después de “Restablecer”.
+- Encuesta: unas pocas preguntas breves sobre para qué usas LocSim, qué tal fue la configuración, qué funciona bien y cuánto pagarías en el App Store. Se abre una vez sola y queda arriba en Ajustes hasta que la envíes; todas las preguntas son opcionales. Las respuestas van sin tu nombre a locsim.rockykln.com y se eliminan en 90 días como máximo.
 
-Cambios desde la build 11 (Early Access y Development):
-- Los números de carretera se leen según el país, y cada tramo se guía por la indicación anterior.
-- Una ubicación establecida desde un widget, un atajo o el centro de control cierra “Mover aquí”. “Continuar” en una pregunta deja que la ruta siga. Sin “Mantener la ubicación en segundo plano”, una ruta se pausa en segundo plano.
-- La llegada cuenta como una ubicación establecida, la pausa se mantiene tras reiniciar, una reconexión ya no hace saltar la ruta y VoiceOver anuncia el inicio, el final y la pausa.
+Corregido: en un iPhone en China, una ruta desde o hacia un lugar fuera de China continental ahora dice que, en China, Mapas de Apple solo encuentra rutas dentro de China continental; las búsquedas de ruta fallidas se anotan en el registro. LS-203 ya no recomienda un archivo de emparejamiento nuevo tras una actualización de iOS. Además, varias correcciones en rutas y tracks GPX (“Reproducir track” durante una ruta, pausar y reanudar, tracks con varios puntos por segundo, terminar una ruta), favoritos en iCloud, “Ubicaciones recientes”, enlaces de mapas y Atajos.
 
-Corregido desde la build 10:
-- El aviso de VPN (LS-209) aparece siempre que falta la configuración de LocSim.
-- Una copia antigua del archivo de emparejamiento en Archivos, aunque tenga otro nombre, ya no sustituye al actual.
-- “Restablecer” termina una pregunta abierta; si un restablecimiento no termina, la actividad en directo y el widget muestran el lugar como desactualizado después de unos dos minutos.
-- Un puerto que funcionó se conserva tras un intento fallido.
-- Pegar: nombres con barra en enlaces, comillas tipográficas, “Lat. 48.85” y “48.13 / 11.57”.
-- Deslizar del todo ya no quita un favorito sin preguntar.
-
-Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios.
+Si algo falla, toca la línea de estado, elige “Copiar detalles” y envíalo con tus comentarios. En China, envía también la información de depuración (toca Commit siete veces en Ajustes); muestra lo que LocSim averiguó sobre el mapa.

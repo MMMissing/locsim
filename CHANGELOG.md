@@ -2,6 +2,88 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (14), not released yet
+
+New:
+
+- Simplified Chinese
+- What's New asks for translators, with a link to the discussion about translations
+- Import Disk Image in Settings: the Developer Disk Image can come from a Mac with Xcode
+  (the Restore folder in /Library/Developer/DeveloperDiskImages/iOS_DDI) instead of the
+  download from GitHub; Remove Imported Disk Image goes back to the download. Shown only while
+  no disk image is there
+- When StosVPN or LocalDevVPN is connected, LocSim uses it instead of turning it off for its
+  own VPN
+- A survey before the App Store release: about two seconds after What's New, an invitation says
+  what is sent and how long it is kept; Take Part opens the questions, one at a time, with the
+  features rated by stars. It stays at the top of Settings until it is sent or ends on 31 January
+  2027. Every question is optional; the answers go to locsim.rockykln.com without a name, with
+  the app version, iPhone model, iOS version and language, and are kept 90 days at most
+- The website button opens locsim.rockykln.com directly, no longer through
+  locsim-app.rockykln.com
+
+Fixes:
+
+- In mainland China, where Apple Maps shows places offset from their GPS position (GCJ-02),
+  places picked on the map, found in search or in a route now land where the map shows them.
+  LocSim finds out by itself whether the map is offset, by comparing where the map and the
+  location fix put the iPhone; until it knows, nothing changes. GPX files are converted both
+  ways, and Coordinates in China in Settings chooses whether typed, pasted and shown
+  coordinates there are GPS or Chinese map coordinates
+- On an iPhone in China, where Apple Maps finds routes only within mainland China, a route to
+  or from elsewhere says so instead of only "No route found"; a failed route search is logged
+  with its reason
+- Favorites in iCloud: a device that turned it on before the others no longer undoes the first
+  rename or deletion made on another device
+- A Google Maps link with a place name and a map view (maps?q=Eiffel+Tower&ll=…) now finds
+  the place instead of setting the middle of the map
+- Set Coordinates in Shortcuts takes whole numbers without a space, such as 35,139
+- Coordinates given to Set Location to Place in Shortcuts, and short Apple Maps links without
+  a place name, are no longer saved as the place name, as with Set Coordinates: a named recent
+  place there keeps its name, and a new coordinate format applies to them too
+- Recent Locations take the new name of a renamed favorite instead of keeping the old one
+- Play Track while a route runs ends that route and plays the track, also the same track again;
+  before, nothing started and only the pin moved to the end of the track
+- Resume right after Pause, while a point was still on its way, no longer makes the route
+  stand for a few seconds and step back a little
+- A route waiting for the device also pauses when Keep Location in Background is turned off,
+  or LocSim goes to the background without it; before, it went on by itself once the device
+  answered, stopped in the background and jumped ahead on return
+- GPX tracks with several points a second, stamped in whole seconds, play at their recorded
+  speeds; before, two points a second played at half speed, and three or more had no recorded
+  speeds
+- Tracks at their recorded speeds no longer update the Live Activity and write a log line on
+  nearly every point; a new speed shows when it differs clearly, at most every 20 seconds
+- A track played before LocSim has its VPN configuration plays once the notice about it is
+  answered; before, Continue only set the track's first point
+- A question that comes while a GPX file is open, e.g. about another VPN, shows once the file
+  is closed instead of getting lost
+- Set Location sets the place the pin had when it was tapped, also when a Shortcut moves the
+  pin right after
+- End Route counts as a Set of where the route ended, as arrival does: Set Last Location,
+  Recents and the pin after a restart go there instead of back to the start
+- Get Simulated Location in Shortcuts returns the GPS position the device reports, also in
+  mainland China where the map is offset
+- The message when the device does not accept the pairing file (LS-203) no longer says that an
+  iOS update needs a new pairing file; clearing trusted computers does
+
+## 1.0 (13), 4 December 2026
+
+New:
+
+- GPX files: LocSim opens them from Files, AirDrop and the share sheet, and with Import GPX
+  File in Favorites. Their places can be added to Favorites (those already saved are marked,
+  Undo takes them out again); a track or route plays like Move Here, from its first point,
+  at its recorded speeds, 2× or 4× faster, or at a chosen speed, with the same limits
+- What's New also lists the features of the page before for whoever did not see it
+
+Fixes:
+
+- LocSim no longer stays white at launch while iOS's notification service is slow to answer,
+  e.g. right after a restart
+- Favorites or Settings no longer open again after closing, when the other one was tapped while
+  the first was still being swiped away
+
 ## 1.0 (12), 1 December 2026
 
 New:

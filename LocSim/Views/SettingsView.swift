@@ -18,6 +18,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.mapStyle) private var mapStyle = MapStyleOption.standard.rawValue
     @AppStorage(SettingsKey.precision) private var precision = 5
     @AppStorage(SettingsKey.coordinateFormat) private var coordinateFormat = CoordinateFormat.decimal.rawValue
+    @AppStorage(SettingsKey.enteredCoordinates) private var enteredCoordinates = EnteredCoordinates.gps.rawValue
     @AppStorage(SettingsKey.zoom) private var zoom = ZoomOption.district.rawValue
     @AppStorage(SettingsKey.units) private var units = UnitsOption.automatic.rawValue
     @AppStorage(SettingsKey.autoApply) private var autoApply = false
@@ -36,24 +37,46 @@ struct SettingsView: View {
     @State private var ddiFiles = false
     @State private var ddiLoading = false
     @State private var ddiError: String?
+    @State private var ddiImported: Date?
+    @State private var importingDDI = false
+    @State private var ddiImporting = false
+    @State private var ddiImportError: String?
+    @State private var confirmRemoveImportedDDI = false
     @State private var showWelcome = false
     @State private var confirmRemove = false
     @State private var confirmRecentsOff = false
     @State private var confirmDeleteDDI = false
     @State private var webPage: WebPage?
+    @AppStorage(SettingsKey.surveySent) private var surveySent = false
+    @AppStorage(SettingsKey.surveyClosed) private var surveyClosed = false
+    @State private var showSurvey = false
 
     private var hasPairing: Bool { notes.hasPairing }
 
     var body: some View {
         NavigationStack {
             Form {
-                // Easy to find in the first sessions after an update, then under About.
-                if WhatsNew.isOnTop {
-                    Section { whatsNewRow }
+                // Easy to find in the first sessions after an update, then under About. The survey
+                // stays here until it is sent or ends.
+                if WhatsNew.isOnTop || surveyOpen {
+                    Section {
+                        if WhatsNew.isOnTop { whatsNewRow }
+                        if surveyOpen {
+                            NavigationLink {
+                                SurveyInviteView(fromSettings: true) { showSurvey = true }
+                            } label: {
+                                item("Survey", "checklist", .teal)
+                            }
+                        }
+                    }
                 }
                 statusSection
                 pairingSection
                 mapSection
+                // Only where it matters: on an iPhone whose map is offset, or once chosen.
+                if MapOffset.isActive || enteredCoordinates != EnteredCoordinates.gps.rawValue {
+                    chinaSection
+                }
                 favoritesSection
                 connectionSection
                 ddiSection
@@ -82,6 +105,7 @@ struct SettingsView: View {
                 WelcomeView(fromSettings: true).environmentObject(session)
             }
             .webPageSheet($webPage)
+            .sheet(isPresented: $showSurvey) { SurveyView() }
             .alert("Remove the pairing file?", isPresented: $confirmRemove) {
                 Button("Remove Pairing File", role: .destructive) {
                     PairingStore.remove()
@@ -121,6 +145,16 @@ struct SettingsView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("About 16 MB. LocSim asks again before it downloads them.")
+            }
+            .alert("Remove the imported disk image?", isPresented: $confirmRemoveImportedDDI) {
+                Button("Remove Imported Disk Image", role: .destructive) {
+                    session.removeImportedDDI()
+                    ddiImportError = nil
+                    readFiles()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("LocSim then uses the download from GitHub again.")
             }
         }
     }
@@ -265,6 +299,19 @@ struct SettingsView: View {
         }
     }
 
+    private var chinaSection: some View {
+        Section {
+            Picker(selection: $enteredCoordinates) {
+                ForEach(EnteredCoordinates.allCases) { Text($0.title).tag($0.rawValue) }
+            } label: {
+                item("Coordinates in China", "globe.asia.australia.fill", .teal)
+            }
+            .onChange(of: enteredCoordinates) { _, _ in session.coordinateFormatChanged() }
+        } footer: {
+            Text("Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.")
+        }
+    }
+
     private var favoritesSection: some View {
         Section {
             Toggle(isOn: $iCloudFavorites) {
@@ -319,41 +366,103 @@ struct SettingsView: View {
 
     private var ddiSection: some View {
         Section {
-            item("Files", "externaldrive.fill", .purple,
-                 value: ddiDownloaded ? String(localized: "Downloaded") : String(localized: "Not downloaded"))
+            item("Files", "externaldrive.fill", .purple, value: ddiState)
             Toggle(isOn: $autoMount) {
                 item("Mount Automatically", "arrow.down.circle.fill", .purple)
             }
-            // Also images for another iOS version, which the current one does not use.
-            if ddiFiles {
+            if ddiImported != nil {
                 Button(role: .destructive) {
-                    confirmDeleteDDI = true
+                    confirmRemoveImportedDDI = true
                 } label: {
-                    item("Delete DDI Files", "trash.fill", .red)
+                    item("Remove Imported Disk Image", "trash.fill", .red)
                 }
                 .foregroundStyle(.red)
-                // A connection may be about to mount them, or the button below is downloading.
-                .disabled(ddiLoading || session.ddiDownloading || session.state == .connecting
-                          || session.state.isReconnecting)
+                .disabled(ddiBusy)
+            } else {
+                // Also images for another iOS version, which the current one does not use.
+                if ddiFiles {
+                    Button(role: .destructive) {
+                        confirmDeleteDDI = true
+                    } label: {
+                        item("Delete DDI Files", "trash.fill", .red)
+                    }
+                    .foregroundStyle(.red)
+                    .disabled(ddiBusy)
+                }
+                if !ddiDownloaded {
+                    Button {
+                        downloadDDI()
+                    } label: {
+                        HStack {
+                            item("Download DDI Files", "arrow.down.to.line", .purple)
+                            if ddiLoading || session.ddiDownloading { ProgressView() }
+                        }
+                    }
+                    .disabled(ddiLoading || session.ddiDownloading)
+                }
             }
-            if !ddiDownloaded {
+            // Only while there is none for this iOS version: once downloaded or imported, it is not needed.
+            if ddiImported == nil, !ddiDownloaded {
                 Button {
-                    downloadDDI()
+                    importingDDI = true
                 } label: {
                     HStack {
-                        item("Download DDI Files", "arrow.down.to.line", .purple)
-                        if ddiLoading || session.ddiDownloading { ProgressView() }
+                        item("Import Disk Image…", "square.and.arrow.down.fill", .purple)
+                        if ddiImporting { ProgressView() }
                     }
                 }
-                .disabled(ddiLoading || session.ddiDownloading)
+                .disabled(ddiBusy)
+                // Kept off the form, which already has the pairing file importer.
+                .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
+                              allowsMultipleSelection: true) { result in
+                    if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
+                }
             }
         } header: {
             Text("Developer Disk Image")
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
                 if let ddiError { ErrorFooter(ddiError) }
-                Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                if let ddiImportError { ErrorFooter(ddiImportError) }
+                if ddiImported != nil {
+                    Text("LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.")
+                } else {
+                    Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
+                    if !ddiDownloaded {
+                        Text("Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.")
+                    }
+                }
             }
+        }
+    }
+
+    private var ddiState: String {
+        if let ddiImported {
+            return String(localized: "Imported \(ddiImported.formatted(date: .abbreviated, time: .omitted))",
+                          comment: "Developer Disk Image files; %@ is the date they were imported")
+        }
+        return ddiDownloaded ? String(localized: "Downloaded") : String(localized: "Not downloaded")
+    }
+
+    // A connection may be about to mount the files, or they are being downloaded or imported.
+    private var ddiBusy: Bool {
+        ddiLoading || ddiImporting || session.ddiDownloading || session.state == .connecting
+            || session.state.isReconnecting
+    }
+
+    private func importDDI(_ urls: [URL]) {
+        ddiImporting = true
+        ddiImportError = nil
+        Task {
+            defer { ddiImporting = false }
+            do {
+                try await session.importDDI(urls)
+                announce(String(localized: "Developer Disk Image imported"))
+            } catch {
+                ddiImportError = (error as? DDIStore.ImportFailure ?? .unreadable).message
+                announce(ddiImportError)
+            }
+            readFiles()
         }
     }
 
@@ -427,7 +536,7 @@ struct SettingsView: View {
         } header: {
             Text("Help")
         } footer: {
-            Text("“Questions & Ideas” opens GitHub Discussions. Posts there are public.")
+            Text("“Questions & Ideas” opens GitHub Discussions.")
         }
     }
 
@@ -442,6 +551,12 @@ struct SettingsView: View {
         } header: {
             Text("Legal")
         }
+    }
+
+    // Read through the stored flags, so the row goes away as soon as the survey is sent. Builds
+    // run from Xcode keep it, to send again.
+    private var surveyOpen: Bool {
+        (!surveySent || Survey.canSendAgain) && !surveyClosed && Survey.isOpen
     }
 
     private var whatsNewRow: some View {
@@ -471,6 +586,7 @@ struct SettingsView: View {
         refreshPairing()
         ddiDownloaded = DDIStore.isDownloaded(DDIMethod.current)
         ddiFiles = DDIStore.hasFiles
+        ddiImported = DDIStore.importedDate(DDIMethod.current)
         // A download that failed here may have worked since, e.g. while connecting.
         if ddiDownloaded { ddiError = nil }
     }

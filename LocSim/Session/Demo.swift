@@ -160,6 +160,9 @@ enum Demo {
     /// How far the demo route is when the screenshot is taken.
     static let routeShare = 0.4
 
+    /// Exists once the demo route runs; Apple Maps can take a while to plan it.
+    static var routeReady: URL { FileManager.default.temporaryDirectory.appendingPathComponent("demo-route-ready") }
+
     #if DEBUG
     /// The Lock Screen activity of a route on its way, arriving at 9:47 like the 9:41 of the screenshots.
     static var activityRoute: SimulationActivityAttributes.ContentState.Route {

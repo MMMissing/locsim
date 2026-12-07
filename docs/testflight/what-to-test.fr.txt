@@ -1,25 +1,13 @@
-Le build 12 apporte les itinéraires, des notifications et une page « Nouveautés », et corrige ce qu’une revue du build 11 a trouvé. Vos favoris et réglages sont conservés.
+Le build 14 convertit les positions de la carte en Chine continentale, peut importer le Developer Disk Image depuis un Mac, cherche des traducteurs et propose un court sondage. Vos favoris et réglages sont conservés.
 
 Nouveau, à tester :
-- Se déplacer ici : définissez une position, marquez un autre lieu sur la carte et touchez « Se déplacer ici ». Choisissez « Ligne droite », « En voiture » ou « À pied » et une vitesse. « Automatique » (en voiture) se base sur les numéros de route qu’il reconnaît, dans de nombreux pays : 120 km/h sur autoroute, 80 sur les autres routes principales, 50 ailleurs (70/50/30 mph) ; un long tronçon sans numéro compte selon sa longueur. Il peut se tromper. La carte suit le point en mouvement ; le bouton de position active ou désactive ce suivi, le bouton « Afficher le lieu marqué » montre la destination. « Pause », « Vitesse » et « Terminer » sont dans la barre en bas. Jusqu’à 100 km et 200 km/h ; après une heure de déplacement, une pause est nécessaire. « Garder la position en arrière-plan » doit être activé, et un itinéraire consomme plus de batterie.
-- L’activité en direct affiche la progression, l’arrivée, la distance restante et la vitesse.
-- Les apps testées voient la position se déplacer, mais iOS ne leur donne ni vitesse ni cap pour une position simulée, comme avec Xcode.
-- Notifications : LocSim demande une fois. Il vous prévient quand la position simulée a pris fin en arrière-plan et quand un itinéraire s’arrête pour sa pause et peut reprendre.
-- « Exporter les favoris » partage tous les favoris en fichier GPX ; « Partager… » dans le menu d’un favori en partage un.
-- Réglages : « Unités » (automatique, kilomètres ou miles), « Nouveautés » et « Aide » avec « Questions et idées » (GitHub Discussions ; les messages y sont publics).
-- Infos de débogage : touchez sept fois « Commit » dans les Réglages en moins de 3 secondes et copiez-les dans vos retours sur les itinéraires. Si vous ne pouvez pas toucher aussi vite, copiez plutôt Réglages > Journal.
+- Chine continentale : sur un iPhone en Chine, Plans d’Apple place les lieux entre 100 et 700 m de leur position GPS. LocSim détermine désormais lui-même si votre carte est décalée (il lui faut pour cela l’accès à la position), puis envoie les lieux choisis sur la carte, trouvés par la recherche ou sur un itinéraire là où la carte les affiche. Si vous êtes en Chine, définissez des lieux et vérifiez dans une autre app que la position est là où LocSim l’a montrée. Les réglages affichent alors « Coordonnées en Chine » : choisissez si les coordonnées saisies, collées et affichées y sont en « GPS (WGS-84) » ou en « Cartes chinoises (GCJ-02) ». Hors de Chine, rien ne devrait changer.
+- « Importer une image disque… » dans Réglages > Developer Disk Image : avec un Mac doté de Xcode, placez le dossier Restore de /Library/Developer/DeveloperDiskImages/iOS_DDI dans Fichiers sur l’iPhone (par ex. via iCloud Drive) et importez-le. LocSim installe alors cette image au lieu du téléchargement, sans demander ; redémarrez l’iPhone et vérifiez que « Définir la position » fonctionne toujours. « Supprimer l’image disque importée » revient au téléchargement. Le bouton s’affiche tant qu’aucune image disque n’est téléchargée ; « Supprimer les fichiers DDI » efface une image téléchargée.
+- La page des nouveautés s’affiche encore une fois et cherche des traducteurs. Si vous parlez une langue que LocSim n’a pas encore, ou voyez un texte erroné, touchez « Aider à traduire » (GitHub Discussions).
+- LocSim est désormais aussi en chinois simplifié. Si vous lisez le chinois, signalez tout ce qui sonne faux via « Aider à traduire ».
+- Si StosVPN ou LocalDevVPN est connecté, LocSim l’utilise désormais au lieu de le couper pour son propre VPN. Si vous utilisez l’un d’eux, connectez-le, définissez une position et vérifiez que l’autre VPN reste actif, aussi après « Réinitialiser ».
+- Sondage : quelques questions courtes sur votre usage de LocSim, la configuration, ce qui fonctionne bien et ce que vous paieriez sur l’App Store. Il s’ouvre une fois tout seul et reste en haut des Réglages jusqu’à ce que vous l’envoyiez ; chaque question est facultative. Les réponses partent sans votre nom vers locsim.rockykln.com et sont supprimées sous 90 jours.
 
-Changé depuis le build 11 (Early Access et Development) :
-- Les numéros de route sont lus selon le pays, et chaque tronçon suit l’indication qui le précède.
-- Une position définie depuis un widget, un raccourci ou le centre de contrôle ferme « Se déplacer ici ». « Continuer » sur une question laisse l’itinéraire reprendre. Sans « Garder la position en arrière-plan », un itinéraire se met en pause en arrière-plan.
-- L’arrivée compte comme une position définie, la pause tient aussi après un redémarrage, une reconnexion ne fait plus sauter l’itinéraire, et VoiceOver annonce le départ, la fin et la pause.
+Corrigé : sur un iPhone en Chine, un itinéraire depuis ou vers un lieu hors de Chine continentale indique désormais qu’en Chine, Plans d’Apple ne trouve des itinéraires qu’en Chine continentale ; les recherches d’itinéraire qui échouent sont notées dans le journal. LS-203 ne conseille plus de créer un nouveau fichier de jumelage après une mise à jour d’iOS. Plusieurs corrections aussi pour les itinéraires et les traces GPX (« Lire la trace » pendant un itinéraire, pause et reprise, traces avec plusieurs points par seconde, fin d’un itinéraire), les favoris dans iCloud, « Lieux récents », les liens de cartes et Raccourcis.
 
-Corrigé depuis le build 10 :
-- L’avis VPN (LS-209) s’affiche chaque fois que la configuration de LocSim manque.
-- Une ancienne copie du fichier de jumelage dans Fichiers, même renommée, ne remplace plus l’actuel.
-- « Réinitialiser » met fin à une question ouverte ; si une réinitialisation n’aboutit pas, l’activité en direct et le widget affichent le lieu comme obsolète après environ deux minutes.
-- Un port qui a fonctionné est conservé après un échec.
-- Coller : noms avec une barre oblique dans les liens, guillemets typographiques, « Lat. 48.85 » et « 48.13 / 11.57 ».
-- Un balayage complet ne retire plus un favori sans demander.
-
-En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-les avec votre retour.
+En cas de problème, touchez la ligne d’état, choisissez « Copier les détails » et envoyez-le avec votre feedback. En Chine, envoyez aussi les infos de débogage (touchez Commit sept fois dans les réglages) ; elles montrent ce que LocSim a déterminé sur la carte.

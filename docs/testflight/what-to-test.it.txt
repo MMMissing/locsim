@@ -1,25 +1,13 @@
-La build 12 porta i percorsi, le notifiche e una pagina delle novità, e corregge ciò che ha trovato una revisione della build 11. Preferiti e impostazioni restano.
+La build 14 converte le posizioni della mappa nella Cina continentale, può importare la Developer Disk Image da un Mac, cerca traduttori e porta un breve sondaggio. I tuoi preferiti e le impostazioni restano.
 
 Novità da provare:
-- Spostati qui: imposta una posizione, metti il segnaposto altrove e tocca “Spostati qui”. Scegli “Linea retta”, “In auto” o “A piedi” e una velocità. “Automatico” (in auto) si regola sui numeri di strada che riconosce, in molti paesi: 120 km/h in autostrada, 80 sulle altre strade principali, 50 altrove (70/50/30 mph); un tratto lungo senza numero conta in base alla lunghezza. Può sbagliare. La mappa segue il punto in movimento; il pulsante della posizione lo attiva e disattiva, il pulsante “Mostra segnaposto” mostra la destinazione. “Pausa”, “Velocità” e “Termina” sono nella barra in basso. Fino a 100 km e 200 km/h; dopo un’ora di movimento serve una pausa. “Mantieni la posizione in background” deve essere attivo, e un percorso consuma più batteria.
-- L’attività in tempo reale mostra avanzamento, arrivo, distanza rimanente e velocità.
-- Le app che testi vedono la posizione muoversi, ma iOS non dà loro velocità né direzione per le posizioni simulate, come con Xcode.
-- Notifiche: LocSim chiede una volta. Ti avvisa quando la posizione simulata è terminata in background e quando un percorso si ferma per la pausa e può ripartire.
-- “Esporta preferiti” condivide tutti i preferiti come file GPX; “Condividi…” nel menu di un preferito ne condivide uno.
-- Impostazioni: “Unità” (automatico, chilometri o miglia), “Novità” e “Aiuto” con “Domande e idee” (GitHub Discussions; i messaggi lì sono pubblici).
-- Info di debug: tocca rapidamente sette volte “Commit” in Impostazioni, entro 3 secondi, e copiale nel feedback sui percorsi. Se non riesci a toccare così in fretta, copia invece Impostazioni > Registro.
+- Cina continentale: su un iPhone in Cina, Mappe di Apple mostra i luoghi a 100–700 m dalla loro posizione GPS. Ora LocSim capisce da solo se la tua mappa è spostata (serve l’accesso alla posizione) e poi invia i luoghi scelti sulla mappa, trovati con la ricerca o su un percorso dove la mappa li mostra. Se sei in Cina, imposta dei luoghi e controlla in un’altra app che la posizione sia dove LocSim l’ha mostrata. Le impostazioni mostrano poi “Coordinate in Cina”: scegli se le coordinate digitate, incollate e mostrate lì sono “GPS (WGS-84)” o “Mappe cinesi (GCJ-02)”. Fuori dalla Cina non dovrebbe cambiare nulla.
+- “Importa immagine disco…” in Impostazioni > Developer Disk Image: con un Mac con Xcode, metti la cartella Restore di /Library/Developer/DeveloperDiskImages/iOS_DDI in File sull’iPhone (ad es. tramite iCloud Drive) e importala. LocSim installa poi questa immagine invece del download, senza chiedere; riavvia l’iPhone e controlla che “Imposta posizione” funzioni ancora. “Rimuovi immagine disco importata” torna al download. Il pulsante compare finché non è scaricata nessuna immagine disco; “Elimina file DDI” rimuove quella scaricata.
+- La pagina delle novità compare ancora una volta e cerca traduttori. Se parli una lingua che LocSim non ha ancora, o vedi un testo sbagliato, tocca “Aiuta a tradurre” (GitHub Discussions).
+- LocSim ora è anche in cinese semplificato. Se leggi il cinese, segnala tutto ciò che suona sbagliato tramite “Aiuta a tradurre”.
+- Se StosVPN o LocalDevVPN è connesso, LocSim ora lo usa invece di disattivarlo per la propria VPN. Se ne usi uno, collegalo, imposta una posizione e verifica che l’altra VPN resti attiva, anche dopo “Ripristina”.
+- Sondaggio: poche domande brevi su per cosa usi LocSim, com’è andata la configurazione, cosa funziona bene e quanto pagheresti sull’App Store. Si apre una volta da solo e resta in cima alle Impostazioni finché non lo invii; ogni domanda è facoltativa. Le risposte vanno senza il tuo nome a locsim.rockykln.com e vengono cancellate entro 90 giorni.
 
-Cambiato dalla build 11 (Early Access e Development):
-- I numeri di strada vengono letti in base al paese, e ogni tratto segue l’indicazione precedente.
-- Una posizione impostata da un widget, un comando rapido o il Centro di Controllo chiude “Spostati qui”. “Continua” su una domanda lascia proseguire il percorso. Senza “Mantieni la posizione in background”, un percorso va in pausa in background.
-- L’arrivo conta come una posizione impostata, la pausa vale anche dopo un riavvio, una riconnessione non fa più saltare il percorso e VoiceOver annuncia inizio, fine e pausa.
+Corretto: su un iPhone in Cina, un percorso da o verso un luogo fuori dalla Cina continentale ora dice che in Cina Mappe di Apple trova percorsi solo all’interno della Cina continentale; le ricerche di percorso non riuscite vengono annotate nel registro. LS-203 non consiglia più un nuovo file di abbinamento dopo un aggiornamento di iOS. Inoltre varie correzioni per percorsi e tracce GPX (“Riproduci traccia” durante un percorso, pausa e ripresa, tracce con più punti al secondo, fine di un percorso), preferiti in iCloud, “Posizioni recenti”, link di mappe e Comandi rapidi.
 
-Corretto dalla build 10:
-- L’avviso VPN (LS-209) compare ogni volta che manca la configurazione di LocSim.
-- Una vecchia copia del file di abbinamento in File, anche rinominata, non sostituisce più quello attuale.
-- “Ripristina” chiude una domanda aperta; se un ripristino non si conclude, l’attività in tempo reale e il widget mostrano il luogo come non aggiornato dopo circa due minuti.
-- Una porta che ha funzionato resta salvata dopo un tentativo fallito.
-- Incollare: nomi con barra nei link, virgolette tipografiche, “Lat. 48.85” e “48.13 / 11.57”.
-- Uno scorrimento completo non rimuove più un preferito senza chiedere.
-
-Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e inviali con il tuo feedback.
+Se qualcosa non va, tocca la riga di stato, scegli “Copia dettagli” e invialo con il tuo feedback. In Cina, invia anche le info di debug (tocca Commit sette volte nelle impostazioni); mostrano cosa ha capito LocSim della mappa.

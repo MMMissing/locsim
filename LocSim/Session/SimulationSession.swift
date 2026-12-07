@@ -234,6 +234,13 @@ final class SimulationSession: ObservableObject {
         }
         // A location only lasts as long as this process; a widget still showing one is outdated.
         WidgetSync.clearActive()
+        MapOffsetProbe.shared.changed = { [weak self] in
+            guard let self else { return }
+            write("map offset now \(MapOffset.state.mode.rawValue)")
+            mapOffsetChanged()
+            // Coordinates shown in widgets and the Live Activity may read differently now.
+            coordinateFormatChanged()
+        }
         keepAlive.onFix = { [weak self] fix in
             let coordinate = fix.coordinate
             let accuracy = fix.horizontalAccuracy
@@ -257,6 +264,7 @@ final class SimulationSession: ObservableObject {
                 }
             }
             if Demo.screen == .route {
+                try? FileManager.default.removeItem(at: Demo.routeReady)
                 Task { [weak self] in await self?.startDemoRoute() }
             }
             #endif
@@ -411,6 +419,11 @@ final class SimulationSession: ObservableObject {
         }
     }
 
+    /// Set Location: the pin as it was when tapped.
+    func apply(at coordinate: CLLocationCoordinate2D, name: String?) async {
+        await apply(coordinate, name: name)
+    }
+
     /// For Shortcuts: sets the location and waits for this Set to end, also when it was queued.
     /// The Set runs on its own: if iOS stops the Shortcut, it still finishes, like a tap in the app.
     func setAndWait(_ coordinate: CLLocationCoordinate2D, name: String?) async -> SetOutcome {
@@ -532,6 +545,8 @@ final class SimulationSession: ObservableObject {
             failedResends = 0
             backgroundFailures = 0
             write("set \(CoordinateParser.format(coordinate))")
+            // Whether the map is offset shows best at a simulated place in mainland China.
+            if ChinaOffset.isInMainland(coordinate.geo) { MapOffsetProbe.shared.start() }
             recents.add(coordinate, name: name)
             // The setting may have been turned off while connecting.
             if UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) { keepAlive.start() } else { keepAlive.stop() }
@@ -635,8 +650,10 @@ final class SimulationSession: ObservableObject {
         // time out. Dropping the link and stopping the tunnel ends the simulation on the device.
         if busy || state.isReconnecting || link.isStuck {
             replaceLink(link.isStuck ? "device did not respond, connection replaced" : "connection dropped to clear")
+            // Another app's VPN stays on; the simulation ends once the dropped connection closes.
+            let otherVPN = tunnel.usingOtherVPN
             await tunnel.stop()
-            write("cleared, tunnel stopped")
+            write(otherVPN ? "cleared, connection dropped, the other app's VPN stays on" : "cleared, tunnel stopped")
             return true
         }
         let started = generation
@@ -815,6 +832,15 @@ final class SimulationSession: ObservableObject {
         syncActivity()
     }
 
+    /// The probe found out that the map is, or is not, offset: a place in mainland China went to the
+    /// device converted the other way, so it is sent again.
+    func mapOffsetChanged() {
+        guard let held, !isSimulated, state == .active, !clearing, !route.isMoving,
+              ChinaOffset.isInMainland(held.geo) else { return }
+        write("sending again for the new map offset")
+        if busy { resendAfterWork = true } else { Task { await resend() } }
+    }
+
     /// Applies a new resend interval now instead of after the current wait.
     func resendIntervalChanged() {
         // A resend in progress, e.g. one that restarts the tunnel, would be cancelled with it.
@@ -930,17 +956,18 @@ final class SimulationSession: ObservableObject {
         !isSimulated && (!UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) || backgroundDenied)
     }
 
-    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`.
+    /// `isAutomatic`: the speeds by road were chosen, `profile` is then `automatic`. Returns whether it started.
+    @discardableResult
     func startRoute(
         _ path: RoutePath, profile: SpeedProfile, automatic: SpeedProfile?, isAutomatic: Bool, to name: String?,
-        mode: RoutePlayer.Mode, roads: String?
-    ) {
+        mode: RoutePlayer.Mode, roads: String?, factor: Int = 1
+    ) -> Bool {
         guard canStartRoute, !routeNeedsBackground, path.length > 0, path.length <= MovementLimit.maxLength,
-              routeRestLeft == 0 else { return }
+              routeRestLeft == 0 else { return false }
         // A plan made before a Set from a widget, Shortcut or Control Center would jump back to its old start.
         guard let active, let start = path.start?.coordinate, active.distance(to: start) < 1 else {
             write("route not started: the location changed since it was planned")
-            return
+            return false
         }
         // Moves only while LocSim may run in the background; the setting alone does not start it.
         keepAlive.start()
@@ -951,17 +978,48 @@ final class SimulationSession: ObservableObject {
         // The time on the way is no use of the favorite it started at.
         if !isSimulated { FavoriteUsage.end() }
         route.start(path, origin: activeName, destination: name, mode: mode, profile: profile, automatic: automatic,
-                    isAutomatic: isAutomatic)
+                    isAutomatic: isAutomatic, factor: factor)
         // A new route shows again in a Live Activity that was swiped away.
         liveActivity.resetDismissal()
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
         route.follow = true
         routeSpeedNoted = route.currentSpeed
+        routeSpeedNotedAt = Date()
         let speed = route.isAutomatic
             ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
         if let roads { write("route roads: \(roads)") }
         syncActivity()
+        return true
+    }
+
+    /// A track from a GPX file: its first point is set like any other place, then it plays as a
+    /// route. A Set that fails or asks a question first shows as usual, and the track does not start.
+    func playTrack(_ track: TrackStart) async {
+        guard let start = track.path.start?.coordinate, !Demo.isOn else { return }
+        // Without a Set only when it can start right away; a Set also ends a route that runs,
+        // e.g. this track played again.
+        let atStart = active.map { $0.distance(to: start) < 1 } ?? false
+        if !(canStartRoute && atStart) {
+            guard case .set = await setAndWait(start, name: track.name) else {
+                write("track not started: its first point was not set")
+                return
+            }
+        }
+        // The Set may still be finishing its bookkeeping.
+        for _ in 0..<20 where !canStartRoute {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        let recorded = track.recorded.map { $0 == track.profile } ?? false
+        let started = startRoute(track.path, profile: track.profile, automatic: track.recorded, isAutomatic: recorded,
+                                 to: track.name, mode: .track, roads: nil, factor: track.factor)
+        // The pin goes to the end, as with Move Here: after arrival it stands on the simulated place
+        // instead of offering Move Here back to the start.
+        if started, let end = track.path.end?.coordinate {
+            target = end
+            // A favorite at the end keeps its name, as when the pin is put there by hand.
+            targetName = knownName(for: end) ?? track.name
+        }
     }
 
     func pauseRoute() { route.pause() }
@@ -981,7 +1039,13 @@ final class SimulationSession: ObservableObject {
     func endRoute() {
         guard let position = route.stop() else { return }
         logRouteTimes()
+        let moved = active.map { $0.distance(to: position) >= 1 } ?? false
         moveActive(to: position)
+        if moved, !isSimulated {
+            // As at arrival: Recents, Set Last Location and the pin after a restart go to where it ended.
+            recents.add(position, name: nil)
+            LastCoordinate.save(position, name: nil)
+        }
         // A point still on its way may be one step further; the device gets this point right after it.
         if busy { resendAfterWork = true }
         write("route ended at \(CoordinateParser.format(position))")
@@ -992,7 +1056,11 @@ final class SimulationSession: ObservableObject {
 
     /// One point of a route: like a resend, but without a log line and without changing the simulated place.
     private func sendRoutePoint(_ point: CLLocationCoordinate2D) async -> RoutePlayer.SendResult {
-        if isSimulated { return .sent }
+        if isSimulated {
+            // The preview shows the time of its last point, as the device shows its last send; the demo keeps its fixed time.
+            if !Demo.isOn { sentAt = Date() }
+            return .sent
+        }
         guard active != nil, !clearing else { return .skipped }
         guard !busy else { return .busy }
         busy = true
@@ -1087,13 +1155,20 @@ final class SimulationSession: ObservableObject {
     /// Each change of speed, by hand or by the road in the automatic mode.
     private func noteRouteSpeed() {
         let speed = route.currentSpeed
-        guard abs(speed - routeSpeedNoted) > 0.05 else { return }
+        let change = abs(speed - routeSpeedNoted)
+        guard change > 0.05 else { return }
+        // Recorded speeds differ on nearly every stretch: only clear changes, at most every 20 seconds.
+        if route.route?.mode == .track, route.isAutomatic {
+            guard change > 0.1 * routeSpeedNoted, Date().timeIntervalSince(routeSpeedNotedAt) >= 20 else { return }
+        }
         routeSpeedNoted = speed
+        routeSpeedNotedAt = Date()
         write("route speed \(Int((speed * 3.6).rounded())) km/h\(route.isAutomatic ? " (automatic)" : "")")
         // The Live Activity shows the speed and the arrival, which both change with it.
         syncActivity()
     }
     private var routeSpeedNoted = 0.0
+    private var routeSpeedNotedAt = Date.distantPast
 
     private func routeMovingChanged(_ moving: Bool) {
         guard !isSimulated else { return }
@@ -1129,10 +1204,11 @@ final class SimulationSession: ObservableObject {
         let defaults = UserDefaults.standard
         let hostname = Self.setting(SettingsKey.hostname, default: Defaults.hostname) == Defaults.hostname ? "default" : "custom"
         let portSetting = Self.setting(SettingsKey.port, default: "").isEmpty ? "auto" : "manual"
+        let otherVPN = tunnel.usingOtherVPN ? ", using the loopback VPN of another app" : ""
         let now = Date()
         return [
             "state \(stateText), port \(port.map { "\($0)" } ?? "-"), link \(linkOpen ? "open" : "closed"), "
-                + "busy \(busy), clearing \(clearing), preview \(isPreview)",
+                + "busy \(busy), clearing \(clearing), preview \(isPreview)\(otherVPN)",
             "keep-alive \(keepAlive.isRunning ? "on" : "off"), background location \(backgroundDenied ? "denied" : "ok"), "
                 + "last sent \(sentAt.map { "\(Int(now.timeIntervalSince($0))) s ago" } ?? "-"), failed resends \(failedResends)",
             "settings: resend \(defaults.integer(forKey: SettingsKey.resend)) s, keep alive \(defaults.bool(forKey: SettingsKey.keepAlive)), "
@@ -1192,8 +1268,9 @@ final class SimulationSession: ObservableObject {
                 liveActivity.keepFresh()
                 WidgetSync.keepFresh()
             } else {
-                // Without it iOS suspends LocSim, and a moving route would jump ahead on return.
-                if route.isMoving, !isSimulated {
+                // Without it iOS suspends LocSim, and a moving route would jump ahead on return; one
+                // waiting for the device would go on once it answers.
+                if route.isActive, route.phase != .paused, !isSimulated {
                     write("route paused: no location in the background")
                     route.pause()
                 }
@@ -1237,14 +1314,16 @@ final class SimulationSession: ObservableObject {
         if !link.isOpen {
             try await reopen(started)
         }
+        // Map positions in mainland China may be offset; the device takes GPS positions.
+        let gps = MapOffset.device(c)
         do {
-            try await link.set(latitude: c.latitude, longitude: c.longitude)
+            try await link.set(latitude: gps.latitude, longitude: gps.longitude)
         } catch let error where !(error is CancellationError) {
             try ensureCurrent(started)
             write("send failed: \(error.localizedDescription)")
             renewLinkIfStuck()
             try await reopen(started)
-            try await link.set(latitude: c.latitude, longitude: c.longitude)
+            try await link.set(latitude: gps.latitude, longitude: gps.longitude)
         }
         sentAt = Date()
     }
@@ -1413,14 +1492,22 @@ final class SimulationSession: ObservableObject {
             return
         }
         let method = DDIMethod.current
-        guard DDIStore.isDownloaded(method) || UserDefaults.standard.bool(forKey: SettingsKey.ddiDownloadAllowed) else {
+        // An imported image is the user's choice: no download, no question, no hash check.
+        let imported = DDIStore.imported(method)
+        guard imported != nil || DDIStore.isDownloaded(method)
+                || UserDefaults.standard.bool(forKey: SettingsKey.ddiDownloadAllowed) else {
             throw DeviceError(.ddiConsent, "DDI not mounted and not downloaded")
         }
-        write("DDI not mounted, installing (\(method.rawValue))")
+        write("DDI not mounted, installing (\(method.rawValue)\(imported != nil ? ", imported" : ""))")
         defer { connectStep = nil }
-        if !DDIStore.isDownloaded(method) { connectStep = String(localized: "Downloading Developer Disk Image") }
-        let dir = try await prepareDDI(method)
-        try ensureCurrent(started)
+        let dir: URL
+        if let imported {
+            dir = imported
+        } else {
+            if !DDIStore.isDownloaded(method) { connectStep = String(localized: "Downloading Developer Disk Image") }
+            dir = try await prepareDDI(method)
+            try ensureCurrent(started)
+        }
         connectStep = String(localized: "Installing Developer Disk Image")
         try await link.mountDDI(from: dir, method: method)
         try ensureCurrent(started)
@@ -1450,7 +1537,8 @@ final class SimulationSession: ObservableObject {
         // A Set or resend in progress sends anyway.
         // A moving route sends every second anyway.
         guard let held, !isSimulated, state == .active, !busy, !clearing, !route.isMoving else { return }
-        let distance = fix.distance(to: held)
+        // The fix is a GPS position, as sent.
+        let distance = fix.distance(to: MapOffset.device(held))
         // A coarse fix that may still be at the simulated place is no reset.
         guard distance - max(0, accuracy) > KeepAlive.jump else { return }
         // A reset that keeps coming back must not turn into a send loop.
@@ -1569,10 +1657,11 @@ final class SimulationSession: ObservableObject {
     }
 
     /// Tries the pairing file against the device, unless a connection is in use.
-    /// After an import: checks only once the VPN configuration exists. Before that the check
-    /// would bring up the iOS prompt, which the setup steps announce for the first Set.
+    /// After an import: checks only once the VPN configuration exists or another app's loopback
+    /// VPN can be used. Before that the check would bring up the iOS prompt, which the setup steps
+    /// announce for the first Set.
     func checkNewPairing() async {
-        guard await tunnel.hasConfiguration() else { return setPairingCheck(.notChecked) }
+        guard await tunnel.startsWithoutPrompt() else { return setPairingCheck(.notChecked) }
         await checkPairing()
     }
 
@@ -1628,11 +1717,12 @@ final class SimulationSession: ObservableObject {
     }
 
     /// Before LocSim adds its VPN configuration: iOS turns off another VPN that is selected, so the
-    /// user is told first, also when the configuration was deleted later. Not needed while it exists.
+    /// user is told first, also when the configuration was deleted later. Not needed while it exists,
+    /// or while another app's loopback VPN is used instead.
     func needsVPNNotice() async -> Bool {
         guard !isSimulated, !tunnel.allowCreate else { return false }
-        let exists = await tunnel.hasConfiguration()
-        return !exists
+        let silent = await tunnel.startsWithoutPrompt()
+        return !silent
     }
 
     /// Continue in the notice: the next tunnel start may add the configuration. A notice that a
@@ -1662,7 +1752,31 @@ final class SimulationSession: ObservableObject {
             throw error
         }
         write("DDI downloaded")
-        // The question of the last Set is answered; the next Set mounts the image.
+        ddiQuestionAnswered()
+    }
+
+    /// Takes a folder or files picked in Settings; connecting then installs them instead of the download.
+    func importDDI(_ urls: [URL]) async throws {
+        let method = DDIMethod.current
+        do {
+            try await Task.detached(priority: .userInitiated) {
+                try DDIStore.importImage(from: urls, for: method)
+            }.value
+        } catch {
+            write("DDI import failed: \(error)")
+            throw error
+        }
+        write("DDI imported (\(method.rawValue))")
+        ddiQuestionAnswered()
+    }
+
+    func removeImportedDDI() {
+        DDIStore.removeImported()
+        write("imported DDI removed")
+    }
+
+    // The question of the last Set is answered; the next Set mounts the image.
+    private func ddiQuestionAnswered() {
         if state.error?.code == AppError.ddiConsentCode, active == nil {
             askedCode = nil
             askedFor = nil
@@ -1719,6 +1833,8 @@ final class SimulationSession: ObservableObject {
                     profile: plan?.automatic ?? fixed, automatic: plan?.automatic, isAutomatic: plan?.automatic != nil)
         route.follow = false
         route.demoSkip(to: path.length * Demo.routeShare)
+        // tools/screenshots.sh waits for this before it takes the shot.
+        FileManager.default.createFile(atPath: Demo.routeReady.path, contents: nil)
     }
     #endif
 

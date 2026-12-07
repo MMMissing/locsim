@@ -3,8 +3,10 @@ import Foundation
 enum AppLinks {
     static let repository = URL(string: "https://github.com/Rockykln/locsim")!
     static let discussions = URL(string: "https://github.com/Rockykln/locsim/discussions")!
+    static let translationDiscussion = URL(string: "https://github.com/Rockykln/locsim/discussions/2")!
 
-    /// Website paths by app localization, besides English, which lives at the root.
+    /// Website paths by app localization, besides English, which lives at the root. Languages
+    /// the site has no pages for (zh-Hans) are not listed and link to the English site.
     private static let sitePaths = [
         "de": "de", "fr": "fr", "es": "es", "it": "it", "nl": "nl", "pt-BR": "pt", "pt": "pt",
     ]
@@ -14,11 +16,16 @@ enum AppLinks {
         return sitePaths[code].map { "\($0)/" } ?? ""
     }
 
-    /// Separate host that redirects to the site, so its opens show up on their own in Cloudflare's metrics.
-    static var website: URL { URL(string: "https://locsim-app.rockykln.com/" + sitePrefix)! }
+    static var website: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix)! }
     static var setupGuide: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "setup/")! }
     static var privacy: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/")! }
     static var support: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "support/")! }
+
+    /// The survey's section of the privacy policy; its anchor is translated with the page.
+    static var surveyPrivacy: URL {
+        let anchors = ["de/": "umfrage", "fr/": "sondage", "es/": "encuesta", "it/": "sondaggio", "nl/": "enquete", "pt/": "pesquisa"]
+        return URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/#" + (anchors[sitePrefix] ?? "survey"))!
+    }
 
     static var version: String {
         let info = Bundle.main.infoDictionary

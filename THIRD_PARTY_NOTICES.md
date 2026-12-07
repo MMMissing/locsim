@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-LocSim includes or is based on the following software.
+LocSim includes or is based on the following software and data.
 
 ## idevice
 
@@ -50,5 +50,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Developer Disk Image
 
 Not shipped with the app. When the image is missing, LocSim downloads it at
-runtime from <https://github.com/doronz88/DeveloperDiskImage>. The image is
-Apple software and subject to Apple's terms.
+runtime from <https://github.com/doronz88/DeveloperDiskImage>, or uses a copy the
+user imports, e.g. from Xcode. The image is Apple software and subject to Apple's
+terms.
+
+## Natural Earth
+
+<https://www.naturalearthdata.com/>. The outline of mainland China in
+`Packages/LocSimCore/Sources/LocSimCore/ChinaOutline.swift` is made by
+`tools/china-outline.py` from Natural Earth 1:10m Admin 0 – Countries, which is in the
+public domain.

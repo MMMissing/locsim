@@ -12,6 +12,8 @@ final class RoutePlayer: ObservableObject {
 
     enum Mode: String, CaseIterable, Identifiable {
         case straight, driving, walking
+        /// A track from a GPX file; `automatic` holds its recorded speeds.
+        case track
         var id: Self { self }
     }
 
@@ -22,8 +24,10 @@ final class RoutePlayer: ObservableObject {
         let origin: String?
         let destination: String?
         let mode: Mode
-        /// Speeds by road, for the automatic mode; only on roads by car.
+        /// Speeds by road, for the automatic mode; only on roads by car. For a track, the recorded speeds.
         let automatic: SpeedProfile?
+        /// For a track: how many times faster than recorded `automatic` plays.
+        let factor: Int
         /// The path with only the points needed to draw it.
         let line: [CLLocationCoordinate2D]
 
@@ -126,14 +130,14 @@ final class RoutePlayer: ObservableObject {
 
     func start(
         _ path: RoutePath, origin: String?, destination: String?, mode: Mode, profile: SpeedProfile, automatic: SpeedProfile?,
-        isAutomatic: Bool
+        isAutomatic: Bool, factor: Int = 1
     ) {
         stop()
         movingCPU = 0
         movingTime = 0
         lastCPU = nil
         route = Route(path: path, origin: origin, destination: destination, mode: mode, automatic: automatic,
-                      line: path.simplified().map(\.coordinate))
+                      factor: factor, line: path.simplified().map(\.coordinate))
         self.isAutomatic = isAutomatic && automatic != nil
         position = path.start.map(\.coordinate)
         shownPosition = position
@@ -165,10 +169,11 @@ final class RoutePlayer: ObservableObject {
         return held
     }
 
+    /// Also while it waits for the device: the device answering again would let it go on by itself.
     func pause() {
-        guard route != nil, phase == .moving else { return }
+        guard route != nil, phase != .paused else { return }
+        // Kept: a point still on its way finishes, and Resume waits for it.
         task?.cancel()
-        task = nil
         progress.hold(at: sentDistance)
         shownPosition = position
         statusPosition = position
@@ -283,8 +288,11 @@ final class RoutePlayer: ObservableObject {
     }
 
     private func run() {
-        task?.cancel()
+        let previous = task
+        previous?.cancel()
         task = Task { [weak self] in
+            // A point sent before a Pause may still be on its way; until it arrives the device is busy.
+            _ = await previous?.value
             // Planned from a fixed start, so the time each send takes does not add up.
             var next = ContinuousClock.now
             while !Task.isCancelled {
@@ -325,6 +333,10 @@ final class RoutePlayer: ObservableObject {
                 statusPosition = position
                 shownAt = clock
                 statusAt = clock
+            } else if Task.isCancelled, phase == .moving {
+                // Paused and resumed while it was on its way: the route goes on from this point.
+                progress.hold(at: distance)
+                progress.resume(at: clock)
             } else if UIApplication.shared.applicationState != .background {
                 // Each change redraws the map screen. The moving point draws itself from the route's
                 // clock, so the map only needs the position for the camera while following, and for the

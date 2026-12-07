@@ -107,6 +107,59 @@ Requests for Early Access arrive at locsim@rockykln.com
    information (description, feedback email, privacy policy URL).
 2. Submit the build for Beta App Review. Once approved, add testers by email.
 
+## Survey
+
+Build 14 brings a survey (`LocSim/Session/Survey.swift`, `LocSim/Views/SurveyInviteView.swift`,
+`LocSim/Views/SurveyView.swift`). Its invitation shows once per installation, about two seconds
+after What's New (or in a later session, once a location was set), and the survey stays at the
+top of Settings until it is sent or ends on 31 January 2027. The answers go to the website's Worker (`site/src/survey.mjs`, path `/api/survey`), which
+keeps them in the D1 database `locsim-survey`: without IP address, with the app version, model
+identifier, iOS version, language and a hash of a random ID that allows one set of answers per
+installation. An hourly cron in the same Worker deletes answers before they are 90 days old.
+
+Builds run from Xcode invite on every launch and can send again. Their answers are marked as
+test answers, do not set the iPhone's DeviceCheck bit and are left out of the report; delete
+them with `npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers WHERE test = 1"`.
+
+Once, before the build with the survey goes out (from the `site/` folder):
+
+```
+npx wrangler@4 d1 create locsim-survey --jurisdiction=eu --update-config=false   # database_id into wrangler.jsonc
+npx wrangler@4 d1 execute locsim-survey --remote --file schema.sql
+```
+
+The Worker takes answers only with Apple's DeviceCheck: it confirms a real iPhone with an app of
+the team and keeps one bit per iPhone ("sent"), so each iPhone sends once. Without the secrets
+below it answers 503. In the developer account, under *Certificates, Identifiers & Profiles >
+Keys*, create a key with *DeviceCheck* and download the `.p8` file (only once possible). Then,
+from `site/`:
+
+```
+npx wrangler@4 secret put DEVICECHECK_KEY < AuthKey_XXXXXXXXXX.p8
+npx wrangler@4 secret put DEVICECHECK_KEY_ID      # the 10 characters of the key ID
+npx wrangler@4 secret put APPLE_TEAM_ID           # the team ID
+```
+
+These stay out of the repository. Answers from builds run from Xcode are checked against
+Apple's development environment, all others against production. At most 2000 answers a day
+are taken.
+
+Then merge the site branch into `main`; Workers Builds deploys the Worker with the site.
+
+To evaluate:
+
+```
+npx wrangler@4 d1 execute locsim-survey --remote --json \
+  --command "SELECT received, app, device, ios, language, test, answers FROM answers" > answers.json
+python3 tools/survey-report.py answers.json          # --test for the test answers alone
+```
+
+**Before the first App Store release** all answers are deleted (the privacy policy promises it):
+`npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers"`, then
+remove the survey from the app, the `/api/survey` part, the cron and the D1 binding from the
+Worker, the database itself (`npx wrangler@4 d1 delete locsim-survey`) and the survey section
+of the privacy policy.
+
 ## Notes
 
 - `ITSAppUsesNonExemptEncryption` is not set: with `true`, uploads fail without a compliance
@@ -115,7 +168,8 @@ Requests for Early Access arrive at locsim@rockykln.com
   Connect for each build. Apple asks for documents only for distribution in France, so France
   is excluded from availability until a French declaration is filed.
 - If the Developer Disk Image is missing, the app downloads it from a public GitHub
-  repository and verifies it by SHA-256. Mention this in the review notes.
+  repository and verifies it by SHA-256. Mention this in the review notes. Users can import
+  their own copy (e.g. from Xcode) instead; it has no hash check, the device verifies its signature.
 - Testers need the same prerequisites as for a source build: Developer Mode and their
   own pairing file.
 - Build 5 and later need Xcode 27.1 or later (iOS 27.1 SDK), also on the CI runner. The
@@ -140,7 +194,8 @@ Requests for Early Access arrive at locsim@rockykln.com
   file in Xcode, only in the app (no Shortcut or link starts it), at most 100 km and
   200 km/h, with a required rest after an hour of movement. The Live Activity shows it when
   Live Activities are on (the default), not in Try Without a Device; do not write "always".
-  Name the new features of the build under "New" (guideline 2.3.1(a)).
+  Name the new features of the build under "New" (guideline 2.3.1(a)). GPX tracks (build
+  13) play the same way and under the same limits; they start from a file the person opens.
 - Background location: say it as the review notes do: LocSim uses it only while a location
   is simulated, to notice when iOS resets the simulation and to set it again. Fixes are
   compared with the simulated location and not stored, and it can be turned off (Keep
@@ -149,6 +204,13 @@ Requests for Early Access arrive at locsim@rockykln.com
   routes cannot start or go on with Keep Location in Background off." Do not claim that fixes
   are compared during a route; they are not. Avoid "to keep running": that is the pattern
   guideline 2.5.4 rejects.
+- Location for the map offset in mainland China (build 14), if the review notes need it: for
+  up to 20 seconds after LocSim comes to the front, and after a Set in mainland China, LocSim
+  compares where the map shows the iPhone with the location fix; only in the foreground and
+  only with location access. Only whether the map is offset is kept. The debug screen can
+  force the result (Map offset in China) to test outside China.
+- The outline of mainland China (`ChinaOutline.swift` in LocSimCore) is made by
+  `tools/china-outline.py` from Natural Earth (public domain); do not edit it by hand.
 
 ## Setup guide
 

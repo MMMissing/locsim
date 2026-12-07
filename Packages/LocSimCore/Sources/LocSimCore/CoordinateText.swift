@@ -168,8 +168,10 @@ public enum CoordinateText {
     /// way to "48,8566 2,3522", "3 4", prices like "1.000,50" and "1,000", and "4.88566E1".
     private static func isRejectedNumber(_ text: String, allowWholeNumbers: Bool) -> Bool {
         let range = NSRange(text.startIndex..., in: text)
-        if !allowWholeNumbers, bareIntegers.firstMatch(in: text, range: range) != nil { return true }
-        if thousands.firstMatch(in: text, range: range) != nil { return true }
+        let wholeNumbers = bareIntegers.firstMatch(in: text, range: range) != nil
+        if !allowWholeNumbers, wholeNumbers { return true }
+        // Where whole numbers count, "35,139" is two of them, not one thousands number.
+        if !wholeNumbers, thousands.firstMatch(in: text, range: range) != nil { return true }
         if joinedByDash.firstMatch(in: text, range: range) != nil { return true }
         // "N48.85E2.35" has a letter for the latitude, so its E is a hemisphere, not an exponent.
         return exponent.firstMatch(in: text, range: range) != nil
@@ -287,11 +289,12 @@ public enum CoordinateText {
         let keys = google
             ? ["q", "query", "daddr", "destination", "coordinate", "ll"]
             : ["ll", "coordinate", "q", "query", "daddr", "destination"]
-        var namedDestination = false
+        var namedPlace = false
         for key in keys {
             guard let value = MapLink.value(key, in: url) else { continue }
-            // Google's old route links, daddr=<name>&ll=…: ll is only the map view, the destination is searched.
-            if key == "ll", google, namedDestination { continue }
+            // Google's q=<name>&ll=… and old route links, daddr=<name>&ll=…: ll is only the map view,
+            // the place or destination is searched.
+            if key == "ll", google, namedPlace { continue }
             // "48.85,2.35 (Cafe)": the label in brackets is not part of the coordinates.
             let bare = String(value.prefix { $0 != "(" }).trimmingCharacters(in: .whitespaces)
             // A search term such as "7 11" is a name; only a view or pin may be whole numbers.
@@ -300,7 +303,7 @@ public enum CoordinateText {
             if bare.range(of: #"\d"#, options: .regularExpression) != nil, let c = parseText(bare, oIsWest: oIsWest) {
                 return c
             }
-            if ["daddr", "destination"].contains(key), !bare.isEmpty { namedDestination = true }
+            if ["q", "query", "daddr", "destination"].contains(key), !bare.isEmpty { namedPlace = true }
         }
         // Bing: cp=48.85~2.35
         if let cp = MapLink.value("cp", in: url), let c = pair(cp.replacingOccurrences(of: "~", with: ",")) {

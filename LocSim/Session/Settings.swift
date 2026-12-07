@@ -11,6 +11,12 @@ enum SettingsKey {
     static let mapStyle = "mapStyle"
     static let precision = "coordinatePrecision"
     static let coordinateFormat = "coordinateFormat"
+    /// Which system typed and pasted coordinates are in; see EnteredCoordinates.
+    static let enteredCoordinates = "enteredCoordinates"
+    /// What MapOffsetProbe found out about the map's offset in China.
+    static let mapOffsetState = "mapOffsetState"
+    /// Debug screen: automatic, offset or notOffset.
+    static let mapOffsetOverride = "mapOffsetOverride"
     static let zoom = "zoomDistance"
     static let autoApply = "autoApply"
     static let haptics = "haptics"
@@ -29,6 +35,8 @@ enum SettingsKey {
     static let routeRate = "routePointsPerSecond"
     /// The last version of the What's New page that showed by itself.
     static let whatsNewSeen = "whatsNewSeen"
+    /// The version seen before the last one; the page shows what came after it.
+    static let whatsNewSince = "whatsNewSince"
     /// Sessions since the version below arrived; What's New stands at the top of Settings at first.
     static let whatsNewSessions = "whatsNewSessions"
     /// The version and build the sessions are counted for; a new one starts again from zero.
@@ -45,6 +53,14 @@ enum SettingsKey {
     static let iCloudFavoritesDeleted = "iCloudFavoritesDeletedBeforeJoin"
     /// Favorites that a change from iCloud removed on this device, to restore them.
     static let favoritesRemovedByICloud = "favoritesRemovedByICloud"
+    /// Survey: shown once by itself; sent from this installation; ended by the server.
+    static let surveyOffered = "surveyOffered"
+    static let surveySent = "surveySent"
+    static let surveyClosed = "surveyClosed"
+    /// Random ID that lets the server take one set of answers per installation.
+    static let surveySender = "surveySender"
+    /// Answers not sent yet.
+    static let surveyDraft = "surveyDraft"
 }
 
 enum Defaults {
@@ -249,6 +265,15 @@ final class RecentList: ObservableObject {
 
     func remove(_ item: RecentLocation) {
         items.removeAll { $0.id == item.id }
+    }
+
+    /// A favorite was renamed: entries at its place that still carry the old name follow.
+    func rename(at c: CLLocationCoordinate2D, from old: String, to new: String) {
+        var list = items
+        for i in list.indices where list[i].name == old && list[i].coordinate.distance(to: c) < 10 {
+            list[i].name = new
+        }
+        if list != items { items = list }
     }
 
     func clear() {

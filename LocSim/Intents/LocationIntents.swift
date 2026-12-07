@@ -152,7 +152,7 @@ struct SetPlaceIntent: AppIntent {
         if let c = CoordinateParser.parse(place) {
             // A map link keeps the place name it carries, as when pasted into the search field.
             let name = CoordinateParser.linkName(in: place) ?? SimulationSession.shared.knownName(for: c)
-            found = .init(name: name ?? CoordinateParser.format(c), coordinate: c)
+            found = .init(name: name, coordinate: c)
         } else {
             let search = PlaceSearch()
             do {
@@ -167,7 +167,8 @@ struct SetPlaceIntent: AppIntent {
             }
         }
         try await LocationIntentRunner.set(found.coordinate, name: found.name)
-        return .result(dialog: "LocSim simulates \(found.name).")
+        let shown = found.name ?? CoordinateParser.format(found.coordinate)
+        return .result(dialog: "LocSim simulates \(shown).")
     }
 }
 

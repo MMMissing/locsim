@@ -26,7 +26,7 @@ BUILD="$ROOT/build/screenshots"
 LANGS=${*:-"en de fr es it pt-BR nl"}
 SCREENS=${SCREENS:-"map search recents live favorites route routelive"}
 # screen:file:seconds to wait for map tiles and search results
-SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8 route:6-route:14"
+SHOTS="map:1-map:8 search:2-search:8 recents:3-recents:6 favorites:5-favorites:8 route:6-route:5"
 # Lock Screen shots, screen:file
 LOCKED="live:4-live routelive:7-route-live"
 
@@ -166,6 +166,47 @@ shoot() {
     echo "  saved ${1#"$OUT"/}"
 }
 
+# The demo route needs Apple Maps first; the app leaves a file in its tmp folder once it runs.
+# The file of the previous run goes first, or the wait would end at once.
+route_clear() {
+    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) && rm -f "$dir/tmp/demo-route-ready"
+    return 0
+}
+
+route_ready() {
+    dir=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null) || { sleep 25; return 0; }
+    i=0
+    while [ ! -f "$dir/tmp/demo-route-ready" ] && [ "$i" -lt 60 ]; do
+        sleep 1
+        i=$((i + 1))
+    done
+    if [ -f "$dir/tmp/demo-route-ready" ]; then
+        echo "  route running after ${i}s"
+    else
+        echo "  the demo route did not start within 60s; check $lang/$theme/6-route.png" >&2
+    fi
+}
+
+# After a restart, and after a change of appearance, the Simulator can take about a minute
+# before it draws the app. The demo map is over 2 MB once drawn with its tiles; a white screen
+# is about 70 KB, the Home Screen right after a restart about 420 KB and the tile grid without
+# the map about 500 KB. Waits until two test shots in a row are over 1 MB, up to two minutes.
+wait_drawn() {
+    i=0 seen=0
+    while [ "$i" -lt 120 ]; do
+        if xcrun simctl io "$UDID" screenshot --type=png "$BUILD/drawn.png" >/dev/null 2>&1 &&
+            [ "$(wc -c < "$BUILD/drawn.png")" -gt 1000000 ]; then
+            seen=$((seen + 1))
+            [ "$seen" -ge 2 ] && { echo "  drawing after ${i}s"; return 0; }
+        else
+            seen=0
+        fi
+        sleep 2
+        i=$((i + 2))
+    done
+    echo "  the Simulator still draws nothing after 120s; check the shots of $lang" >&2
+}
+
 launch() {
     xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" \
         -demo "$1" -AppleLanguages "($lang)" -AppleLocale "$(locale_for "$lang")" >/dev/null ||
@@ -217,6 +258,11 @@ lock_state() {
 shoot_live() {
     n=0
     while :; do
+        # Unlocked, the shot shows the app, and the check would take its "hint" for the Lock Screen.
+        if [ "$(lock_state)" = 0 ]; then
+            echo "  the Simulator is not locked; not saving $1" >&2
+            return 1
+        fi
         shoot "$1"
         command -v sips >/dev/null || return 0
         sips -s format bmp "$1" --out "$BUILD/final.bmp" >/dev/null 2>&1 || return 0
@@ -321,13 +367,16 @@ for lang in $LANGS; do
     for theme in light dark; do
         xcrun simctl ui "$UDID" appearance "$theme"
         mkdir -p "$OUT/$lang/$theme"
+        echo "$lang $theme: waiting until the Simulator draws"
+        launch map
+        wait_drawn
         if [ "$first" = 1 ]; then
             # After a restart the first map takes longer to load its tiles, and iOS starts no
             # Live Activity yet.
-            echo "$lang: warming up the map"
-            launch map
             sleep 15
             first=0
+        else
+            sleep 5
         fi
         for shot in $SHOTS; do
             screen=${shot%%:*}
@@ -336,7 +385,10 @@ for lang in $LANGS; do
             name=${rest%%:*}
             wait=${rest#*:}
             echo "$lang $theme: $screen"
+            [ "$screen" = route ] && route_clear
             launch "$screen"
+            [ "$screen" = route ] && route_ready
+
             sleep "$wait"
             shoot "$OUT/$lang/$theme/$name.png"
         done
@@ -353,6 +405,7 @@ for lang in $LANGS; do
         xcrun simctl ui "$UDID" appearance light
         echo "$lang: Lock Screen with the Live Activity ($screen)"
         launch "$screen"
+        wait_drawn
         # The demo starts the Live Activity after a second, and iOS takes a while to draw it.
         sleep 23
         lock_screen

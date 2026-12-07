@@ -1,25 +1,13 @@
-Build 12 bringt Routen, Mitteilungen und eine Seite „Neue Funktionen“ und behebt, was eine Prüfung von Build 11 gefunden hat. Deine Favoriten und Einstellungen bleiben erhalten.
+Build 14 rechnet Kartenpositionen in Festlandchina um, kann das Developer Disk Image von einem Mac importieren, sucht Übersetzer und bringt eine kurze Umfrage. Deine Favoriten und Einstellungen bleiben erhalten.
 
 Neu, bitte testen:
-- Hierhin bewegen: Ort setzen, den markierten Ort woanders hinsetzen und „Hierhin bewegen“ tippen. „Gerade Linie“, „Mit dem Auto“ oder „Zu Fuß“ und ein Tempo wählen. „Automatisch“ (mit dem Auto) richtet sich nach den Straßennummern, die es erkennt, in vielen Ländern: 120 km/h auf Autobahnen, 80 auf anderen Hauptstraßen, sonst 50 (70/50/30 mph); ein langer Abschnitt ohne Nummer zählt nach seiner Länge. Es kann sich irren. Die Karte folgt dem wandernden Punkt; der Standortknopf schaltet das aus und ein, der Knopf „Markierten Ort anzeigen“ zeigt das Ziel. „Pausieren“, „Tempo“ und „Beenden“ stehen in der Leiste unten. Bis 100 km und 200 km/h; nach einer Stunde Bewegung ist eine Pause nötig. „Standort im Hintergrund halten“ muss an sein, und eine Route braucht mehr Akku.
-- Die Live-Aktivität zeigt Fortschritt, Ankunft, Reststrecke und Tempo.
-- Getestete Apps sehen den Ort wandern, aber iOS gibt ihnen bei simulierten Orten kein Tempo und keine Richtung, wie bei Xcode.
-- Mitteilungen: LocSim fragt einmal. Es meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route für ihre Pause anhält und weiterfahren darf.
-- „Favoriten exportieren“ teilt alle Favoriten als GPX-Datei, „Teilen …“ im Menü eines Favoriten einen.
-- Einstellungen: „Einheiten“ (automatisch, Kilometer oder Meilen), „Neue Funktionen“ und „Hilfe“ mit „Fragen & Ideen“ (GitHub Discussions; Beiträge dort sind öffentlich).
-- Debug-Infos: in den Einstellungen innerhalb von 3 Sekunden siebenmal auf „Commit“ tippen und bei Feedback zu Routen hineinkopieren. Wenn du nicht so schnell tippen kannst, kopiere stattdessen Einstellungen > Protokoll.
+- Festlandchina: Auf einem iPhone in China zeigt Apple Karten Orte 100 bis 700 m neben ihrer GPS-Position. LocSim findet jetzt selbst heraus, ob deine Karte verschoben ist (dafür braucht es den Standortzugriff), und sendet dann Orte, die du auf der Karte wählst, suchst oder auf einer Route ansteuerst, dorthin, wo die Karte sie zeigt. Wenn du in China bist: Orte setzen und in einer anderen App prüfen, ob der Standort dort ist, wo LocSim ihn gezeigt hat. In den Einstellungen erscheint dann „Koordinaten in China“: Wähle, ob eingegebene, eingefügte und angezeigte Koordinaten dort „GPS (WGS-84)“ oder „Chinesische Karten (GCJ-02)“ sind. Außerhalb Chinas sollte sich nichts ändern.
+- „Disk Image importieren …“ unter Einstellungen > Developer Disk Image: Mit einem Mac mit Xcode legst du den Restore-Ordner aus /Library/Developer/DeveloperDiskImages/iOS_DDI in „Dateien“ auf dem iPhone ab (z. B. über iCloud Drive) und importierst ihn. LocSim installiert dann das importierte Image statt des Downloads, ohne zu fragen; starte das iPhone neu und prüfe, ob „Standort setzen“ weiter funktioniert. „Importiertes Disk Image entfernen“ geht zurück zum Download. Der Button erscheint, solange kein Disk Image geladen ist; „DDI-Dateien löschen“ entfernt ein geladenes.
+- „Neue Funktionen“ erscheint noch einmal und sucht Übersetzer. Wenn du eine Sprache sprichst, die LocSim noch nicht hat, oder einen falschen Text siehst, tippe auf „Beim Übersetzen helfen“ (GitHub Discussions).
+- LocSim gibt es jetzt auch auf vereinfachtem Chinesisch. Wenn du Chinesisch liest, melde bitte alles, was falsch klingt, über „Beim Übersetzen helfen“.
+- Ist StosVPN oder LocalDevVPN verbunden, nutzt LocSim jetzt dieses VPN, statt es für das eigene auszuschalten. Wenn du eines davon nutzt: verbinden, Standort setzen und prüfen, ob das andere VPN an bleibt, auch nach „Zurücksetzen“.
+- Umfrage: ein paar kurze Fragen dazu, wofür du LocSim nutzt, wie die Einrichtung lief, was gut funktioniert und was du im App Store zahlen würdest. Sie öffnet sich einmal von selbst und steht oben in den Einstellungen, bis du sie sendest; jede Frage ist freiwillig. Die Antworten gehen ohne deinen Namen an locsim.rockykln.com und werden nach spätestens 90 Tagen gelöscht.
 
-Geändert seit Build 11 (Early Access und Development):
-- Straßennummern werden je nach Land gelesen, und jeder Abschnitt richtet sich nach dem Hinweis davor.
-- Ein Ort, der per Widget, Kurzbefehl oder Kontrollzentrum gesetzt wird, schließt „Hierhin bewegen“. „Fortfahren“ bei einer Rückfrage lässt die Route weiterfahren. Ohne „Standort im Hintergrund halten“ pausiert eine Route im Hintergrund.
-- Die Ankunft zählt wie ein gesetzter Ort, die Pause gilt auch nach einem Neustart, ein Neuverbinden lässt die Route nicht mehr springen, und VoiceOver sagt Start, Ende und Pause an.
+Behoben: Sucht ein iPhone in China eine Route von oder zu einem Ort außerhalb Festlandchinas, sagt LocSim jetzt, dass Apple Karten dort nur Routen innerhalb Festlandchinas findet; gescheiterte Routensuchen stehen im Protokoll. LS-203 rät nach einem iOS-Update nicht mehr zu einer neuen Pairing-Datei. Dazu mehrere Korrekturen bei Routen und GPX-Tracks („Track abspielen“ während einer Route, Pausieren und Fortsetzen, Tracks mit mehreren Punkten pro Sekunde, Beenden einer Route), Favoriten in iCloud, „Letzte Orte“, Kartenlinks und Kurzbefehlen.
 
-Behoben seit Build 10:
-- Der VPN-Hinweis (LS-209) kommt immer, wenn die Konfiguration von LocSim fehlt.
-- Eine alte Kopie der Pairing-Datei in Dateien, auch umbenannt, ersetzt die aktuelle nicht mehr.
-- „Zurücksetzen“ beendet eine offene Rückfrage; nach einem nicht abgeschlossenen Zurücksetzen zeigen Live-Aktivität und Widget den Ort nach etwa zwei Minuten als veraltet.
-- Ein Port, der funktioniert hat, bleibt nach einem Fehlversuch erhalten.
-- Einfügen: Namen mit Schrägstrich in Links, typografische Anführungszeichen, „Lat. 48.85“ und „48.13 / 11.57“.
-- Langes Wischen entfernt einen Favoriten nicht mehr ohne Rückfrage.
-
-Wenn etwas nicht klappt, tippe auf die Statuszeile, wähle „Details kopieren“ und schick sie mit deinem Feedback.
+Wenn etwas schiefgeht, tippe auf die Statuszeile, wähle „Details kopieren“ und schick es mit deinem Feedback. In China bitte auch die Debug-Infos mitschicken (in den Einstellungen siebenmal auf „Commit“ tippen); sie zeigen, was LocSim über die Karte herausgefunden hat.

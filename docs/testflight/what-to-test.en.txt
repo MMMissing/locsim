@@ -1,25 +1,13 @@
-Build 12 brings routes, notifications and a What's New page, and fixes what a review of build 11 found. Your favorites and settings are kept.
+Build 14 converts map positions in mainland China, can import the Developer Disk Image from a Mac, asks for translators and brings a short survey. Your favorites and settings are kept.
 
 New, please test:
-- Move Here: set a location, put the pin elsewhere and tap Move Here. Choose Straight Line, By Car or On Foot and a speed. Automatic (by car) goes by the road numbers it recognizes, in many countries: 120 km/h on motorways, 80 on other main roads, 50 elsewhere (70/50/30 mph); a long stretch without a number counts by its length. It can be wrong. The map follows the moving point; the location button turns that off and on, the pin button shows the destination. Pause, Speed and End Route are in the bar below. Up to 100 km and 200 km/h; after an hour of movement a break is needed. Keep Location in Background has to be on, and a route uses more battery.
-- The Live Activity shows progress, arrival, distance left and speed.
-- Apps under test see the location move, but iOS gives them no speed or course for simulated locations, as with Xcode.
-- Notifications: LocSim asks once. It tells you when the simulated location ended in the background, and when a route pauses for its break and may go on.
-- Export Favorites shares all favorites as a GPX file; Share… in a favorite's menu shares one.
-- Settings: Units (automatic, kilometers or miles), What's New, and Help with Questions & Ideas (GitHub Discussions; posts there are public).
-- Debug Info: tap Commit in Settings seven times within 3 seconds and copy it into feedback about routes. If you cannot tap that quickly, copy Settings > Log instead.
+- Mainland China: on an iPhone in China, Apple Maps shows places 100 to 700 m from their GPS position. LocSim now finds out by itself whether your map is offset (this needs location access) and then sends places picked on the map, found in search or on a route to where the map shows them. If you are in China, set places and check in another app that the location is where LocSim showed it. Settings then shows Coordinates in China: choose whether typed, pasted and shown coordinates there are GPS (WGS-84) or Chinese Maps (GCJ-02). Outside China nothing should change.
+- Import Disk Image… in Settings > Developer Disk Image: with a Mac with Xcode, put the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI into Files on your iPhone (e.g. through iCloud Drive) and import it. LocSim then installs it instead of the download, without asking; restart the iPhone and check that Set Location still works. Remove Imported Disk Image goes back to the download. The button shows while no disk image is downloaded; Delete DDI Files removes a downloaded one.
+- What's New shows once more and asks for translators. If you speak a language LocSim does not have yet, or see a wrong text, tap Help Translate (GitHub Discussions).
+- LocSim is now also in Simplified Chinese. If you read Chinese, please report anything that sounds wrong through Help Translate.
+- If StosVPN or LocalDevVPN is connected, LocSim now uses it instead of turning it off for its own VPN. If you use one of them, connect it, set a location and check that the other VPN stays on, also after Clear.
+- Survey: a few short questions on how you use LocSim, how the setup went, what works well and what you would pay in the App Store. It opens once by itself and stays at the top of Settings until you send it; every question is optional. Answers go to locsim.rockykln.com without your name and are deleted within 90 days.
 
-Changed since build 11 (Early Access and Development):
-- Road numbers are read by country, and each stretch goes by the instruction before it.
-- A location set from a widget, a Shortcut or Control Center closes Move Here. Continue on a question lets the route go on. Without Keep Location in Background, a route pauses in the background.
-- Arrival counts as a Set, the break holds across restarts, a reconnect no longer makes the route jump, and VoiceOver announces start, end and the break.
+Fixed: on an iPhone in China, a route to or from a place outside mainland China now says that Apple Maps in China finds routes only within mainland China; failed route searches are logged. LS-203 no longer suggests a new pairing file after an iOS update. Several fixes for routes and GPX tracks (Play Track during a route, Pause and Resume, tracks with several points a second, End Route), favorites in iCloud, Recent Locations, map links and Shortcuts.
 
-Fixed since build 10:
-- The VPN notice (LS-209) appears whenever LocSim's configuration is missing.
-- An old copy of the pairing file in Files, even renamed, no longer replaces the current one.
-- Clear ends an open question; after a Clear that did not finish, the Live Activity and the widget turn outdated after about two minutes.
-- A port that worked is kept after a failed attempt.
-- Pasting: names with a slash in links, typographic quotes, "Lat. 48.85" and "48.13 / 11.57".
-- A long swipe no longer removes a favorite without asking.
-
-If something fails, tap the status line, choose Copy Details and send it with your feedback.
+If something fails, tap the status line, choose Copy Details and send it with your feedback. In China, please also send Debug Info (tap Commit in Settings seven times); it shows what LocSim found out about the map.

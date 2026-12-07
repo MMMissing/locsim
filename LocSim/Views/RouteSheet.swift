@@ -51,6 +51,8 @@ enum RouteText {
     private static func format<U: Dimension>(_ value: Measurement<U>, decimals: ClosedRange<Int>) -> String {
         value.formatted(.measurement(width: .abbreviated, usage: .asProvided,
                                      numberFormatStyle: .number.precision(.fractionLength(decimals))))
+            // Number and unit stay on one line when a label wraps.
+            .replacingOccurrences(of: " ", with: "\u{00A0}")
     }
 
     /// Whole minutes, seconds only under a minute: "33 min", "1 hr, 5 min", "40 sec".
@@ -144,6 +146,8 @@ struct RouteSheet: View {
     @State private var roads: String?
     @State private var finding = false
     @State private var notFound = false
+    /// Not found on an iPhone in China, with a point outside mainland China.
+    @State private var onlyInMainland = false
     /// The break ended while the sheet was open; Start is possible from that moment.
     @State private var breakOver = false
     private let unit = RouteText.unit
@@ -226,7 +230,7 @@ struct RouteSheet: View {
         switch mode {
         case .driving: return .automatic
         case .walking: return choice == .custom ? .custom : .preset(0)
-        case .straight: return choice == .automatic ? .preset(3) : choice
+        case .straight, .track: return choice == .automatic ? .preset(3) : choice
         }
     }
 
@@ -239,7 +243,7 @@ struct RouteSheet: View {
                     .foregroundStyle(.secondary)
             }
         } else if notFound {
-            Text("No route found. Try Straight Line.")
+            Text(notFoundText)
                 .foregroundStyle(.secondary)
         } else if let path {
             LabeledContent("Distance", value: RouteText.distance(path.length, unit))
@@ -340,10 +344,18 @@ struct RouteSheet: View {
             if mode != .straight { RouteSpeech.announce(searchResult(plan.path)) }
         } catch {
             guard !Task.isCancelled else { return }
+            onlyInMainland = RoutePlanner.onlyInMainland(from: start, to: destination)
             notFound = true
-            if mode != .straight { RouteSpeech.announce(String(localized: "No route found. Try Straight Line.")) }
+            session.noteRoute([RoutePlanner.failureLine(error, from: start, to: destination, mode: mode)])
+            if mode != .straight { RouteSpeech.announce(notFoundText) }
         }
         finding = false
+    }
+
+    private var notFoundText: String {
+        onlyInMainland
+            ? String(localized: "Apple Maps in China finds routes only within mainland China. Try Straight Line.")
+            : String(localized: "No route found. Try Straight Line.")
     }
 
     /// What the summary shows once a route is found, for VoiceOver.
@@ -512,7 +524,7 @@ struct RouteBar: View {
             .disabled(route.phase == .waiting || (route.phase == .paused && restLeft > 0) || needsBackground)
             Menu {
                 if current.automatic != nil {
-                    Button("Automatic") {
+                    Button(automaticTitle(current)) {
                         session.setRouteAutomatic()
                     }
                 }
@@ -562,6 +574,9 @@ struct RouteBar: View {
         case .paused: return String(localized: "Route paused")
         case .waiting: return String(localized: "Route waits for the device")
         case .moving:
+            if current.mode == .track {
+                return current.destination.map { String(localized: "Playing \($0)") } ?? String(localized: "Playing Track")
+            }
             // The panel names the pin right above; while it is the destination, the start is the news.
             if let end = current.path.end?.coordinate, session.target.distance(to: end) < 1 {
                 if let origin = current.origin { return String(localized: "Moving from \(origin)") }
@@ -574,7 +589,19 @@ struct RouteBar: View {
 
     private func speedLabel(_ current: RoutePlayer.Route) -> String {
         let speed = RouteText.speed(metersPerSecond: route.currentSpeed, unit)
-        return route.isAutomatic ? String(localized: "Automatic · \(speed)") : speed
+        guard route.isAutomatic else { return speed }
+        guard current.mode == .track else { return String(localized: "Automatic · \(speed)") }
+        return current.factor > 1 ? String(localized: "As Recorded, \(current.factor)× · \(speed)")
+                                  : String(localized: "As Recorded · \(speed)")
+    }
+
+    private func automaticTitle(_ current: RoutePlayer.Route) -> String {
+        guard current.mode == .track else { return String(localized: "Automatic") }
+        switch current.factor {
+        case 2: return String(localized: "As Recorded, 2× Faster")
+        case 4: return String(localized: "As Recorded, 4× Faster")
+        default: return String(localized: "As Recorded")
+        }
     }
 
     private func detail(traveled: Double, length: Double) -> String {
@@ -584,7 +611,9 @@ struct RouteBar: View {
             return String(localized: "\(done) of \(total) · \(RouteText.duration(left)) left",
                           comment: "Route progress, e.g. 1.2 km of 3.4 km · 4 min left")
         }
-        let arrival = Date().addingTimeInterval(left).formatted(date: .omitted, time: .shortened)
+        // The screenshots show 9:41; the demo's arrival goes from there.
+        let now = Demo.isOn ? Demo.sentTime : Date()
+        let arrival = now.addingTimeInterval(left).formatted(date: .omitted, time: .shortened)
         return String(localized: "\(done) of \(total) · \(RouteText.duration(left)) left · arrival \(arrival)",
                       comment: "Route progress while moving, e.g. 1.2 km of 3.4 km · 4 min left · arrival 14:32")
     }

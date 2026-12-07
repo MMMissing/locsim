@@ -111,6 +111,19 @@ final class PastedFormatsTests: XCTestCase {
         XCTAssertNil(CoordinateText.parse("91, 0", language: "en", allowWholeNumbers: true))
     }
 
+    func testWholeNumbersWithoutSpaceAreNoThousands() {
+        let pairs: [(String, Double, Double)] = [("35,139", 35, 139), ("-33,151", -33, 151), ("52,100", 52, 100),
+                                                 ("1,103", 1, 103)]
+        for (text, lat, lon) in pairs {
+            XCTAssertEqual(CoordinateText.parse(text, language: "en", allowWholeNumbers: true),
+                           Coordinate(latitude: lat, longitude: lon), text)
+            XCTAssertNil(parse(text), text)
+        }
+        for text in ["1,234.5", "1.000,50", "1,000,000", "1.000.000"] {
+            XCTAssertNil(CoordinateText.parse(text, language: "en", allowWholeNumbers: true), text)
+        }
+    }
+
     func testRouteDestinations() throws {
         let osm = "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car"
             + "&route=52.52%2C13.405%3B48.8566%2C2.3522#map=6/50.68/7.88"
@@ -191,6 +204,19 @@ final class PastedFormatsTests: XCTestCase {
         XCTAssertEqual(MapLink.placeName(try XCTUnwrap(URL(string: link))), "Eiffel Tower")
         // Apple links keep reading ll.
         XCTAssertEqual(parse("https://maps.apple.com/?daddr=Eiffel+Tower&ll=48.8566,2.3522"), paris)
+    }
+
+    func testGoogleLinkSearchesTheNameInQ() throws {
+        // ll is only the map view; the name in q is searched instead of the view.
+        let link = "https://maps.google.com/maps?q=Eiffel+Tower&ll=48.87,2.33&z=12"
+        XCTAssertNil(parse(link))
+        XCTAssertEqual(MapLink.placeName(try XCTUnwrap(URL(string: link))), "Eiffel Tower")
+        XCTAssertNil(parse("https://www.google.com/maps?query=10+Downing+Street&ll=51.5,-0.12"))
+        // Coordinates in q still win; Apple links keep reading ll.
+        XCTAssertEqual(parse("https://maps.google.com/maps?q=48.8566,2.3522&ll=45.0,-30.0"), paris)
+        XCTAssertEqual(parse("https://maps.google.com/maps?q=48%C2%B051'23.8%22N+2%C2%B021'07.9%22E&ll=45.0,-30.0")?
+            .latitude ?? 0, 48.8566, accuracy: 1e-4)
+        XCTAssertEqual(parse("https://maps.apple.com/?q=Eiffel+Tower&ll=48.8566,2.3522"), paris)
     }
 
     func testSlashAndPlusInLinkNames() throws {

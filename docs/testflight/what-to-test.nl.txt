@@ -1,25 +1,13 @@
-Build 12 brengt routes, meldingen en een pagina met nieuwe functies, en verhelpt wat een controle van build 11 aan het licht bracht. Je favorieten en instellingen blijven bewaard.
+Build 14 rekent kaartposities in het Chinese vasteland om, kan de Developer Disk Image van een Mac importeren, zoekt vertalers en brengt een korte enquête. Je favorieten en instellingen blijven bewaard.
 
-Nieuw, test graag:
-- Beweeg hierheen: stel een locatie in, markeer een andere plek op de kaart en tik op ‘Beweeg hierheen’. Kies ‘Rechte lijn’, ‘Met de auto’ of ‘Te voet’ en een snelheid. ‘Automatisch’ (met de auto) volgt de wegnummers die het herkent, in veel landen: 120 km/u op snelwegen, 80 op andere hoofdwegen, elders 50 (70/50/30 mph); een lang stuk zonder nummer telt naar zijn lengte. Het kan zich vergissen. De kaart volgt het bewegende punt; de locatieknop zet dat aan en uit, de knop ‘Toon gemarkeerde locatie’ toont de bestemming. ‘Pauzeer’, ‘Snelheid’ en ‘Stop’ staan in de balk onderaan. Tot 100 km en 200 km/u; na een uur bewegen is een pauze nodig. ‘Locatie op achtergrond behouden’ moet aan staan, en een route verbruikt meer batterij.
-- De live-activiteit toont de voortgang, de aankomst, de resterende afstand en de snelheid.
-- Geteste apps zien de locatie bewegen, maar iOS geeft ze bij gesimuleerde locaties geen snelheid of richting, net als bij Xcode.
-- Meldingen: LocSim vraagt het één keer. Het laat het weten als de gesimuleerde locatie op de achtergrond is beëindigd en als een route voor de pauze stopt en weer verder mag.
-- ‘Exporteer favorieten’ deelt alle favorieten als GPX-bestand; ‘Deel…’ in het menu van een favoriet deelt er één.
-- Instellingen: ‘Eenheden’ (automatisch, kilometers of mijlen), ‘Wat is er nieuw’ en ‘Hulp’ met ‘Vragen en ideeën’ (GitHub Discussions; berichten daar zijn openbaar).
-- Debuginfo: tik in Instellingen binnen 3 seconden zeven keer op ‘Commit’ en kopieer die in je feedback over routes. Lukt dat niet zo snel, kopieer dan Instellingen > Log.
+Nieuw, test dit:
+- Chinees vasteland: op een iPhone in China toont Apple Kaarten plaatsen 100 tot 700 m naast hun gps-positie. LocSim zoekt nu zelf uit of je kaart verschoven is (daarvoor is toegang tot je locatie nodig) en stuurt plaatsen die je op de kaart kiest, via zoeken vindt of die op een route liggen, dan naar de plek waar de kaart ze toont. Ben je in China, stel dan plaatsen in en controleer in een andere app of de locatie is waar LocSim hem toonde. Instellingen toont daarna ‘Coördinaten in China’: kies of getypte, geplakte en getoonde coördinaten daar ‘gps (WGS-84)’ of ‘Chinese kaarten (GCJ-02)’ zijn. Buiten China zou er niets moeten veranderen.
+- ‘Importeer schijfkopie…’ in Instellingen > Developer Disk Image: met een Mac met Xcode zet je de map Restore uit /Library/Developer/DeveloperDiskImages/iOS_DDI in Bestanden op je iPhone (bijv. via iCloud Drive) en importeer je hem. LocSim installeert dan die schijfkopie in plaats van de download, zonder te vragen; herstart de iPhone en controleer of ‘Stel locatie in’ nog werkt. ‘Verwijder geïmporteerde schijfkopie’ gaat terug naar de download. De knop verschijnt zolang er geen schijfkopie is gedownload; ‘Verwijder DDI-bestanden’ verwijdert een gedownloade.
+- De pagina met nieuwe functies verschijnt nog één keer en zoekt vertalers. Spreek je een taal die LocSim nog niet heeft, of zie je een verkeerde tekst, tik dan op ‘Help met vertalen’ (GitHub Discussions).
+- LocSim is nu ook beschikbaar in vereenvoudigd Chinees. Lees je Chinees, meld dan alles wat niet goed klinkt via ‘Help met vertalen’.
+- Is StosVPN of LocalDevVPN verbonden, dan gebruikt LocSim die nu in plaats van hem uit te zetten voor zijn eigen VPN. Gebruik je er een, verbind hem dan, stel een locatie in en controleer dat de andere VPN aan blijft, ook na ‘Herstel’.
+- Enquête: een paar korte vragen over waarvoor je LocSim gebruikt, hoe de configuratie ging, wat goed werkt en wat je in de App Store zou betalen. Hij opent één keer vanzelf en staat bovenaan in Instellingen tot je hem verstuurt; elke vraag is optioneel. De antwoorden gaan zonder je naam naar locsim.rockykln.com en worden binnen 90 dagen verwijderd.
 
-Veranderd sinds build 11 (Early Access en Development):
-- Wegnummers worden per land gelezen, en elk stuk volgt de aanwijzing ervoor.
-- Een locatie die via een widget, een opdracht of het bedieningspaneel wordt ingesteld, sluit ‘Beweeg hierheen’. ‘Ga door’ bij een vraag laat de route doorgaan. Zonder ‘Locatie op achtergrond behouden’ pauzeert een route op de achtergrond.
-- Aankomst telt als een ingestelde locatie, de pauze blijft gelden na een herstart, opnieuw verbinden laat de route niet meer verspringen, en VoiceOver meldt start, einde en pauze.
+Opgelost: op een iPhone in China zegt een route van of naar een plaats buiten het Chinese vasteland nu dat Apple Kaarten in China alleen routes binnen het Chinese vasteland vindt; mislukte routezoekopdrachten komen in de log. LS-203 raadt na een iOS-update geen nieuw koppelingsbestand meer aan. Verder diverse verbeteringen voor routes en GPX-tracks (‘Track afspelen’ tijdens een route, pauzeren en hervatten, tracks met meerdere punten per seconde, een route stoppen), favorieten in iCloud, ‘Recente locaties’, kaartlinks en Opdrachten.
 
-Opgelost sinds build 10:
-- De VPN-melding (LS-209) verschijnt telkens als de configuratie van LocSim ontbreekt.
-- Een oude kopie van het koppelingsbestand in Bestanden, ook met een andere naam, vervangt het huidige niet meer.
-- ‘Herstel’ beëindigt een open vraag; wordt een herstel niet afgerond, dan tonen de live-activiteit en de widget de plaats na ongeveer twee minuten als verouderd.
-- Een poort die werkte, blijft na een mislukte poging bewaard.
-- Plakken: namen met een schuine streep in links, typografische aanhalingstekens, ‘Lat. 48.85’ en ‘48.13 / 11.57’.
-- Een lange veeg verwijdert een favoriet niet meer zonder te vragen.
-
-Als iets misgaat, tik op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback.
+Als er iets misgaat, tik dan op de statusregel, kies ‘Kopieer details’ en stuur het mee met je feedback. In China graag ook de debuginfo meesturen (tik in Instellingen zeven keer op Commit); die toont wat LocSim over de kaart heeft uitgezocht.

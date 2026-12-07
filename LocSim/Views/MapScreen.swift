@@ -25,8 +25,20 @@ struct MapScreen: View {
     @State private var showSettings = false
     @State private var showWelcome = false
     @State private var showWhatsNew = false
+    @State private var showSurveyInvite = false
+    @State private var showSurvey = false
+    /// Take Part in the invitation: the questions open once it has closed.
+    @State private var surveyAccepted = false
+    /// The pending invitation; any sheet or alert that opens cancels it.
+    @State private var surveyInvite: Task<Void, Never>?
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
+    @ObservedObject private var gpx = GPXImport.shared
+    @State private var showImport = false
+    /// Played once the import sheet has closed, like a favorite picked in Favorites.
+    @State private var trackPick: TrackStart?
+    /// Played once the notice before the first VPN configuration is answered.
+    @State private var noticeTrack: TrackStart?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
     @State private var deferredRequest: ExternalRequests.Kind?
     @State private var naming = false
@@ -41,6 +53,7 @@ struct MapScreen: View {
     @State private var searchError: String?
     @State private var shownError: AppError?
     @ObservedObject private var timeZone = TimeZoneWatch.shared
+    @ObservedObject private var mapProbe = MapOffsetProbe.shared
     @State private var showTimeZoneHelp = false
     @State private var droppedPins = 0
     @State private var feedback = 0
@@ -107,6 +120,16 @@ struct MapScreen: View {
     // Split in three: as one chain of modifiers the body is too much for the type checker.
     var body: some View {
         withPresentations(withFeedback(layers))
+            // Behind everything and only while the probe runs; see MapOffsetProbe.
+            .background {
+                if mapProbe.isRunning {
+                    MapOffsetProbeView()
+                        .frame(width: 1, height: 1)
+                        .opacity(0.01)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
             .onAppear {
                 let start: MapCameraPosition = Demo.camera
                     ?? .camera(MapCamera(centerCoordinate: session.target, distance: zoom))
@@ -115,7 +138,8 @@ struct MapScreen: View {
                 // Saved before names were kept, or set from a Shortcut with bare coordinates.
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
-                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue() }
+                MapOffsetProbe.shared.start()
+                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue(); inviteToSurveySoon() }
                 askForNotificationsIfFree()
                 showDemo()
             }
@@ -373,7 +397,8 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showSurveyInvite || showSurvey || showRoute
+                    || showImport {
                     deferredQuestion = error
                 } else {
                     question = error
@@ -385,18 +410,37 @@ struct MapScreen: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { showsUserLocation = false }
-            if phase == .active { showRealPositionIfAllowed() }
+            if phase == .background {
+                showsUserLocation = false
+                MapOffsetProbe.shared.stop()
+            }
+            if phase == .active {
+                showRealPositionIfAllowed()
+                MapOffsetProbe.shared.start()
+                inviteToSurveySoon()
+            } else {
+                surveyInvite?.cancel()
+            }
             suspendMapInBackground(phase)
         }
         .onChange(of: session.state) { _, _ in showRealPositionIfAllowed() }
+        // A sheet or alert that opens puts the invitation off until it has closed.
+        .onChange(of: somethingShown) { _, shown in
+            if shown {
+                if !showSurveyInvite { surveyInvite?.cancel() }
+            } else {
+                inviteToSurveySoon()
+            }
+        }
         // A Clear from Control Center or a Shortcut ends an open question; its alert goes with it.
         .onChange(of: session.isClearing) { _, clearing in if clearing { question = nil } }
         // A renamed favorite renames the pin on it, unless the pin got its name elsewhere. The
-        // simulated place follows too when the pin is elsewhere or iCloud renamed it.
+        // simulated place follows too when the pin is elsewhere or iCloud renamed it, and so do
+        // recent places with the old name.
         .onChange(of: favorites.items) { old, new in
             for after in new {
                 guard let before = old.first(where: { $0.id == after.id }), after.name != before.name else { continue }
+                recents.rename(at: before.coordinate, from: before.name, to: after.name)
                 if before.coordinate.distance(to: session.target) < 1, session.targetName == before.name {
                     session.targetName = after.name
                     if LastCoordinate.isSaved, same(LastCoordinate.load(), session.target) {
@@ -441,6 +485,21 @@ struct MapScreen: View {
         }) {
             WhatsNewView()
         }
+        .sheet(isPresented: $showSurveyInvite, onDismiss: {
+            let accepted = surveyAccepted
+            surveyAccepted = false
+            // A request from outside or a question that waited goes first.
+            if accepted, deferredRequest == nil, deferredQuestion == nil, !somethingShown {
+                showSurvey = true
+            } else {
+                runDeferredRequest()
+            }
+        }) {
+            SurveyInviteView { surveyAccepted = true }
+        }
+        .sheet(isPresented: $showSurvey, onDismiss: runDeferredRequest) {
+            SurveyView()
+        }
         .webPageSheet($webPage, onDismiss: runDeferredRequest)
         .sheet(isPresented: $showRoute, onDismiss: {
             // Closed by Start: VoiceOver goes to the title of the route, which says where it goes.
@@ -456,6 +515,21 @@ struct MapScreen: View {
             SettingsView()
                 .environmentObject(session)
                 .environmentObject(recents)
+        }
+        .sheet(isPresented: $showImport, onDismiss: {
+            runDeferredRequest()
+            guard let track = trackPick else { return }
+            trackPick = nil
+            play(track)
+        }) {
+            if let opened = gpx.opened {
+                GPXImportView(opened: opened) { track in
+                    trackPick = track
+                    showImport = false
+                }
+                .environmentObject(session)
+                .environmentObject(favorites)
+            }
         }
         // The pick is applied once the sheet is gone: a setup sheet opened while this one
         // is still closing would not appear.
@@ -509,7 +583,12 @@ struct MapScreen: View {
             // Only Continue: a notice before a system prompt must lead to it (guideline 5.1.1).
             Button("Continue") {
                 session.acceptVPNNotice()
-                setLocation()
+                if let track = noticeTrack {
+                    noticeTrack = nil
+                    play(track)
+                } else {
+                    setLocation()
+                }
             }
         } message: {
             Text(AppError(DeviceError(.vpnNotice, "")).message)
@@ -718,9 +797,17 @@ struct MapScreen: View {
 
     // MARK: - Search bar
 
+    /// A tap that reaches the bar while a sheet is still up, e.g. beside a half-height sheet,
+    /// would queue a second sheet; SwiftUI then showed the first one again after the second closed.
+    private var sheetShown: Bool {
+        showSettings || showFavorites || showImport || showWelcome || showWhatsNew || showSurveyInvite || showSurvey || showRoute
+            || webPage != nil
+    }
+
     private var topBar: some View {
         HStack(spacing: 8) {
             iconButton("globe", label: "Website") {
+                guard !sheetShown else { return }
                 webPage = WebPage(url: AppLinks.website)
             }
             searchField
@@ -729,8 +816,8 @@ struct MapScreen: View {
                 // Otherwise the spacer takes half the room and the field ends short of the dropdown.
                 .layoutPriority(1)
             if phoneLandscape { Spacer(minLength: 8) }
-            iconButton("star", label: "Favorites") { showFavorites = true }
-            iconButton("gearshape", label: "Settings") { showSettings = true }
+            iconButton("star", label: "Favorites") { if !sheetShown { showFavorites = true } }
+            iconButton("gearshape", label: "Settings") { if !sheetShown { showSettings = true } }
         }
         .padding(.horizontal, Metrics.margin)
         // When the status bar sits at the side (iPhone Duo cover screen), iOS leaves almost no
@@ -804,7 +891,8 @@ struct MapScreen: View {
                                 .minimumScaleFactor(0.75)
                         }
                         .lineLimit(1)
-                        .foregroundStyle(Color(uiColor: .placeholderText))
+                        // Stronger than the system's placeholder color, which is hard to read on the map.
+                        .foregroundStyle(.secondary)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                     }
@@ -1286,7 +1374,8 @@ struct MapScreen: View {
         timeout.cancel()
         guard !Task.isCancelled else { return }
         if let coordinate {
-            fly(to: coordinate)
+            // A fix is a GPS position; on an offset map in mainland China the dot is drawn shifted.
+            fly(to: MapOffset.map(fromGPS: coordinate))
         } else if reduceMotion {
             camera = .userLocation(fallback: camera)
         } else {
@@ -1715,15 +1804,25 @@ struct MapScreen: View {
     }
 
     private func handle(_ kind: ExternalRequests.Kind) {
+        // Closing the survey while it sends would hide whether the answers arrived. The request
+        // runs when the survey or Settings is closed.
+        if Survey.isSending {
+            deferredRequest = kind
+            return
+        }
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || showWhatsNew || showRoute || deferredRequest != nil {
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || showSurveyInvite || showSurvey || showRoute || showImport
+            || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
             showWhatsNew = false
+            showSurveyInvite = false
+            showSurvey = false
             showRoute = false
+            showImport = false
             webPage = nil
             return
         }
@@ -1736,6 +1835,33 @@ struct MapScreen: View {
                 try? await Task.sleep(for: .milliseconds(350))
                 searchFocused = true
             }
+        case .gpx:
+            // The setup steps stay open; the file waits until they are done.
+            if showWelcome {
+                deferredRequest = kind
+                return
+            }
+            if gpx.opened != nil { showImport = true }
+        }
+    }
+
+    /// Sets the first point of the track, as a tap on Set Location would, then plays it.
+    private func play(_ track: TrackStart) {
+        guard let start = track.path.start?.coordinate else { return }
+        guard session.hasPairing else {
+            showWelcome = true
+            return
+        }
+        select(start, name: track.name, apply: false)
+        setFromApp = start
+        Task {
+            if await session.needsVPNNotice() {
+                noticeTrack = track
+                vpnNotice = true
+                return
+            }
+            await session.playTrack(track)
+            if route.isActive { focusRouteTitle() }
         }
     }
 
@@ -1762,13 +1888,16 @@ struct MapScreen: View {
             showWelcome = true
             return
         }
-        setFromApp = session.target
+        // The pin as it is now; a Shortcut may move it while the VPN check runs.
+        let coordinate = session.target, name = session.targetName
+        setFromApp = coordinate
         Task {
             if await session.needsVPNNotice() {
+                noticeTrack = nil
                 vpnNotice = true
                 return
             }
-            await session.apply()
+            await session.apply(at: coordinate, name: name)
         }
     }
 
@@ -1778,9 +1907,46 @@ struct MapScreen: View {
         showWhatsNew = true
     }
 
+    /// The survey's invitation, about two seconds after the map came up or the last sheet or alert,
+    /// e.g. What's New, closed (see Survey.isDue); never over another sheet, an alert, the search
+    /// field or a route. A sheet or alert that opens meanwhile cancels it.
+    private func inviteToSurveySoon() {
+        surveyInvite?.cancel()
+        // Whether it is due is asked after the wait: the session count of a return to the app may
+        // only be raised after this runs.
+        guard Survey.isOpen, !somethingShown else { return }
+        Survey.inviteNote = "waiting"
+        surveyInvite = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            // The reason stays on the debug screen when the invitation did not show.
+            let blocker: String? = if !Survey.isDue { "not due" }
+                else if !session.hasPairing { "no pairing file" }
+                // The environment's scene phase is the one of when the task started.
+                else if UIApplication.shared.applicationState != .active { "not active" }
+                else if somethingShown { "sheet or alert open" }
+                else if deferredQuestion != nil || deferredRequest != nil { "request waiting" }
+                else if searchFocused { "search field" }
+                else if route.isActive { "route" }
+                else { nil }
+            if let blocker {
+                Survey.inviteNote = "skipped: " + blocker
+                return
+            }
+            Survey.inviteNote = "shown"
+            showSurveyInvite = true
+        }
+    }
+
+    /// Any sheet or alert of the map screen.
+    private var somethingShown: Bool {
+        sheetShown || question != nil || shownError != nil || vpnNotice || naming || removingFavorite != nil
+            || confirmClearRecents || locationOff || showTimeZoneHelp
+    }
+
     /// Once, at launch: after the setup and What's New, so the question does not cover them.
     private func askForNotificationsIfFree() {
-        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew else { return }
+        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew, !showSurveyInvite, !showSurvey else { return }
         Notifier.askOnce()
     }
 

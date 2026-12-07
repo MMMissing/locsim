@@ -70,8 +70,9 @@ enum QuickActions {
     }
 }
 
-/// Sets and searches asked for from outside the map: quick actions and widget taps. The map
-/// screen runs them like its own taps (camera, setup steps), also when it appears only later.
+/// Sets and searches asked for from outside the map: quick actions, widget taps and opened GPX
+/// files. The map screen runs them like its own taps (camera, setup steps), also when it appears
+/// only later.
 @MainActor
 final class ExternalRequests: ObservableObject {
     static let shared = ExternalRequests()
@@ -79,6 +80,8 @@ final class ExternalRequests: ObservableObject {
     enum Kind: Equatable {
         case set(latitude: Double, longitude: Double, name: String?)
         case search
+        /// A GPX file was opened; `GPXImport.shared` holds what it contains.
+        case gpx
     }
 
     struct Request: Equatable {
