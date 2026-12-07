@@ -280,12 +280,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers.",
-      "comment": "Survey invitation: DeviceCheck; keep the name DeviceCheck",
-      "translation": "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone solo puede enviarlas una vez. Apple no ve tus respuestas."
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "As Recorded",
       "comment": "Speed choice for a GPX track: the speeds from the time stamps in the file",
       "translation": "Como se grabó"
@@ -1801,12 +1795,6 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Privacy Policy",
       "translation": "Política de privacidad"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Protected Against Misuse",
-      "comment": "Survey invitation: point about DeviceCheck",
-      "translation": "Protegida contra abusos"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

@@ -2249,53 +2249,6 @@
         }
       }
     },
-    "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send only once. Apple does not see your answers." : {
-      "comment" : "Survey invitation: DeviceCheck; keep the name DeviceCheck",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apples DeviceCheck bestätigt, dass die Antworten von einem echten iPhone kommen, sodass jedes iPhone nur einmal senden kann. Apple sieht deine Antworten nicht."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DeviceCheck de Apple confirma que las respuestas vienen de un iPhone real, así cada iPhone solo puede enviarlas una vez. Apple no ve tus respuestas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DeviceCheck d’Apple confirme que les réponses proviennent d’un vrai iPhone ; chaque iPhone ne peut ainsi les envoyer qu’une fois. Apple ne voit pas vos réponses."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DeviceCheck di Apple conferma che le risposte provengono da un vero iPhone, così ogni iPhone può inviarle una sola volta. Apple non vede le tue risposte."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apples DeviceCheck bevestigt dat de antwoorden van een echte iPhone komen, zodat elke iPhone maar één keer kan versturen. Apple ziet je antwoorden niet."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O DeviceCheck da Apple confirma que as respostas vêm de um iPhone real, assim cada iPhone só pode enviá-las uma vez. A Apple não vê suas respostas."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple 的 DeviceCheck 会确认回答来自真实的 iPhone，因此每台 iPhone 只能发送一次。Apple 看不到你的回答。"
-          }
-        }
-      }
-    },
     "As Recorded" : {
       "comment" : "Speed choice for a GPX track: the speeds from the time stamps in the file",
       "localizations" : {
@@ -14864,53 +14817,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐私政策"
-          }
-        }
-      }
-    },
-    "Protected Against Misuse" : {
-      "comment" : "Survey invitation: point about DeviceCheck",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geschützt vor Missbrauch"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protegida contra abusos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protégé contre les abus"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protetto dagli abusi"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beschermd tegen misbruik"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protegida contra abusos"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "防止滥用"
           }
         }
       }
