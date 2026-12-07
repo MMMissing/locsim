@@ -7,10 +7,10 @@ import { checkDevice, checkToken, markDevice } from "./devicecheck.mjs";
 /** Answers are taken until the end of 31 January 2027 (UTC); the app has the same date. */
 export const END = Date.UTC(2027, 1, 1);
 export const KEEP_DAYS = 90;
-// The app allows 1000 characters for the last question and 300 for own words after a choice;
-// emoji and other scripts count as more code points here.
-export const FEEDBACK_MAX = 4000;
-export const SHORT_TEXT_MAX = 1200;
+// The app allows 1000 characters for the last question and 300 for own words after a choice,
+// counted as people see them; twice that here, in case the two count a few differently.
+export const FEEDBACK_MAX = 2000;
+export const SHORT_TEXT_MAX = 600;
 /** Own words, kept only when the choice they belong to is made. */
 const TEXTS = {
   usesOther: (answers) => answers.uses?.includes("other"),
@@ -18,7 +18,8 @@ const TEXTS = {
   wishLanguages: (answers) => answers.wishes?.includes("languages"),
   wishOther: (answers) => answers.wishes?.includes("other"),
 };
-const BODY_MAX = 32_768;
+// Room for every text at its limit in emoji made of several code points.
+const BODY_MAX = 65_536;
 /** Answers a day, at most: a flood cannot fill the database. */
 export const DAILY_MAX = 2000;
 
@@ -46,13 +47,23 @@ const PATTERNS = {
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** Checks a request body; returns the answers to store, rebuilt from known keys only, or null. */
-// Control and direction characters could rewrite a terminal or a table in the report.
+// Control and direction characters could rewrite a terminal or a table in the report. The app
+// removes the same ones (SurveyAnswers.forSending). A lone surrogate cannot come from the app and
+// would break the report.
 function cleanText(value) {
-  if (typeof value !== "string") return null;
+  if (typeof value !== "string" || !value.isWellFormed()) return null;
   return value
     .replace(/\r\n?/g, "\n")
-    .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
     .trim();
+}
+
+const segmenter = new Intl.Segmenter();
+/** Characters as people see them, like Swift counts them: an emoji family is one. */
+function characters(text) {
+  let count = 0;
+  for (const _ of segmenter.segment(text)) count += 1;
+  return count;
 }
 
 export function validate(body) {
@@ -91,7 +102,7 @@ export function validate(body) {
   for (const [key, max] of [["feedback", FEEDBACK_MAX], ...Object.keys(TEXTS).map((k) => [k, SHORT_TEXT_MAX])]) {
     if (given[key] === undefined) continue;
     const text = cleanText(given[key]);
-    if (text === null || [...text].length > max) return null;
+    if (text === null || characters(text) > max) return null;
     if (text && (key === "feedback" || TEXTS[key](answers))) answers[key] = text;
   }
   if (!Object.keys(answers).length) return null;
@@ -202,8 +213,13 @@ export async function handleSurvey(request, env, now = Date.now(), fetcher = fet
   // In the EU, like the database: the gate keeps only the day's count, but sees the answers.
   const gates = env.GATE.jurisdiction("eu");
   const gate = gates.get(gates.idFromName("survey"));
-  const { status, result } = await gate.save(entry, development, now);
-  return reply(status, result);
+  try {
+    const { status, result } = await gate.save(entry, development, now);
+    return reply(status, result);
+  } catch {
+    // The gate restarted (a deploy) or the database failed; the app tries again later.
+    return reply(503, "try again later");
+  }
 }
 
 /**
@@ -241,16 +257,29 @@ export async function saveAnswer(env, storage, entry, development, now = Date.no
       JSON.stringify(entry.answers),
     )
     .run();
-  // This installation sent its answers before; the app treats it as sent.
-  if (!inserted.meta || inserted.meta.changes === 0) return { status: 409, result: "already sent" };
-
-  // Without the mark the iPhone could send again: then the answer does not count either.
-  if (!development && !(await markDevice(env, entry.token, false, fetcher, now))) {
-    await env.DB.prepare("DELETE FROM answers WHERE sender = ?1").bind(sender).run();
-    return { status: 503, result: "try again later" };
+  if (!inserted.meta || inserted.meta.changes === 0) {
+    // This installation's answers are kept already. If an earlier try stopped before the iPhone
+    // was marked, it is marked now; the app treats the answers as sent.
+    if (!development) await markDevice(env, entry.token, false, fetcher, now);
+    return { status: 409, result: "already sent" };
   }
   today.count += 1;
   await storage.put("today", today);
+
+  // Without the mark the iPhone could send again: then the answer does not count either. Apple
+  // may have set the bit and only its reply got lost; then the answer stays.
+  if (!development && !(await markDevice(env, entry.token, false, fetcher, now))) {
+    const state = await checkDevice(env, entry.token, false, fetcher, now);
+    if (state === "sent") return { status: 201, result: "saved" };
+    // When Apple cannot tell, the answer stays as well: the app tries again with the same
+    // installation, and that try marks the iPhone (above).
+    if (state === "new") {
+      try {
+        await env.DB.prepare("DELETE FROM answers WHERE sender = ?1").bind(sender).run();
+      } catch {}
+    }
+    return { status: 503, result: "try again later" };
+  }
   return { status: 201, result: "saved" };
 }
 
