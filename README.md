@@ -3,7 +3,7 @@
 [![Build](https://github.com/Rockykln/locsim/actions/workflows/build.yml/badge.svg)](https://github.com/Rockykln/locsim/actions/workflows/build.yml)
 ![iOS](https://img.shields.io/badge/iOS-17.4%2B-lightgrey)
 [![TestFlight](https://img.shields.io/badge/TestFlight-public%20beta-0a84ff)](#testflight)
-![Languages](https://img.shields.io/badge/languages-en%20%7C%20de%20%7C%20fr%20%7C%20es%20%7C%20it%20%7C%20pt--BR%20%7C%20nl-lightgrey)
+![Languages](https://img.shields.io/badge/languages-en%20%7C%20de%20%7C%20fr%20%7C%20es%20%7C%20it%20%7C%20pt--BR%20%7C%20nl%20%7C%20zh--Hans-lightgrey)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Simulate the location of an iPhone on the iPhone itself, without a computer attached.
@@ -112,9 +112,9 @@ computer.
 - Reconnects on its own after network changes
 - Portrait and landscape on iPhone; on the iPhone Duo a layout for the cover screen and,
   unfolded, search and panel in a sidebar next to the map
-- English, German, French, Spanish, Italian, Portuguese (Brazil) and Dutch; the language follows
-  *Settings > Apps > LocSim > Language* (iOS 18 and later) or *Settings > LocSim >
-  Language* (iOS 17)
+- English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch and Simplified
+  Chinese; the language follows *Settings > Apps > LocSim > Language* (iOS 18 and later) or
+  *Settings > LocSim > Language* (iOS 17)
 
 ## Requirements
 

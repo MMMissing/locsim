@@ -5,7 +5,8 @@ enum AppLinks {
     static let discussions = URL(string: "https://github.com/Rockykln/locsim/discussions")!
     static let translationDiscussion = URL(string: "https://github.com/Rockykln/locsim/discussions/2")!
 
-    /// Website paths by app localization, besides English, which lives at the root.
+    /// Website paths by app localization, besides English, which lives at the root. Languages
+    /// the site has no pages for (zh-Hans) are not listed and link to the English site.
     private static let sitePaths = [
         "de": "de", "fr": "fr", "es": "es", "it": "it", "nl": "nl", "pt-BR": "pt", "pt": "pt",
     ]

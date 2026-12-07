@@ -58,6 +58,6 @@ April 2027.
 ### 15. More languages
 
 Only languages whose translation can be verified. English, German, French, Spanish,
-Italian, Portuguese (Brazil) and Dutch are done. Build 14 asks for translators on the What's
-New page; offers and corrections go to
+Italian, Portuguese (Brazil), Dutch and Simplified Chinese are done. Build 14 asks for
+translators on the What's New page; offers and corrections go to
 [Help review translations](https://github.com/Rockykln/locsim/discussions/2).
