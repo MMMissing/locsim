@@ -27,7 +27,7 @@ A developer tool for testing location-based apps.
 
 ## Status
 
-**November 2026:** LocSim is in beta on TestFlight. What changed in each build is in the
+**December 2026:** LocSim is in beta on TestFlight. What changed in each build is in the
 [changelog](CHANGELOG.md).
 
 LocSim uses the same location simulation service as Xcode. It reaches the iPhone's own
@@ -50,6 +50,15 @@ computer.
   on iOS 18 and later, a Control Center control for the last location
 - Most used: most runs of 30 minutes or more, then the longest total time; counted
   only on the device
+- Mainland China: Apple Maps on an iPhone in China shows places 100 to 700 m from their
+  GPS position (GCJ-02). LocSim finds out whether the map is offset by comparing where the
+  map and the location fix put the iPhone (needs location access); until it knows, nothing
+  is converted. Places picked on the map, found in search or on a route are then sent as
+  GPS positions, and GPX files are converted both ways. *Settings > Coordinates in China*
+  (shown once the map is offset) sets whether typed, pasted and shown coordinates there are
+  GPS or Chinese map coordinates. Hong Kong, Macau and Taiwan are not offset. On an iPhone
+  in China, Apple Maps finds routes on roads only within mainland China; LocSim says so
+  when a route search to or from elsewhere fails
 
 **While a location is simulated**
 
@@ -97,8 +106,9 @@ computer.
 - Its own local tunnel; no other app is needed
 - Installs the Developer Disk Image when iOS has not mounted it, after asking before the
   download (about 16 MB); it can also be downloaded in advance in Settings. Instead of the
-  download, a copy from a Mac with Xcode can be imported in Settings: the Restore folder in
-  `/Library/Developer/DeveloperDiskImages/iOS_DDI`
+  download, a copy from a Mac with Xcode can be taken with *Import Disk Image…* in Settings:
+  the Restore folder in `/Library/Developer/DeveloperDiskImages/iOS_DDI`. iOS checks its
+  signature when it is installed; *Remove Imported Disk Image* goes back to the download
 - Reconnects on its own after network changes
 - Portrait and landscape on iPhone; on the iPhone Duo a layout for the cover screen and,
   unfolded, search and panel in a sidebar next to the map
@@ -120,7 +130,6 @@ computer.
 - **Public Beta**: stable test builds. [Join on TestFlight](https://testflight.apple.com/join/vyrbctky).
 - **Early Access**: new features land here first. Request a personal invite on the
   [website](https://locsim.rockykln.com/#beta); it prepares the email for you.
-- **Development builds**: change often and can break. Also on request through the website.
 
 ## Installation
 
@@ -143,7 +152,8 @@ app over USB and deletes it from the computer.
 2. Open LocSim, allow the VPN configuration when iOS asks (once) and allow Local
    Network access, which is needed to find the pairing port. Location access is
    optional and only used for *Keep Location in Background*, for noticing when iOS resets
-   the simulated location and for showing your real position.
+   the simulated location, for showing your real position and, in mainland China, for
+   finding out whether the map is offset.
 3. Long-press the map, search for a place or enter coordinates, then
    *Set Location*.
 4. *Clear* restores the real location and closes the connection.
@@ -178,8 +188,8 @@ LocSim ──TCP──▶ 10.7.0.1:<port> ──LocSimTunnel──▶ remotepair
    some devices.
 3. [idevice](https://github.com/jkcoxson/idevice) performs pair-verify with the
    imported RPPairing file and builds the tunnel.
-4. If the Developer Disk Image is missing it is installed (cryptex on iOS 26.4+,
-   personalized image before).
+4. If the Developer Disk Image is missing it is installed, from the download or an
+   imported copy (cryptex on iOS 26.4+, personalized image before).
 5. The location is sent over DVT and resent periodically. iOS resets it as soon
    as the connection closes. While LocSim runs, the coarse location updates of
    *Keep Location in Background* are compared with the simulated location; a fix clearly more
@@ -197,15 +207,17 @@ All codes and what to do are on the [support page](https://locsim.rockykln.com/s
 
 No account, no analytics, no ads. The pairing file, favorites and recent locations stay
 on the device, and the local tunnel sends nothing off it. Location fixes are only
-compared with the simulated location and never stored. For the widgets, the app writes
-the simulated place and the favorites (name and coordinate) into its App Group container
-on the device, so a widget can list the most used ones or the ones chosen for it. How
-often each favorite was used is counted on the device only. Only with iCloud Sync turned
-on are the favorites also kept in the user's iCloud, for their other devices; LocSim
-runs no server. Notifications are made on the device. LocSim only talks to Apple Maps
-for map tiles, search and routes on roads, to GitHub when the Developer Disk Image has
-to be downloaded, and to Apple's signing server when it is installed. A Developer Disk Image
-imported in Settings is used instead of the download, so GitHub is not contacted. Details:
+compared with the simulated location and, in mainland China, with where the map shows the
+iPhone, and never stored; of that comparison LocSim keeps only whether the map is offset.
+For the widgets, the app writes the simulated place and the favorites (name and
+coordinate) into its App Group container on the device, so a widget can list the most
+used ones or the ones chosen for it. How often each favorite was used is counted on the
+device only. Only with iCloud Sync turned on are the favorites also kept in the user's
+iCloud, for their other devices; LocSim runs no server. Notifications are made on the
+device. LocSim only talks to Apple Maps for map tiles, search and routes on roads, to
+GitHub when the Developer Disk Image has to be downloaded, and to Apple's signing server
+when it is installed. A Developer Disk Image imported in Settings is used instead of the
+download, so GitHub is not contacted. Details:
 [privacy policy](https://locsim.rockykln.com/privacy/).
 
 ## Building
@@ -256,6 +268,10 @@ CI runs these tests on Linux; the iOS build only starts when they pass.
 
 ## Translations
 
+Help is welcome: corrections and new languages go to
+[Help review translations](https://github.com/Rockykln/locsim/discussions/2). A new language
+is only added once a native speaker has checked it.
+
 Xcode builds from the String Catalogs (`*.xcstrings`). `translations/<language>.json` holds
 the same texts for one language, with the English text and a comment for each, so a
 language can be reviewed and corrected without Xcode:
@@ -285,10 +301,11 @@ text has to come exactly once and with the same kind; to change their order, num
 LocSim/
   App/        App entry and lifecycle
   Intents/    Shortcuts actions and Siri phrases
-  Device/     idevice bridge, port discovery, pairing and DDI storage
+  Device/     idevice bridge, port discovery, pairing, DDI download and import
   Session/    Simulation state, keep-alive, search, settings, widget sync,
               quick actions, favorite use counts, routes (planning with Apple
-              Maps, playback), GPX import and export, notifications
+              Maps, playback), GPX import and export, notifications, the map
+              offset in mainland China
   Views/      SwiftUI screens, among them the route sheet and bar, What's New
               and the debug info of TestFlight builds
 LocSimTunnel/ Packet tunnel extension
@@ -296,7 +313,9 @@ LocSimWidgets/ Live Activity, widgets and Control Center controls (extension)
 LiveActivity/ Code shared by the app and the extension: activity attributes,
               intents, widget snapshot
 Packages/     LocSimCore: parser, tunnel packets, ports, error codes, route math,
-              road classes from road numbers, GPX reader and writer, with unit tests
+              road classes from road numbers, GPX reader and writer, the China
+              offset with the mainland outline, the check of imported disk images,
+              with unit tests
 translations/ App texts per language, made from the String Catalogs
 Config/       Shared xcconfig, local overrides are git-ignored
 docs/         Release process, roadmap, TestFlight notes, README images
@@ -306,7 +325,8 @@ site/         Website locsim.rockykln.com (Cloudflare Worker, static files in pu
 tools/        Pairing file creation (macOS, Linux, Windows), screenshots,
               fetch-vendor.sh to mirror all pinned downloads into vendor/,
               pin-setup.sh to point the setup guide at a build's commit,
-              l10n.py for the files in translations/
+              l10n.py for the files in translations/, china-outline.py for the
+              mainland China outline
 ```
 
 ## Disclaimer
@@ -323,6 +343,8 @@ not affiliated with or endorsed by Apple.
   tunnel is based on it
 - [StikDebug](https://github.com/StikDebug/StikDebug), which showed the on-device
   approach
+- [Natural Earth](https://www.naturalearthdata.com/) for the outline of mainland China,
+  public domain
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and, for the Rust crates inside
 idevice, [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

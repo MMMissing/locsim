@@ -100,7 +100,7 @@ show it on every launch.
 
 ## External testers
 
-Access requests for Early Access and development builds arrive at locsim@rockykln.com
+Requests for Early Access arrive at locsim@rockykln.com
 (the website's beta dialog, locsim.rockykln.com/#beta, prepares the email). Inviting people outside the team requires external testing:
 
 1. In App Store Connect, create an external group and fill in the beta app
@@ -151,6 +151,13 @@ Access requests for Early Access and development builds arrive at locsim@rockykl
   routes cannot start or go on with Keep Location in Background off." Do not claim that fixes
   are compared during a route; they are not. Avoid "to keep running": that is the pattern
   guideline 2.5.4 rejects.
+- Location for the map offset in mainland China (build 14), if the review notes need it: for
+  up to 20 seconds after LocSim comes to the front, and after a Set in mainland China, LocSim
+  compares where the map shows the iPhone with the location fix; only in the foreground and
+  only with location access. Only whether the map is offset is kept. The debug screen can
+  force the result (Map offset in China) to test outside China.
+- The outline of mainland China (`ChinaOutline.swift` in LocSimCore) is made by
+  `tools/china-outline.py` from Natural Earth (public domain); do not edit it by hand.
 
 ## Setup guide
 
