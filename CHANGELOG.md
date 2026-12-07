@@ -32,6 +32,8 @@ Fixes:
   answered; before, Continue only set the track's first point
 - A question that comes while a GPX file is open, e.g. about another VPN, shows once the file
   is closed instead of getting lost
+- Set Location sets the place the pin had when it was tapped, also when a Shortcut moves the
+  pin right after
 
 ## 1.0 (13), not released yet
 

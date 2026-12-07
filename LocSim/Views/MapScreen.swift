@@ -1842,14 +1842,16 @@ struct MapScreen: View {
             showWelcome = true
             return
         }
-        setFromApp = session.target
+        // The pin as it is now; a Shortcut may move it while the VPN check runs.
+        let coordinate = session.target, name = session.targetName
+        setFromApp = coordinate
         Task {
             if await session.needsVPNNotice() {
                 noticeTrack = nil
                 vpnNotice = true
                 return
             }
-            await session.apply()
+            await session.apply(at: coordinate, name: name)
         }
     }
 

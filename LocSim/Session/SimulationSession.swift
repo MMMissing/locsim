@@ -419,6 +419,11 @@ final class SimulationSession: ObservableObject {
         }
     }
 
+    /// Set Location: the pin as it was when tapped.
+    func apply(at coordinate: CLLocationCoordinate2D, name: String?) async {
+        await apply(coordinate, name: name)
+    }
+
     /// For Shortcuts: sets the location and waits for this Set to end, also when it was queued.
     /// The Set runs on its own: if iOS stops the Shortcut, it still finishes, like a tap in the app.
     func setAndWait(_ coordinate: CLLocationCoordinate2D, name: String?) async -> SetOutcome {
