@@ -880,7 +880,8 @@ struct MapScreen: View {
                                 .minimumScaleFactor(0.75)
                         }
                         .lineLimit(1)
-                        .foregroundStyle(Color(uiColor: .placeholderText))
+                        // Stronger than the system's placeholder color, which is hard to read on the map.
+                        .foregroundStyle(.secondary)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                     }
@@ -1892,11 +1893,24 @@ struct MapScreen: View {
     /// Survey.isDue); never over another sheet, a question, the search field or a route.
     private func inviteToSurveySoon(afterWhatsNew: Bool = false) {
         guard Survey.isDue(afterWhatsNew: afterWhatsNew) else { return }
+        Survey.inviteNote = "waiting"
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))
-            guard Survey.isDue(afterWhatsNew: afterWhatsNew), session.hasPairing, scenePhase == .active, !sheetShown,
-                  webPage == nil, question == nil, deferredQuestion == nil, deferredRequest == nil, !searchFocused,
-                  !route.isActive else { return }
+            // The reason stays on the debug screen when the invitation did not show.
+            let blocker: String? = if !Survey.isDue(afterWhatsNew: afterWhatsNew) { "not due" }
+                else if !session.hasPairing { "no pairing file" }
+                else if scenePhase != .active { "not active" }
+                else if sheetShown || webPage != nil { "sheet open" }
+                else if question != nil || deferredQuestion != nil { "question" }
+                else if deferredRequest != nil { "request waiting" }
+                else if searchFocused { "search field" }
+                else if route.isActive { "route" }
+                else { nil }
+            if let blocker {
+                Survey.inviteNote = "skipped: " + blocker
+                return
+            }
+            Survey.inviteNote = "shown"
             showSurveyInvite = true
         }
     }

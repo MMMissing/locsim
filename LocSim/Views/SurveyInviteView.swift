@@ -42,7 +42,7 @@ struct SurveyInviteView: View {
                     Text("Help Shape LocSim")
                         .font(.largeTitle.bold())
                         .accessibilityAddTraits(.isHeader)
-                    Text("Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, one at a time, about two minutes. Every question is optional.")
+                    Text("Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, about two minutes. Every question is optional.")
                         .foregroundStyle(.secondary)
                 }
                 VStack(alignment: .leading, spacing: 20) {

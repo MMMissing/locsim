@@ -116,9 +116,13 @@ enum Survey {
         }
     }
 
+    /// What became of the last invitation this launch, for the debug screen.
+    static var inviteNote = "not checked"
+
     static var debugLine: String {
         "survey: " + (isSent ? "sent" : isOpen ? "open" : "closed")
             + (defaults.bool(forKey: SettingsKey.surveyOffered) ? ", offered" : ", not offered")
+            + ", invitation " + inviteNote
     }
 
     /// Answers from builds run from Xcode are marked, so they can be left out.
