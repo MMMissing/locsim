@@ -1,5 +1,7 @@
-// The survey in the app (LocSim/Session/Survey.swift): takes one set of answers per installation
-// and keeps it 90 days at most. No IP address is stored; it is only used for the rate limit.
+// The survey in the app (LocSim/Session/Survey.swift): takes one set of answers per iPhone and
+// keeps it 90 days at most. Apple's DeviceCheck confirms that a request comes from a real iPhone
+// with our app and marks the iPhone as having sent. No IP address or device token is stored.
+import { checkDevice, markDevice } from "./devicecheck.mjs";
 
 /** Answers are taken until the end of 31 January 2027 (UTC); the app has the same date. */
 export const END = Date.UTC(2027, 1, 1);
@@ -7,6 +9,8 @@ export const KEEP_DAYS = 90;
 // The app allows 1000 characters; emoji and other scripts count as more code points here.
 export const FEEDBACK_MAX = 4000;
 const BODY_MAX = 32_768;
+/** Answers a day, at most: a flood cannot fill the database or the DeviceCheck quota. */
+export const DAILY_MAX = 2000;
 
 const CHOICES = {
   setup: ["easy", "effort", "hard", "help"],
@@ -17,7 +21,7 @@ const CHOICES = {
 const USES = ["games", "testing", "social", "privacy", "other"];
 const RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"];
 const RATINGS = ["good", "okay", "poor", "unused"];
-const TOP = ["sender", "app", "device", "ios", "language", "test", "answers"];
+const TOP = ["sender", "app", "device", "ios", "language", "test", "token", "answers"];
 
 const PATTERNS = {
   sender: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
@@ -36,6 +40,7 @@ export function validate(body) {
     if (typeof body[key] !== "string" || !pattern.test(body[key])) return null;
   }
   if (body.test !== undefined && typeof body.test !== "boolean") return null;
+  if (typeof body.token !== "string" || !/^[A-Za-z0-9+/]{16,8192}={0,2}$/.test(body.token)) return null;
   const given = body.answers;
   const known = ["uses", "ratings", "feedback", ...Object.keys(CHOICES)];
   if (!isObject(given) || Object.keys(given).some((key) => !known.includes(key))) return null;
@@ -75,6 +80,7 @@ export function validate(body) {
     ios: body.ios,
     language: body.language,
     test: body.test === true,
+    token: body.token,
     answers,
   };
 }
@@ -91,11 +97,13 @@ async function sha256(text) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function handleSurvey(request, env, now = Date.now()) {
+export async function handleSurvey(request, env, now = Date.now(), fetcher = fetch) {
   if (request.method !== "POST") {
     return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
   }
   if (now >= END) return reply(410, "closed");
+  // Without DeviceCheck nothing is taken.
+  if (!env.DEVICECHECK_KEY || !env.DEVICECHECK_KEY_ID || !env.APPLE_TEAM_ID) return reply(503, "not ready");
 
   // The address is used here only, for the limit, and not stored.
   const address = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -118,6 +126,15 @@ export async function handleSurvey(request, env, now = Date.now()) {
   if (!entry) return reply(400, "invalid");
 
   const received = new Date(now).toISOString().slice(0, 10);
+  const today = await env.DB.prepare("SELECT COUNT(*) AS count FROM answers WHERE received = ?1").bind(received).first();
+  if ((today?.count ?? 0) >= DAILY_MAX) return reply(503, "busy");
+
+  // Builds run from Xcode get their device tokens from Apple's development environment.
+  const device = await checkDevice(env, entry.token, entry.test, fetcher, now);
+  if (device === "invalid") return reply(403, "not a genuine device");
+  if (device === "unavailable") return reply(503, "try again later");
+  if (device === "sent") return reply(409, "already sent");
+
   const result = await env.DB.prepare(
     "INSERT INTO answers (sender, received, app, device, ios, language, test, answers) " +
       "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT (sender) DO NOTHING",
@@ -133,6 +150,7 @@ export async function handleSurvey(request, env, now = Date.now()) {
       JSON.stringify(entry.answers),
     )
     .run();
+  await markDevice(env, entry.token, entry.test, fetcher, now);
   // This installation sent its answers before; the app treats it as sent.
   if (!result.meta || result.meta.changes === 0) return reply(409, "already sent");
   return reply(201, "saved");
