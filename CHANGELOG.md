@@ -23,6 +23,9 @@ Fixes:
 - A route waiting for the device also pauses when Keep Location in Background is turned off,
   or LocSim goes to the background without it; before, it went on by itself once the device
   answered, stopped in the background and jumped ahead on return
+- GPX tracks with several points a second, stamped in whole seconds, play at their recorded
+  speeds; before, two points a second played at half speed, and three or more had no recorded
+  speeds
 
 ## 1.0 (13), not released yet
 
