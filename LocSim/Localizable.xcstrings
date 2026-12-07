@@ -250,6 +250,88 @@
         }
       }
     },
+    "%@ is empty or has an unexpected size." : {
+      "comment" : "%@ is a file name, e.g. Image.dmg",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist leer oder hat eine unerwartete Größe."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está vacío o tiene un tamaño inesperado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est vide ou a une taille inattendue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ è vuoto o ha una dimensione inattesa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is leeg of heeft een onverwachte grootte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está vazio ou tem um tamanho inesperado."
+          }
+        }
+      }
+    },
+    "%@ is missing. Select the Restore folder, or all files of the disk image together." : {
+      "comment" : "%@ is a file name, e.g. Image.dmg",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fehlt. Wähle den Restore-Ordner oder alle Dateien des Disk Image zusammen aus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falta %@. Selecciona la carpeta Restore o todos los archivos de la imagen de disco a la vez."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est manquant. Sélectionnez le dossier Restore ou tous les fichiers de l’image disque ensemble."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manca %@. Seleziona la cartella Restore oppure tutti i file dell’immagine disco insieme."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ontbreekt. Selecteer de map Restore of alle bestanden van de schijfkopie tegelijk."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está faltando. Selecione a pasta Restore ou todos os arquivos da imagem de disco juntos."
+          }
+        }
+      }
+    },
     "%@ left · %@" : {
       "comment" : "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
       "localizations" : {
@@ -2203,6 +2285,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausa encerrada. As rotas podem se mover de novo."
+          }
+        }
+      }
+    },
+    "BuildManifest.plist is not the manifest of a Developer Disk Image." : {
+      "comment" : "Disk image import: the picked manifest file is not valid",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BuildManifest.plist ist kein Manifest eines Developer Disk Image."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BuildManifest.plist no es el manifiesto de un Developer Disk Image."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BuildManifest.plist n’est pas le manifeste d’un Developer Disk Image."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BuildManifest.plist non è il manifest di una Developer Disk Image."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BuildManifest.plist is geen manifest van een Developer Disk Image."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BuildManifest.plist não é o manifesto de uma Developer Disk Image."
           }
         }
       }
@@ -4344,6 +4467,47 @@
         }
       }
     },
+    "Developer Disk Image imported" : {
+      "comment" : "VoiceOver announcement after the import in Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer Disk Image importiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer Disk Image importado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer Disk Image importé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer Disk Image importata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer Disk Image geïmporteerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer Disk Image importada"
+          }
+        }
+      }
+    },
     "Developer Disk Image needed" : {
       "localizations" : {
         "de" : {
@@ -6169,6 +6333,47 @@
         }
       }
     },
+    "Import Disk Image…" : {
+      "comment" : "Settings: picks Developer Disk Image files in Files instead of the download",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk Image importieren …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar imagen de disco…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer une image disque…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa immagine disco…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importeer schijfkopie…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar Imagem de Disco…"
+          }
+        }
+      }
+    },
     "Import GPX File" : {
       "comment" : "Favorites: opens the file picker for a GPX file",
       "localizations" : {
@@ -6331,6 +6536,47 @@
         }
       }
     },
+    "Imported %@" : {
+      "comment" : "Developer Disk Image files; %@ is the date they were imported",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importiert am %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importados el %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importés le %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importati il %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geïmporteerd op %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importados em %@"
+          }
+        }
+      }
+    },
     "Installing Developer Disk Image" : {
       "localizations" : {
         "de" : {
@@ -6407,6 +6653,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falha ao instalar a Developer Disk Image. É preciso uma conexão com a internet. Tente novamente."
+          }
+        }
+      }
+    },
+    "Installing the imported disk image failed. It needs an internet connection; if it keeps failing, remove it in LocSim's settings to use the download." : {
+      "comment" : "Error LS-302 when the user's own imported disk image is used",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Installation des importierten Disk Image ist fehlgeschlagen. Dafür ist eine Internetverbindung nötig. Schlägt sie weiter fehl, entferne es in den Einstellungen von LocSim, um den Download zu nutzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido instalar la imagen de disco importada. Se necesita conexión a internet. Si sigue fallando, elimínala en los ajustes de LocSim para usar la descarga."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’installation de l’image disque importée a échoué. Une connexion à Internet est nécessaire. Si l’échec persiste, supprimez-la dans les réglages de LocSim pour utiliser le téléchargement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installazione dell’immagine disco importata non riuscita. Serve una connessione a internet. Se continua a non riuscire, rimuovila nelle impostazioni di LocSim per usare il download."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installeren van de geïmporteerde schijfkopie mislukt. Hiervoor is een internetverbinding nodig. Blijft het mislukken, verwijder hem dan in de instellingen van LocSim om de download te gebruiken."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao instalar a imagem de disco importada. É preciso uma conexão com a internet. Se continuar falhando, remova-a nos ajustes do LocSim para usar o download."
           }
         }
       }
@@ -7497,6 +7784,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O LocSim avisa quando a localização simulada terminou em segundo plano e quando uma rota pode continuar depois da pausa."
+          }
+        }
+      }
+    },
+    "LocSim then uses the download from GitHub again." : {
+      "comment" : "Message of the question before removing the imported disk image",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim nutzt dann wieder den Download von GitHub."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim volverá a usar la descarga de GitHub."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim utilisera de nouveau le téléchargement depuis GitHub."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim userà di nuovo il download da GitHub."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim gebruikt dan weer de download van GitHub."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim volta a usar o download do GitHub."
+          }
+        }
+      }
+    },
+    "LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it." : {
+      "comment" : "Settings footer while an imported disk image is used",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim nutzt das importierte Disk Image, statt es zu laden. iOS prüft beim Installieren seine Signatur."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim usa la imagen de disco importada en lugar de descargarla. iOS comprueba su firma al instalarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim utilise l’image disque importée au lieu de la télécharger. iOS vérifie sa signature lors de l’installation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim usa l’immagine disco importata invece di scaricarla. iOS ne verifica la firma durante l’installazione."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim gebruikt de geïmporteerde schijfkopie in plaats van hem te downloaden. iOS controleert de handtekening bij het installeren."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim usa a imagem de disco importada em vez de baixá-la. O iOS verifica a assinatura dela ao instalá-la."
           }
         }
       }
@@ -9282,6 +9651,47 @@
         }
       }
     },
+    "Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode." : {
+      "comment" : "Settings footer: where the disk image files are on a Mac; keep the path as is",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder importiere den Restore-Ordner aus /Library/Developer/DeveloperDiskImages/iOS_DDI auf einem Mac mit Xcode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O importa la carpeta Restore de /Library/Developer/DeveloperDiskImages/iOS_DDI de un Mac con Xcode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou importez le dossier Restore de /Library/Developer/DeveloperDiskImages/iOS_DDI d’un Mac avec Xcode."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure importa la cartella Restore da /Library/Developer/DeveloperDiskImages/iOS_DDI di un Mac con Xcode."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of importeer de map Restore uit /Library/Developer/DeveloperDiskImages/iOS_DDI op een Mac met Xcode."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou importe a pasta Restore de /Library/Developer/DeveloperDiskImages/iOS_DDI de um Mac com Xcode."
+          }
+        }
+      }
+    },
     "Pairing" : {
       "localizations" : {
         "de" : {
@@ -10919,6 +11329,47 @@
         }
       }
     },
+    "Remove Imported Disk Image" : {
+      "comment" : "Settings: deletes the imported disk image; the download is used again",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importiertes Disk Image entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar imagen de disco importada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer l’image disque importée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi immagine disco importata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder geïmporteerde schijfkopie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover Imagem de Disco Importada"
+          }
+        }
+      }
+    },
     "Remove Pairing File" : {
       "localizations" : {
         "de" : {
@@ -10955,6 +11406,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover Arquivo de Emparelhamento"
+          }
+        }
+      }
+    },
+    "Remove the imported disk image?" : {
+      "comment" : "Question before removing the imported disk image",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importiertes Disk Image entfernen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar la imagen de disco importada?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer l’image disque importée ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovere l’immagine disco importata?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geïmporteerde schijfkopie verwijderen?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover a imagem de disco importada?"
           }
         }
       }
@@ -14161,6 +14653,47 @@
         }
       }
     },
+    "The files could not be read or copied." : {
+      "comment" : "Disk image import failed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Dateien konnten nicht gelesen oder kopiert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron leer o copiar los archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire ou de copier les fichiers."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere o copiare i file."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bestanden kunnen niet worden gelezen of gekopieerd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler ou copiar os arquivos."
+          }
+        }
+      }
+    },
     "The location of this iPhone does not change." : {
       "localizations" : {
         "de" : {
@@ -14520,6 +15053,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O fuso horário segue o local simulado: %@. Para manter o fuso horário real, desative Ajustes > Privacidade e Segurança > Serviços de Localização > Serviços do Sistema > Ajuste de Fuso Horário."
+          }
+        }
+      }
+    },
+    "This disk image does not work with this iOS version. Use the one from a current Xcode." : {
+      "comment" : "Disk image import: the files are for an older or newer way of installing it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Disk Image passt nicht zu dieser iOS-Version. Nimm das aus einem aktuellen Xcode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta imagen de disco no funciona con esta versión de iOS. Usa la de un Xcode actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette image disque ne fonctionne pas avec cette version d’iOS. Utilisez celle d’un Xcode récent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa immagine disco non funziona con questa versione di iOS. Usa quella di un Xcode aggiornato."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze schijfkopie werkt niet met deze iOS-versie. Gebruik die van een actuele Xcode."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta imagem de disco não funciona com esta versão do iOS. Use a de um Xcode atual."
           }
         }
       }

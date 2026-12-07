@@ -39,6 +39,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ is empty or has an unexpected size.",
+      "comment": "%@ is a file name, e.g. Image.dmg",
+      "translation": "%@ ist leer oder hat eine unerwartete Größe."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@ is missing. Select the Restore folder, or all files of the disk image together.",
+      "comment": "%@ is a file name, e.g. Image.dmg",
+      "translation": "%@ fehlt. Wähle den Restore-Ordner oder alle Dateien des Disk Image zusammen aus."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "%@ left · %@",
       "comment": "Live Activity during a route: distance left and speed, e.g. 12.3 km left · 80 km/h",
       "translation": "Noch %1$@ · %2$@"
@@ -313,6 +325,12 @@
       "english": "Break over. Routes can move again.",
       "comment": "VoiceOver announcement when the break of routes after an hour of movement ends",
       "translation": "Pause vorbei. Routen können wieder fahren."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "BuildManifest.plist is not the manifest of a Developer Disk Image.",
+      "comment": "Disk image import: the picked manifest file is not valid",
+      "translation": "BuildManifest.plist ist kein Manifest eines Developer Disk Image."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -608,6 +626,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Disk Image imported",
+      "comment": "VoiceOver announcement after the import in Settings",
+      "translation": "Developer Disk Image importiert"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Developer Disk Image needed",
       "translation": "Developer Disk Image benötigt"
     },
@@ -858,6 +882,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Import Disk Image…",
+      "comment": "Settings: picks Developer Disk Image files in Files instead of the download",
+      "translation": "Disk Image importieren …"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Import GPX File",
       "comment": "Favorites: opens the file picker for a GPX file",
       "translation": "GPX-Datei importieren"
@@ -880,6 +910,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Imported %@",
+      "comment": "Developer Disk Image files; %@ is the date they were imported",
+      "translation": "Importiert am %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Installing Developer Disk Image",
       "translation": "Developer Disk Image wird installiert"
     },
@@ -887,6 +923,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Installing the disk image failed. It needs an internet connection; try again.",
       "translation": "Die Installation des Developer Disk Image ist fehlgeschlagen. Dafür ist eine Internetverbindung nötig. Versuche es erneut."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Installing the imported disk image failed. It needs an internet connection; if it keeps failing, remove it in LocSim's settings to use the download.",
+      "comment": "Error LS-302 when the user's own imported disk image is used",
+      "translation": "Die Installation des importierten Disk Image ist fehlgeschlagen. Dafür ist eine Internetverbindung nötig. Schlägt sie weiter fehl, entferne es in den Einstellungen von LocSim, um den Download zu nutzen."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1032,6 +1074,18 @@
       "english": "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break.",
       "comment": "What's New page: the notifications LocSim sends",
       "translation": "LocSim meldet sich, wenn der simulierte Standort im Hintergrund geendet hat und wenn eine Route nach ihrer Pause weiterfahren kann."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim then uses the download from GitHub again.",
+      "comment": "Message of the question before removing the imported disk image",
+      "translation": "LocSim nutzt dann wieder den Download von GitHub."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.",
+      "comment": "Settings footer while an imported disk image is used",
+      "translation": "LocSim nutzt das importierte Disk Image, statt es zu laden. iOS prüft beim Installieren seine Signatur."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1276,6 +1330,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.",
+      "comment": "Settings footer: where the disk image files are on a Mac; keep the path as is",
+      "translation": "Oder importiere den Restore-Ordner aus /Library/Developer/DeveloperDiskImages/iOS_DDI auf einem Mac mit Xcode."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Pairing",
       "translation": "Pairing"
     },
@@ -1503,8 +1563,20 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove Imported Disk Image",
+      "comment": "Settings: deletes the imported disk image; the download is used again",
+      "translation": "Importiertes Disk Image entfernen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Remove Pairing File",
       "translation": "Pairing-Datei entfernen"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Remove the imported disk image?",
+      "comment": "Question before removing the imported disk image",
+      "translation": "Importiertes Disk Image entfernen?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1945,6 +2017,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The files could not be read or copied.",
+      "comment": "Disk image import failed",
+      "translation": "Die Dateien konnten nicht gelesen oder kopiert werden."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "The location of this iPhone does not change.",
       "translation": "Der Standort dieses iPhones ändert sich nicht."
     },
@@ -1990,6 +2068,12 @@
       "english": "The time zone follows the simulated place and is now %@. To keep the real time zone, turn off Settings > Privacy & Security > Location Services > System Services > Setting Time Zone.",
       "comment": "Notification text and alert message; %@ is a time zone name. The path names the iOS Settings screens in the user's language.",
       "translation": "Die Zeitzone folgt dem simulierten Ort und ist jetzt %@. Um die echte Zeitzone zu behalten, schalte Einstellungen > Datenschutz & Sicherheit > Ortungsdienste > Systemdienste > Zeitzone einstellen aus."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "This disk image does not work with this iOS version. Use the one from a current Xcode.",
+      "comment": "Disk image import: the files are for an older or newer way of installing it",
+      "translation": "Dieses Disk Image passt nicht zu dieser iOS-Version. Nimm das aus einem aktuellen Xcode."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

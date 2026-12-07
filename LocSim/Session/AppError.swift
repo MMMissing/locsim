@@ -50,12 +50,13 @@ struct AppError: Error, Equatable {
         // An invalid value is ignored when connecting, so it is no manual port.
         let portNote = port.isEmpty ? "auto" : PairingPorts.manual(port) == nil ? "invalid, auto" : "manual"
         let mount = UserDefaults.standard.bool(forKey: SettingsKey.autoMount) ? "on" : "off"
+        let imported = DDIStore.imported(DDIMethod.current) != nil ? ", imported DDI" : ""
         let build = Self.osBuild.map { " (\($0))" } ?? ""
         return """
             \(code) \(title)
             \(detail)
             LocSim \(AppLinks.version) \(AppLinks.commit), iOS \(v.majorVersion).\(v.minorVersion).\(v.patchVersion)\(build), \(Self.model)
-            hostname \(hostnameNote), port \(portNote), auto mount \(mount)
+            hostname \(hostnameNote), port \(portNote), auto mount \(mount)\(imported)
             """
     }
 
@@ -119,8 +120,11 @@ struct AppError: Error, Equatable {
             return ("LS-301", String(localized: "Download failed"),
                     String(localized: "The Developer Disk Image could not be downloaded. Check the internet connection."))
         case .ddiInstall:
-            return ("LS-302", String(localized: "Developer Disk Image not installed"),
-                    String(localized: "Installing the disk image failed. It needs an internet connection; try again."))
+            // The device refuses an imported image that does not fit; only the user can replace it.
+            let message = DDIStore.imported(DDIMethod.current) != nil
+                ? String(localized: "Installing the imported disk image failed. It needs an internet connection; if it keeps failing, remove it in LocSim's settings to use the download.")
+                : String(localized: "Installing the disk image failed. It needs an internet connection; try again.")
+            return ("LS-302", String(localized: "Developer Disk Image not installed"), message)
         case .locationService:
             // With the switch on, the image was mounted or connecting stopped before this point.
             let message = UserDefaults.standard.bool(forKey: SettingsKey.autoMount)
