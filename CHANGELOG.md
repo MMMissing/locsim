@@ -54,7 +54,7 @@ Fixes:
 - Get Simulated Location in Shortcuts returns the GPS position the device reports, also in
   mainland China where the map is offset
 - The message when the device does not accept the pairing file (LS-203) no longer says that an
-  iOS update needs a new pairing file; a reset of the iPhone does
+  iOS update needs a new pairing file; clearing trusted computers does
 
 ## 1.0 (13), 4 December 2026
 
