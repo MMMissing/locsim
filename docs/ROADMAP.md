@@ -58,4 +58,4 @@ April 2027.
 ### 15. More languages
 
 Only languages whose translation can be verified. English, German, French, Spanish,
-Italian, Portuguese (Brazil) and Dutch are done.
+Italian, Portuguese (Brazil), Dutch and Simplified Chinese are done.

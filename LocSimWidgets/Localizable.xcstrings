@@ -42,6 +42,12 @@
             "state" : "translated",
             "value" : "Chegada %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 到达"
+          }
         }
       }
     },
@@ -83,6 +89,12 @@
             "state" : "translated",
             "value" : "Escolher Favoritos"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择收藏地点"
+          }
         }
       }
     },
@@ -122,6 +134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除"
           }
         }
       }
@@ -163,6 +181,12 @@
             "state" : "translated",
             "value" : "Redefinir Localização"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除位置"
+          }
         }
       }
     },
@@ -202,6 +226,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir a localização simulada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除模拟位置"
           }
         }
       }
@@ -244,6 +274,12 @@
             "state" : "translated",
             "value" : "Conectando · Ainda não definida"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在连接 · 尚未设定位置"
+          }
         }
       }
     },
@@ -285,6 +321,12 @@
             "state" : "translated",
             "value" : "Destino: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目的地：%@"
+          }
         }
       }
     },
@@ -324,6 +366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encerra a localização simulada e restaura a real."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束模拟位置并恢复真实位置。"
           }
         }
       }
@@ -366,6 +414,12 @@
             "state" : "translated",
             "value" : "Favorito"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收藏地点"
+          }
         }
       }
     },
@@ -406,6 +460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoritos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "个人收藏"
           }
         }
       }
@@ -448,6 +508,12 @@
             "state" : "translated",
             "value" : "Estado da Localização"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置状态"
+          }
         }
       }
     },
@@ -488,6 +554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum Favorito"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无个人收藏"
           }
         }
       }
@@ -530,6 +602,12 @@
             "state" : "translated",
             "value" : "Não simulada"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未模拟"
+          }
         }
       }
     },
@@ -570,6 +648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verifique a localização no LocSim"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 LocSim 检查位置"
           }
         }
       }
@@ -612,6 +696,12 @@
             "state" : "translated",
             "value" : "Abre o LocSim e define esta localização"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 LocSim 并设定此位置"
+          }
         }
       }
     },
@@ -652,6 +742,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre o LocSim e simula a última localização novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 LocSim 并再次模拟上一个位置。"
           }
         }
       }
@@ -694,6 +790,12 @@
             "state" : "translated",
             "value" : "Escolha os favoritos que o widget mostra. Sem escolha, ele mostra os mais usados."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择小组件列出的收藏地点。如未选择，则列出最常用的收藏地点。"
+          }
         }
       }
     },
@@ -734,6 +836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localização real"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "真实位置"
           }
         }
       }
@@ -776,6 +884,12 @@
             "state" : "translated",
             "value" : "Progresso da rota"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路线进度"
+          }
         }
       }
     },
@@ -816,6 +930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Definir Última Localização"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定上一个位置"
           }
         }
       }
@@ -858,6 +978,12 @@
             "state" : "translated",
             "value" : "Mostrar os Mais Usados"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示最常用"
+          }
         }
       }
     },
@@ -899,6 +1025,12 @@
             "state" : "translated",
             "value" : "Mostra se uma localização está sendo simulada. Toque em um favorito para defini-lo no LocSim."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示是否正在模拟位置。轻点收藏地点即可在 LocSim 中设定。"
+          }
         }
       }
     },
@@ -938,6 +1070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localização simulada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟位置"
           }
         }
       }
@@ -980,6 +1118,12 @@
             "state" : "translated",
             "value" : "Localização simulada · Em movimento"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟位置 · 移动中"
+          }
         }
       }
     },
@@ -1020,6 +1164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localização simulada · Pausada"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟位置 · 已暂停"
           }
         }
       }
@@ -1062,6 +1212,12 @@
             "state" : "translated",
             "value" : "Localização simulada · Reconectando"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟位置 · 正在重新连接"
+          }
         }
       }
     },
@@ -1102,6 +1258,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simulada · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟中 · %@"
           }
         }
       }
@@ -1144,6 +1306,12 @@
             "state" : "translated",
             "value" : "Desde %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自 %@ 起"
+          }
         }
       }
     },
@@ -1184,6 +1352,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A localização real está em uso."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用真实位置。"
           }
         }
       }
