@@ -18,6 +18,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.mapStyle) private var mapStyle = MapStyleOption.standard.rawValue
     @AppStorage(SettingsKey.precision) private var precision = 5
     @AppStorage(SettingsKey.coordinateFormat) private var coordinateFormat = CoordinateFormat.decimal.rawValue
+    @AppStorage(SettingsKey.enteredCoordinates) private var enteredCoordinates = EnteredCoordinates.gps.rawValue
     @AppStorage(SettingsKey.zoom) private var zoom = ZoomOption.district.rawValue
     @AppStorage(SettingsKey.units) private var units = UnitsOption.automatic.rawValue
     @AppStorage(SettingsKey.autoApply) private var autoApply = false
@@ -54,6 +55,10 @@ struct SettingsView: View {
                 statusSection
                 pairingSection
                 mapSection
+                // Only where it matters: on an iPhone whose map is offset, or once chosen.
+                if MapOffset.isActive || enteredCoordinates != EnteredCoordinates.gps.rawValue {
+                    chinaSection
+                }
                 favoritesSection
                 connectionSection
                 ddiSection
@@ -262,6 +267,19 @@ struct SettingsView: View {
             Text("Map")
         } footer: {
             Text("Recent Locations keeps the last five; turning it off deletes them.")
+        }
+    }
+
+    private var chinaSection: some View {
+        Section {
+            Picker(selection: $enteredCoordinates) {
+                ForEach(EnteredCoordinates.allCases) { Text($0.title).tag($0.rawValue) }
+            } label: {
+                item("Coordinates in China", "globe.asia.australia.fill", .teal)
+            }
+            .onChange(of: enteredCoordinates) { _, _ in session.coordinateFormatChanged() }
+        } footer: {
+            Text("Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.")
         }
     }
 

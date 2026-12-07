@@ -16,11 +16,13 @@ extension CoordinateFormat {
 }
 
 /// The app's view of `CoordinateText`, with CoreLocation types and the user's format settings.
+/// Text is in the system chosen under Entered Coordinates; positions in the app are map positions
+/// (see MapOffset), which differ only in mainland China.
 enum CoordinateParser {
     /// `allowWholeNumbers`: "52, 13" counts, for input that is meant as coordinates (Shortcuts).
     static func parse(_ text: String, allowWholeNumbers: Bool = false) -> CLLocationCoordinate2D? {
         CoordinateText.parse(text, language: CoordinateText.currentLanguage, allowWholeNumbers: allowWholeNumbers)
-            .map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) }
+            .map { MapOffset.map(fromEntered: CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude)) }
     }
 
     /// The place name a Maps link in the text carries, to label the pin.
@@ -35,11 +37,13 @@ enum CoordinateParser {
     }
 
     static func format(_ c: CLLocationCoordinate2D) -> String {
-        CoordinateText.format(Coordinate(latitude: c.latitude, longitude: c.longitude), as: .current, precision: precision)
+        let c = MapOffset.entered(fromMap: c)
+        return CoordinateText.format(Coordinate(latitude: c.latitude, longitude: c.longitude), as: .current, precision: precision)
     }
 
     /// For VoiceOver, which reads degree, minute and second symbols poorly.
     static func spoken(_ c: CLLocationCoordinate2D) -> String {
+        let c = MapOffset.entered(fromMap: c)
         let digits = precision
         let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(digits))
         // A value that rounds to zero has no hemisphere, as in format().

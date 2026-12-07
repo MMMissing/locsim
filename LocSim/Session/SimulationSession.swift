@@ -234,6 +234,13 @@ final class SimulationSession: ObservableObject {
         }
         // A location only lasts as long as this process; a widget still showing one is outdated.
         WidgetSync.clearActive()
+        MapOffsetProbe.shared.changed = { [weak self] in
+            guard let self else { return }
+            write("map offset now \(MapOffset.state.mode.rawValue)")
+            mapOffsetChanged()
+            // Coordinates shown in widgets and the Live Activity may read differently now.
+            coordinateFormatChanged()
+        }
         keepAlive.onFix = { [weak self] fix in
             let coordinate = fix.coordinate
             let accuracy = fix.horizontalAccuracy
@@ -533,6 +540,8 @@ final class SimulationSession: ObservableObject {
             failedResends = 0
             backgroundFailures = 0
             write("set \(CoordinateParser.format(coordinate))")
+            // Whether the map is offset shows best at a simulated place in mainland China.
+            if ChinaOffset.isInMainland(coordinate.geo) { MapOffsetProbe.shared.start() }
             recents.add(coordinate, name: name)
             // The setting may have been turned off while connecting.
             if UserDefaults.standard.bool(forKey: SettingsKey.keepAlive) { keepAlive.start() } else { keepAlive.stop() }
@@ -814,6 +823,15 @@ final class SimulationSession: ObservableObject {
     func coordinateFormatChanged() {
         WidgetSync.setFavorites(FavoriteList.shared.items)
         syncActivity()
+    }
+
+    /// The probe found out that the map is, or is not, offset: a place in mainland China went to the
+    /// device converted the other way, so it is sent again.
+    func mapOffsetChanged() {
+        guard let held, !isSimulated, state == .active, !clearing, !route.isMoving,
+              ChinaOffset.isInMainland(held.geo) else { return }
+        write("sending again for the new map offset")
+        if busy { resendAfterWork = true } else { Task { await resend() } }
     }
 
     /// Applies a new resend interval now instead of after the current wait.
@@ -1268,14 +1286,16 @@ final class SimulationSession: ObservableObject {
         if !link.isOpen {
             try await reopen(started)
         }
+        // Map positions in mainland China may be offset; the device takes GPS positions.
+        let gps = MapOffset.device(c)
         do {
-            try await link.set(latitude: c.latitude, longitude: c.longitude)
+            try await link.set(latitude: gps.latitude, longitude: gps.longitude)
         } catch let error where !(error is CancellationError) {
             try ensureCurrent(started)
             write("send failed: \(error.localizedDescription)")
             renewLinkIfStuck()
             try await reopen(started)
-            try await link.set(latitude: c.latitude, longitude: c.longitude)
+            try await link.set(latitude: gps.latitude, longitude: gps.longitude)
         }
         sentAt = Date()
     }
@@ -1481,7 +1501,8 @@ final class SimulationSession: ObservableObject {
         // A Set or resend in progress sends anyway.
         // A moving route sends every second anyway.
         guard let held, !isSimulated, state == .active, !busy, !clearing, !route.isMoving else { return }
-        let distance = fix.distance(to: held)
+        // The fix is a GPS position, as sent.
+        let distance = fix.distance(to: MapOffset.device(held))
         // A coarse fix that may still be at the simulated place is no reset.
         guard distance - max(0, accuracy) > KeepAlive.jump else { return }
         // A reset that keeps coming back must not turn into a send loop.
