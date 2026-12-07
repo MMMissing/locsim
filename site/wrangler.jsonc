@@ -13,7 +13,7 @@
   },
   "d1_databases": [
     // Created with: npx wrangler@4 d1 create locsim-survey --jurisdiction=eu (see docs/RELEASING.md)
-    { "binding": "DB", "database_name": "locsim-survey", "database_id": "91d9af04-e5e6-449e-b553-b3686cdd6678" }
+    { "binding": "DB", "database_name": "locsim-survey", "database_id": "4518f710-4623-4360-b5a2-624948b994c5" }
   ],
   // Per IP address, in memory only: five sends a minute.
   "ratelimits": [
