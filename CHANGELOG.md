@@ -30,6 +30,8 @@ Fixes:
   nearly every point; a new speed shows when it differs clearly, at most every 20 seconds
 - A track played before LocSim has its VPN configuration plays once the notice about it is
   answered; before, Continue only set the track's first point
+- A question that comes while a GPX file is open, e.g. about another VPN, shows once the file
+  is closed instead of getting lost
 
 ## 1.0 (13), not released yet
 

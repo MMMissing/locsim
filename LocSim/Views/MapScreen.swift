@@ -391,7 +391,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute {
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showRoute || showImport {
                     deferredQuestion = error
                 } else {
                     question = error
