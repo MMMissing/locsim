@@ -977,6 +977,7 @@ final class SimulationSession: ObservableObject {
         // The map goes to the moving point and follows it; moving the map or the pin button ends that.
         route.follow = true
         routeSpeedNoted = route.currentSpeed
+        routeSpeedNotedAt = Date()
         let speed = route.isAutomatic
             ? "automatic speeds" : String(format: "%.1f km/h", profile.speed(at: 0) * 3.6)
         write("route \(mode.rawValue), \(Int(path.length.rounded())) m, \(speed)")
@@ -1141,13 +1142,20 @@ final class SimulationSession: ObservableObject {
     /// Each change of speed, by hand or by the road in the automatic mode.
     private func noteRouteSpeed() {
         let speed = route.currentSpeed
-        guard abs(speed - routeSpeedNoted) > 0.05 else { return }
+        let change = abs(speed - routeSpeedNoted)
+        guard change > 0.05 else { return }
+        // Recorded speeds differ on nearly every stretch: only clear changes, at most every 20 seconds.
+        if route.route?.mode == .track, route.isAutomatic {
+            guard change > 0.1 * routeSpeedNoted, Date().timeIntervalSince(routeSpeedNotedAt) >= 20 else { return }
+        }
         routeSpeedNoted = speed
+        routeSpeedNotedAt = Date()
         write("route speed \(Int((speed * 3.6).rounded())) km/h\(route.isAutomatic ? " (automatic)" : "")")
         // The Live Activity shows the speed and the arrival, which both change with it.
         syncActivity()
     }
     private var routeSpeedNoted = 0.0
+    private var routeSpeedNotedAt = Date.distantPast
 
     private func routeMovingChanged(_ moving: Bool) {
         guard !isSimulated else { return }

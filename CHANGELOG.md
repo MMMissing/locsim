@@ -26,6 +26,8 @@ Fixes:
 - GPX tracks with several points a second, stamped in whole seconds, play at their recorded
   speeds; before, two points a second played at half speed, and three or more had no recorded
   speeds
+- Tracks at their recorded speeds no longer update the Live Activity and write a log line on
+  nearly every point; a new speed shows when it differs clearly, at most every 20 seconds
 
 ## 1.0 (13), not released yet
 
