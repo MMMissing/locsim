@@ -25,7 +25,10 @@ struct MapScreen: View {
     @State private var showSettings = false
     @State private var showWelcome = false
     @State private var showWhatsNew = false
+    @State private var showSurveyInvite = false
     @State private var showSurvey = false
+    /// Take Part in the invitation: the questions open once it has closed.
+    @State private var surveyAccepted = false
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
     @ObservedObject private var gpx = GPXImport.shared
@@ -134,7 +137,7 @@ struct MapScreen: View {
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
                 MapOffsetProbe.shared.start()
-                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue(); showSurveyIfDue() }
+                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue(); if !showWhatsNew { inviteToSurveySoon() } }
                 askForNotificationsIfFree()
                 showDemo()
             }
@@ -392,7 +395,7 @@ struct MapScreen: View {
             announce(old, new)
             if new.error != nil { setFromApp = nil }
             if let error = new.error, AppError.questionCodes.contains(error.code) {
-                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showSurvey || showRoute
+                if showSettings || showFavorites || webPage != nil || showWelcome || showWhatsNew || showSurveyInvite || showSurvey || showRoute
                     || showImport {
                     deferredQuestion = error
                 } else {
@@ -412,7 +415,7 @@ struct MapScreen: View {
             if phase == .active {
                 showRealPositionIfAllowed()
                 MapOffsetProbe.shared.start()
-                showSurveyIfDue()
+                inviteToSurveySoon()
             }
             suspendMapInBackground(phase)
         }
@@ -467,8 +470,21 @@ struct MapScreen: View {
         .sheet(isPresented: $showWhatsNew, onDismiss: {
             askForNotificationsIfFree()
             runDeferredRequest()
+            inviteToSurveySoon(afterWhatsNew: true)
         }) {
             WhatsNewView()
+        }
+        .sheet(isPresented: $showSurveyInvite, onDismiss: {
+            let accepted = surveyAccepted
+            surveyAccepted = false
+            // A request from outside closed the invitation: it goes first.
+            if accepted, deferredRequest == nil {
+                showSurvey = true
+            } else {
+                runDeferredRequest()
+            }
+        }) {
+            SurveyInviteView { surveyAccepted = true }
         }
         .sheet(isPresented: $showSurvey, onDismiss: runDeferredRequest) {
             SurveyView()
@@ -773,7 +789,7 @@ struct MapScreen: View {
     /// A tap that reaches the bar while a sheet is still up, e.g. beside a half-height sheet,
     /// would queue a second sheet; SwiftUI then showed the first one again after the second closed.
     private var sheetShown: Bool {
-        showSettings || showFavorites || showImport || showWelcome || showWhatsNew || showSurvey || showRoute
+        showSettings || showFavorites || showImport || showWelcome || showWhatsNew || showSurveyInvite || showSurvey || showRoute
             || webPage != nil
     }
 
@@ -1778,12 +1794,13 @@ struct MapScreen: View {
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
-        if showSettings || showFavorites || webPage != nil || showWhatsNew || showSurvey || showRoute || showImport
+        if showSettings || showFavorites || webPage != nil || showWhatsNew || showSurveyInvite || showSurvey || showRoute || showImport
             || deferredRequest != nil {
             deferredRequest = kind
             showSettings = false
             showFavorites = false
             showWhatsNew = false
+            showSurveyInvite = false
             showSurvey = false
             showRoute = false
             showImport = false
@@ -1871,15 +1888,22 @@ struct MapScreen: View {
         showWhatsNew = true
     }
 
-    /// Once, in a later session than What's New; never over another sheet, a question or a route.
-    private func showSurveyIfDue() {
-        guard Survey.isDue, session.hasPairing, !sheetShown, question == nil, !route.isActive else { return }
-        showSurvey = true
+    /// The survey's invitation, about two seconds after What's New closed or the map came up (see
+    /// Survey.isDue); never over another sheet, a question, the search field or a route.
+    private func inviteToSurveySoon(afterWhatsNew: Bool = false) {
+        guard Survey.isDue(afterWhatsNew: afterWhatsNew) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            guard Survey.isDue(afterWhatsNew: afterWhatsNew), session.hasPairing, scenePhase == .active, !sheetShown,
+                  webPage == nil, question == nil, deferredQuestion == nil, deferredRequest == nil, !searchFocused,
+                  !route.isActive else { return }
+            showSurveyInvite = true
+        }
     }
 
     /// Once, at launch: after the setup and What's New, so the question does not cover them.
     private func askForNotificationsIfFree() {
-        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew, !showSurvey else { return }
+        guard session.hasPairing || session.isPreview, !showWelcome, !showWhatsNew, !showSurveyInvite, !showSurvey else { return }
         Notifier.askOnce()
     }
 

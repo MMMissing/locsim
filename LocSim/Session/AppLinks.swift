@@ -21,6 +21,12 @@ enum AppLinks {
     static var privacy: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/")! }
     static var support: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "support/")! }
 
+    /// The survey's section of the privacy policy; its anchor is translated with the page.
+    static var surveyPrivacy: URL {
+        let anchors = ["de/": "umfrage", "fr/": "sondage", "es/": "encuesta", "it/": "sondaggio", "nl/": "enquete", "pt/": "pesquisa"]
+        return URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/#" + (anchors[sitePrefix] ?? "survey"))!
+    }
+
     static var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
