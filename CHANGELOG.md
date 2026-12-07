@@ -4,6 +4,10 @@ What changed in each version that testers received through TestFlight.
 
 ## 1.0 (14), not released yet
 
+New:
+
+- What's New asks for translators, with a link to the discussion about translations
+
 Fixes:
 
 - In mainland China, where Apple Maps shows places offset from their GPS position (GCJ-02),

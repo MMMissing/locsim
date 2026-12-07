@@ -843,6 +843,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Help Translate",
+      "comment": "What's New: link to the GitHub discussion about translations",
+      "translation": "Aiuta a tradurre"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge. Posts in GitHub Discussions are public.",
+      "comment": "What's New: asks for help with translations; the link below it opens GitHub Discussions",
+      "translation": "Aiuta a tradurre LocSim nella tua lingua. Bastano la tua lingua madre e l’inglese, senza conoscenze tecniche. I messaggi su GitHub Discussions sono pubblici."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hide Until Next Location",
       "translation": "Nascondi fino alla prossima posizione"
     },
@@ -2091,6 +2103,12 @@
       "english": "Tracks can move for up to %@. Choose a faster speed.",
       "comment": "GPX import: the track would move longer than allowed, e.g. 1 hr",
       "translation": "Una traccia può muoversi al massimo per %@. Scegli una velocità maggiore."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Translators Wanted",
+      "comment": "What's New: title of the row that asks for help with translations",
+      "translation": "Cercasi traduttori"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
