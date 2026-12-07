@@ -48,6 +48,8 @@ def table(title, counter, total):
 
 
 def main():
+    # A text the server let through must not stop the report halfway.
+    sys.stdout.reconfigure(errors="backslashreplace")
     arguments = sys.argv[1:]
     tests = "--test" in arguments
     files = [a for a in arguments if a != "--test"]
