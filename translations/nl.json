@@ -2003,8 +2003,8 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after an iOS update.",
-      "translation": "Het apparaat heeft het koppelingsbestand niet geaccepteerd. Controleer of de hostnaam in de instellingen van LocSim overeenkomt met die van het configuratiescript, of maak een nieuw bestand aan, bijvoorbeeld na een iOS-update."
+      "english": "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after the iPhone was reset.",
+      "translation": "Het apparaat heeft het koppelingsbestand niet geaccepteerd. Controleer of de hostnaam in de instellingen van LocSim overeenkomt met die van het configuratiescript, of maak een nieuw bestand aan, bijvoorbeeld nadat de iPhone is gereset."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

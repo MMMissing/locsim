@@ -152,8 +152,8 @@ Wi-Fi is only needed for step 3 the first time, when the connection is built.
 While it stays open, new locations can be set without Wi-Fi. After *Clear* or
 closing the app, the next connection needs Wi-Fi again.
 
-After a restart, nothing has to be set up again. A new pairing file is
-needed after an iOS update, a device reset or after clearing trusted computers.
+After a restart or an iOS update, nothing has to be set up again. A new pairing file is
+only needed after the iPhone was reset or its trusted computers were cleared.
 
 ## How it works
 
