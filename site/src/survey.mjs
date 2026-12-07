@@ -7,8 +7,16 @@ import { checkDevice, checkToken, markDevice } from "./devicecheck.mjs";
 /** Answers are taken until the end of 31 January 2027 (UTC); the app has the same date. */
 export const END = Date.UTC(2027, 1, 1);
 export const KEEP_DAYS = 90;
-// The app allows 1000 characters; emoji and other scripts count as more code points here.
+// The app allows 1000 characters for the last question and 300 for own words after a choice;
+// emoji and other scripts count as more code points here.
 export const FEEDBACK_MAX = 4000;
+export const SHORT_TEXT_MAX = 1200;
+/** Own words, kept only when the choice they belong to is made. */
+const TEXTS = {
+  usesOther: (answers) => answers.uses?.includes("other"),
+  setupHelp: (answers) => answers.setup === "help",
+  wishText: (answers) => answers.wish === "languages" || answers.wish === "other",
+};
 const BODY_MAX = 32_768;
 /** Answers a day, at most: a flood cannot fill the database. */
 export const DAILY_MAX = 2000;
@@ -17,7 +25,7 @@ const CHOICES = {
   setup: ["easy", "effort", "hard", "help"],
   hardest: ["developerMode", "pairingFile", "wifi", "diskImage", "nothing"],
   price: ["free", "onceLow", "onceMid", "onceHigh", "subscription"],
-  wish: ["drawnRoutes", "savedRoutes", "joystick", "ipad", "other"],
+  wish: ["drawnRoutes", "savedRoutes", "languages", "ipad", "other"],
 };
 const USES = ["games", "testing", "social", "privacy", "other"];
 const RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"];
@@ -34,6 +42,15 @@ const PATTERNS = {
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** Checks a request body; returns the answers to store, rebuilt from known keys only, or null. */
+// Control and direction characters could rewrite a terminal or a table in the report.
+function cleanText(value) {
+  if (typeof value !== "string") return null;
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
+    .trim();
+}
+
 export function validate(body) {
   if (!isObject(body) || Object.keys(body).some((key) => !TOP.includes(key))) return null;
   for (const [key, pattern] of Object.entries(PATTERNS)) {
@@ -42,7 +59,7 @@ export function validate(body) {
   if (body.test !== undefined && typeof body.test !== "boolean") return null;
   if (typeof body.token !== "string" || !/^[A-Za-z0-9+/]{16,8192}={0,2}$/.test(body.token)) return null;
   const given = body.answers;
-  const known = ["uses", "ratings", "feedback", ...Object.keys(CHOICES)];
+  const known = ["uses", "ratings", "feedback", ...Object.keys(CHOICES), ...Object.keys(TEXTS)];
   if (!isObject(given) || Object.keys(given).some((key) => !known.includes(key))) return null;
 
   const answers = {};
@@ -66,15 +83,11 @@ export function validate(body) {
     }
     if (Object.keys(ratings).length) answers.ratings = ratings;
   }
-  if (given.feedback !== undefined) {
-    if (typeof given.feedback !== "string") return null;
-    // Control and direction characters could rewrite a terminal or a table in the report.
-    const text = given.feedback
-      .replace(/\r\n?/g, "\n")
-      .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
-      .trim();
-    if ([...text].length > FEEDBACK_MAX) return null;
-    if (text) answers.feedback = text;
+  for (const [key, max] of [["feedback", FEEDBACK_MAX], ...Object.keys(TEXTS).map((k) => [k, SHORT_TEXT_MAX])]) {
+    if (given[key] === undefined) continue;
+    const text = cleanText(given[key]);
+    if (text === null || [...text].length > max) return null;
+    if (text && (key === "feedback" || TEXTS[key](answers))) answers[key] = text;
   }
   if (!Object.keys(answers).length) return null;
 
