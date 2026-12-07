@@ -15,7 +15,8 @@ export const SHORT_TEXT_MAX = 1200;
 const TEXTS = {
   usesOther: (answers) => answers.uses?.includes("other"),
   setupHelp: (answers) => answers.setup === "help",
-  wishText: (answers) => answers.wish === "languages" || answers.wish === "other",
+  wishLanguages: (answers) => answers.wishes?.includes("languages"),
+  wishOther: (answers) => answers.wishes?.includes("other"),
 };
 const BODY_MAX = 32_768;
 /** Answers a day, at most: a flood cannot fill the database. */
@@ -25,9 +26,12 @@ const CHOICES = {
   setup: ["easy", "effort", "hard", "help"],
   hardest: ["developerMode", "pairingFile", "wifi", "diskImage", "nothing"],
   price: ["free", "onceLow", "onceMid", "onceHigh", "subscription"],
-  wish: ["drawnRoutes", "savedRoutes", "languages", "ipad", "other"],
 };
-const USES = ["games", "testing", "social", "privacy", "other"];
+/** Questions with several answers. */
+const SEVERAL = {
+  uses: ["games", "testing", "social", "privacy", "other"],
+  wishes: ["drawnRoutes", "savedRoutes", "languages", "ipad", "other"],
+};
 const RATED = ["setLocation", "background", "routes", "favorites", "gpx", "widgets"];
 const TOP = ["sender", "app", "device", "ios", "language", "test", "token", "answers"];
 
@@ -59,14 +63,15 @@ export function validate(body) {
   if (body.test !== undefined && typeof body.test !== "boolean") return null;
   if (typeof body.token !== "string" || !/^[A-Za-z0-9+/]{16,8192}={0,2}$/.test(body.token)) return null;
   const given = body.answers;
-  const known = ["uses", "ratings", "feedback", ...Object.keys(CHOICES), ...Object.keys(TEXTS)];
+  const known = ["ratings", "feedback", ...Object.keys(SEVERAL), ...Object.keys(CHOICES), ...Object.keys(TEXTS)];
   if (!isObject(given) || Object.keys(given).some((key) => !known.includes(key))) return null;
 
   const answers = {};
-  if (given.uses !== undefined) {
-    const uses = given.uses;
-    if (!Array.isArray(uses) || uses.some((u) => !USES.includes(u)) || new Set(uses).size !== uses.length) return null;
-    if (uses.length) answers.uses = uses;
+  for (const [key, options] of Object.entries(SEVERAL)) {
+    const chosen = given[key];
+    if (chosen === undefined) continue;
+    if (!Array.isArray(chosen) || chosen.some((c) => !options.includes(c)) || new Set(chosen).size !== chosen.length) return null;
+    if (chosen.length) answers[key] = chosen;
   }
   for (const [key, options] of Object.entries(CHOICES)) {
     if (given[key] === undefined || given[key] === null) continue;
