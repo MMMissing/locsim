@@ -19,7 +19,7 @@ struct SurveyView: View {
     /// In the order shown. The pages for own words follow their question only when its "Something
     /// else", "I needed help" or "More languages" is chosen.
     private enum Page: CaseIterable {
-        case uses, usesOther, setup, setupHelp, hardest, ratings, price, wish, wishText, feedback
+        case uses, usesOther, setup, setupHelp, hardest, ratings, price, wishes, wishLanguages, wishOther, feedback
     }
 
     private var pages: [Page] {
@@ -27,7 +27,8 @@ struct SurveyView: View {
             switch page {
             case .usesOther: answers.uses.contains("other")
             case .setupHelp: answers.setup == "help"
-            case .wishText: SurveyAnswers.wishesWithText.contains(answers.wish ?? "")
+            case .wishLanguages: answers.wishes.contains("languages")
+            case .wishOther: answers.wishes.contains("other")
             default: true
             }
         }
@@ -95,15 +96,7 @@ struct SurveyView: View {
             switch page {
             case .uses:
                 heading(Text("What do you use LocSim for?"), hint: Text("Choose all that apply."))
-                ForEach(SurveyQuestions.uses) { option in
-                    choice(option, selected: answers.uses.contains(option.key), multiple: true) {
-                        if let index = answers.uses.firstIndex(of: option.key) {
-                            answers.uses.remove(at: index)
-                        } else {
-                            answers.uses.append(option.key)
-                        }
-                    }
-                }
+                several(SurveyQuestions.uses, $answers.uses)
             case .usesOther:
                 heading(Text("What else do you use LocSim for?"), hint: Text("In your own words, in any language."))
                 textField($answers.usesOther, limit: SurveyAnswers.shortTextLimit)
@@ -125,16 +118,15 @@ struct SurveyView: View {
             case .price:
                 heading(Text("Would you pay for LocSim in the App Store?"))
                 single(SurveyQuestions.price, $answers.price)
-            case .wish:
-                heading(Text("What would you like most?"))
-                single(SurveyQuestions.wish, $answers.wish)
-            case .wishText:
-                if answers.wish == "languages" {
-                    heading(Text("Which languages would you like?"))
-                } else {
-                    heading(Text("What would you like?"), hint: Text("In your own words, in any language."))
-                }
-                textField($answers.wishText, limit: SurveyAnswers.shortTextLimit)
+            case .wishes:
+                heading(Text("What would you like?"), hint: Text("Choose all that apply."))
+                several(SurveyQuestions.wish, $answers.wishes)
+            case .wishLanguages:
+                heading(Text("Which languages would you like?"))
+                textField($answers.wishLanguages, limit: SurveyAnswers.shortTextLimit)
+            case .wishOther:
+                heading(Text("What else would you like?"), hint: Text("In your own words, in any language."))
+                textField($answers.wishOther, limit: SurveyAnswers.shortTextLimit)
             case .feedback:
                 heading(Text("Anything else?"),
                         hint: Text("Feedback, problems or ideas, in any language."))
@@ -171,6 +163,18 @@ struct SurveyView: View {
             // A second tap takes the answer back.
             choice(option, selected: value.wrappedValue == option.key, multiple: false) {
                 value.wrappedValue = value.wrappedValue == option.key ? nil : option.key
+            }
+        }
+    }
+
+    private func several(_ options: [SurveyQuestions.Option], _ value: Binding<[String]>) -> some View {
+        ForEach(options) { option in
+            choice(option, selected: value.wrappedValue.contains(option.key), multiple: true) {
+                if let index = value.wrappedValue.firstIndex(of: option.key) {
+                    value.wrappedValue.remove(at: index)
+                } else {
+                    value.wrappedValue.append(option.key)
+                }
             }
         }
     }
@@ -385,8 +389,9 @@ struct SurveyView: View {
         case .hardest: answers.hardest != nil
         case .ratings: !answers.ratings.isEmpty
         case .price: answers.price != nil
-        case .wish: answers.wish != nil
-        case .wishText: !answers.wishText.isBlank
+        case .wishes: !answers.wishes.isEmpty
+        case .wishLanguages: !answers.wishLanguages.isBlank
+        case .wishOther: !answers.wishOther.isBlank
         case .feedback: !answers.feedback.isBlank
         }
     }

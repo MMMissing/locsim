@@ -160,14 +160,15 @@ struct SurveyAnswers: Codable, Equatable {
     /// Stars from 1 to 5; 0 is "not used".
     var ratings: [String: Int] = [:]
     var price: String?
-    var wish: String?
-    /// The languages after "More languages", or own words after "Something else".
-    var wishText = ""
+    var wishes: [String] = []
+    /// The languages after "More languages".
+    var wishLanguages = ""
+    /// Own words after "Something else".
+    var wishOther = ""
     var feedback = ""
 
     static let feedbackLimit = 1000
     static let shortTextLimit = 300
-    static let wishesWithText = ["languages", "other"]
 
     init() {}
 
@@ -181,22 +182,23 @@ struct SurveyAnswers: Codable, Equatable {
         hardest = try c.decodeIfPresent(String.self, forKey: .hardest)
         ratings = (try? c.decodeIfPresent([String: Int].self, forKey: .ratings)) ?? [:]
         price = try c.decodeIfPresent(String.self, forKey: .price)
-        wish = try c.decodeIfPresent(String.self, forKey: .wish)
-        wishText = try c.decodeIfPresent(String.self, forKey: .wishText) ?? ""
+        wishes = try c.decodeIfPresent([String].self, forKey: .wishes) ?? []
+        wishLanguages = try c.decodeIfPresent(String.self, forKey: .wishLanguages) ?? ""
+        wishOther = try c.decodeIfPresent(String.self, forKey: .wishOther) ?? ""
         feedback = try c.decodeIfPresent(String.self, forKey: .feedback) ?? ""
     }
 
     var isEmpty: Bool {
         let sent = forSending
         return sent.uses.isEmpty && sent.setup == nil && sent.hardest == nil && sent.ratings.isEmpty && sent.price == nil
-            && sent.wish == nil && sent.usesOther.isEmpty && sent.setupHelp.isEmpty && sent.wishText.isEmpty
-            && sent.feedback.isEmpty
+            && sent.wishes.isEmpty && sent.usesOther.isEmpty && sent.setupHelp.isEmpty && sent.wishLanguages.isEmpty
+            && sent.wishOther.isEmpty && sent.feedback.isEmpty
     }
 
     /// The same choices, apart from what is typed: for the haptic feedback on a choice.
     func sameChoices(as other: SurveyAnswers) -> Bool {
         uses == other.uses && setup == other.setup && hardest == other.hardest && ratings == other.ratings
-            && price == other.price && wish == other.wish
+            && price == other.price && wishes == other.wishes
     }
 
     /// Texts trimmed and within their limits; own words only if their choice is still made.
@@ -207,7 +209,8 @@ struct SurveyAnswers: Codable, Equatable {
         var sent = self
         sent.usesOther = uses.contains("other") ? clean(usesOther, Self.shortTextLimit) : ""
         sent.setupHelp = setup == "help" ? clean(setupHelp, Self.shortTextLimit) : ""
-        sent.wishText = Self.wishesWithText.contains(wish ?? "") ? clean(wishText, Self.shortTextLimit) : ""
+        sent.wishLanguages = wishes.contains("languages") ? clean(wishLanguages, Self.shortTextLimit) : ""
+        sent.wishOther = wishes.contains("other") ? clean(wishOther, Self.shortTextLimit) : ""
         sent.feedback = clean(feedback, Self.feedbackLimit)
         return sent
     }

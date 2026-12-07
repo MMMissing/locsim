@@ -9280,7 +9280,7 @@
       }
     },
     "iPad layout" : {
-      "comment" : "Survey: answer to “What would you like most?”",
+      "comment" : "Survey: answer to “What would you like?”",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11279,7 +11279,7 @@
       }
     },
     "More languages" : {
-      "comment" : "Survey: an answer to What would you like most?",
+      "comment" : "Survey: an answer to What would you like?",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16609,7 +16609,7 @@
       }
     },
     "Routes drawn on the map" : {
-      "comment" : "Survey: answer to “What would you like most?”",
+      "comment" : "Survey: answer to “What would you like?”",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17073,7 +17073,7 @@
       }
     },
     "Saved routes to play again" : {
-      "comment" : "Survey: answer to “What would you like most?”",
+      "comment" : "Survey: answer to “What would you like?”",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22251,6 +22251,53 @@
         }
       }
     },
+    "What else would you like?" : {
+      "comment" : "Survey: page after Something else in the wishes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was wünschst du dir noch?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué más te gustaría?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’aimeriez-vous d’autre ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cos’altro vorresti?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat zou je nog meer willen?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que mais você gostaria?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你还希望增加什么？"
+          }
+        }
+      }
+    },
     "What was the hardest part of the setup?" : {
       "comment" : "Survey: question",
       "localizations" : {
@@ -22298,55 +22345,8 @@
         }
       }
     },
-    "What would you like most?" : {
-      "comment" : "Survey: question about the most wanted feature",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Was wünschst du dir am meisten?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Qué te gustaría más?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qu’aimeriez-vous le plus ?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cosa ti piacerebbe di più?"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wat zou je het liefst willen?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O que você mais gostaria?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你最希望增加什么？"
-          }
-        }
-      }
-    },
     "What would you like?" : {
-      "comment" : "Survey: page after Something else in the wishes",
+      "comment" : "Survey: question about wishes, several answers possible",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22387,7 +22387,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你希望有什么？"
+            "value" : "你希望增加什么？"
           }
         }
       }
