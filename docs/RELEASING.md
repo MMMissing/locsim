@@ -124,6 +124,22 @@ npx wrangler@4 d1 create locsim-survey      # put the database_id into wrangler.
 npx wrangler@4 d1 execute locsim-survey --remote --file schema.sql
 ```
 
+The Worker takes answers only with Apple's DeviceCheck: it confirms a real iPhone with an app of
+the team and keeps one bit per iPhone ("sent"), so each iPhone sends once. Without the secrets
+below it answers 503. In the developer account, under *Certificates, Identifiers & Profiles >
+Keys*, create a key with *DeviceCheck* and download the `.p8` file (only once possible). Then,
+from `site/`:
+
+```
+npx wrangler@4 secret put DEVICECHECK_KEY < AuthKey_XXXXXXXXXX.p8
+npx wrangler@4 secret put DEVICECHECK_KEY_ID      # the 10 characters of the key ID
+npx wrangler@4 secret put APPLE_TEAM_ID           # the team ID
+```
+
+These stay out of the repository. Answers from builds run from Xcode are checked against
+Apple's development environment, all others against production. At most 2000 answers a day
+are taken.
+
 Then merge the site branch into `main`; Workers Builds deploys the Worker with the site.
 
 To evaluate:
