@@ -24,6 +24,7 @@ Fixes:
 - Coordinates given to Set Location to Place in Shortcuts, and short Apple Maps links without
   a place name, are no longer saved as the place name, as with Set Coordinates: a named recent
   place there keeps its name, and a new coordinate format applies to them too
+- Recent Locations take the new name of a renamed favorite instead of keeping the old one
 
 ## 1.0 (13), not released yet
 

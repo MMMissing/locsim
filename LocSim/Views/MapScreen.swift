@@ -415,10 +415,12 @@ struct MapScreen: View {
         // A Clear from Control Center or a Shortcut ends an open question; its alert goes with it.
         .onChange(of: session.isClearing) { _, clearing in if clearing { question = nil } }
         // A renamed favorite renames the pin on it, unless the pin got its name elsewhere. The
-        // simulated place follows too when the pin is elsewhere or iCloud renamed it.
+        // simulated place follows too when the pin is elsewhere or iCloud renamed it, and so do
+        // recent places with the old name.
         .onChange(of: favorites.items) { old, new in
             for after in new {
                 guard let before = old.first(where: { $0.id == after.id }), after.name != before.name else { continue }
+                recents.rename(at: before.coordinate, from: before.name, to: after.name)
                 if before.coordinate.distance(to: session.target) < 1, session.targetName == before.name {
                     session.targetName = after.name
                     if LastCoordinate.isSaved, same(LastCoordinate.load(), session.target) {
