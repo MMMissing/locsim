@@ -100,7 +100,7 @@ show it on every launch.
 
 ## External testers
 
-Access requests for Early Access and development builds arrive at locsim@rockykln.com
+Requests for Early Access arrive at locsim@rockykln.com
 (the website's beta dialog, locsim.rockykln.com/#beta, prepares the email). Inviting people outside the team requires external testing:
 
 1. In App Store Connect, create an external group and fill in the beta app

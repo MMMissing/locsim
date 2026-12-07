@@ -114,7 +114,6 @@ computer.
 - **Public Beta**: stable test builds. [Join on TestFlight](https://testflight.apple.com/join/vyrbctky).
 - **Early Access**: new features land here first. Request a personal invite on the
   [website](https://locsim.rockykln.com/#beta); it prepares the email for you.
-- **Development builds**: change often and can break. Also on request through the website.
 
 ## Installation
 
