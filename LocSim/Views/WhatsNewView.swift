@@ -151,6 +151,9 @@ struct WhatsNewView: View {
         Item(version: 3, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
              text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
              link: (title: "Help Translate", url: AppLinks.translationDiscussion)),
+        // Shown to everyone once more with build 14.
+        Item(version: 3, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
+             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings."),
         Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
              text: "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file."),
         Item(version: 2, title: "Play Tracks", symbol: "play.fill", color: .teal,
@@ -161,8 +164,6 @@ struct WhatsNewView: View {
              text: "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time."),
         Item(version: 1, title: "Notifications", symbol: "bell.badge.fill", color: .red,
              text: "LocSim tells you when the simulated location ended in the background, and when a route may move again after its break."),
-        Item(version: 2, title: "Questions & Ideas", symbol: "bubble.left.and.bubble.right.fill", color: .green,
-             text: "Ask a question or share an idea in GitHub Discussions, in any language, from Settings."),
     ]
 
     private func row(_ item: Item) -> some View {
