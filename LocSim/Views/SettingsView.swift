@@ -49,6 +49,7 @@ struct SettingsView: View {
     @State private var webPage: WebPage?
     @AppStorage(SettingsKey.surveySent) private var surveySent = false
     @AppStorage(SettingsKey.surveyClosed) private var surveyClosed = false
+    @State private var showSurvey = false
 
     private var hasPairing: Bool { notes.hasPairing }
 
@@ -62,7 +63,7 @@ struct SettingsView: View {
                         if WhatsNew.isOnTop { whatsNewRow }
                         if surveyOpen {
                             NavigationLink {
-                                SurveyView(fromSettings: true)
+                                SurveyInviteView(fromSettings: true) { showSurvey = true }
                             } label: {
                                 item("Survey", "checklist", .teal)
                             }
@@ -104,6 +105,7 @@ struct SettingsView: View {
                 WelcomeView(fromSettings: true).environmentObject(session)
             }
             .webPageSheet($webPage)
+            .sheet(isPresented: $showSurvey) { SurveyView() }
             .alert("Remove the pairing file?", isPresented: $confirmRemove) {
                 Button("Remove Pairing File", role: .destructive) {
                     PairingStore.remove()
@@ -546,9 +548,10 @@ struct SettingsView: View {
         }
     }
 
-    // Read through the stored flags, so the row goes away as soon as the survey is sent.
+    // Read through the stored flags, so the row goes away as soon as the survey is sent. Builds
+    // run from Xcode keep it, to send again.
     private var surveyOpen: Bool {
-        !surveySent && !surveyClosed && Survey.isOpen
+        (!surveySent || Survey.canSendAgain) && !surveyClosed && Survey.isOpen
     }
 
     private var whatsNewRow: some View {

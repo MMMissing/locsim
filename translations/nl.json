@@ -75,6 +75,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%@: not used",
+      "comment": "Survey, VoiceOver: the Not used button of a feature; %@ is the feature, e.g. Routes",
+      "translation": "%@: niet gebruikt"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "%lld of 5 stars",
+      "comment": "Survey, VoiceOver: the rating of a feature, e.g. 4 of 5 stars",
+      "translation": "%lld van 5 sterren"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A break is needed after an hour of movement: 15 minutes standing still or 5 minutes on the real location. Possible again in %@.",
       "comment": "Routes: after an hour of movement the location has to rest; the time left until it may move again",
       "translation": "Na een uur bewegen is een pauze nodig: 15 minuten stilstaan of 5 minuten op de echte locatie. Weer mogelijk over %@."
@@ -244,6 +256,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Answer at least one question to send.",
+      "comment": "Survey: below the last question while nothing is answered",
+      "translation": "Beantwoord minstens één vraag om te versturen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Anything else?",
       "comment": "Survey: free text question",
       "translation": "Nog iets?"
@@ -259,6 +277,12 @@
       "english": "Apple Maps in China finds routes only within mainland China. Try Straight Line.",
       "comment": "Route sheet: no route, on an iPhone in China, with a point outside mainland China (Hong Kong, Macau, Taiwan and other countries are outside)",
       "translation": "Apple Kaarten vindt in China alleen routes binnen het Chinese vasteland. Probeer ‘Rechte lijn’."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Apple's DeviceCheck confirms that the answers come from a real iPhone, so each iPhone can send once. Apple does not see your answers.",
+      "comment": "Survey invitation: DeviceCheck; keep the name DeviceCheck",
+      "translation": "Apples DeviceCheck bevestigt dat de antwoorden van een echte iPhone komen, zodat elke iPhone één keer kan versturen. Apple ziet je antwoorden niet."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -319,6 +343,18 @@
       "english": "Automatic · %@",
       "comment": "Route bar: speed by road, with the speed now, e.g. Automatic · 80 km/h",
       "translation": "Automatisch · %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Back",
+      "comment": "Survey: goes to the previous question",
+      "translation": "Terug"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Before LocSim comes to the App Store, we would like to know how it works for you: seven short questions, one at a time, about two minutes. Every question is optional.",
+      "comment": "Survey invitation: introduction",
+      "translation": "Voordat LocSim in de App Store komt, willen we graag weten hoe het voor jou werkt: zeven korte vragen, één voor één, ongeveer twee minuten. Elke vraag is optioneel."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -483,6 +519,12 @@
       "english": "Clearing the location did not finish. The device may still simulate it.",
       "comment": "Shortcuts result when the last Clear did not finish",
       "translation": "Het terugzetten van de locatie is niet voltooid. Het apparaat simuleert hem mogelijk nog."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Close",
+      "comment": "Closes the survey or its invitation",
+      "translation": "Sluit"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -853,9 +895,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Feedback, problems, ideas",
-      "comment": "Survey: placeholder of the free text field",
-      "translation": "Feedback, problemen, ideeën"
+      "english": "Feedback, problems or ideas, in any language.",
+      "comment": "Survey: hint for the free text",
+      "translation": "Feedback, problemen of ideeën, in elke taal."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -951,9 +993,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Help shape LocSim before its App Store release: a few short questions, about two minutes. Every question is optional.",
-      "comment": "Survey: introduction",
-      "translation": "Help LocSim vorm te geven vóór de release in de App Store: een paar korte vragen, ongeveer twee minuten. Elke vraag is optioneel."
+      "english": "Help Shape LocSim",
+      "comment": "Survey invitation: title",
+      "translation": "Denk mee over LocSim"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1117,6 +1159,12 @@
       "english": "Keeping it in the background",
       "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
       "translation": "Behouden op de achtergrond"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Kept 90 Days at Most",
+      "comment": "Survey invitation: point about how long answers are kept",
+      "translation": "Hooguit 90 dagen bewaard"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1374,6 +1422,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Next",
+      "comment": "Survey: goes to the next question after an answer",
+      "translation": "Volgende"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "No coordinates found in “%@”.",
       "translation": "Geen coördinaten gevonden in ‘%@’."
     },
@@ -1391,6 +1445,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "No location is simulated.",
       "translation": "Er wordt geen locatie gesimuleerd."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version and language. Please don't enter personal data in the free text.",
+      "comment": "Survey invitation: what is sent",
+      "translation": "Geen naam, e-mailadres, locatie of apparaat-ID. Meegestuurd worden de appversie, het iPhone-model, de iOS-versie en de taal. Vul geen persoonsgegevens in de vrije tekst in."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1438,6 +1498,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Not rated",
+      "comment": "Survey, VoiceOver: a feature without stars yet",
+      "translation": "Niet beoordeeld"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Not used",
       "comment": "Survey: rating of a feature the person does not use",
       "translation": "Niet gebruikt"
@@ -1447,6 +1513,12 @@
       "english": "Nothing",
       "comment": "Survey: answer to “What was the hardest part of the setup?”: nothing was hard",
       "translation": "Niets"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are used as described here.",
+      "comment": "Survey invitation: consent",
+      "translation": "Er wordt niets verstuurd tot je na de laatste vraag op Verstuur tikt. Door te versturen ga je ermee akkoord dat je antwoorden worden gebruikt zoals hier beschreven."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1502,9 +1574,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only when you tap Send, your answers go to locsim.rockykln.com without your name, together with the app version, iPhone model, iOS version and language. They are kept 90 days at most.",
-      "comment": "Survey: what is sent; “Send” is the button at the end",
-      "translation": "Pas als je op ‘Verstuur’ tikt, gaan je antwoorden zonder je naam naar locsim.rockykln.com, samen met de appversie, het iPhone-model, de iOS-versie en de taal. Ze worden maximaal 90 dagen bewaard."
+      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version and language.",
+      "comment": "Survey: below the last question",
+      "translation": "Pas als je op Verstuur tikt, worden je antwoorden verstuurd, met de appversie, het iPhone-model, de iOS-versie en de taal."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1711,6 +1783,18 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Privacy Policy",
       "translation": "Privacybeleid"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Protected Against Misuse",
+      "comment": "Survey invitation: point about DeviceCheck",
+      "translation": "Beschermd tegen misbruik"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Question %lld of %lld",
+      "comment": "Survey: progress, e.g. Question 2 of 7",
+      "translation": "Vraag %lld van %lld"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2154,6 +2238,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Skip",
+      "comment": "Survey: goes to the next question without an answer",
+      "translation": "Overslaan"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Social or dating apps",
       "comment": "Survey: answer to “What do you use LocSim for?”",
       "translation": "Sociale media of datingapps"
@@ -2206,6 +2296,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Stored by Cloudflare on our behalf. Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored.",
+      "comment": "Survey invitation: storage and deletion",
+      "translation": "In onze opdracht opgeslagen bij Cloudflare. Elk antwoord wordt uiterlijk na 90 dagen verwijderd, en alle antwoorden zodra LocSim in de App Store komt. Je IP-adres wordt niet opgeslagen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "StosVPN and LocalDevVPN",
       "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
       "translation": "StosVPN en LocalDevVPN"
@@ -2235,8 +2331,20 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Take Part",
+      "comment": "Survey invitation: button that opens the questions",
+      "translation": "Doe mee"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tap Set Location to connect again.",
       "translation": "Tik op ‘Stel locatie in’ om opnieuw te verbinden."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Tap the stars, or Not used for what you don't use.",
+      "comment": "Survey: hint for the star ratings; Not used is the button next to each feature",
+      "translation": "Tik op de sterren, of op Niet gebruikt voor wat je niet gebruikt."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2246,9 +2354,15 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Thank you! Your answers were sent.",
-      "comment": "Survey: after sending",
-      "translation": "Bedankt! Je antwoorden zijn verstuurd."
+      "english": "Thank you for your interest.",
+      "comment": "Survey: text when it has ended",
+      "translation": "Bedankt voor je interesse."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Thank You!",
+      "comment": "Survey: title after sending",
+      "translation": "Bedankt!"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2371,9 +2485,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "The survey has ended. Thank you for your interest.",
-      "comment": "Survey: the server no longer takes answers",
-      "translation": "De enquête is afgelopen. Bedankt voor je interesse."
+      "english": "The Survey Has Ended",
+      "comment": "Survey: title when the server no longer takes answers",
+      "translation": "De enquête is afgelopen"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2533,6 +2647,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Voluntary",
+      "comment": "Survey invitation: point about taking part being voluntary",
+      "translation": "Vrijwillig"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Walk",
       "comment": "Route speed preset",
       "translation": "Wandelen"
@@ -2607,21 +2727,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Works mostly",
-      "comment": "Survey: rating of a feature",
-      "translation": "Werkt meestal"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Works poorly",
-      "comment": "Survey: rating of a feature",
-      "translation": "Werkt slecht"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Works well",
-      "comment": "Survey: rating of a feature",
-      "translation": "Werkt goed"
+      "english": "Without Your Name",
+      "comment": "Survey invitation: point about the answers carrying no name",
+      "translation": "Zonder je naam"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2636,8 +2744,26 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "You can also take part later in Settings, until %@.",
+      "comment": "Survey invitation; %@ is the last day, e.g. 31 January 2027",
+      "translation": "Je kunt ook later meedoen via Instellingen, tot en met %@."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "You can also tap Clear to try again.",
       "translation": "Je kunt ook op ‘Herstel’ tikken om het opnieuw te proberen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Your answers were sent. They help shape LocSim for the App Store.",
+      "comment": "Survey: text after sending",
+      "translation": "Je antwoorden zijn verstuurd. Ze helpen LocSim vorm te geven voor de App Store."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Your text",
+      "comment": "Survey: placeholder of the free text field",
+      "translation": "Je tekst"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
