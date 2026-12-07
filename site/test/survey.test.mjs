@@ -1,10 +1,11 @@
 // node --test site/test/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DAILY_MAX, END, handleSurvey, removeOld, validate } from "../src/survey.mjs";
+import { DAILY_MAX, END, handleSurvey, limitKey, removeOld, saveAnswer, serial, validate } from "../src/survey.mjs";
 import { appleJWT } from "../src/devicecheck.mjs";
 
 const TOKEN = "QUJD".repeat(40);
+const DEV_TOKEN = "REVW".repeat(40);
 
 const good = () => ({
   sender: "0f8fad5b-d9cb-469f-a165-70867728950e",
@@ -16,6 +17,7 @@ const good = () => ({
   token: TOKEN,
   answers: { uses: ["games", "privacy"], setup: "effort", ratings: { routes: 4, gpx: 0 }, feedback: " Joystick " },
 });
+const otherSender = (n) => `${n}f8fad5b-d9cb-469f-a165-70867728950e`;
 
 // A throwaway P-256 key in the format of Apple's .p8 file.
 async function testKeyPEM() {
@@ -28,42 +30,50 @@ async function testKeyPEM() {
 const key = await testKeyPEM();
 const secrets = { DEVICECHECK_KEY: key.pem, DEVICECHECK_KEY_ID: "KEYID12345", APPLE_TEAM_ID: "TEAMID1234" };
 
-/** Apple's DeviceCheck: remembers bit0 per token. */
-function fakeApple({ status = 200 } = {}) {
+/**
+ * Apple's DeviceCheck: remembers bit0 per token. TOKEN is known in production, DEV_TOKEN only in
+ * development, anything else nowhere. Answers after a short wait, like the real one.
+ */
+function fakeApple({ status = 200, text = "Bad Device Token", markStatus = 200 } = {}) {
   const bits = new Map();
   const calls = [];
   const fetcher = async (url, init) => {
     const body = JSON.parse(init.body);
     calls.push({ url, body, auth: init.headers.Authorization });
-    if (status !== 200) return new Response("no", { status });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    if (status !== 200) return new Response(text, { status });
+    const development = url.startsWith("https://api.development.");
+    const known = development ? body.device_token === DEV_TOKEN : body.device_token === TOKEN;
+    if (!known) return new Response("Missing or incorrectly formatted device token payload", { status: 400 });
+    const id = `${development}:${body.device_token}`;
     if (url.endsWith("/v1/query_two_bits")) {
-      if (!bits.has(body.device_token)) return new Response("Failed to find bit state", { status: 200 });
-      return new Response(JSON.stringify({ bit0: bits.get(body.device_token), bit1: false }), { status: 200 });
+      if (!bits.has(id)) return new Response("Bit State Not Found", { status: 200 });
+      return new Response(JSON.stringify({ bit0: bits.get(id), bit1: false }), { status: 200 });
     }
-    bits.set(body.device_token, body.bit0);
+    if (markStatus !== 200) return new Response("no", { status: markStatus });
+    bits.set(id, body.bit0);
     return new Response("", { status: 200 });
   };
   return { fetcher, calls, bits };
 }
 
-function fakeDB({ today = 0 } = {}) {
-  const senders = new Set();
+function fakeDB() {
+  const rows = new Map();
   const calls = [];
   return {
     calls,
+    rows,
     prepare(sql) {
       return {
         bind(...args) {
           return {
-            async first() {
-              return { count: today };
-            },
             async run() {
               calls.push({ sql, args });
               if (sql.startsWith("INSERT")) {
-                if (senders.has(args[0])) return { meta: { changes: 0 } };
-                senders.add(args[0]);
+                if (rows.has(args[0])) return { meta: { changes: 0 } };
+                rows.set(args[0], args);
               }
+              if (sql.startsWith("DELETE FROM answers WHERE sender")) rows.delete(args[0]);
               return { meta: { changes: 1 } };
             },
           };
@@ -71,6 +81,27 @@ function fakeDB({ today = 0 } = {}) {
       };
     },
   };
+}
+
+/** The Durable Object binding: one gate with its own storage, one answer at a time. */
+function fakeGate(fetcher, storage = new Map()) {
+  const queue = serial();
+  const store = { get: async (k) => storage.get(k), put: async (k, v) => void storage.set(k, v) };
+  let env;
+  const gate = { save: (entry, development, now) => queue(() => saveAnswer(env, store, entry, development, now, fetcher)) };
+  return {
+    storage,
+    bind(e) {
+      env = e;
+      return { idFromName: () => "survey", get: () => gate };
+    },
+  };
+}
+
+function makeEnv(apple, { storage } = {}) {
+  const env = { DB: fakeDB(), ...secrets };
+  env.GATE = fakeGate(apple.fetcher, storage).bind(env);
+  return env;
 }
 
 const post = (body, headers = {}) =>
@@ -88,6 +119,25 @@ test("takes a complete body and keeps only known answers", () => {
   assert.equal(entry.test, false);
 });
 
+test("keeps own words only with their choice", () => {
+  const body = good();
+  body.answers = { uses: ["games", "other"], usesOther: " Geocaching ", setupHelp: "Wi-Fi", wish: "languages", wishText: "Polski" };
+  assert.deepEqual(validate(body).answers, { uses: ["games", "other"], usesOther: "Geocaching", wish: "languages", wishText: "Polski" });
+  body.answers = { setup: "help", setupHelp: "", wishText: "x" };
+  assert.deepEqual(validate(body).answers, { setup: "help" });
+  body.answers = { setup: "help", setupHelp: "x".repeat(1201) };
+  assert.equal(validate(body), null);
+  body.answers = { setup: "help", setupHelp: 3 };
+  assert.equal(validate(body), null);
+});
+
+test("removes control and direction characters from the free text", () => {
+  const body = good();
+  body.answers.feedback = "a\u001b[2Jb\r\nc‮d\u0007";
+  // Without the escape character the rest is plain text.
+  assert.equal(validate(body).answers.feedback, "a[2Jb\ncd");
+});
+
 test("rejects unknown fields, values, missing tokens and empty answers", () => {
   const cases = [
     (b) => (b.extra = 1),
@@ -103,6 +153,7 @@ test("rejects unknown fields, values, missing tokens and empty answers", () => {
     (b) => (b.answers.uses = ["games", "games"]),
     (b) => (b.answers.uses = ["hacking"]),
     (b) => (b.answers.setup = "super"),
+    (b) => (b.answers.wish = "joystick"),
     (b) => (b.answers.ratings = { routes: "good" }),
     (b) => (b.answers.ratings = { routes: 6 }),
     (b) => (b.answers.ratings = { routes: -1 }),
@@ -112,6 +163,7 @@ test("rejects unknown fields, values, missing tokens and empty answers", () => {
     (b) => (b.answers.feedback = "x".repeat(4001)),
     (b) => (b.answers = {}),
     (b) => (b.answers = { feedback: "   " }),
+    (b) => (b.answers = JSON.parse('{"__proto__": {"x": 1}}')),
   ];
   for (const change of cases) {
     const body = good();
@@ -136,62 +188,121 @@ test("the Apple token is a valid ES256 JWT", async () => {
 
 test("stores once per iPhone, without address or token", async () => {
   const apple = fakeApple();
-  const env = { DB: fakeDB(), ...secrets };
-  assert.equal((await handleSurvey(post(good()), env, now, apple.fetcher)).status, 201);
-  assert.equal(apple.bits.get(TOKEN), true);
+  const env = makeEnv(apple);
+  const response = await handleSurvey(post(good()), env, now, apple.fetcher);
+  assert.equal(response.status, 201);
+  assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(apple.bits.get(`false:${TOKEN}`), true);
   // Same iPhone, new installation: Apple's bit says it sent already.
-  const again = { ...good(), sender: "1f8fad5b-d9cb-469f-a165-70867728950e" };
+  const again = { ...good(), sender: otherSender(1) };
   assert.equal((await handleSurvey(post(again), env, now, apple.fetcher)).status, 409);
-  const inserts = env.DB.calls.filter((c) => c.sql.startsWith("INSERT"));
-  assert.equal(inserts.length, 1);
-  assert.equal(inserts[0].args[1], "2026-12-08");
-  assert.match(inserts[0].args[0], /^[0-9a-f]{64}$/);
-  const stored = JSON.stringify(inserts[0].args);
+  assert.equal(env.DB.rows.size, 1);
+  const [row] = env.DB.rows.values();
+  assert.equal(row[1], "2026-12-08");
+  assert.equal(row[6], 0);
+  assert.match(row[0], /^[0-9a-f]{64}$/);
+  const stored = JSON.stringify(row);
   for (const secret of ["203.0.113.5", TOKEN, good().sender]) assert.ok(!stored.includes(secret));
   assert.ok(apple.calls.every((c) => c.url.startsWith("https://api.devicecheck.apple.com/")));
 });
 
-test("test answers ask Apple's development environment and may come again", async () => {
+test("parallel requests from one iPhone store one answer", async () => {
   const apple = fakeApple();
-  const env = { DB: fakeDB(), ...secrets };
-  assert.equal((await handleSurvey(post({ ...good(), test: true }), env, now, apple.fetcher)).status, 201);
-  const again = { ...good(), test: true, sender: "1f8fad5b-d9cb-469f-a165-70867728950e" };
-  assert.equal((await handleSurvey(post(again), env, now, apple.fetcher)).status, 201);
-  assert.ok(apple.calls.every((c) => c.url.startsWith("https://api.development.devicecheck.apple.com/")));
-  // Never marked, so the iPhone can still send its real answers.
-  assert.ok(apple.calls.every((c) => c.url.endsWith("/v1/query_two_bits")));
-  assert.equal(apple.bits.size, 0);
-  // A fake token is refused there too.
-  assert.equal((await handleSurvey(post({ ...good(), test: true }), env, now, fakeApple({ status: 400 }).fetcher)).status, 403);
+  const env = makeEnv(apple);
+  const bodies = [1, 2, 3, 4, 5].map((n) => ({ ...good(), sender: otherSender(n) }));
+  const statuses = await Promise.all(bodies.map((b) => handleSurvey(post(b), env, now, apple.fetcher).then((r) => r.status)));
+  assert.deepEqual(statuses.sort(), [201, 409, 409, 409, 409]);
+  assert.equal(env.DB.rows.size, 1);
 });
 
-test("refuses without DeviceCheck, with a fake token, when Apple fails or the day is full", async () => {
-  const db = fakeDB();
-  assert.equal((await handleSurvey(post(good()), { DB: db }, now, fakeApple().fetcher)).status, 503);
-  assert.equal((await handleSurvey(post(good()), { DB: db, ...secrets }, now, fakeApple({ status: 400 }).fetcher)).status, 403);
-  assert.equal((await handleSurvey(post(good()), { DB: db, ...secrets }, now, fakeApple({ status: 500 }).fetcher)).status, 503);
-  const full = { DB: fakeDB({ today: DAILY_MAX }), ...secrets };
-  assert.equal((await handleSurvey(post(good()), full, now, fakeApple().fetcher)).status, 503);
-  assert.equal(db.calls.length, 0);
+test("an answer whose iPhone cannot be marked is not kept", async () => {
+  const apple = fakeApple({ markStatus: 500 });
+  const env = makeEnv(apple);
+  assert.equal((await handleSurvey(post(good()), env, now, apple.fetcher)).status, 503);
+  assert.equal(env.DB.rows.size, 0);
 });
 
-test("refuses other methods, bad bodies, the end date and the rate limit", async () => {
-  const env = { DB: fakeDB(), ...secrets };
+test("the server, not the request, decides what is a test answer", async () => {
   const apple = fakeApple();
+  const env = makeEnv(apple);
+  // A build run from Xcode: only the development environment knows its token. It may send again.
+  const dev = { ...good(), test: true, token: DEV_TOKEN };
+  assert.equal((await handleSurvey(post(dev), env, now, apple.fetcher)).status, 201);
+  assert.equal((await handleSurvey(post({ ...dev, sender: otherSender(1) }), env, now, apple.fetcher)).status, 201);
+  assert.equal(apple.calls.filter((c) => c.url.endsWith("/v1/update_two_bits")).length, 0);
+  assert.ok([...env.DB.rows.values()].every((row) => row[6] === 1));
+  // A production token that claims to be a test is still marked, and limited like any other.
+  const claimed = { ...good(), test: true, sender: otherSender(2) };
+  assert.equal((await handleSurvey(post(claimed), env, now, apple.fetcher)).status, 201);
+  assert.equal((await handleSurvey(post({ ...claimed, sender: otherSender(3) }), env, now, apple.fetcher)).status, 409);
+  assert.equal(apple.bits.get(`false:${TOKEN}`), true);
+});
+
+test("refuses fake tokens, but not when Apple refuses the key", async () => {
+  const env = makeEnv(fakeApple());
+  const fake = { ...good(), token: "WFla".repeat(40) };
+  assert.equal((await handleSurvey(post(fake), env, now, fakeApple().fetcher)).status, 403);
+  const wrongKey = fakeApple({ status: 400, text: "Missing or badly formatted authorization token" });
+  assert.equal((await handleSurvey(post(good()), env, now, wrongKey.fetcher)).status, 503);
+  assert.equal((await handleSurvey(post(good()), env, now, fakeApple({ status: 500 }).fetcher)).status, 503);
+  assert.equal(env.DB.calls.length, 0);
+});
+
+test("refuses without DeviceCheck and when the day is full", async () => {
+  const apple = fakeApple();
+  const withoutKey = makeEnv(apple);
+  delete withoutKey.DEVICECHECK_KEY;
+  assert.equal((await handleSurvey(post(good()), withoutKey, now, apple.fetcher)).status, 503);
+  const full = makeEnv(apple, { storage: new Map([["today", { day: "2026-12-08", count: DAILY_MAX }]]) });
+  const response = await handleSurvey(post(good()), full, now, apple.fetcher);
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("Retry-After"), "3600");
+  // A new day starts counting again.
+  const nextDay = makeEnv(apple, { storage: new Map([["today", { day: "2026-12-07", count: DAILY_MAX }]]) });
+  assert.equal((await handleSurvey(post(good()), nextDay, now, apple.fetcher)).status, 201);
+});
+
+test("refuses other methods, bad bodies, large bodies, the end date and the rate limit", async () => {
+  const apple = fakeApple();
+  const env = makeEnv(apple);
   const get = new Request("https://locsim.rockykln.com/api/survey");
   assert.equal((await handleSurvey(get, env, now, apple.fetcher)).status, 405);
   assert.equal((await handleSurvey(post("{"), env, now, apple.fetcher)).status, 400);
   assert.equal((await handleSurvey(post(good(), { "Content-Type": "text/plain" }), env, now, apple.fetcher)).status, 415);
+  assert.equal((await handleSurvey(post("x".repeat(40_000)), env, now, apple.fetcher)).status, 413);
+  // Without Content-Length, as a stream.
+  const stream = new ReadableStream({
+    pull(controller) {
+      controller.enqueue(new TextEncoder().encode("x".repeat(10_000)));
+    },
+  });
+  const chunked = new Request("https://locsim.rockykln.com/api/survey", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: stream, duplex: "half",
+  });
+  assert.equal((await handleSurvey(chunked, env, now, apple.fetcher)).status, 413);
   assert.equal((await handleSurvey(post(good()), env, END, apple.fetcher)).status, 410);
-  const limited = { ...env, LIMITER: { limit: async () => ({ success: false }) } };
-  assert.equal((await handleSurvey(post(good()), limited, now, apple.fetcher)).status, 429);
+  const keys = [];
+  const limited = { ...env, LIMITER: { limit: async ({ key }) => (keys.push(key), { success: false }) } };
+  const response = await handleSurvey(post(good(), { "CF-Connecting-IP": "2001:db8:a:b:1:2:3:4" }), limited, now, apple.fetcher);
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("Retry-After"), "60");
+  assert.deepEqual(keys, ["2001:db8:a:b::/64"]);
   assert.equal(env.DB.calls.length, 0);
   assert.equal(apple.calls.length, 0);
 });
 
-test("removes answers that arrived 90 days ago or earlier", async () => {
+test("limits IPv6 by its /64 network", () => {
+  assert.equal(limitKey("203.0.113.5"), "203.0.113.5");
+  assert.equal(limitKey("2001:db8:a:b:1:2:3:4"), "2001:db8:a:b::/64");
+  assert.equal(limitKey("2001:DB8:0A:000b::1"), "2001:db8:a:b::/64");
+  assert.equal(limitKey("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(limitKey("::1"), "0:0:0:0::/64");
+  assert.equal(limitKey("::ffff:203.0.113.5"), "::ffff:203.0.113.5");
+});
+
+test("removes answers before they are 90 days old", async () => {
   const db = fakeDB();
   await removeOld(db, Date.UTC(2027, 2, 7));
-  assert.equal(db.calls[0].args[0], "2026-12-07");
+  assert.equal(db.calls[0].args[0], "2026-12-08");
   assert.match(db.calls[0].sql, /received <= \?1/);
 });

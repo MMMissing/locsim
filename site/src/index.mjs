@@ -1,6 +1,8 @@
 // The site is static (public/). This script only runs for /api/ (see run_worker_first in
-// wrangler.jsonc): the survey in the app. Its daily cron deletes old answers.
+// wrangler.jsonc): the survey in the app. Its hourly cron deletes old answers.
 import { handleSurvey, removeOld } from "./survey.mjs";
+
+export { SurveyGate } from "./gate.mjs";
 
 export default {
   async fetch(request, env) {
