@@ -1246,8 +1246,9 @@ final class SimulationSession: ObservableObject {
                 liveActivity.keepFresh()
                 WidgetSync.keepFresh()
             } else {
-                // Without it iOS suspends LocSim, and a moving route would jump ahead on return.
-                if route.isMoving, !isSimulated {
+                // Without it iOS suspends LocSim, and a moving route would jump ahead on return; one
+                // waiting for the device would go on once it answers.
+                if route.isActive, route.phase != .paused, !isSimulated {
                     write("route paused: no location in the background")
                     route.pause()
                 }

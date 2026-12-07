@@ -169,8 +169,9 @@ final class RoutePlayer: ObservableObject {
         return held
     }
 
+    /// Also while it waits for the device: the device answering again would let it go on by itself.
     func pause() {
-        guard route != nil, phase == .moving else { return }
+        guard route != nil, phase != .paused else { return }
         // Kept: a point still on its way finishes, and Resume waits for it.
         task?.cancel()
         progress.hold(at: sentDistance)

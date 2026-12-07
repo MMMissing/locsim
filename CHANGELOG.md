@@ -20,6 +20,9 @@ Fixes:
   before, nothing started and only the pin moved to the end of the track
 - Resume right after Pause, while a point was still on its way, no longer makes the route
   stand for a few seconds and step back a little
+- A route waiting for the device also pauses when Keep Location in Background is turned off,
+  or LocSim goes to the background without it; before, it went on by itself once the device
+  answered, stopped in the background and jumped ahead on return
 
 ## 1.0 (13), not released yet
 
