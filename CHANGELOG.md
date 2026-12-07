@@ -2,6 +2,12 @@
 
 What changed in each version that testers received through TestFlight.
 
+## 1.0 (14), not released yet
+
+New:
+
+- What's New asks for translators, with a link to the discussion about translations
+
 ## 1.0 (13), not released yet
 
 New:

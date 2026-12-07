@@ -3,7 +3,7 @@ import SwiftUI
 /// When the page of new features shows by itself.
 enum WhatsNew {
     /// Raise when the page gets new features: everyone sees it once more.
-    static let version = 2
+    static let version = 3
 
     // Builds run from Xcode show it on every launch, to try it out.
     private static var shownThisLaunch = false
@@ -136,9 +136,13 @@ struct WhatsNewView: View {
         let symbol: String
         let color: Color
         let text: LocalizedStringKey
+        var link: (title: LocalizedStringKey, url: URL)? = nil
     }
 
     private static let items = [
+        Item(version: 3, title: "Translators Wanted", symbol: "character.bubble.fill", color: .purple,
+             text: "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge. Posts in GitHub Discussions are public.",
+             link: (title: "Help Translate", url: AppLinks.translationDiscussion)),
         Item(version: 2, title: "GPX Files", symbol: "square.and.arrow.down", color: .indigo,
              text: "Open GPX files from Files, AirDrop or Import in Favorites and add their places to your favorites. Export Favorites shares yours as a GPX file."),
         Item(version: 2, title: "Play Tracks", symbol: "play.fill", color: .teal,
@@ -161,23 +165,31 @@ struct WhatsNewView: View {
                 .frame(width: 32, height: 32)
                 .background(item.color.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(item.title)
-                    .font(.headline)
-                Text(item.text)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                #if DEBUG
-                if item.version < WhatsNew.version {
-                    // Only in builds from Xcode, which show every row.
-                    Text(verbatim: "From page \(item.version): shown only to people who did not see it")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(item.title)
+                        .font(.headline)
+                    Text(item.text)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    #if DEBUG
+                    if item.version < WhatsNew.version {
+                        // Only in builds from Xcode, which show every row.
+                        Text(verbatim: "From page \(item.version): shown only to people who did not see it")
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                    }
+                    #endif
                 }
-                #endif
+                // The link stays an element of its own, so VoiceOver can open it.
+                .accessibilityElement(children: .combine)
+                if let link = item.link {
+                    Link(destination: link.url) {
+                        Label(link.title, systemImage: "arrow.up.right")
+                    }
+                }
             }
         }
         .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
     }
 }

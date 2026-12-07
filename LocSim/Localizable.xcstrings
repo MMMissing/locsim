@@ -5926,6 +5926,88 @@
         }
       }
     },
+    "Help Translate" : {
+      "comment" : "What's New: link to the GitHub discussion about translations",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Übersetzen helfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayudar a traducir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aider à traduire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuta a tradurre"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help met vertalen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajudar a Traduzir"
+          }
+        }
+      }
+    },
+    "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge. Posts in GitHub Discussions are public." : {
+      "comment" : "What's New: asks for help with translations; the link below it opens GitHub Discussions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilf mit, LocSim in deine Sprache zu übersetzen. Du brauchst nur deine Muttersprache und Englisch, keine Technikkenntnisse. Beiträge in den GitHub Discussions sind öffentlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda a traducir LocSim a tu idioma. Solo necesitas tu lengua materna e inglés, sin conocimientos técnicos. Lo que publiques en GitHub Discussions es público."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aidez à traduire LocSim dans votre langue. Votre langue maternelle et l’anglais suffisent, sans connaissances techniques. Les messages dans GitHub Discussions sont publics."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuta a tradurre LocSim nella tua lingua. Bastano la tua lingua madre e l’inglese, senza conoscenze tecniche. I messaggi su GitHub Discussions sono pubblici."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help LocSim te vertalen in jouw taal. Je hebt alleen je moedertaal en Engels nodig, geen technische kennis. Berichten in GitHub Discussions zijn openbaar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajude a traduzir o LocSim para o seu idioma. Você só precisa da sua língua materna e de inglês, sem conhecimento técnico. As publicações no GitHub Discussions são públicas."
+          }
+        }
+      }
+    },
     "Hide Until Next Location" : {
       "localizations" : {
         "de" : {
@@ -15052,6 +15134,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma trilha pode se mover por no máximo %@. Escolha uma velocidade maior."
+          }
+        }
+      }
+    },
+    "Translators Wanted" : {
+      "comment" : "What's New: title of the row that asks for help with translations",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersetzer gesucht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se buscan traductores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traducteurs recherchés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cercasi traduttori"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertalers gezocht"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procuramos tradutores"
           }
         }
       }
