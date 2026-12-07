@@ -1,12 +1,26 @@
 {
   "name": "locsim-site",
   "compatibility_date": "2026-10-01",
-  // Static site only: no Worker script, headers in public/_headers.
+  // Static site, headers in public/_headers. The script only answers /api/ (the survey in the
+  // app, src/survey.mjs); everything else is served from public/ without it.
+  "main": "src/index.mjs",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    // Created with: npx wrangler@4 d1 create locsim-survey (see docs/RELEASING.md)
+    { "binding": "DB", "database_name": "locsim-survey", "database_id": "SET_AFTER_d1_create" }
+  ],
+  // Per IP address, in memory only: five sends a minute.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "4711", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Daily: deletes answers that arrived 90 days ago.
+  "triggers": { "crons": ["17 3 * * *"] },
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
