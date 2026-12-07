@@ -1,7 +1,8 @@
 // The survey in the app (LocSim/Session/Survey.swift): takes one set of answers per iPhone and
-// keeps it 90 days at most. Apple's DeviceCheck confirms that a request comes from a real iPhone
-// with our app and marks the iPhone as having sent. No IP address or device token is stored.
-import { checkDevice, markDevice } from "./devicecheck.mjs";
+// keeps it less than 90 days. Apple's DeviceCheck confirms that a request comes from a real
+// iPhone with an app of our team and marks the iPhone as having sent. No IP address or device
+// token is stored.
+import { checkDevice, checkToken, markDevice } from "./devicecheck.mjs";
 
 /** Answers are taken until the end of 31 January 2027 (UTC); the app has the same date. */
 export const END = Date.UTC(2027, 1, 1);
@@ -9,7 +10,7 @@ export const KEEP_DAYS = 90;
 // The app allows 1000 characters; emoji and other scripts count as more code points here.
 export const FEEDBACK_MAX = 4000;
 const BODY_MAX = 32_768;
-/** Answers a day, at most: a flood cannot fill the database or the DeviceCheck quota. */
+/** Answers a day, at most: a flood cannot fill the database. */
 export const DAILY_MAX = 2000;
 
 const CHOICES = {
@@ -67,7 +68,11 @@ export function validate(body) {
   }
   if (given.feedback !== undefined) {
     if (typeof given.feedback !== "string") return null;
-    const text = given.feedback.trim();
+    // Control and direction characters could rewrite a terminal or a table in the report.
+    const text = given.feedback
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
+      .trim();
     if ([...text].length > FEEDBACK_MAX) return null;
     if (text) answers.feedback = text;
   }
@@ -86,10 +91,56 @@ export function validate(body) {
 }
 
 function reply(status, result) {
-  return new Response(JSON.stringify({ result }), {
-    status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-  });
+  const headers = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+  if (status === 429) headers["Retry-After"] = "60";
+  if (status === 503) headers["Retry-After"] = "3600";
+  return new Response(JSON.stringify({ result }), { status, headers });
+}
+
+/** The key for the rate limit: an IPv4 address, or the /64 network of an IPv6 address. */
+export function limitKey(address) {
+  if (!address.includes(":") || address.includes(".")) return address;
+  const [head, tail] = address.toLowerCase().split("::");
+  const front = head ? head.split(":") : [];
+  const back = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? front : [...front, ...Array(Math.max(0, 8 - front.length - back.length)).fill("0"), ...back];
+  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
+/** The body as text, or null when it is larger than allowed, also without Content-Length. */
+async function readBody(request, max) {
+  if (Number(request.headers.get("Content-Length") || 0) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/** Runs tasks one after another; a failed task does not stop the next. */
+export function serial() {
+  let last = Promise.resolve();
+  return (task) => {
+    const run = last.then(task);
+    last = run.catch(() => {});
+    return run;
+  };
 }
 
 async function sha256(text) {
@@ -103,19 +154,18 @@ export async function handleSurvey(request, env, now = Date.now(), fetcher = fet
   }
   if (now >= END) return reply(410, "closed");
   // Without DeviceCheck nothing is taken.
-  if (!env.DEVICECHECK_KEY || !env.DEVICECHECK_KEY_ID || !env.APPLE_TEAM_ID) return reply(503, "not ready");
+  if (!env.DEVICECHECK_KEY || !env.DEVICECHECK_KEY_ID || !env.APPLE_TEAM_ID || !env.GATE) return reply(503, "not ready");
 
   // The address is used here only, for the limit, and not stored.
   const address = request.headers.get("CF-Connecting-IP") || "unknown";
   if (env.LIMITER) {
-    const { success } = await env.LIMITER.limit({ key: address });
+    const { success } = await env.LIMITER.limit({ key: limitKey(address) });
     if (!success) return reply(429, "slow down");
   }
 
   if (!(request.headers.get("Content-Type") || "").startsWith("application/json")) return reply(415, "json only");
-  if (Number(request.headers.get("Content-Length") || 0) > BODY_MAX) return reply(413, "too large");
-  const text = await request.text();
-  if (text.length > BODY_MAX) return reply(413, "too large");
+  const text = await readBody(request, BODY_MAX);
+  if (text === null) return reply(413, "too large");
   let body;
   try {
     body = JSON.parse(text);
@@ -125,41 +175,70 @@ export async function handleSurvey(request, env, now = Date.now(), fetcher = fet
   const entry = validate(body);
   if (!entry) return reply(400, "invalid");
 
+  // A first look, so that fake tokens never wait for the gate.
+  const { state, development } = await checkToken(env, entry.token, fetcher, now);
+  if (state === "invalid") return reply(403, "not a genuine device");
+  if (state === "unavailable") return reply(503, "try again later");
+  if (state === "sent" && !development) return reply(409, "already sent");
+
+  const gate = env.GATE.get(env.GATE.idFromName("survey"));
+  const { status, result } = await gate.save(entry, development, now);
+  return reply(status, result);
+}
+
+/**
+ * Behind the gate (src/gate.mjs), one answer at a time for all: checks the iPhone again, saves
+ * the answer and marks the iPhone, so parallel requests from one iPhone cannot all get through.
+ * Builds of our team run from Xcode (Apple's development environment) may send again, to try the
+ * survey out; their answers are marked as tests and do not mark the iPhone.
+ */
+export async function saveAnswer(env, storage, entry, development, now = Date.now(), fetcher = fetch) {
   const received = new Date(now).toISOString().slice(0, 10);
-  const today = await env.DB.prepare("SELECT COUNT(*) AS count FROM answers WHERE received = ?1").bind(received).first();
-  if ((today?.count ?? 0) >= DAILY_MAX) return reply(503, "busy");
+  let today = (await storage.get("today")) ?? {};
+  if (today.day !== received) today = { day: received, count: 0 };
+  if (today.count >= DAILY_MAX) return { status: 503, result: "busy" };
 
-  // Builds run from Xcode get their device tokens from Apple's development environment, which
-  // only builds signed by our team reach. They may send again, to try the survey out; their
-  // answers are marked and left out of the report.
-  const device = await checkDevice(env, entry.token, entry.test, fetcher, now);
-  if (device === "invalid") return reply(403, "not a genuine device");
-  if (device === "unavailable") return reply(503, "try again later");
-  if (device === "sent" && !entry.test) return reply(409, "already sent");
+  if (!development) {
+    const state = await checkDevice(env, entry.token, false, fetcher, now);
+    if (state === "invalid") return { status: 403, result: "not a genuine device" };
+    if (state === "unavailable") return { status: 503, result: "try again later" };
+    if (state === "sent") return { status: 409, result: "already sent" };
+  }
 
-  const result = await env.DB.prepare(
+  const sender = await sha256(entry.sender);
+  const inserted = await env.DB.prepare(
     "INSERT INTO answers (sender, received, app, device, ios, language, test, answers) " +
       "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT (sender) DO NOTHING",
   )
     .bind(
-      await sha256(entry.sender),
+      sender,
       received,
       entry.app,
       entry.device,
       entry.ios,
       entry.language,
-      entry.test ? 1 : 0,
+      entry.test || development ? 1 : 0,
       JSON.stringify(entry.answers),
     )
     .run();
-  if (!entry.test) await markDevice(env, entry.token, entry.test, fetcher, now);
   // This installation sent its answers before; the app treats it as sent.
-  if (!result.meta || result.meta.changes === 0) return reply(409, "already sent");
-  return reply(201, "saved");
+  if (!inserted.meta || inserted.meta.changes === 0) return { status: 409, result: "already sent" };
+
+  // Without the mark the iPhone could send again: then the answer does not count either.
+  if (!development && !(await markDevice(env, entry.token, false, fetcher, now))) {
+    await env.DB.prepare("DELETE FROM answers WHERE sender = ?1").bind(sender).run();
+    return { status: 503, result: "try again later" };
+  }
+  today.count += 1;
+  await storage.put("today", today);
+  return { status: 201, result: "saved" };
 }
 
-/** Deletes answers that arrived 90 days ago or earlier; runs daily. */
+/**
+ * Deletes answers that arrived 89 days ago or earlier; runs hourly. Only the day of arrival is
+ * stored, so every answer is gone before it is 90 days old, even if a few runs fail.
+ */
 export async function removeOld(db, now = Date.now()) {
-  const cutoff = new Date(now - KEEP_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const cutoff = new Date(now - (KEEP_DAYS - 1) * 86_400_000).toISOString().slice(0, 10);
   return db.prepare("DELETE FROM answers WHERE received <= ?1").bind(cutoff).run();
 }

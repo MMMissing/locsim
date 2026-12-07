@@ -51,7 +51,8 @@ export async function checkDevice(env, token, development, fetcher = fetch, now 
   } catch {
     return "unavailable";
   }
-  if (response.status === 400) return "invalid";
+  // Apple also answers 400 for a wrong timestamp or key; only a bad device token means a fake.
+  if (response.status === 400) return /device token/i.test(await response.text().catch(() => "")) ? "invalid" : "unavailable";
   if (response.status !== 200) return "unavailable";
   // Without bits set before, Apple answers with a plain text instead of JSON.
   const text = await response.text();
@@ -71,4 +72,14 @@ export async function markDevice(env, token, development, fetcher = fetch, now =
   } catch {
     return false;
   }
+}
+
+/**
+ * Asks production first; a token that only Apple's development environment knows comes from a
+ * build of our team run from Xcode. The server decides this, not the request.
+ */
+export async function checkToken(env, token, fetcher = fetch, now = Date.now()) {
+  const production = await checkDevice(env, token, false, fetcher, now);
+  if (production !== "invalid") return { state: production, development: false };
+  return { state: await checkDevice(env, token, true, fetcher, now), development: true };
 }

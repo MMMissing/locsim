@@ -19,8 +19,11 @@
   "ratelimits": [
     { "name": "LIMITER", "namespace_id": "4711", "simple": { "limit": 5, "period": 60 } }
   ],
-  // Daily: deletes answers that arrived 90 days ago.
-  "triggers": { "crons": ["17 3 * * *"] },
+  // One instance that saves the survey's answers one after another (src/gate.mjs).
+  "durable_objects": { "bindings": [{ "name": "GATE", "class_name": "SurveyGate" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SurveyGate"] }],
+  // Hourly: deletes answers before they are 90 days old.
+  "triggers": { "crons": ["17 * * * *"] },
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
