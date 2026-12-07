@@ -122,9 +122,11 @@ test("takes a complete body and keeps only known answers", () => {
 
 test("keeps own words only with their choice", () => {
   const body = good();
-  body.answers = { uses: ["games", "other"], usesOther: " Geocaching ", setupHelp: "Wi-Fi", wish: "languages", wishText: "Polski" };
-  assert.deepEqual(validate(body).answers, { uses: ["games", "other"], usesOther: "Geocaching", wish: "languages", wishText: "Polski" });
-  body.answers = { setup: "help", setupHelp: "", wishText: "x" };
+  body.answers = { uses: ["games", "other"], usesOther: " Geocaching ", setupHelp: "Wi-Fi", wishes: ["ipad", "languages"], wishLanguages: "Polski", wishOther: "x" };
+  assert.deepEqual(validate(body).answers, { uses: ["games", "other"], usesOther: "Geocaching", wishes: ["ipad", "languages"], wishLanguages: "Polski" });
+  body.answers = { wishes: ["languages", "other"], wishLanguages: "Polski", wishOther: "Widgets" };
+  assert.deepEqual(validate(body).answers, { wishes: ["languages", "other"], wishLanguages: "Polski", wishOther: "Widgets" });
+  body.answers = { setup: "help", setupHelp: "", wishLanguages: "x" };
   assert.deepEqual(validate(body).answers, { setup: "help" });
   body.answers = { setup: "help", setupHelp: "x".repeat(1201) };
   assert.equal(validate(body), null);
@@ -154,7 +156,9 @@ test("rejects unknown fields, values, missing tokens and empty answers", () => {
     (b) => (b.answers.uses = ["games", "games"]),
     (b) => (b.answers.uses = ["hacking"]),
     (b) => (b.answers.setup = "super"),
-    (b) => (b.answers.wish = "joystick"),
+    (b) => (b.answers.wishes = ["joystick"]),
+    (b) => (b.answers.wishes = ["ipad", "ipad"]),
+    (b) => (b.answers.wish = "ipad"),
     (b) => (b.answers.ratings = { routes: "good" }),
     (b) => (b.answers.ratings = { routes: 6 }),
     (b) => (b.answers.ratings = { routes: -1 }),
