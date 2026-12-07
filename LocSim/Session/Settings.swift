@@ -259,6 +259,15 @@ final class RecentList: ObservableObject {
         items.removeAll { $0.id == item.id }
     }
 
+    /// A favorite was renamed: entries at its place that still carry the old name follow.
+    func rename(at c: CLLocationCoordinate2D, from old: String, to new: String) {
+        var list = items
+        for i in list.indices where list[i].name == old && list[i].coordinate.distance(to: c) < 10 {
+            list[i].name = new
+        }
+        if list != items { items = list }
+    }
+
     func clear() {
         items = []
     }

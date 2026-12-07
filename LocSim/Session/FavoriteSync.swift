@@ -11,7 +11,8 @@ import os
 ///   included, are merged in once it does.
 /// - A device that never hears from iCloud (offline, or no list exists yet) joins after a while,
 ///   but what it sends then is marked as an addition: other devices merge it instead of taking
-///   it over, until this device hears from iCloud.
+///   it over, until this device hears from iCloud. They answer an addition with a full list,
+///   even an unchanged one: until then this device would undo renames and deletions made there.
 /// - A missing or unreadable list in iCloud is never answered with this device's list.
 /// - Favorites a list from iCloud removes here are kept, see `FavoriteList.removedByICloud`.
 @MainActor
@@ -176,7 +177,7 @@ enum FavoriteSync {
         if blind {
             // First news after joining without it: the list from iCloud may be newer, so both are kept.
             blind = false
-            addFromICloud(remote.favorites, list)
+            addFromICloud(remote, list)
             return
         }
         apply(remote, list)
@@ -202,7 +203,8 @@ enum FavoriteSync {
             if heardFromICloud, !deleted.isEmpty, remote?.favorites.isEmpty == false { send([], additive: false) }
             return
         }
-        if merged != remote?.favorites { send(merged, additive: blind) }
+        // An addition is answered even when nothing is new, so its sender stops merging.
+        if merged != remote?.favorites || (!blind && remote?.additive == true) { send(merged, additive: blind) }
     }
 
     /// Takes over the list from iCloud, but never an empty one over this device's favorites
@@ -210,7 +212,7 @@ enum FavoriteSync {
     /// `FavoriteList.removedByICloud`. A list marked as an addition is merged instead.
     private static func apply(_ remote: Payload, _ list: FavoriteList) {
         if remote.additive {
-            addFromICloud(remote.favorites, list)
+            addFromICloud(remote, list)
             return
         }
         if remote.favorites.isEmpty, !list.items.isEmpty, !remote.cleared {
@@ -221,11 +223,13 @@ enum FavoriteSync {
         list.applyFromICloud(remote.favorites)
     }
 
-    /// Keeps everything on both sides and sends the result as the new list.
-    private static func addFromICloud(_ remote: [Favorite], _ list: FavoriteList) {
-        let merged = merge(list.items, remote)
+    /// Keeps everything on both sides and sends the result as the new list. An addition is
+    /// answered also when nothing is new, so its sender stops merging; the answer is no addition,
+    /// so it is not answered again.
+    private static func addFromICloud(_ remote: Payload, _ list: FavoriteList) {
+        let merged = merge(list.items, remote.favorites)
         if merged != list.items { list.setFromSync(merged) }
-        if !merged.isEmpty, merged != remote { send(merged, additive: false) }
+        if !merged.isEmpty, merged != remote.favorites || remote.additive { send(merged, additive: false) }
     }
 
     private static func send(_ items: [Favorite], additive: Bool) {

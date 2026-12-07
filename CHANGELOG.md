@@ -22,6 +22,15 @@ Fixes:
 - On an iPhone in China, where Apple Maps finds routes only within mainland China, a route to
   or from elsewhere says so instead of only "No route found"; a failed route search is logged
   with its reason
+- Favorites in iCloud: a device that turned it on before the others no longer undoes the first
+  rename or deletion made on another device
+- A Google Maps link with a place name and a map view (maps?q=Eiffel+Tower&ll=…) now finds
+  the place instead of setting the middle of the map
+- Set Coordinates in Shortcuts takes whole numbers without a space, such as 35,139
+- Coordinates given to Set Location to Place in Shortcuts, and short Apple Maps links without
+  a place name, are no longer saved as the place name, as with Set Coordinates: a named recent
+  place there keeps its name, and a new coordinate format applies to them too
+- Recent Locations take the new name of a renamed favorite instead of keeping the old one
 
 ## 1.0 (13), not released yet
 
