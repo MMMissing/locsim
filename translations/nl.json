@@ -226,6 +226,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Apple Maps in China finds routes only within mainland China. Try Straight Line.",
+      "comment": "Route sheet: no route, on an iPhone in China, with a point outside mainland China (Hong Kong, Macau, Taiwan and other countries are outside)",
+      "translation": "Apple Kaarten vindt in China alleen routes binnen het Chinese vasteland. Probeer ‘Rechte lijn’."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "As Recorded",
       "comment": "Speed choice for a GPX track: the speeds from the time stamps in the file",
       "translation": "Zoals opgenomen"

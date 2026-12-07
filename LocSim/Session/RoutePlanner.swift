@@ -62,8 +62,33 @@ enum RoutePlanner {
                                                       timeRatio: ratio))
         if ProcessStats.isTestBuild {
             plan.debug = debugLines(route, response, steps: steps, legs: classified, country: country)
+            // Far from both points would mean Apple read them in another coordinate system (China).
+            let road = coordinates(of: route.polyline)
+            if let first = road.first, let last = road.last {
+                plan.debug.append("route road ends: \(Int(first.distance(to: start))) m from start, "
+                                  + "\(Int(last.distance(to: destination))) m from destination")
+            }
         }
         return plan
+    }
+
+    /// On an iPhone in China, Apple Maps plans routes only within mainland China (seen on the Apple
+    /// developer forums for Tokyo to Osaka); the offset map tells such an iPhone apart.
+    static func onlyInMainland(from start: CLLocationCoordinate2D, to destination: CLLocationCoordinate2D) -> Bool {
+        MapOffset.isActive && !(ChinaOffset.isInMainland(start.geo) && ChinaOffset.isInMainland(destination.geo))
+    }
+
+    /// For the log, without coordinates.
+    static func failureLine(_ error: Error, from start: CLLocationCoordinate2D, to destination: CLLocationCoordinate2D,
+                            mode: RoutePlayer.Mode) -> String {
+        let error = error as NSError
+        func yes(_ c: CLLocationCoordinate2D) -> String { ChinaOffset.isInMainland(c.geo) ? "yes" : "no" }
+        var line = "route search failed (\(mode)): \(error.domain) \(error.code), \(error.localizedDescription)"
+        if MapOffset.state.mode != .unknown || ChinaOffset.isInMainland(start.geo) || ChinaOffset.isInMainland(destination.geo) {
+            line += "; in mainland China: start \(yes(start)), destination \(yes(destination)); "
+                + "map offset \(MapOffset.isActive ? "on" : "off")"
+        }
+        return line
     }
 
     /// The country at `coordinate`; nil when offline, throttled, at sea or slower than 5 seconds.
