@@ -1,3 +1,4 @@
+import DeviceCheck
 import Foundation
 import UIKit
 
@@ -53,11 +54,17 @@ enum Survey {
     /// Sends the answers once. The server also answers "sent" when it has this installation's answers already.
     @MainActor
     static func send(_ answers: SurveyAnswers) async -> Outcome {
+        // Apple's DeviceCheck lets the server check that this is a real iPhone with LocSim and that it
+        // has not sent before. Without a token (Simulator) the server refuses.
+        guard DCDevice.current.isSupported, let token = try? await DCDevice.current.generateToken() else {
+            return .failed
+        }
         var trimmed = answers
         trimmed.feedback = String(answers.feedback.trimmingCharacters(in: .whitespacesAndNewlines).prefix(SurveyAnswers.feedbackLimit))
         let payload = Payload(
             sender: sender, app: AppLinks.version, device: AppError.model, ios: iOSVersion,
-            language: Bundle.main.preferredLocalizations.first ?? "en", test: isTestBuild, answers: trimmed
+            language: Bundle.main.preferredLocalizations.first ?? "en", test: isTestBuild,
+            token: token.base64EncodedString(), answers: trimmed
         )
         var request = URLRequest(url: endpoint, timeoutInterval: 20)
         request.httpMethod = "POST"
@@ -66,6 +73,7 @@ enum Survey {
         guard let (_, response) = try? await URLSession.shared.data(for: request),
               let status = (response as? HTTPURLResponse)?.statusCode else { return .failed }
         switch status {
+        // 409: this iPhone or installation sent before.
         case 200, 201, 409:
             defaults.set(true, forKey: SettingsKey.surveySent)
             defaults.removeObject(forKey: SettingsKey.surveyDraft)
@@ -113,6 +121,7 @@ enum Survey {
         let ios: String
         let language: String
         let test: Bool
+        let token: String
         let answers: SurveyAnswers
     }
 }
