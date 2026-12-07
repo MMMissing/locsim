@@ -34,7 +34,7 @@ const secrets = { DEVICECHECK_KEY: key.pem, DEVICECHECK_KEY_ID: "KEYID12345", AP
  * Apple's DeviceCheck: remembers bit0 per token. TOKEN is known in production, DEV_TOKEN only in
  * development, anything else nowhere. Answers after a short wait, like the real one.
  */
-function fakeApple({ status = 200, text = "Bad Device Token", markStatus = 200 } = {}) {
+function fakeApple({ status = 200, text = "Bad Device Token", markStatus = 200, markLost = false } = {}) {
   const bits = new Map();
   const calls = [];
   const fetcher = async (url, init) => {
@@ -52,6 +52,8 @@ function fakeApple({ status = 200, text = "Bad Device Token", markStatus = 200 }
     }
     if (markStatus !== 200) return new Response("no", { status: markStatus });
     bits.set(id, body.bit0);
+    // Set, but the reply does not arrive.
+    if (markLost) throw new TypeError("network connection lost");
     return new Response("", { status: 200 });
   };
   return { fetcher, calls, bits };
@@ -131,6 +133,18 @@ test("keeps own words only with their choice", () => {
   body.answers = { setup: "help", setupHelp: "x".repeat(1201) };
   assert.equal(validate(body), null);
   body.answers = { setup: "help", setupHelp: 3 };
+  assert.equal(validate(body), null);
+});
+
+test("counts characters as people see them, and refuses lone surrogates", () => {
+  const body = good();
+  const family = "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}";
+  body.answers = { uses: ["other"], usesOther: family.repeat(300), feedback: family.repeat(1000) };
+  assert.equal(validate(body).answers.usesOther, family.repeat(300));
+  assert.ok(JSON.stringify(body).length < 65_536);
+  body.answers = { uses: ["other"], usesOther: family.repeat(601) };
+  assert.equal(validate(body), null);
+  body.answers = { feedback: "hi \ud800 there" };
   assert.equal(validate(body), null);
 });
 
@@ -227,6 +241,37 @@ test("an answer whose iPhone cannot be marked is not kept", async () => {
   assert.equal(env.DB.rows.size, 0);
 });
 
+test("an answer stays when Apple set the bit but its reply got lost", async () => {
+  const apple = fakeApple({ markLost: true });
+  const env = makeEnv(apple);
+  assert.equal((await handleSurvey(post(good()), env, now, apple.fetcher)).status, 201);
+  assert.equal(env.DB.rows.size, 1);
+});
+
+test("a kept answer whose iPhone was not marked gets the mark on the next try", async () => {
+  const apple = fakeApple();
+  const env = makeEnv(apple);
+  // An earlier try stored the answer and then stopped (a deploy restarted the gate).
+  const storage = { get: async () => undefined, put: async () => {} };
+  const first = await saveAnswer(env, storage, validate(good()), true, now, apple.fetcher);
+  assert.equal(first.status, 201);
+  assert.equal(apple.bits.get(`false:${TOKEN}`), undefined);
+  assert.equal((await handleSurvey(post(good()), env, now, apple.fetcher)).status, 409);
+  assert.equal(apple.bits.get(`false:${TOKEN}`), true);
+  assert.equal(env.DB.rows.size, 1);
+});
+
+test("a failing gate or database is a 503, not an error page", async () => {
+  const apple = fakeApple();
+  const env = makeEnv(apple);
+  env.DB.prepare = () => {
+    throw new Error("D1_ERROR");
+  };
+  const response = await handleSurvey(post(good()), env, now, apple.fetcher);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { result: "try again later" });
+});
+
 test("the server, not the request, decides what is a test answer", async () => {
   const apple = fakeApple();
   const env = makeEnv(apple);
@@ -274,7 +319,7 @@ test("refuses other methods, bad bodies, large bodies, the end date and the rate
   assert.equal((await handleSurvey(get, env, now, apple.fetcher)).status, 405);
   assert.equal((await handleSurvey(post("{"), env, now, apple.fetcher)).status, 400);
   assert.equal((await handleSurvey(post(good(), { "Content-Type": "text/plain" }), env, now, apple.fetcher)).status, 415);
-  assert.equal((await handleSurvey(post("x".repeat(40_000)), env, now, apple.fetcher)).status, 413);
+  assert.equal((await handleSurvey(post("x".repeat(70_000)), env, now, apple.fetcher)).status, 413);
   // Without Content-Length, as a stream.
   const stream = new ReadableStream({
     pull(controller) {

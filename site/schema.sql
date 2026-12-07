@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS answers (
   id INTEGER PRIMARY KEY,
   -- SHA-256 of a random ID the app makes for the survey only: one set of answers per installation.
   sender TEXT NOT NULL UNIQUE,
-  -- Day it arrived (UTC); answers are deleted 90 days later.
+  -- Day it arrived (UTC); an hourly cron deletes answers before they are 90 days old.
   received TEXT NOT NULL,
   app TEXT NOT NULL,
   device TEXT NOT NULL,
