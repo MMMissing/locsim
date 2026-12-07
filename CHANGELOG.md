@@ -18,6 +18,8 @@ Fixes:
   coordinates there are GPS or Chinese map coordinates
 - Play Track while a route runs ends that route and plays the track, also the same track again;
   before, nothing started and only the pin moved to the end of the track
+- Resume right after Pause, while a point was still on its way, no longer makes the route
+  stand for a few seconds and step back a little
 
 ## 1.0 (13), not released yet
 
