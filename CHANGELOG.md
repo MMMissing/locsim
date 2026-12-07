@@ -28,6 +28,8 @@ Fixes:
   speeds
 - Tracks at their recorded speeds no longer update the Live Activity and write a log line on
   nearly every point; a new speed shows when it differs clearly, at most every 20 seconds
+- A track played before LocSim has its VPN configuration plays once the notice about it is
+  answered; before, Continue only set the track's first point
 
 ## 1.0 (13), not released yet
 

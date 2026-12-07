@@ -31,6 +31,8 @@ struct MapScreen: View {
     @State private var showImport = false
     /// Played once the import sheet has closed, like a favorite picked in Favorites.
     @State private var trackPick: TrackStart?
+    /// Played once the notice before the first VPN configuration is answered.
+    @State private var noticeTrack: TrackStart?
     /// A widget or quick action that arrived while a sheet was open; run once it has closed.
     @State private var deferredRequest: ExternalRequests.Kind?
     @State private var naming = false
@@ -546,7 +548,12 @@ struct MapScreen: View {
             // Only Continue: a notice before a system prompt must lead to it (guideline 5.1.1).
             Button("Continue") {
                 session.acceptVPNNotice()
-                setLocation()
+                if let track = noticeTrack {
+                    noticeTrack = nil
+                    play(track)
+                } else {
+                    setLocation()
+                }
             }
         } message: {
             Text(AppError(DeviceError(.vpnNotice, "")).message)
@@ -1803,6 +1810,7 @@ struct MapScreen: View {
         setFromApp = start
         Task {
             if await session.needsVPNNotice() {
+                noticeTrack = track
                 vpnNotice = true
                 return
             }
@@ -1837,6 +1845,7 @@ struct MapScreen: View {
         setFromApp = session.target
         Task {
             if await session.needsVPNNotice() {
+                noticeTrack = nil
                 vpnNotice = true
                 return
             }
