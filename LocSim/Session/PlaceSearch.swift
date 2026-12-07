@@ -20,7 +20,8 @@ struct SearchUnavailable: LocalizedError {
 @MainActor
 final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDelegate {
     struct Place {
-        let name: String
+        /// nil for coordinates without a name, which are shown formatted and never stored as one.
+        let name: String?
         let coordinate: CLLocationCoordinate2D
     }
 
@@ -92,8 +93,7 @@ final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDeleg
         try Task.checkCancellation()
         let name = MapLink.placeName(link)
         if let c = CoordinateText.coordinate(inLink: link) {
-            return Place(name: name ?? CoordinateParser.format(.init(latitude: c.latitude, longitude: c.longitude)),
-                         coordinate: .init(latitude: c.latitude, longitude: c.longitude))
+            return Place(name: name, coordinate: .init(latitude: c.latitude, longitude: c.longitude))
         }
         guard let name else { throw SearchError(query: url.absoluteString) }
         let request = MKLocalSearch.Request()

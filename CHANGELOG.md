@@ -21,6 +21,9 @@ Fixes:
 - A Google Maps link with a place name and a map view (maps?q=Eiffel+Tower&ll=…) now finds
   the place instead of setting the middle of the map
 - Set Coordinates in Shortcuts takes whole numbers without a space, such as 35,139
+- Coordinates given to Set Location to Place in Shortcuts, and short Apple Maps links without
+  a place name, are no longer saved as the place name, as with Set Coordinates: a named recent
+  place there keeps its name, and a new coordinate format applies to them too
 
 ## 1.0 (13), not released yet
 
