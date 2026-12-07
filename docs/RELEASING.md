@@ -107,6 +107,39 @@ Requests for Early Access arrive at locsim@rockykln.com
    information (description, feedback email, privacy policy URL).
 2. Submit the build for Beta App Review. Once approved, add testers by email.
 
+## Survey
+
+Build 14 brings a survey (`LocSim/Session/Survey.swift`, `LocSim/Views/SurveyView.swift`). It
+opens once by itself and stays at the top of Settings until it is sent or ends on 31 January
+2027. The answers go to the website's Worker (`site/src/survey.mjs`, path `/api/survey`), which
+keeps them in the D1 database `locsim-survey`: without IP address, with the app version, model
+identifier, iOS version, language and a hash of a random ID that allows one set of answers per
+installation. A daily cron in the same Worker deletes answers 90 days after they arrived. Answers
+from builds run from Xcode are marked as test answers.
+
+Once, before the build with the survey goes out (from the `site/` folder):
+
+```
+npx wrangler@4 d1 create locsim-survey      # put the database_id into wrangler.jsonc
+npx wrangler@4 d1 execute locsim-survey --remote --file schema.sql
+```
+
+Then merge the site branch into `main`; Workers Builds deploys the Worker with the site.
+
+To evaluate:
+
+```
+npx wrangler@4 d1 execute locsim-survey --remote --json \
+  --command "SELECT received, app, device, ios, language, answers FROM answers WHERE test = 0" > answers.json
+python3 tools/survey-report.py answers.json
+```
+
+**Before the first App Store release** all answers are deleted (the privacy policy promises it):
+`npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers"`, then
+remove the survey from the app, the `/api/survey` part, the cron and the D1 binding from the
+Worker, the database itself (`npx wrangler@4 d1 delete locsim-survey`) and the survey section
+of the privacy policy.
+
 ## Notes
 
 - `ITSAppUsesNonExemptEncryption` is not set: with `true`, uploads fail without a compliance

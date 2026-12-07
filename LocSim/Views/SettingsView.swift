@@ -47,15 +47,27 @@ struct SettingsView: View {
     @State private var confirmRecentsOff = false
     @State private var confirmDeleteDDI = false
     @State private var webPage: WebPage?
+    @AppStorage(SettingsKey.surveySent) private var surveySent = false
+    @AppStorage(SettingsKey.surveyClosed) private var surveyClosed = false
 
     private var hasPairing: Bool { notes.hasPairing }
 
     var body: some View {
         NavigationStack {
             Form {
-                // Easy to find in the first sessions after an update, then under About.
-                if WhatsNew.isOnTop {
-                    Section { whatsNewRow }
+                // Easy to find in the first sessions after an update, then under About. The survey
+                // stays here until it is sent or ends.
+                if WhatsNew.isOnTop || surveyOpen {
+                    Section {
+                        if WhatsNew.isOnTop { whatsNewRow }
+                        if surveyOpen {
+                            NavigationLink {
+                                SurveyView(fromSettings: true)
+                            } label: {
+                                item("Survey", "checklist", .teal)
+                            }
+                        }
+                    }
                 }
                 statusSection
                 pairingSection
@@ -532,6 +544,11 @@ struct SettingsView: View {
         } header: {
             Text("Legal")
         }
+    }
+
+    // Read through the stored flags, so the row goes away as soon as the survey is sent.
+    private var surveyOpen: Bool {
+        !surveySent && !surveyClosed && Survey.isOpen
     }
 
     private var whatsNewRow: some View {

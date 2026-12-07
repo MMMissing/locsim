@@ -209,7 +209,9 @@ All codes and what to do are on the [support page](https://locsim.rockykln.com/s
 ## Privacy
 
 No account, no analytics, no ads. The pairing file, favorites and recent locations stay
-on the device, and the local tunnel sends nothing off it. Location fixes are only
+on the device, and the local tunnel sends nothing off it. The only thing that goes to the
+developer is the optional survey (until 31 January 2027): its answers, the app version, iPhone
+model, iOS version and language, sent only on *Send* and kept 90 days at most. Location fixes are only
 compared with the simulated location and, in mainland China, with where the map shows the
 iPhone, and never stored; of that comparison LocSim keeps only whether the map is offset.
 For the widgets, the app writes the simulated place and the favorites (name and
