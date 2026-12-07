@@ -2,7 +2,7 @@
 
 What changed in each version that testers received through TestFlight.
 
-## 1.0 (14), not released yet
+## 1.0 (14), 7 December 2026
 
 New:
 
@@ -16,9 +16,10 @@ New:
   own VPN
 - A survey before the App Store release: about two seconds after What's New, an invitation says
   what is sent and how long it is kept; Take Part opens the questions, one at a time, with the
-  features rated by stars. It stays at the top of Settings until it is sent or ends on 31 January
-  2027. Every question is optional; the answers go to locsim.rockykln.com without a name, with
-  the app version, iPhone model, iOS version and language, and are kept 90 days at most
+  features rated by stars and a page for your own words after Something else, I needed help and
+  More languages. It stays at the top of Settings until it is sent or ends on 31 January 2027.
+  Every question is optional; the answers go to locsim.rockykln.com without a name, with the app
+  version, iPhone model, iOS version and language, and are deleted within 90 days
 - The website button opens locsim.rockykln.com directly, no longer through
   locsim-app.rockykln.com
 
@@ -63,6 +64,8 @@ Fixes:
 - End Route counts as a Set of where the route ended, as arrival does: Set Last Location,
   Recents and the pin after a restart go there instead of back to the start
 - Get Simulated Location in Shortcuts returns the GPS position the device reports, also in
+  mainland China where the map is offset
+- The button that shows the real location goes to where the map shows the iPhone, also in
   mainland China where the map is offset
 - The message when the device does not accept the pairing file (LS-203) no longer says that an
   iOS update needs a new pairing file; clearing trusted computers does
