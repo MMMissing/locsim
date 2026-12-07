@@ -6,7 +6,7 @@ New, please test:
 - What's New shows once more and asks for translators. If you speak a language LocSim does not have yet, or see a wrong text, tap Help Translate (GitHub Discussions).
 - LocSim is now also in Simplified Chinese. If you read Chinese, please report anything that sounds wrong through Help Translate.
 - If StosVPN or LocalDevVPN is connected, LocSim now uses it instead of turning it off for its own VPN. If you use one of them, connect it, set a location and check that the other VPN stays on, also after Clear.
-- Survey: a few short questions on how you use LocSim, how the setup went, what works well and what you would pay in the App Store. It opens once by itself and stays at the top of Settings until you send it; every question is optional. Answers go to locsim.rockykln.com without your name and are kept 90 days at most.
+- Survey: a few short questions on how you use LocSim, how the setup went, what works well and what you would pay in the App Store. It opens once by itself and stays at the top of Settings until you send it; every question is optional. Answers go to locsim.rockykln.com without your name and are deleted within 90 days.
 
 Fixed: on an iPhone in China, a route to or from a place outside mainland China now says that Apple Maps in China finds routes only within mainland China; failed route searches are logged. LS-203 no longer suggests a new pairing file after an iOS update. Several fixes for routes and GPX tracks (Play Track during a route, Pause and Resume, tracks with several points a second, End Route), favorites in iCloud, Recent Locations, map links and Shortcuts.
 

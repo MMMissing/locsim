@@ -115,7 +115,7 @@ after What's New (or in a later session, once a location was set), and the surve
 top of Settings until it is sent or ends on 31 January 2027. The answers go to the website's Worker (`site/src/survey.mjs`, path `/api/survey`), which
 keeps them in the D1 database `locsim-survey`: without IP address, with the app version, model
 identifier, iOS version, language and a hash of a random ID that allows one set of answers per
-installation. A daily cron in the same Worker deletes answers 90 days after they arrived.
+installation. An hourly cron in the same Worker deletes answers before they are 90 days old.
 
 Builds run from Xcode invite on every launch and can send again. Their answers are marked as
 test answers, do not set the iPhone's DeviceCheck bit and are left out of the report; delete
