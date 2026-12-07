@@ -16,6 +16,8 @@ Fixes:
   location fix put the iPhone; until it knows, nothing changes. GPX files are converted both
   ways, and Coordinates in China in Settings chooses whether typed, pasted and shown
   coordinates there are GPS or Chinese map coordinates
+- Favorites in iCloud: a device that turned it on before the others no longer undoes the first
+  rename or deletion made on another device
 
 ## 1.0 (13), not released yet
 
