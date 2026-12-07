@@ -650,8 +650,10 @@ final class SimulationSession: ObservableObject {
         // time out. Dropping the link and stopping the tunnel ends the simulation on the device.
         if busy || state.isReconnecting || link.isStuck {
             replaceLink(link.isStuck ? "device did not respond, connection replaced" : "connection dropped to clear")
+            // Another app's VPN stays on; the simulation ends once the dropped connection closes.
+            let otherVPN = tunnel.usingOtherVPN
             await tunnel.stop()
-            write("cleared, tunnel stopped")
+            write(otherVPN ? "cleared, connection dropped, the other app's VPN stays on" : "cleared, tunnel stopped")
             return true
         }
         let started = generation
@@ -1202,10 +1204,11 @@ final class SimulationSession: ObservableObject {
         let defaults = UserDefaults.standard
         let hostname = Self.setting(SettingsKey.hostname, default: Defaults.hostname) == Defaults.hostname ? "default" : "custom"
         let portSetting = Self.setting(SettingsKey.port, default: "").isEmpty ? "auto" : "manual"
+        let otherVPN = tunnel.usingOtherVPN ? ", using the loopback VPN of another app" : ""
         let now = Date()
         return [
             "state \(stateText), port \(port.map { "\($0)" } ?? "-"), link \(linkOpen ? "open" : "closed"), "
-                + "busy \(busy), clearing \(clearing), preview \(isPreview)",
+                + "busy \(busy), clearing \(clearing), preview \(isPreview)\(otherVPN)",
             "keep-alive \(keepAlive.isRunning ? "on" : "off"), background location \(backgroundDenied ? "denied" : "ok"), "
                 + "last sent \(sentAt.map { "\(Int(now.timeIntervalSince($0))) s ago" } ?? "-"), failed resends \(failedResends)",
             "settings: resend \(defaults.integer(forKey: SettingsKey.resend)) s, keep alive \(defaults.bool(forKey: SettingsKey.keepAlive)), "
@@ -1654,10 +1657,11 @@ final class SimulationSession: ObservableObject {
     }
 
     /// Tries the pairing file against the device, unless a connection is in use.
-    /// After an import: checks only once the VPN configuration exists. Before that the check
-    /// would bring up the iOS prompt, which the setup steps announce for the first Set.
+    /// After an import: checks only once the VPN configuration exists or another app's loopback
+    /// VPN can be used. Before that the check would bring up the iOS prompt, which the setup steps
+    /// announce for the first Set.
     func checkNewPairing() async {
-        guard await tunnel.hasConfiguration() else { return setPairingCheck(.notChecked) }
+        guard await tunnel.startsWithoutPrompt() else { return setPairingCheck(.notChecked) }
         await checkPairing()
     }
 
@@ -1713,11 +1717,12 @@ final class SimulationSession: ObservableObject {
     }
 
     /// Before LocSim adds its VPN configuration: iOS turns off another VPN that is selected, so the
-    /// user is told first, also when the configuration was deleted later. Not needed while it exists.
+    /// user is told first, also when the configuration was deleted later. Not needed while it exists,
+    /// or while another app's loopback VPN is used instead.
     func needsVPNNotice() async -> Bool {
         guard !isSimulated, !tunnel.allowCreate else { return false }
-        let exists = await tunnel.hasConfiguration()
-        return !exists
+        let silent = await tunnel.startsWithoutPrompt()
+        return !silent
     }
 
     /// Continue in the notice: the next tunnel start may add the configuration. A notice that a

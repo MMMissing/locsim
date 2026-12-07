@@ -11,6 +11,8 @@ New:
 - Import Disk Image in Settings: the Developer Disk Image can come from a Mac with Xcode
   (the Restore folder in /Library/Developer/DeveloperDiskImages/iOS_DDI) instead of the
   download from GitHub; Remove Imported Disk Image goes back to the download
+- When StosVPN or LocalDevVPN is connected, LocSim uses it instead of turning it off for its
+  own VPN
 
 Fixes:
 
