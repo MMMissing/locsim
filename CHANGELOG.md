@@ -16,6 +16,9 @@ Fixes:
   location fix put the iPhone; until it knows, nothing changes. GPX files are converted both
   ways, and Coordinates in China in Settings chooses whether typed, pasted and shown
   coordinates there are GPS or Chinese map coordinates
+- On an iPhone in China, where Apple Maps finds routes only within mainland China, a route to
+  or from elsewhere says so instead of only "No route found"; a failed route search is logged
+  with its reason
 
 ## 1.0 (13), not released yet
 

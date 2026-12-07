@@ -228,7 +228,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Apple Maps in China finds routes only within mainland China. Try Straight Line.",
       "comment": "Route sheet: no route, on an iPhone in China, with a point outside mainland China (Hong Kong, Macau, Taiwan and other countries are outside)",
-      "translation": "En Chine, Plans ne trouve des itinéraires qu’en Chine continentale. Essayez « Ligne droite »."
+      "translation": "En Chine, Plans d’Apple ne trouve des itinéraires qu’en Chine continentale. Essayez « Ligne droite »."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
