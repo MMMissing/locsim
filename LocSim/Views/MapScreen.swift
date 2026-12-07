@@ -489,7 +489,7 @@ struct MapScreen: View {
             let accepted = surveyAccepted
             surveyAccepted = false
             // A request from outside or a question that waited goes first.
-            if accepted, deferredRequest == nil, deferredQuestion == nil {
+            if accepted, deferredRequest == nil, deferredQuestion == nil, !somethingShown {
                 showSurvey = true
             } else {
                 runDeferredRequest()
@@ -1804,6 +1804,12 @@ struct MapScreen: View {
     }
 
     private func handle(_ kind: ExternalRequests.Kind) {
+        // Closing the survey while it sends would hide whether the answers arrived. The request
+        // runs when the survey or Settings is closed.
+        if Survey.isSending {
+            deferredRequest = kind
+            return
+        }
         // Settings and Favorites would hide the map and the search field. The request waits until
         // the sheet has closed: a setup sheet opened while another one closes would not appear.
         // A request that arrives while the sheet is still closing replaces the waiting one.
@@ -1906,7 +1912,9 @@ struct MapScreen: View {
     /// field or a route. A sheet or alert that opens meanwhile cancels it.
     private func inviteToSurveySoon() {
         surveyInvite?.cancel()
-        guard Survey.isDue, !somethingShown else { return }
+        // Whether it is due is asked after the wait: the session count of a return to the app may
+        // only be raised after this runs.
+        guard Survey.isOpen, !somethingShown else { return }
         Survey.inviteNote = "waiting"
         surveyInvite = Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))

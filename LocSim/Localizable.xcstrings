@@ -3487,7 +3487,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez toutes les réponses qui s’appliquent."
+            "value" : "Plusieurs réponses possibles."
           }
         },
         "it" : {
@@ -5729,6 +5729,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要删除 DDI 文件吗？"
+          }
+        }
+      }
+    },
+    "Deleted Within 90 Days" : {
+      "comment" : "Survey invitation: point about how long answers are kept",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach spätestens 90 Tagen gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminan en 90 días como máximo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimées sous 90 jours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellate entro 90 giorni"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binnen 90 dagen verwijderd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluídas em até 90 dias"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 天内删除"
           }
         }
       }
@@ -8457,13 +8504,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comment cela fonctionne-t-il pour vous ?"
+            "value" : "Est-ce que cela fonctionne bien chez vous ?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quanto funziona bene per te?"
+            "value" : "Come ti trovi con le funzioni?"
           }
         },
         "nl" : {
@@ -8475,7 +8522,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como funciona para você?"
+            "value" : "Como está funcionando para você?"
           }
         },
         "zh-Hans" : {
@@ -9554,53 +9601,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在后台保持位置"
-          }
-        }
-      }
-    },
-    "Kept 90 Days at Most" : {
-      "comment" : "Survey invitation: point about how long answers are kept",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höchstens 90 Tage gespeichert"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se guardan 90 días como máximo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conservées 90 jours au plus"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conservate al massimo 90 giorni"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hooguit 90 dagen bewaard"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardadas por no máximo 90 dias"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多保存 90 天"
           }
         }
       }
@@ -12029,7 +12029,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version, Sprache und eine Zufallszahl, die nur für die Umfrage erzeugt wird. Bitte gib im freien Text keine personenbezogenen Daten ein."
+            "value" : "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version, Sprache und eine Zufallszahl, die nur für die Umfrage erzeugt wird. Bitte gib im Freitext keine personenbezogenen Daten ein."
           }
         },
         "es" : {
@@ -13046,54 +13046,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仅在免费时"
-          }
-        }
-      }
-    },
-    "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey." : {
-      "comment" : "Survey: below the last question",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version, Sprache und einer Zufallszahl, die nur für die Umfrage erzeugt wird."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus respuestas solo se envían cuando tocas “Enviar”, con la versión de la app, el modelo de iPhone, la versión de iOS, el idioma y un número aleatorio creado solo para la encuesta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos réponses ne sont envoyées que lorsque vous touchez « Envoyer », avec la version de l’app, le modèle d’iPhone, la version d’iOS, la langue et un nombre aléatoire créé uniquement pour le sondage."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le tue risposte vengono inviate solo quando tocchi “Invia”, con versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pas als je op ‘Verstuur’ tikt, worden je antwoorden verstuurd, met de appversie, het iPhone-model, de iOS-versie, de taal en een willekeurig getal dat alleen voor de enquête wordt gemaakt."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas respostas só são enviadas quando você toca em “Enviar”, com a versão do app, o modelo do iPhone, a versão do iOS, o idioma e um número aleatório criado só para a pesquisa."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
+            "value" : "只接受免费"
           }
         }
       }
@@ -21889,7 +21842,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voluntario"
+            "value" : "Participación voluntaria"
           }
         },
         "fr" : {
@@ -21901,7 +21854,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volontario"
+            "value" : "Partecipazione volontaria"
           }
         },
         "nl" : {
@@ -21913,7 +21866,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voluntário"
+            "value" : "Participação voluntária"
           }
         },
         "zh-Hans" : {
@@ -22269,7 +22222,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qu’aimeriez-vous d’autre ?"
+            "value" : "Que souhaiteriez-vous d’autre ?"
           }
         },
         "it" : {
@@ -22287,7 +22240,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O que mais você gostaria?"
+            "value" : "O que mais você gostaria de ter?"
           }
         },
         "zh-Hans" : {
@@ -22363,7 +22316,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qu’aimeriez-vous ?"
+            "value" : "Que souhaiteriez-vous ?"
           }
         },
         "it" : {
@@ -22381,7 +22334,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O que você gostaria?"
+            "value" : "O que você gostaria de ter?"
           }
         },
         "zh-Hans" : {
@@ -22544,13 +22497,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Qué idiomas te gustaría?"
+            "value" : "¿Qué idiomas te gustaría tener?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelles langues aimeriez-vous ?"
+            "value" : "Quelles langues souhaiteriez-vous ?"
           }
         },
         "it" : {
@@ -22568,7 +22521,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quais idiomas você gostaria?"
+            "value" : "Quais idiomas você gostaria de ter?"
           }
         },
         "zh-Hans" : {
@@ -22948,6 +22901,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你也可以轻点“清除”重试。"
+          }
+        }
+      }
+    },
+    "Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey." : {
+      "comment" : "Survey: below the last question",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version, Sprache und einer Zufallszahl, die nur für die Umfrage erzeugt wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus respuestas solo se envían cuando tocas “Enviar”, con la versión de la app, el modelo de iPhone, la versión de iOS, el idioma y un número aleatorio creado solo para la encuesta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos réponses ne sont envoyées que lorsque vous touchez « Envoyer », avec la version de l’app, le modèle d’iPhone, la version d’iOS, la langue et un nombre aléatoire créé uniquement pour le sondage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue risposte vengono inviate solo quando tocchi “Invia”, con versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas als je op ‘Verstuur’ tikt, worden je antwoorden verstuurd, met de appversie, het iPhone-model, de iOS-versie, de taal en een willekeurig getal dat alleen voor de enquête wordt gemaakt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas respostas só são enviadas quando você toca em “Enviar”, com a versão do app, o modelo do iPhone, a versão do iOS, o idioma e um número aleatório criado só para a pesquisa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你轻点“发送”后，你的回答才会连同 App 版本、iPhone 机型、iOS 版本、语言和仅为本问卷生成的随机数一起发送。"
           }
         }
       }

@@ -44,7 +44,7 @@ struct SurveyInviteView: View {
                           "Nothing is sent until you tap Send after the last question. By sending, you agree that your answers are processed as described here and in the privacy policy. You can withdraw your consent at any time.")
                     point("eye.slash.fill", .indigo, "Without Your Name",
                           "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.")
-                    point("calendar.badge.clock", .orange, "Kept 90 Days at Most",
+                    point("calendar.badge.clock", .orange, "Deleted Within 90 Days",
                           "Each answer is deleted after 90 days at the latest, and all of them when LocSim comes to the App Store. Your IP address is not stored with the answers.")
                 }
                 Button {
