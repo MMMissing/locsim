@@ -164,6 +164,6 @@ struct AppError: Error, Equatable {
 
     private static var rejectedEntry: Entry {
         (rejectedCode, String(localized: "Pairing rejected"),
-         String(localized: "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after an iOS update."))
+         String(localized: "The device did not accept the pairing file. Check that the hostname in LocSim's settings matches the one used by the setup script, or create a new file, for example after the iPhone was reset."))
     }
 }
