@@ -28,29 +28,24 @@ enum Survey {
 
     private static var offeredThisLaunch = false
 
-    /// The invitation shows by itself once per installation, after a location was set: right after
-    /// What's New, or else in a later session than What's New.
-    static func isDue(afterWhatsNew: Bool) -> Bool {
+    /// The invitation shows by itself once per installation, after a location was set: after What's
+    /// New, or in a later session. Builds run from Xcode invite on every launch.
+    static var isDue: Bool {
         guard isOpen, !offeredThisLaunch else { return false }
         if canSendAgain { return true }
         return !defaults.bool(forKey: SettingsKey.surveyOffered) && LastCoordinate.isSaved
-            && (afterWhatsNew || WhatsNew.sessions >= 2)
+            && (WhatsNew.shownThisLaunch || WhatsNew.sessions >= 2)
     }
 
     static func markOffered() {
         offeredThisLaunch = true
-        defaults.set(true, forKey: SettingsKey.surveyOffered)
+        // A build run from Xcode shares its data with the TestFlight build on the same iPhone; its
+        // invitations and sends must not count there.
+        if !canSendAgain { defaults.set(true, forKey: SettingsKey.surveyOffered) }
     }
 
-    /// Taking part. A build run from Xcode that sent already starts over, as a new installation.
-    static func begin() {
-        guard canSendAgain, isSent else { return }
-        for key in [SettingsKey.surveySent, SettingsKey.surveySender, SettingsKey.surveyDraft] {
-            defaults.removeObject(forKey: key)
-        }
-    }
-
-    /// Random and only for this survey: the server takes one set of answers per installation.
+    /// Random and only for this survey: the server takes one set of answers per installation. It
+    /// is deleted once the answers are sent, so nothing on the iPhone points to them any more.
     static var sender: String {
         if let id = defaults.string(forKey: SettingsKey.surveySender) { return id }
         let id = UUID().uuidString.lowercased()
@@ -70,7 +65,8 @@ enum Survey {
     }
 
     enum Outcome {
-        case sent, closed, failed
+        /// `alreadySent`: this iPhone or installation sent before, nothing new was stored.
+        case sent, alreadySent, closed, failed
     }
 
     /// Sends the answers once. The server also answers "sent" when it has this installation's answers already.
@@ -81,8 +77,7 @@ enum Survey {
         guard DCDevice.current.isSupported, let token = try? await DCDevice.current.generateToken() else {
             return .failed
         }
-        var trimmed = answers
-        trimmed.feedback = String(answers.feedback.trimmingCharacters(in: .whitespacesAndNewlines).prefix(SurveyAnswers.feedbackLimit))
+        let trimmed = answers.forSending
         let payload = Payload(
             sender: sender, app: AppLinks.version, device: AppError.model, ios: iOSVersion,
             language: Bundle.main.preferredLocalizations.first ?? "en", test: isXcodeBuild,
@@ -95,11 +90,11 @@ enum Survey {
         guard let (_, response) = try? await URLSession.shared.data(for: request),
               let status = (response as? HTTPURLResponse)?.statusCode else { return .failed }
         switch status {
-        // 409: this iPhone or installation sent before.
         case 200, 201, 409:
-            defaults.set(true, forKey: SettingsKey.surveySent)
+            if !canSendAgain { defaults.set(true, forKey: SettingsKey.surveySent) }
             defaults.removeObject(forKey: SettingsKey.surveyDraft)
-            return .sent
+            defaults.removeObject(forKey: SettingsKey.surveySender)
+            return status == 409 ? .alreadySent : .sent
         case 410:
             defaults.set(true, forKey: SettingsKey.surveyClosed)
             return .closed
@@ -116,9 +111,13 @@ enum Survey {
         }
     }
 
+    /// What became of the last invitation this launch, for the debug screen.
+    static var inviteNote = "not checked"
+
     static var debugLine: String {
         "survey: " + (isSent ? "sent" : isOpen ? "open" : "closed")
             + (defaults.bool(forKey: SettingsKey.surveyOffered) ? ", offered" : ", not offered")
+            + ", invitation " + inviteNote
     }
 
     /// Answers from builds run from Xcode are marked, so they can be left out.
@@ -151,19 +150,65 @@ enum Survey {
 /// The answers, by the keys the server knows (`site/src/survey.mjs`). Every question is optional.
 struct SurveyAnswers: Codable, Equatable {
     var uses: [String] = []
+    /// Own words after "Something else".
+    var usesOther = ""
     var setup: String?
+    /// Own words after "I needed help".
+    var setupHelp = ""
     var hardest: String?
     /// Stars from 1 to 5; 0 is "not used".
     var ratings: [String: Int] = [:]
     var price: String?
     var wish: String?
+    /// The languages after "More languages", or own words after "Something else".
+    var wishText = ""
     var feedback = ""
 
     static let feedbackLimit = 1000
+    static let shortTextLimit = 300
+    static let wishesWithText = ["languages", "other"]
+
+    init() {}
+
+    // A draft from an earlier build may lack newer keys; it is kept anyway.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        uses = try c.decodeIfPresent([String].self, forKey: .uses) ?? []
+        usesOther = try c.decodeIfPresent(String.self, forKey: .usesOther) ?? ""
+        setup = try c.decodeIfPresent(String.self, forKey: .setup)
+        setupHelp = try c.decodeIfPresent(String.self, forKey: .setupHelp) ?? ""
+        hardest = try c.decodeIfPresent(String.self, forKey: .hardest)
+        ratings = (try? c.decodeIfPresent([String: Int].self, forKey: .ratings)) ?? [:]
+        price = try c.decodeIfPresent(String.self, forKey: .price)
+        wish = try c.decodeIfPresent(String.self, forKey: .wish)
+        wishText = try c.decodeIfPresent(String.self, forKey: .wishText) ?? ""
+        feedback = try c.decodeIfPresent(String.self, forKey: .feedback) ?? ""
+    }
 
     var isEmpty: Bool {
-        uses.isEmpty && setup == nil && hardest == nil && ratings.isEmpty && price == nil && wish == nil
-            && feedback.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let sent = forSending
+        return sent.uses.isEmpty && sent.setup == nil && sent.hardest == nil && sent.ratings.isEmpty && sent.price == nil
+            && sent.wish == nil && sent.usesOther.isEmpty && sent.setupHelp.isEmpty && sent.wishText.isEmpty
+            && sent.feedback.isEmpty
+    }
+
+    /// The same choices, apart from what is typed: for the haptic feedback on a choice.
+    func sameChoices(as other: SurveyAnswers) -> Bool {
+        uses == other.uses && setup == other.setup && hardest == other.hardest && ratings == other.ratings
+            && price == other.price && wish == other.wish
+    }
+
+    /// Texts trimmed and within their limits; own words only if their choice is still made.
+    var forSending: SurveyAnswers {
+        func clean(_ text: String, _ limit: Int) -> String {
+            String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
+        }
+        var sent = self
+        sent.usesOther = uses.contains("other") ? clean(usesOther, Self.shortTextLimit) : ""
+        sent.setupHelp = setup == "help" ? clean(setupHelp, Self.shortTextLimit) : ""
+        sent.wishText = Self.wishesWithText.contains(wish ?? "") ? clean(wishText, Self.shortTextLimit) : ""
+        sent.feedback = clean(feedback, Self.feedbackLimit)
+        return sent
     }
 }
 
@@ -189,13 +234,13 @@ enum SurveyQuestions {
          Option("testing", String(localized: "Testing apps or websites"), "hammer.fill", .gray),
          Option("social", String(localized: "Social or dating apps"), "person.2.fill", .pink),
          Option("privacy", String(localized: "Privacy"), "hand.raised.fill", .blue),
-         Option("other", String(localized: "Something else"), "ellipsis", .secondary)]
+         Option("other", String(localized: "Something else"), "ellipsis", .gray)]
     }
 
     static var setup: [Option] {
         [Option("easy", String(localized: "Easy"), "face.smiling.inverse", .green),
-         Option("effort", String(localized: "Took some effort"), "clock.fill", .yellow),
-         Option("hard", String(localized: "Hard, but I made it"), "figure.climbing", .orange),
+         Option("effort", String(localized: "Took some effort"), "clock.fill", .orange),
+         Option("hard", String(localized: "Hard, but I made it"), "figure.climbing", .red),
          Option("help", String(localized: "I needed help"), "questionmark.bubble.fill", .blue)]
     }
 
@@ -209,7 +254,7 @@ enum SurveyQuestions {
 
     static var rated: [Option] {
         [Option("setLocation", String(localized: "Setting a location"), "mappin.and.ellipse", .red),
-         Option("background", String(localized: "Keeping it in the background"), "clock.arrow.circlepath", .indigo),
+         Option("background", String(localized: "Keeping the location in the background"), "clock.arrow.circlepath", .indigo),
          Option("routes", String(localized: "Routes"), "point.topleft.down.to.point.bottomright.curvepath", .blue),
          Option("favorites", String(localized: "Favorites"), "list.star", .orange),
          Option("gpx", String(localized: "GPX files"), "doc.text.fill", .teal),
@@ -228,9 +273,9 @@ enum SurveyQuestions {
     static var wish: [Option] {
         [Option("drawnRoutes", String(localized: "Routes drawn on the map"), "scribble.variable", .blue),
          Option("savedRoutes", String(localized: "Saved routes to play again"), "bookmark.fill", .orange),
-         Option("joystick", String(localized: "A joystick to walk around"), "dpad.fill", .purple),
+         Option("languages", String(localized: "More languages"), "character.bubble.fill", .purple),
          Option("ipad", String(localized: "iPad layout"), "ipad", .gray),
-         Option("other", String(localized: "Something else"), "ellipsis", .secondary)]
+         Option("other", String(localized: "Something else"), "ellipsis", .gray)]
     }
 
     /// About 3 and 6 euros in the person's currency, rounded to amounts people know from stores.

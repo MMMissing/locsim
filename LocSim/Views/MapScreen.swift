@@ -29,6 +29,8 @@ struct MapScreen: View {
     @State private var showSurvey = false
     /// Take Part in the invitation: the questions open once it has closed.
     @State private var surveyAccepted = false
+    /// The pending invitation; any sheet or alert that opens cancels it.
+    @State private var surveyInvite: Task<Void, Never>?
     @State private var showFavorites = false
     @State private var favoritePick: Favorite?
     @ObservedObject private var gpx = GPXImport.shared
@@ -137,7 +139,7 @@ struct MapScreen: View {
                 if session.targetName == nil { session.targetName = session.knownName(for: session.target) }
                 showRealPositionIfAllowed()
                 MapOffsetProbe.shared.start()
-                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue(); if !showWhatsNew { inviteToSurveySoon() } }
+                if !session.hasPairing { showWelcome = true } else { showWhatsNewIfDue(); inviteToSurveySoon() }
                 askForNotificationsIfFree()
                 showDemo()
             }
@@ -416,10 +418,20 @@ struct MapScreen: View {
                 showRealPositionIfAllowed()
                 MapOffsetProbe.shared.start()
                 inviteToSurveySoon()
+            } else {
+                surveyInvite?.cancel()
             }
             suspendMapInBackground(phase)
         }
         .onChange(of: session.state) { _, _ in showRealPositionIfAllowed() }
+        // A sheet or alert that opens puts the invitation off until it has closed.
+        .onChange(of: somethingShown) { _, shown in
+            if shown {
+                if !showSurveyInvite { surveyInvite?.cancel() }
+            } else {
+                inviteToSurveySoon()
+            }
+        }
         // A Clear from Control Center or a Shortcut ends an open question; its alert goes with it.
         .onChange(of: session.isClearing) { _, clearing in if clearing { question = nil } }
         // A renamed favorite renames the pin on it, unless the pin got its name elsewhere. The
@@ -470,15 +482,14 @@ struct MapScreen: View {
         .sheet(isPresented: $showWhatsNew, onDismiss: {
             askForNotificationsIfFree()
             runDeferredRequest()
-            inviteToSurveySoon(afterWhatsNew: true)
         }) {
             WhatsNewView()
         }
         .sheet(isPresented: $showSurveyInvite, onDismiss: {
             let accepted = surveyAccepted
             surveyAccepted = false
-            // A request from outside closed the invitation: it goes first.
-            if accepted, deferredRequest == nil {
+            // A request from outside or a question that waited goes first.
+            if accepted, deferredRequest == nil, deferredQuestion == nil {
                 showSurvey = true
             } else {
                 runDeferredRequest()
@@ -880,7 +891,8 @@ struct MapScreen: View {
                                 .minimumScaleFactor(0.75)
                         }
                         .lineLimit(1)
-                        .foregroundStyle(Color(uiColor: .placeholderText))
+                        // Stronger than the system's placeholder color, which is hard to read on the map.
+                        .foregroundStyle(.secondary)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                     }
@@ -1888,17 +1900,39 @@ struct MapScreen: View {
         showWhatsNew = true
     }
 
-    /// The survey's invitation, about two seconds after What's New closed or the map came up (see
-    /// Survey.isDue); never over another sheet, a question, the search field or a route.
-    private func inviteToSurveySoon(afterWhatsNew: Bool = false) {
-        guard Survey.isDue(afterWhatsNew: afterWhatsNew) else { return }
-        Task { @MainActor in
+    /// The survey's invitation, about two seconds after the map came up or the last sheet or alert,
+    /// e.g. What's New, closed (see Survey.isDue); never over another sheet, an alert, the search
+    /// field or a route. A sheet or alert that opens meanwhile cancels it.
+    private func inviteToSurveySoon() {
+        surveyInvite?.cancel()
+        guard Survey.isDue, !somethingShown else { return }
+        Survey.inviteNote = "waiting"
+        surveyInvite = Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))
-            guard Survey.isDue(afterWhatsNew: afterWhatsNew), session.hasPairing, scenePhase == .active, !sheetShown,
-                  webPage == nil, question == nil, deferredQuestion == nil, deferredRequest == nil, !searchFocused,
-                  !route.isActive else { return }
+            guard !Task.isCancelled else { return }
+            // The reason stays on the debug screen when the invitation did not show.
+            let blocker: String? = if !Survey.isDue { "not due" }
+                else if !session.hasPairing { "no pairing file" }
+                // The environment's scene phase is the one of when the task started.
+                else if UIApplication.shared.applicationState != .active { "not active" }
+                else if somethingShown { "sheet or alert open" }
+                else if deferredQuestion != nil || deferredRequest != nil { "request waiting" }
+                else if searchFocused { "search field" }
+                else if route.isActive { "route" }
+                else { nil }
+            if let blocker {
+                Survey.inviteNote = "skipped: " + blocker
+                return
+            }
+            Survey.inviteNote = "shown"
             showSurveyInvite = true
         }
+    }
+
+    /// Any sheet or alert of the map screen.
+    private var somethingShown: Bool {
+        sheetShown || question != nil || shownError != nil || vpnNotice || naming || removingFavorite != nil
+            || confirmClearRecents || locationOff || showTimeZoneHelp
     }
 
     /// Once, at launch: after the setup and What's New, so the question does not cover them.
