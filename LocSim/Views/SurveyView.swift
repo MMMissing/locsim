@@ -11,6 +11,8 @@ struct SurveyView: View {
     @State private var step = Page.uses
     @State private var forward = true
     @State private var sending = false
+    /// While a page slides in: a quick second tap on Next must not send from the last page unseen.
+    @State private var moving = false
     @State private var outcome: Survey.Outcome?
     @State private var success = 0
     @FocusState private var writing: Bool
@@ -133,7 +135,7 @@ struct SurveyView: View {
                 textField($answers.feedback, limit: SurveyAnswers.feedbackLimit)
                 (answers.isEmpty
                     ? Text("Answer at least one question to send.")
-                    : Text("Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey."))
+                    : Text("Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -366,7 +368,7 @@ struct SurveyView: View {
                     .padding(.vertical, 6)
                 }
                 .primaryButton()
-                .disabled(sending || (step == .feedback && answers.isEmpty))
+                .disabled(sending || moving || (step == .feedback && answers.isEmpty))
             }
         }
         .padding()
@@ -411,10 +413,12 @@ struct SurveyView: View {
         if outcome == .failed { outcome = nil }
         // The direction first, so the page that leaves slides the right way.
         forward = offset > 0
+        moving = true
         Task { @MainActor in
             withAnimation(.snappy) { step = page }
             // VoiceOver reads the new question instead of staying on the button.
             try? await Task.sleep(for: .milliseconds(400))
+            moving = false
             headingFocused = true
         }
     }

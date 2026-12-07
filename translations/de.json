@@ -705,6 +705,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Deleted Within 90 Days",
+      "comment": "Survey invitation: point about how long answers are kept",
+      "translation": "Nach spätestens 90 Tagen gelöscht"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Developer Disk Image",
       "translation": "Developer Disk Image"
     },
@@ -1168,12 +1174,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Kept 90 Days at Most",
-      "comment": "Survey invitation: point about how long answers are kept",
-      "translation": "Höchstens 90 Tage gespeichert"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Kilometers",
       "comment": "Settings, Units: km and km/h",
       "translation": "Kilometer"
@@ -1462,7 +1462,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "No name, email address, location or device identifier. Sent along are the app version, iPhone model, iOS version, language and a random number made only for the survey. Please don't enter personal data in the free text.",
       "comment": "Survey invitation: what is sent",
-      "translation": "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version, Sprache und eine Zufallszahl, die nur für die Umfrage erzeugt wird. Bitte gib im freien Text keine personenbezogenen Daten ein."
+      "translation": "Kein Name, keine E-Mail-Adresse, kein Standort und keine Gerätekennung. Mitgeschickt werden App-Version, iPhone-Modell, iOS-Version, Sprache und eine Zufallszahl, die nur für die Umfrage erzeugt wird. Bitte gib im Freitext keine personenbezogenen Daten ein."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1583,12 +1583,6 @@
       "english": "Only if it's free",
       "comment": "Survey: answer to “Would you pay for LocSim in the App Store?”",
       "translation": "Nur wenn es kostenlos ist"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
-      "comment": "Survey: below the last question",
-      "translation": "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version, Sprache und einer Zufallszahl, die nur für die Umfrage erzeugt wird."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2782,6 +2776,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You can also tap Clear to try again.",
       "translation": "Du kannst es auch mit „Zurücksetzen“ noch einmal versuchen."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
+      "comment": "Survey: below the last question",
+      "translation": "Erst wenn du auf „Senden“ tippst, werden deine Antworten gesendet, mit App-Version, iPhone-Modell, iOS-Version, Sprache und einer Zufallszahl, die nur für die Umfrage erzeugt wird."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

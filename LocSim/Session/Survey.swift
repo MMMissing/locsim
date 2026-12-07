@@ -18,6 +18,16 @@ enum Survey {
 
     static var isSent: Bool { defaults.bool(forKey: SettingsKey.surveySent) }
 
+    /// While answers are on their way: the map waits with requests from widgets and links.
+    private(set) static var isSending = false
+
+    /// After the end, unsent answers and the survey number have no use on the iPhone any more.
+    static func removeLeftovers() {
+        guard Date() >= end || defaults.bool(forKey: SettingsKey.surveyClosed) else { return }
+        defaults.removeObject(forKey: SettingsKey.surveyDraft)
+        defaults.removeObject(forKey: SettingsKey.surveySender)
+    }
+
     /// Builds run from Xcode invite on every launch and can send again, to try it out.
     static var canSendAgain: Bool { isXcodeBuild }
 
@@ -73,6 +83,8 @@ enum Survey {
     /// Sends the answers once. The server also answers "sent" when it has this installation's answers already.
     @MainActor
     static func send(_ answers: SurveyAnswers) async -> Outcome {
+        isSending = true
+        defer { isSending = false }
         // Apple's DeviceCheck lets the server check that this is a real iPhone with LocSim and that it
         // has not sent before. Without a token (Simulator) the server refuses.
         guard DCDevice.current.isSupported, let token = try? await DCDevice.current.generateToken() else {
@@ -98,6 +110,7 @@ enum Survey {
             return status == 409 ? .alreadySent : .sent
         case 410:
             defaults.set(true, forKey: SettingsKey.surveyClosed)
+            removeLeftovers()
             return .closed
         default:
             return .failed
@@ -170,6 +183,14 @@ struct SurveyAnswers: Codable, Equatable {
     static let feedbackLimit = 1000
     static let shortTextLimit = 300
 
+    /// Control and direction characters, which the server removes as well (`site/src/survey.mjs`):
+    /// a text of only these counts as empty here too.
+    private static let removedScalars: Set<Unicode.Scalar> = {
+        let ranges: [ClosedRange<UInt32>] = [0x00...0x08, 0x0B...0x1F, 0x7F...0x9F, 0x61C...0x61C, 0x200E...0x200F,
+                                             0x202A...0x202E, 0x2066...0x2069]
+        return Set(ranges.flatMap { $0 }.compactMap { Unicode.Scalar($0) })
+    }()
+
     init() {}
 
     // A draft from an earlier build may lack newer keys; it is kept anyway.
@@ -204,7 +225,9 @@ struct SurveyAnswers: Codable, Equatable {
     /// Texts trimmed and within their limits; own words only if their choice is still made.
     var forSending: SurveyAnswers {
         func clean(_ text: String, _ limit: Int) -> String {
-            String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
+            let lines = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+            let kept = String(lines.unicodeScalars.filter { !Self.removedScalars.contains($0) })
+            return String(kept.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
         }
         var sent = self
         sent.usesOther = uses.contains("other") ? clean(usesOther, Self.shortTextLimit) : ""

@@ -705,6 +705,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Deleted Within 90 Days",
+      "comment": "Survey invitation: point about how long answers are kept",
+      "translation": "Cancellate entro 90 giorni"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Developer Disk Image",
       "translation": "Developer Disk Image"
     },
@@ -1035,7 +1041,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "How well does it work for you?",
       "comment": "Survey: question; each feature below gets a rating",
-      "translation": "Quanto funziona bene per te?"
+      "translation": "Come ti trovi con le funzioni?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1165,12 +1171,6 @@
       "english": "Keeping the location in the background",
       "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
       "translation": "Mantenere la posizione in background"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Kept 90 Days at Most",
-      "comment": "Survey invitation: point about how long answers are kept",
-      "translation": "Conservate al massimo 90 giorni"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1583,12 +1583,6 @@
       "english": "Only if it's free",
       "comment": "Survey: answer to “Would you pay for LocSim in the App Store?”",
       "translation": "Solo se è gratis"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Only when you tap Send, your answers are sent, with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
-      "comment": "Survey: below the last question",
-      "translation": "Le tue risposte vengono inviate solo quando tocchi “Invia”, con versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2655,7 +2649,7 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Voluntary",
       "comment": "Survey invitation: point about taking part being voluntary",
-      "translation": "Volontario"
+      "translation": "Partecipazione volontaria"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2782,6 +2776,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "You can also tap Clear to try again.",
       "translation": "Puoi anche toccare “Ripristina” per riprovare."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Your answers are sent only when you tap Send, together with the app version, iPhone model, iOS version, language and a random number made only for the survey.",
+      "comment": "Survey: below the last question",
+      "translation": "Le tue risposte vengono inviate solo quando tocchi “Invia”, con versione dell’app, modello di iPhone, versione di iOS, lingua e un numero casuale creato solo per il sondaggio."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
