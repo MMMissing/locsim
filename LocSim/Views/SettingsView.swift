@@ -399,19 +399,22 @@ struct SettingsView: View {
                     .disabled(ddiLoading || session.ddiDownloading)
                 }
             }
-            Button {
-                importingDDI = true
-            } label: {
-                HStack {
-                    item("Import Disk Image…", "square.and.arrow.down.fill", .purple)
-                    if ddiImporting { ProgressView() }
+            // Only while there is none for this iOS version: once downloaded or imported, it is not needed.
+            if ddiImported == nil, !ddiDownloaded {
+                Button {
+                    importingDDI = true
+                } label: {
+                    HStack {
+                        item("Import Disk Image…", "square.and.arrow.down.fill", .purple)
+                        if ddiImporting { ProgressView() }
+                    }
                 }
-            }
-            .disabled(ddiBusy)
-            // Kept off the form, which already has the pairing file importer.
-            .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
-                          allowsMultipleSelection: true) { result in
-                if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
+                .disabled(ddiBusy)
+                // Kept off the form, which already has the pairing file importer.
+                .fileImporter(isPresented: $importingDDI, allowedContentTypes: [.folder, .data],
+                              allowsMultipleSelection: true) { result in
+                    if case .success(let urls) = result, !urls.isEmpty { importDDI(urls) }
+                }
             }
         } header: {
             Text("Developer Disk Image")
@@ -423,7 +426,9 @@ struct SettingsView: View {
                     Text("LocSim uses the imported image instead of downloading it. iOS checks its signature when installing it.")
                 } else {
                     Text("Needed if iOS does not provide it. About 16 MB from GitHub, can be downloaded here in advance.")
-                    Text("Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.")
+                    if !ddiDownloaded {
+                        Text("Or import the Restore folder from /Library/Developer/DeveloperDiskImages/iOS_DDI on a Mac with Xcode.")
+                    }
                 }
             }
         }
