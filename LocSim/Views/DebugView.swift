@@ -48,6 +48,15 @@ struct DebugView: View {
             }
             Section {
                 Button {
+                    Survey.reset()
+                } label: {
+                    Text(verbatim: "Reset survey")
+                }
+            } footer: {
+                Text(verbatim: "Shows the survey again as if it was never offered or sent, with a new sender. Answers sent from a build run from Xcode are marked as test answers.")
+            }
+            Section {
+                Button {
                     Clipboard.copy(lines.joined(separator: "\n"))
                     copied += 1
                     copiedAt = Date()
@@ -74,6 +83,6 @@ struct DebugView: View {
     }
 
     private var lines: [String] {
-        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine]
+        [ProcessStats.appLine, ProcessStats.buildLine, sampler.line] + session.debugLines() + [MapOffset.debugLine, Survey.debugLine]
     }
 }

@@ -81,6 +81,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A joystick to walk around",
+      "comment": "Survey: answer to “What would you like most?”",
+      "translation": "Un joystick para moverse"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "A location is simulated.",
       "comment": "Shortcuts result",
       "translation": "Se está simulando una ubicación."
@@ -129,6 +135,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "A running simulation stops. You need the setup script to create a new one.",
       "translation": "Se detendrá la simulación en curso. Necesitas el script de configuración para crear uno nuevo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "A small subscription",
+      "comment": "Survey: price answer",
+      "translation": "Una suscripción pequeña"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -229,6 +241,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Another VPN is selected",
       "translation": "Hay otra VPN seleccionada"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Anything else?",
+      "comment": "Survey: free text question",
+      "translation": "¿Algo más?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -383,6 +401,12 @@
       "english": "Choose a speed, enter your own, or use Automatic, which goes by the roads it knows. Pause or end the route at any time.",
       "comment": "What's New page: speeds of Move Here; Automatic is the speed option of that name",
       "translation": "Elige una velocidad, introduce la tuya o usa “Automático”, que se guía por las carreteras que conoce. Puedes pausar o terminar la ruta en cualquier momento."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Choose all that apply.",
+      "comment": "Survey: under a question with several answers",
+      "translation": "Elige todas las que correspondan."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -580,6 +604,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Could not send. Check the internet connection and try again.",
+      "comment": "Survey: sending failed",
+      "translation": "No se ha podido enviar. Comprueba la conexión a internet y vuelve a intentarlo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Create the pairing file",
       "translation": "Crear el archivo de emparejamiento"
     },
@@ -587,6 +617,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Created once with the setup script on a computer.",
       "translation": "Se crea una vez con el script de configuración en un ordenador."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Creating the pairing file",
+      "comment": "Survey: answer to “What was the hardest part of the setup?”",
+      "translation": "Crear el archivo de emparejamiento"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -665,6 +701,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Developer Mode",
+      "comment": "Survey: answer to “What was the hardest part of the setup?”; the iOS setting",
+      "translation": "Modo de desarrollador"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Device not reachable",
       "translation": "Dispositivo no accesible"
     },
@@ -738,6 +780,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Easy",
+      "comment": "Survey: answer to “How did the setup go?”",
+      "translation": "Fácil"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Enable Developer Mode",
       "translation": "Activar el modo de desarrollador"
     },
@@ -805,6 +853,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Feedback, problems, ideas",
+      "comment": "Survey: placeholder of the free text field",
+      "translation": "Comentarios, problemas, ideas"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Files",
       "comment": "Developer Disk Image files",
       "translation": "Archivos"
@@ -830,6 +884,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Free up storage on this iPhone, then try again.",
       "translation": "Libera espacio en este iPhone y vuelve a intentarlo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Games",
+      "comment": "Survey: answer to “What do you use LocSim for?”",
+      "translation": "Juegos"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -868,14 +928,32 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "GPX files",
+      "comment": "Survey: feature rated under “How well does it work for you?”",
+      "translation": "Archivos GPX"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Haptics",
       "translation": "Respuesta háptica"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Hard, but I made it",
+      "comment": "Survey: answer to “How did the setup go?”",
+      "translation": "Difícil, pero lo conseguí"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Help",
       "comment": "Settings: header of the section with Support and Questions & Ideas",
       "translation": "Ayuda"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Help shape LocSim before its App Store release: a few short questions, about two minutes. Every question is optional.",
+      "comment": "Survey: introduction",
+      "translation": "Ayuda a dar forma a LocSim antes de su lanzamiento en el App Store: unas pocas preguntas breves, unos dos minutos. Todas las preguntas son opcionales."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -907,9 +985,27 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "How did the setup go?",
+      "comment": "Survey: question",
+      "translation": "¿Qué tal fue la configuración?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "How well does it work for you?",
+      "comment": "Survey: question; each feature below gets a rating",
+      "translation": "¿Qué tal te funciona?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Hybrid",
       "comment": "Map style",
       "translation": "Híbrido"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "I needed help",
+      "comment": "Survey: answer to “How did the setup go?”",
+      "translation": "Necesité ayuda"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -991,6 +1087,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "iPad layout",
+      "comment": "Survey: answer to “What would you like most?”",
+      "translation": "Diseño para iPad"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Is Location Simulated",
       "comment": "Shortcuts action title",
       "translation": "¿Se simula la ubicación?"
@@ -1009,6 +1111,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Keep Location in Background",
       "translation": "Mantener la ubicación en segundo plano"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Keeping it in the background",
+      "comment": "Survey: feature rated under “How well does it work for you?”: the simulated location staying while LocSim is in the background",
+      "translation": "Mantenerla en segundo plano"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1324,6 +1432,24 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Not Now",
+      "comment": "Survey: closes it without answering",
+      "translation": "Ahora no"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Not used",
+      "comment": "Survey: rating of a feature the person does not use",
+      "translation": "No lo uso"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Nothing",
+      "comment": "Survey: answer to “What was the hardest part of the setup?”: nothing was hard",
+      "translation": "Nada"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Nothing to Import",
       "comment": "GPX import: title when the file holds nothing LocSim can use",
       "translation": "Nada que importar"
@@ -1352,9 +1478,33 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Once, more than %@",
+      "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 6 €",
+      "translation": "Una vez, más de %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Once, up to %@",
+      "comment": "Survey: price answer; %@ is an amount in the local currency, e.g. 3 €",
+      "translation": "Una vez, hasta %@"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Only %lld of %lld places fit in Favorites.",
       "comment": "GPX import: the favorites list has a size limit, e.g. Only 40 of 120 places fit in Favorites.",
       "translation": "Solo caben %lld de %lld lugares en favoritos."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Only if it's free",
+      "comment": "Survey: answer to “Would you pay for LocSim in the App Store?”",
+      "translation": "Solo si es gratis"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Only when you tap Send, your answers go to locsim.rockykln.com without your name, together with the app version, iPhone model, iOS version and language. They are kept 90 days at most.",
+      "comment": "Survey: what is sent; “Send” is the button at the end",
+      "translation": "Solo cuando tocas “Enviar”, tus respuestas se envían sin tu nombre a locsim.rockykln.com, junto con la versión de la app, el modelo de iPhone, la versión de iOS y el idioma. Se guardan 90 días como máximo."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1521,6 +1671,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Please don't enter personal data.",
+      "comment": "Survey: under the free text field",
+      "translation": "No introduzcas datos personales."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Port",
       "translation": "Puerto"
     },
@@ -1544,6 +1700,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Preview: the location of this iPhone does not change.",
       "translation": "Vista previa: la ubicación de este iPhone no cambia."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Privacy",
+      "comment": "Survey: answer to “What do you use LocSim for?”",
+      "translation": "Privacidad"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1747,6 +1909,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes",
+      "comment": "Survey: feature rated under “How well does it work for you?”",
+      "translation": "Rutas"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Routes can be up to %@ long.",
       "comment": "Route sheet: the route is longer than allowed, e.g. 100 km",
       "translation": "Las rutas pueden tener como máximo %@."
@@ -1756,6 +1924,12 @@
       "english": "Routes can move again. Open LocSim to go on.",
       "comment": "Notification text after Break Over",
       "translation": "Las rutas pueden volver a moverse. Abre LocSim para continuar."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Routes drawn on the map",
+      "comment": "Survey: answer to “What would you like most?”",
+      "translation": "Rutas dibujadas en el mapa"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1807,6 +1981,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Saved routes to play again",
+      "comment": "Survey: answer to “What would you like most?”",
+      "translation": "Rutas guardadas para reproducir de nuevo"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Search",
       "comment": "Shortest search placeholder, for large text in the narrow sidebar",
       "translation": "Buscar"
@@ -1823,8 +2003,20 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Send",
+      "comment": "Survey: sends the answers",
+      "translation": "Enviar"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Sending the location failed. Tap Set Location to try again.",
       "translation": "No se ha podido enviar la ubicación. Toca “Establecer ubicación” para volver a intentarlo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Sent",
+      "comment": "Survey: VoiceOver announcement after sending",
+      "translation": "Enviado"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1883,6 +2075,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Set on Selection",
       "translation": "Establecer al seleccionar"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Setting a location",
+      "comment": "Survey: feature rated under “How well does it work for you?”",
+      "translation": "Establecer una ubicación"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1956,6 +2154,18 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Social or dating apps",
+      "comment": "Survey: answer to “What do you use LocSim for?”",
+      "translation": "Redes sociales o apps de citas"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Something else",
+      "comment": "Survey: answer “other” to a question",
+      "translation": "Otra cosa"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Speed",
       "comment": "Route sheet section, route speed menu and its alert",
       "translation": "Velocidad"
@@ -2019,8 +2229,26 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Survey",
+      "comment": "Title of the survey and its row in Settings",
+      "translation": "Encuesta"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Tap Set Location to connect again.",
       "translation": "Toca “Establecer ubicación” para volver a conectar."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Testing apps or websites",
+      "comment": "Survey: answer to “What do you use LocSim for?”",
+      "translation": "Probar apps o sitios web"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Thank you! Your answers were sent.",
+      "comment": "Survey: after sending",
+      "translation": "¡Gracias! Tus respuestas se han enviado."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2031,6 +2259,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "The connection to the device closed. Check Wi-Fi. LocSim reconnects on its own while a location is active.",
       "translation": "Se ha cerrado la conexión con el dispositivo. Comprueba la conexión Wi-Fi. LocSim se vuelve a conectar automáticamente mientras haya una ubicación activa."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The Developer Disk Image",
+      "comment": "Survey: answer to “What was the hardest part of the setup?”",
+      "translation": "La Developer Disk Image"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2137,6 +2371,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The survey has ended. Thank you for your interest.",
+      "comment": "Survey: the server no longer takes answers",
+      "translation": "La encuesta ha terminado. Gracias por tu interés."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "The time zone changed to %@ with the simulated place. Tap for details.",
       "comment": "Notice on the map; %@ is a time zone name such as Central European Time",
       "translation": "Nueva zona horaria con el lugar simulado: %@. Toca para ver detalles."
@@ -2146,6 +2386,12 @@
       "english": "The time zone follows the simulated place and is now %@. To keep the real time zone, turn off Settings > Privacy & Security > Location Services > System Services > Setting Time Zone.",
       "comment": "Notification text and alert message; %@ is a time zone name. The path names the iOS Settings screens in the user's language.",
       "translation": "La zona horaria sigue al lugar simulado: %@. Para mantener la zona horaria real, desactiva Ajustes > Privacidad y seguridad > Localización > Servicios del sistema > Ajuste de zona horaria."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "The Wi-Fi connection",
+      "comment": "Survey: answer to “What was the hardest part of the setup?”",
+      "translation": "La conexión Wi-Fi"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2199,6 +2445,12 @@
       "english": "To go on, turn on Keep Location in Background in Settings.",
       "comment": "Route bar, paused route: Resume needs this setting of LocSim (same name as there)",
       "translation": "Para continuar, activa “Mantener la ubicación en segundo plano” en Ajustes."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Took some effort",
+      "comment": "Survey: answer to “How did the setup go?”",
+      "translation": "Costó algo de esfuerzo"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2303,6 +2555,24 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What do you use LocSim for?",
+      "comment": "Survey: question",
+      "translation": "¿Para qué usas LocSim?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What was the hardest part of the setup?",
+      "comment": "Survey: question",
+      "translation": "¿Qué fue lo más difícil de la configuración?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "What would you like most?",
+      "comment": "Survey: question about the most wanted feature",
+      "translation": "¿Qué te gustaría más?"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "What's New",
       "comment": "Settings row and title of the page with the new features of this version",
       "translation": "Novedades"
@@ -2320,6 +2590,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Widgets and Shortcuts",
+      "comment": "Survey: feature rated under “How well does it work for you?”",
+      "translation": "Widgets y Atajos"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "With a location set, drop a pin and tap Move Here. The location moves there in a straight line or along roads, by car or on foot.",
       "comment": "What's New page: the Move Here button; use the same button name as there",
       "translation": "Con una ubicación establecida, marca otro lugar y toca “Mover aquí”. La ubicación se mueve hasta allí en línea recta o por carretera, en coche o a pie."
@@ -2328,6 +2604,30 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "Without location access, the simulation stops in the background. Tap to allow.",
       "translation": "Sin acceso a la ubicación, la simulación se detiene en segundo plano. Toca para permitirlo."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Works mostly",
+      "comment": "Survey: rating of a feature",
+      "translation": "Funciona casi siempre"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Works poorly",
+      "comment": "Survey: rating of a feature",
+      "translation": "Funciona mal"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Works well",
+      "comment": "Survey: rating of a feature",
+      "translation": "Funciona bien"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Would you pay for LocSim in the App Store?",
+      "comment": "Survey: question",
+      "translation": "¿Pagarías por LocSim en el App Store?"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

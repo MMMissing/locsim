@@ -13,6 +13,12 @@ New:
   download from GitHub; Remove Imported Disk Image goes back to the download
 - When StosVPN or LocalDevVPN is connected, LocSim uses it instead of turning it off for its
   own VPN
+- A survey before the App Store release: it opens once by itself and stays at the top of
+  Settings until it is sent or ends on 31 January 2027. Every question is optional; the answers
+  go to locsim.rockykln.com without a name, with the app version, iPhone model, iOS version and
+  language, and are kept 90 days at most
+- The website button opens locsim.rockykln.com directly, no longer through
+  locsim-app.rockykln.com
 
 Fixes:
 
