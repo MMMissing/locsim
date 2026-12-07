@@ -1191,12 +1191,6 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Maps in China",
-      "comment": "What's New: title of the row about map positions in mainland China",
-      "translation": "Karten in China"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.",
       "comment": "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
       "translation": "Karten in Festlandchina zeigen Orte 100 bis 700 m neben ihrer GPS-Position. Hier stellst du ein, welche der beiden eingegebene, eingefügte und angezeigte Koordinaten verwenden. Orte, die du auf der Karte wählst oder suchst, werden automatisch umgerechnet."
@@ -1350,12 +1344,6 @@
       "english": "On Foot",
       "comment": "Route sheet: the route follows paths for walking",
       "translation": "Zu Fuß"
-    },
-    {
-      "catalog": "LocSim/Localizable.xcstrings",
-      "english": "On iPhones in mainland China, Apple Maps shows places a few hundred meters from their GPS position. With location access, LocSim notices this and sets the location where the map shows it.",
-      "comment": "What's New: map positions in mainland China (GCJ-02) are converted",
-      "translation": "Auf iPhones in Festlandchina zeigt Apple Karten Orte einige hundert Meter neben ihrer GPS-Position. Mit Standortzugriff erkennt LocSim das und setzt den Standort an die Stelle, die die Karte zeigt."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",

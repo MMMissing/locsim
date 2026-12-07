@@ -140,8 +140,6 @@ struct WhatsNewView: View {
     }
 
     private static let items = [
-        Item(version: 3, title: "Maps in China", symbol: "map.fill", color: .red,
-             text: "On iPhones in mainland China, Apple Maps shows places a few hundred meters from their GPS position. With location access, LocSim notices this and sets the location where the map shows it."),
         Item(version: 3, title: "Disk Image from a Mac", symbol: "externaldrive.fill.badge.plus", color: .gray,
              text: "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings."),
         Item(version: 3, title: "StosVPN and LocalDevVPN", symbol: "network", color: .teal,

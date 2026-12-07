@@ -9868,53 +9868,6 @@
         }
       }
     },
-    "Maps in China" : {
-      "comment" : "What's New: title of the row about map positions in mainland China",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karten in China"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mapas en China"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartes en Chine"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mappe in Cina"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaarten in China"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mapas na China"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "中国大陆地图"
-          }
-        }
-      }
-    },
     "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically." : {
       "comment" : "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
       "localizations" : {
@@ -11215,53 +11168,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "步行"
-          }
-        }
-      }
-    },
-    "On iPhones in mainland China, Apple Maps shows places a few hundred meters from their GPS position. With location access, LocSim notices this and sets the location where the map shows it." : {
-      "comment" : "What's New: map positions in mainland China (GCJ-02) are converted",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf iPhones in Festlandchina zeigt Apple Karten Orte einige hundert Meter neben ihrer GPS-Position. Mit Standortzugriff erkennt LocSim das und setzt den Standort an die Stelle, die die Karte zeigt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En los iPhone de China continental, Mapas de Apple muestra los lugares a unos cientos de metros de su posición GPS. Con acceso a la ubicación, LocSim lo detecta y establece la ubicación donde la muestra el mapa."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sur les iPhone en Chine continentale, Plans d’Apple affiche les lieux à quelques centaines de mètres de leur position GPS. Avec l’accès à la position, LocSim le détecte et définit la position là où la carte l’affiche."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sugli iPhone nella Cina continentale, Mappe di Apple mostra i luoghi a qualche centinaio di metri dalla loro posizione GPS. Con l’accesso alla posizione, LocSim se ne accorge e imposta la posizione dove la mostra la mappa."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Op iPhones op het Chinese vasteland toont Apple Kaarten plaatsen een paar honderd meter naast hun gps-positie. Met locatietoegang merkt LocSim dat op en stelt de locatie in waar de kaart die toont."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Em iPhones na China continental, o Apple Maps mostra os lugares a algumas centenas de metros da posição de GPS. Com acesso à localização, o LocSim percebe isso e define a localização onde o mapa a mostra."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在中国大陆的 iPhone 上，Apple 地图显示的地点与其 GPS 位置相差数百米。获得位置访问权限后，LocSim 会自动识别，并将位置设定在地图所显示的地方。"
           }
         }
       }
