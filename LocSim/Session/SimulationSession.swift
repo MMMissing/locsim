@@ -1037,7 +1037,13 @@ final class SimulationSession: ObservableObject {
     func endRoute() {
         guard let position = route.stop() else { return }
         logRouteTimes()
+        let moved = active.map { $0.distance(to: position) >= 1 } ?? false
         moveActive(to: position)
+        if moved, !isSimulated {
+            // As at arrival: Recents, Set Last Location and the pin after a restart go to where it ended.
+            recents.add(position, name: nil)
+            LastCoordinate.save(position, name: nil)
+        }
         // A point still on its way may be one step further; the device gets this point right after it.
         if busy { resendAfterWork = true }
         write("route ended at \(CoordinateParser.format(position))")

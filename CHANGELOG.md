@@ -34,6 +34,8 @@ Fixes:
   is closed instead of getting lost
 - Set Location sets the place the pin had when it was tapped, also when a Shortcut moves the
   pin right after
+- End Route counts as a Set of where the route ended, as arrival does: Set Last Location,
+  Recents and the pin after a restart go there instead of back to the start
 
 ## 1.0 (13), not released yet
 
