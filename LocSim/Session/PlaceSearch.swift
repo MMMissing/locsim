@@ -93,7 +93,8 @@ final class PlaceSearch: NSObject, ObservableObject, MKLocalSearchCompleterDeleg
         try Task.checkCancellation()
         let name = MapLink.placeName(link)
         if let c = CoordinateText.coordinate(inLink: link) {
-            return Place(name: name, coordinate: .init(latitude: c.latitude, longitude: c.longitude))
+            // As pasted coordinates: in the system chosen under Coordinates in China.
+            return Place(name: name, coordinate: MapOffset.map(fromEntered: .init(latitude: c.latitude, longitude: c.longitude)))
         }
         guard let name else { throw SearchError(query: url.absoluteString) }
         let request = MKLocalSearch.Request()
