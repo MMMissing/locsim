@@ -16,8 +16,7 @@ enum AppLinks {
         return sitePaths[code].map { "\($0)/" } ?? ""
     }
 
-    /// Separate host that redirects to the site, so its opens show up on their own in Cloudflare's metrics.
-    static var website: URL { URL(string: "https://locsim-app.rockykln.com/" + sitePrefix)! }
+    static var website: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix)! }
     static var setupGuide: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "setup/")! }
     static var privacy: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "privacy/")! }
     static var support: URL { URL(string: "https://locsim.rockykln.com/" + sitePrefix + "support/")! }
