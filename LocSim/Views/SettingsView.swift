@@ -517,7 +517,7 @@ struct SettingsView: View {
         } header: {
             Text("Help")
         } footer: {
-            Text("“Questions & Ideas” opens GitHub Discussions. Posts there are public.")
+            Text("“Questions & Ideas” opens GitHub Discussions.")
         }
     }
 

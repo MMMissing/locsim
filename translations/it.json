@@ -280,9 +280,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public.",
+      "english": "Ask a question or share an idea in GitHub Discussions, in any language, from Settings.",
       "comment": "What's New page: the Questions & Ideas link in Settings",
-      "translation": "Fai una domanda o condividi un’idea su GitHub Discussions, in qualsiasi lingua, da Impostazioni. I messaggi lì sono pubblici."
+      "translation": "Fai una domanda o condividi un’idea su GitHub Discussions, in qualsiasi lingua, da Impostazioni."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -670,6 +670,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Disk Image from a Mac",
+      "comment": "What's New: title of the row about importing the Developer Disk Image",
+      "translation": "Immagine disco da un Mac"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Distance",
       "comment": "Route sheet: length of the route",
       "translation": "Distanza"
@@ -879,9 +885,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge. Posts in GitHub Discussions are public.",
+      "english": "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge.",
       "comment": "What's New: asks for help with translations; the link below it opens GitHub Discussions",
-      "translation": "Aiuta a tradurre LocSim nella tua lingua. Bastano la tua lingua madre e l’inglese, senza conoscenze tecniche. I messaggi su GitHub Discussions sono pubblici."
+      "translation": "Aiuta a tradurre LocSim nella tua lingua. Bastano la tua lingua madre e l’inglese, senza conoscenze tecniche."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -915,6 +921,12 @@
       "catalog": "LocSim/Localizable.xcstrings",
       "english": "If Settings shows no Language option for LocSim, add another language under General > Language & Region first.",
       "translation": "Se Impostazioni non mostra l’opzione Lingua per LocSim, aggiungi prima un’altra lingua in Generali > Lingua e zona."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN.",
+      "comment": "What's New: another app's loopback VPN is used instead of LocSim's own",
+      "translation": "Se StosVPN o LocalDevVPN è connessa, LocSim la usa e la lascia attiva, invece di disattivarla per la propria VPN."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -965,6 +977,12 @@
       "english": "Installing the imported disk image failed. It needs an internet connection; if it keeps failing, remove it in LocSim's settings to use the download.",
       "comment": "Error LS-302 when the user's own imported disk image is used",
       "translation": "Installazione dell’immagine disco importata non riuscita. Serve una connessione a internet. Se continua a non riuscire, rimuovila nelle impostazioni di LocSim per usare il download."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings.",
+      "comment": "What's New: the Developer Disk Image can be imported; “Import Disk Image…” is the button in Settings",
+      "translation": "Invece del download, LocSim può usare la Developer Disk Image di un Mac con Xcode: sceglila con “Importa immagine disco…” in Impostazioni."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1095,6 +1113,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app.",
+      "comment": "What's New: LocSim is available in Simplified Chinese; “Settings app” is the iOS Settings app",
+      "translation": "LocSim ora è anche in cinese semplificato. Usa la lingua del tuo iPhone o quella scelta per LocSim nell’app Impostazioni."
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (%@)",
       "comment": "Shortcuts error when the Set waits for an answer in LocSim; %@ is the error code, e.g. LS-207",
       "translation": "LocSim ha bisogno prima di una risposta. Apri LocSim e rispondi alla domanda; poi imposterà la posizione. (%@)"
@@ -1167,6 +1191,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Maps in China",
+      "comment": "What's New: title of the row about map positions in mainland China",
+      "translation": "Mappe in Cina"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically.",
       "comment": "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
       "translation": "Nella Cina continentale le mappe mostrano i luoghi a 100–700 m dalla loro posizione GPS. Qui scegli quale delle due usano le coordinate digitate, incollate e mostrate. I luoghi scelti sulla mappa o trovati con la ricerca vengono convertiti automaticamente."
@@ -1231,9 +1261,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "Need help? Ask in GitHub Discussions, in any language. Posts there are public.",
+      "english": "Need help? Ask in GitHub Discussions, in any language.",
       "comment": "Setup screen: footer below Ask a Question",
-      "translation": "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua. I messaggi lì sono pubblici."
+      "translation": "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1320,6 +1350,12 @@
       "english": "On Foot",
       "comment": "Route sheet: the route follows paths for walking",
       "translation": "A piedi"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "On iPhones in mainland China, Apple Maps shows places a few hundred meters from their GPS position. With location access, LocSim notices this and sets the location where the map shows it.",
+      "comment": "What's New: map positions in mainland China (GCJ-02) are converted",
+      "translation": "Sugli iPhone nella Cina continentale, Mappe di Apple mostra i luoghi a qualche centinaio di metri dalla loro posizione GPS. Con l’accesso alla posizione, LocSim se ne accorge e imposta la posizione dove la mostra la mappa."
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -1920,6 +1956,12 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
+      "english": "Simplified Chinese",
+      "comment": "What's New: title of the row about the new language",
+      "translation": "Cinese semplificato"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
       "english": "Simulated Location Ended",
       "comment": "Notification title: LocSim gave up in the background",
       "translation": "Posizione simulata terminata"
@@ -1963,6 +2005,12 @@
       "english": "Stop Following",
       "comment": "Map button during a route: the map stops following the moving point",
       "translation": "Smetti di seguire"
+    },
+    {
+      "catalog": "LocSim/Localizable.xcstrings",
+      "english": "StosVPN and LocalDevVPN",
+      "comment": "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
+      "translation": "StosVPN e LocalDevVPN"
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
@@ -2310,9 +2358,9 @@
     },
     {
       "catalog": "LocSim/Localizable.xcstrings",
-      "english": "“Questions & Ideas” opens GitHub Discussions. Posts there are public.",
+      "english": "“Questions & Ideas” opens GitHub Discussions.",
       "comment": "Settings: footer of the Help section; use the same name as the row above it",
-      "translation": "“Domande e idee” apre GitHub Discussions. I messaggi lì sono pubblici."
+      "translation": "“Domande e idee” apre GitHub Discussions."
     },
     {
       "catalog": "LocSimWidgets/Localizable.xcstrings",

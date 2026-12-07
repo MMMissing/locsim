@@ -2249,49 +2249,49 @@
         }
       }
     },
-    "Ask a question or share an idea in GitHub Discussions, in any language, from Settings. Posts there are public." : {
+    "Ask a question or share an idea in GitHub Discussions, in any language, from Settings." : {
       "comment" : "What's New page: the Questions & Ideas link in Settings",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stell eine Frage oder teile eine Idee in den GitHub Discussions, in jeder Sprache, über die Einstellungen. Beiträge dort sind öffentlich."
+            "value" : "Stell eine Frage oder teile eine Idee in den GitHub Discussions, in jeder Sprache, über die Einstellungen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz una pregunta o comparte una idea en GitHub Discussions, en cualquier idioma, desde Ajustes. Lo que publiques allí es público."
+            "value" : "Haz una pregunta o comparte una idea en GitHub Discussions, en cualquier idioma, desde Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Posez une question ou partagez une idée dans GitHub Discussions, dans n’importe quelle langue, depuis Réglages. Les messages y sont publics."
+            "value" : "Posez une question ou partagez une idée dans GitHub Discussions, dans n’importe quelle langue, depuis Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fai una domanda o condividi un’idea su GitHub Discussions, in qualsiasi lingua, da Impostazioni. I messaggi lì sono pubblici."
+            "value" : "Fai una domanda o condividi un’idea su GitHub Discussions, in qualsiasi lingua, da Impostazioni."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stel een vraag of deel een idee in GitHub Discussions, in elke taal, via Instellingen. Berichten daar zijn openbaar."
+            "value" : "Stel een vraag of deel een idee in GitHub Discussions, in elke taal, via Instellingen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faça uma pergunta ou compartilhe uma ideia no GitHub Discussions, em qualquer idioma, pelos Ajustes. As publicações lá são públicas."
+            "value" : "Faça uma pergunta ou compartilhe uma ideia no GitHub Discussions, em qualquer idioma, pelos Ajustes."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以从“设置”前往 GitHub Discussions 提问或分享想法，任何语言均可。那里的帖子是公开的。"
+            "value" : "你可以从“设置”前往 GitHub Discussions 提问或分享想法，任何语言均可。"
           }
         }
       }
@@ -5493,6 +5493,53 @@
         }
       }
     },
+    "Disk Image from a Mac" : {
+      "comment" : "What's New: title of the row about importing the Developer Disk Image",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk Image vom Mac"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagen de disco de un Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image disque depuis un Mac"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagine disco da un Mac"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schijfkopie van een Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagem de disco de um Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自 Mac 的磁盘映像"
+          }
+        }
+      }
+    },
     "Distance" : {
       "comment" : "Route sheet: length of the route",
       "localizations" : {
@@ -7219,49 +7266,49 @@
         }
       }
     },
-    "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge. Posts in GitHub Discussions are public." : {
+    "Help translate LocSim into your language. All you need is your native language and English, no technical knowledge." : {
       "comment" : "What's New: asks for help with translations; the link below it opens GitHub Discussions",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hilf mit, LocSim in deine Sprache zu übersetzen. Du brauchst nur deine Muttersprache und Englisch, keine Technikkenntnisse. Beiträge in den GitHub Discussions sind öffentlich."
+            "value" : "Hilf mit, LocSim in deine Sprache zu übersetzen. Du brauchst nur deine Muttersprache und Englisch, keine Technikkenntnisse."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayuda a traducir LocSim a tu idioma. Solo necesitas tu lengua materna e inglés, sin conocimientos técnicos. Lo que publiques en GitHub Discussions es público."
+            "value" : "Ayuda a traducir LocSim a tu idioma. Solo necesitas tu lengua materna e inglés, sin conocimientos técnicos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aidez à traduire LocSim dans votre langue. Votre langue maternelle et l’anglais suffisent, sans connaissances techniques. Les messages dans GitHub Discussions sont publics."
+            "value" : "Aidez à traduire LocSim dans votre langue. Votre langue maternelle et l’anglais suffisent, sans connaissances techniques."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aiuta a tradurre LocSim nella tua lingua. Bastano la tua lingua madre e l’inglese, senza conoscenze tecniche. I messaggi su GitHub Discussions sono pubblici."
+            "value" : "Aiuta a tradurre LocSim nella tua lingua. Bastano la tua lingua madre e l’inglese, senza conoscenze tecniche."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Help LocSim te vertalen in jouw taal. Je hebt alleen je moedertaal en Engels nodig, geen technische kennis. Berichten in GitHub Discussions zijn openbaar."
+            "value" : "Help LocSim te vertalen in jouw taal. Je hebt alleen je moedertaal en Engels nodig, geen technische kennis."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajude a traduzir o LocSim para o seu idioma. Você só precisa da sua língua materna e de inglês, sem conhecimento técnico. As publicações no GitHub Discussions são públicas."
+            "value" : "Ajude a traduzir o LocSim para o seu idioma. Você só precisa da sua língua materna e de inglês, sem conhecimento técnico."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帮助将 LocSim 翻译成你的语言。只需懂母语和英语，无需技术知识。GitHub Discussions 中的帖子是公开的。"
+            "value" : "帮助将 LocSim 翻译成你的语言。只需懂母语和英语，无需技术知识。"
           }
         }
       }
@@ -7541,6 +7588,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果“设置”中的 LocSim 没有“语言”选项，请先在“通用”>“语言与地区”中添加另一种语言。"
+          }
+        }
+      }
+    },
+    "If StosVPN or LocalDevVPN is connected, LocSim uses it and leaves it on, instead of turning it off for its own VPN." : {
+      "comment" : "What's New: another app's loopback VPN is used instead of LocSim's own",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist StosVPN oder LocalDevVPN verbunden, nutzt LocSim es und lässt es an, statt es für das eigene VPN auszuschalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si StosVPN o LocalDevVPN está conectada, LocSim la usa y la deja activada, en lugar de desactivarla para su propia VPN."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si StosVPN ou LocalDevVPN est connecté, LocSim l’utilise et le laisse activé, au lieu de le couper pour son propre VPN."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se StosVPN o LocalDevVPN è connessa, LocSim la usa e la lascia attiva, invece di disattivarla per la propria VPN."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als StosVPN of LocalDevVPN verbonden is, gebruikt LocSim die VPN en laat hem aan, in plaats van hem uit te zetten voor zijn eigen VPN."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se o StosVPN ou o LocalDevVPN estiver conectado, o LocSim usa essa VPN e a deixa ativada, em vez de desligá-la para a própria VPN."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果已连接 StosVPN 或 LocalDevVPN，LocSim 会直接使用它并保持开启，而不再为自己的 VPN 将其关闭。"
           }
         }
       }
@@ -7960,6 +8054,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入的磁盘映像安装失败。安装需要互联网连接；如果仍然失败，请在 LocSim 设置中将其移除，以改用下载的磁盘映像。"
+          }
+        }
+      }
+    },
+    "Instead of the download, LocSim can use the Developer Disk Image from a Mac with Xcode: choose it with Import Disk Image… in Settings." : {
+      "comment" : "What's New: the Developer Disk Image can be imported; “Import Disk Image…” is the button in Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statt des Downloads kann LocSim das Developer Disk Image von einem Mac mit Xcode nutzen: in den Einstellungen mit „Disk Image importieren …“ auswählen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En lugar de la descarga, LocSim puede usar la Developer Disk Image de un Mac con Xcode: elígela con “Importar imagen de disco…” en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au lieu du téléchargement, LocSim peut utiliser la Developer Disk Image d’un Mac avec Xcode : choisissez-la avec « Importer une image disque… » dans Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invece del download, LocSim può usare la Developer Disk Image di un Mac con Xcode: sceglila con “Importa immagine disco…” in Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In plaats van de download kan LocSim de Developer Disk Image van een Mac met Xcode gebruiken: kies die met ‘Importeer schijfkopie…’ in Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em vez do download, o LocSim pode usar a Developer Disk Image de um Mac com o Xcode: escolha-a em “Importar Imagem de Disco…” nos Ajustes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "除了下载，LocSim 也可以使用装有 Xcode 的 Mac 上的开发者磁盘映像：在“设置”中通过“导入磁盘映像…”选择即可。"
           }
         }
       }
@@ -9075,6 +9216,53 @@
         }
       }
     },
+    "LocSim is now also in Simplified Chinese. It uses your iPhone's language, or the one set for LocSim in the Settings app." : {
+      "comment" : "What's New: LocSim is available in Simplified Chinese; “Settings app” is the iOS Settings app",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim gibt es jetzt auch auf vereinfachtem Chinesisch. Es nutzt die Sprache deines iPhones oder die, die in der Einstellungen-App für LocSim gewählt ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim ahora también está en chino simplificado. Usa el idioma de tu iPhone o el que elijas para LocSim en la app Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim est désormais aussi en chinois simplifié. Il utilise la langue de votre iPhone ou celle choisie pour LocSim dans l’app Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim ora è anche in cinese semplificato. Usa la lingua del tuo iPhone o quella scelta per LocSim nell’app Impostazioni."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim is nu ook beschikbaar in het vereenvoudigd Chinees. Het gebruikt de taal van je iPhone of de taal die je voor LocSim kiest in de app Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LocSim agora também está em chinês simplificado. Ele usa o idioma do seu iPhone ou o escolhido para o LocSim no app Ajustes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocSim 现已支持简体中文。它会使用 iPhone 的语言，或在“设置”App 中为 LocSim 选择的语言。"
+          }
+        }
+      }
+    },
     "LocSim needs an answer first. Open LocSim and answer the question there; then it sets the location. (%@)" : {
       "comment" : "Shortcuts error when the Set waits for an answer in LocSim; %@ is the error code, e.g. LS-207",
       "localizations" : {
@@ -9680,6 +9868,53 @@
         }
       }
     },
+    "Maps in China" : {
+      "comment" : "What's New: title of the row about map positions in mainland China",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten in China"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas en China"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartes en Chine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mappe in Cina"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaarten in China"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas na China"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中国大陆地图"
+          }
+        }
+      }
+    },
     "Maps in mainland China show places 100 to 700 m from their GPS position. This sets which of the two typed, pasted and shown coordinates use. Places picked on the map or found in search are converted automatically." : {
       "comment" : "Settings: footer of Coordinates in China; mainland China excludes Hong Kong, Macau and Taiwan",
       "localizations" : {
@@ -10195,49 +10430,49 @@
         }
       }
     },
-    "Need help? Ask in GitHub Discussions, in any language. Posts there are public." : {
+    "Need help? Ask in GitHub Discussions, in any language." : {
       "comment" : "Setup screen: footer below Ask a Question",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brauchst du Hilfe? Frag in den GitHub Discussions, in jeder Sprache. Beiträge dort sind öffentlich."
+            "value" : "Brauchst du Hilfe? Frag in den GitHub Discussions, in jeder Sprache."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Necesitas ayuda? Pregunta en GitHub Discussions, en cualquier idioma. Lo que publiques allí es público."
+            "value" : "¿Necesitas ayuda? Pregunta en GitHub Discussions, en cualquier idioma."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Besoin d’aide ? Posez votre question dans GitHub Discussions, dans n’importe quelle langue. Les messages y sont publics."
+            "value" : "Besoin d’aide ? Posez votre question dans GitHub Discussions, dans n’importe quelle langue."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua. I messaggi lì sono pubblici."
+            "value" : "Serve aiuto? Chiedi su GitHub Discussions, in qualsiasi lingua."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hulp nodig? Stel je vraag in GitHub Discussions, in elke taal. Berichten daar zijn openbaar."
+            "value" : "Hulp nodig? Stel je vraag in GitHub Discussions, in elke taal."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Precisa de ajuda? Pergunte no GitHub Discussions, em qualquer idioma. As publicações lá são públicas."
+            "value" : "Precisa de ajuda? Pergunte no GitHub Discussions, em qualquer idioma."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要帮助？可以在 GitHub Discussions 中提问，任何语言均可。那里的帖子是公开的。"
+            "value" : "需要帮助？可以在 GitHub Discussions 中提问，任何语言均可。"
           }
         }
       }
@@ -10980,6 +11215,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "步行"
+          }
+        }
+      }
+    },
+    "On iPhones in mainland China, Apple Maps shows places a few hundred meters from their GPS position. With location access, LocSim notices this and sets the location where the map shows it." : {
+      "comment" : "What's New: map positions in mainland China (GCJ-02) are converted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf iPhones in Festlandchina zeigt Apple Karten Orte einige hundert Meter neben ihrer GPS-Position. Mit Standortzugriff erkennt LocSim das und setzt den Standort an die Stelle, die die Karte zeigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En los iPhone de China continental, Mapas de Apple muestra los lugares a unos cientos de metros de su posición GPS. Con acceso a la ubicación, LocSim lo detecta y establece la ubicación donde la muestra el mapa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur les iPhone en Chine continentale, Plans d’Apple affiche les lieux à quelques centaines de mètres de leur position GPS. Avec l’accès à la position, LocSim le détecte et définit la position là où la carte l’affiche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugli iPhone nella Cina continentale, Mappe di Apple mostra i luoghi a qualche centinaio di metri dalla loro posizione GPS. Con l’accesso alla posizione, LocSim se ne accorge e imposta la posizione dove la mostra la mappa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op iPhones op het Chinese vasteland toont Apple Kaarten plaatsen een paar honderd meter naast hun gps-positie. Met locatietoegang merkt LocSim dat op en stelt de locatie in waar de kaart die toont."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em iPhones na China continental, o Apple Maps mostra os lugares a algumas centenas de metros da posição de GPS. Com acesso à localização, o LocSim percebe isso e define a localização onde o mapa a mostra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在中国大陆的 iPhone 上，Apple 地图显示的地点与其 GPS 位置相差数百米。获得位置访问权限后，LocSim 会自动识别，并将位置设定在地图所显示的地方。"
           }
         }
       }
@@ -15978,6 +16260,53 @@
         }
       }
     },
+    "Simplified Chinese" : {
+      "comment" : "What's New: title of the row about the new language",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chinesisch (vereinfacht)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chino simplificado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chinois simplifié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinese semplificato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vereenvoudigd Chinees"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chinês simplificado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "简体中文"
+          }
+        }
+      }
+    },
     "Simulated Location Ended" : {
       "comment" : "Notification title: LocSim gave up in the background",
       "localizations" : {
@@ -16348,6 +16677,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止跟随"
+          }
+        }
+      }
+    },
+    "StosVPN and LocalDevVPN" : {
+      "comment" : "What's New: title of the row about using another app's loopback VPN; app names stay as they are",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN und LocalDevVPN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN y LocalDevVPN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN et LocalDevVPN"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN e LocalDevVPN"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN en LocalDevVPN"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN e LocalDevVPN"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StosVPN 和 LocalDevVPN"
           }
         }
       }
@@ -19238,49 +19614,49 @@
         }
       }
     },
-    "“Questions & Ideas” opens GitHub Discussions. Posts there are public." : {
+    "“Questions & Ideas” opens GitHub Discussions." : {
       "comment" : "Settings: footer of the Help section; use the same name as the row above it",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Fragen & Ideen“ öffnet die GitHub Discussions. Beiträge dort sind öffentlich."
+            "value" : "„Fragen & Ideen“ öffnet die GitHub Discussions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Preguntas e ideas” abre GitHub Discussions. Lo que publiques allí es público."
+            "value" : "“Preguntas e ideas” abre GitHub Discussions."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« Questions et idées » ouvre GitHub Discussions. Les messages y sont publics."
+            "value" : "« Questions et idées » ouvre GitHub Discussions."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Domande e idee” apre GitHub Discussions. I messaggi lì sono pubblici."
+            "value" : "“Domande e idee” apre GitHub Discussions."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘Vragen en ideeën’ opent GitHub Discussions. Berichten daar zijn openbaar."
+            "value" : "‘Vragen en ideeën’ opent GitHub Discussions."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Perguntas e Ideias” abre o GitHub Discussions. As publicações lá são públicas."
+            "value" : "“Perguntas e Ideias” abre o GitHub Discussions."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“问题与想法”会打开 GitHub Discussions。那里的帖子是公开的。"
+            "value" : "“问题与想法”会打开 GitHub Discussions。"
           }
         }
       }
