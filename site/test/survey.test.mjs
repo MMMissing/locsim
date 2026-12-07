@@ -93,7 +93,8 @@ function fakeGate(fetcher, storage = new Map()) {
     storage,
     bind(e) {
       env = e;
-      return { idFromName: () => "survey", get: () => gate };
+      const namespace = { idFromName: () => "survey", get: () => gate };
+      return { jurisdiction: (name) => (name === "eu" ? namespace : null) };
     },
   };
 }

@@ -194,7 +194,9 @@ export async function handleSurvey(request, env, now = Date.now(), fetcher = fet
   if (state === "unavailable") return reply(503, "try again later");
   if (state === "sent" && !development) return reply(409, "already sent");
 
-  const gate = env.GATE.get(env.GATE.idFromName("survey"));
+  // In the EU, like the database: the gate keeps only the day's count, but sees the answers.
+  const gates = env.GATE.jurisdiction("eu");
+  const gate = gates.get(gates.idFromName("survey"));
   const { status, result } = await gate.save(entry, development, now);
   return reply(status, result);
 }
