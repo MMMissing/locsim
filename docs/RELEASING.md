@@ -146,17 +146,19 @@ are taken.
 
 Then merge the site branch into `main`; Workers Builds deploys the Worker with the site.
 
-To evaluate:
+To evaluate, outside the repository, and delete the copy afterwards:
 
 ```
+out=$(mktemp -d)
 npx wrangler@4 d1 execute locsim-survey --remote --json \
-  --command "SELECT received, app, device, ios, language, test, answers FROM answers" > answers.json
-python3 tools/survey-report.py answers.json          # --test for the test answers alone
+  --command "SELECT received, app, device, ios, language, test, answers FROM answers" > "$out/answers.json"
+python3 tools/survey-report.py "$out/answers.json"   # --test for the test answers alone
+rm -r "$out"
 ```
 
 **Before the first App Store release** all answers are deleted (the privacy policy promises it):
 `npx wrangler@4 d1 execute locsim-survey --remote --command "DELETE FROM answers"`, then
-remove the survey from the app, the `/api/survey` part, the cron and the D1 binding from the
+delete any local copies of the answers, remove the survey from the app, the `/api/survey` part, the cron and the D1 binding from the
 Worker, the database itself (`npx wrangler@4 d1 delete locsim-survey`) and the survey section
 of the privacy policy.
 

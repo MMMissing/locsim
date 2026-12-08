@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DAILY_MAX, END, handleSurvey, limitKey, removeOld, saveAnswer, serial, validate } from "../src/survey.mjs";
-import { appleJWT } from "../src/devicecheck.mjs";
+import { APPLE_TIMEOUT_MS, appleJWT, checkDevice, markDevice } from "../src/devicecheck.mjs";
 
 const TOKEN = "QUJD".repeat(40);
 const DEV_TOKEN = "REVW".repeat(40);
@@ -259,6 +259,35 @@ test("a kept answer whose iPhone was not marked gets the mark on the next try", 
   assert.equal((await handleSurvey(post(good()), env, now, apple.fetcher)).status, 409);
   assert.equal(apple.bits.get(`false:${TOKEN}`), true);
   assert.equal(env.DB.rows.size, 1);
+});
+
+test("a kept answer stays unsent in the app while its iPhone cannot be marked", async () => {
+  const apple = fakeApple({ markStatus: 500 });
+  const env = makeEnv(apple);
+  const storage = { get: async () => undefined, put: async () => {} };
+  assert.equal((await saveAnswer(env, storage, validate(good()), true, now, apple.fetcher)).status, 201);
+  assert.equal((await handleSurvey(post(good()), env, now, apple.fetcher)).status, 503);
+  assert.equal(env.DB.rows.size, 1);
+});
+
+test("Apple calls end after a timeout, and a broken reply means unavailable", async () => {
+  const env = makeEnv(fakeApple());
+  let signal;
+  const hanging = (url, init) => {
+    signal = init.signal;
+    return new Promise((_, reject) => init.signal.addEventListener("abort", () => reject(init.signal.reason)));
+  };
+  // Node does not wait for AbortSignal.timeout on its own; the Workers runtime does.
+  const keepAlive = setTimeout(() => {}, 3 * APPLE_TIMEOUT_MS);
+  const started = Date.now();
+  assert.equal(await checkDevice(env, TOKEN, false, hanging, now), "unavailable");
+  assert.ok(signal instanceof AbortSignal);
+  assert.ok(Date.now() - started >= APPLE_TIMEOUT_MS - 100);
+  assert.equal(await markDevice(env, TOKEN, false, hanging, now), false);
+  clearTimeout(keepAlive);
+  const broken = async () =>
+    new Response(new ReadableStream({ start: (c) => c.error(new Error("cut off")) }), { status: 200 });
+  assert.equal(await checkDevice(env, TOKEN, false, broken, now), "unavailable");
 });
 
 test("a failing gate or database is a 503, not an error page", async () => {
