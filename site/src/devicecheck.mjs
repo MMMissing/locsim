@@ -35,11 +35,16 @@ export async function appleJWT(env, now = Date.now()) {
   return `${header}.${claims}.${base64url(signature)}`;
 }
 
+/** All answers wait behind one gate: a call that hangs must not hold up the others. */
+export const APPLE_TIMEOUT_MS = 5000;
+
 async function call(env, path, token, development, extra, fetcher, now) {
   return fetcher(HOSTS[development ? "development" : "production"] + path, {
     method: "POST",
     headers: { Authorization: `Bearer ${await appleJWT(env, now)}`, "Content-Type": "application/json" },
     body: JSON.stringify({ device_token: token, transaction_id: crypto.randomUUID(), timestamp: now, ...extra }),
+    // Also ends reading the reply.
+    signal: AbortSignal.timeout(APPLE_TIMEOUT_MS),
   });
 }
 
@@ -55,7 +60,12 @@ export async function checkDevice(env, token, development, fetcher = fetch, now 
   if (response.status === 400) return /device token/i.test(await response.text().catch(() => "")) ? "invalid" : "unavailable";
   if (response.status !== 200) return "unavailable";
   // Without bits set before, Apple answers with a plain text instead of JSON.
-  const text = await response.text();
+  let text;
+  try {
+    text = await response.text();
+  } catch {
+    return "unavailable";
+  }
   if (!text.trim().startsWith("{")) return "new";
   try {
     return JSON.parse(text).bit0 === true ? "sent" : "new";

@@ -27,6 +27,8 @@ Config/Commit.xcconfig
 
 # Tools
 tools/bin/
+# Survey answers, never in the repository
+answers*.json
 
 # Local mirror of third-party downloads (tools/fetch-vendor.sh)
 vendor/

@@ -259,8 +259,11 @@ export async function saveAnswer(env, storage, entry, development, now = Date.no
     .run();
   if (!inserted.meta || inserted.meta.changes === 0) {
     // This installation's answers are kept already. If an earlier try stopped before the iPhone
-    // was marked, it is marked now; the app treats the answers as sent.
-    if (!development) await markDevice(env, entry.token, false, fetcher, now);
+    // was marked, it is marked now; the app treats the answers as sent. Without the mark it
+    // tries again later, so a new installation on this iPhone cannot add a second answer.
+    if (!development && !(await markDevice(env, entry.token, false, fetcher, now))) {
+      return { status: 503, result: "try again later" };
+    }
     return { status: 409, result: "already sent" };
   }
   today.count += 1;
