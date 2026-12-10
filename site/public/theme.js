@@ -87,7 +87,7 @@
     var labels = JSON.parse(button.getAttribute("data-labels"));
 
     function render() {
-      var label = labels.title + (root.lang === "fr" ? "\u00a0: " : ": ") + labels[current];
+      var label = labels.title + (root.lang === "fr" ? "\u00a0: " : root.lang.indexOf("zh") === 0 ? "\uff1a" : ": ") + labels[current];
       button.setAttribute("data-state", current);
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);

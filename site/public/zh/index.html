@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocSim：位置模拟器</title>
+<meta name="description" content="直接在 iPhone 本机上模拟 GPS 位置。测试版通过 TestFlight 提供。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://locsim.rockykln.com/zh/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://locsim.rockykln.com/">
+<link rel="alternate" hreflang="de" href="https://locsim.rockykln.com/de/">
+<link rel="alternate" hreflang="fr" href="https://locsim.rockykln.com/fr/">
+<link rel="alternate" hreflang="es" href="https://locsim.rockykln.com/es/">
+<link rel="alternate" hreflang="it" href="https://locsim.rockykln.com/it/">
+<link rel="alternate" hreflang="pt-BR" href="https://locsim.rockykln.com/pt/">
+<link rel="alternate" hreflang="nl" href="https://locsim.rockykln.com/nl/">
+<link rel="alternate" hreflang="zh-Hans" href="https://locsim.rockykln.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://locsim.rockykln.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LocSim">
+<meta property="og:title" content="LocSim：位置模拟器">
+<meta property="og:description" content="直接在 iPhone 本机上模拟 GPS 位置。测试版通过 TestFlight 提供。">
+<meta property="og:url" content="https://locsim.rockykln.com/zh/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:image" content="https://locsim.rockykln.com/og.jpg?v=5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LocSim：位置模拟器">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<script src="/clipboard.js" defer></script>
+<script src="/beta.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LocSim", "operatingSystem": "iOS 17.4 or later", "applicationCategory": "DeveloperApplication", "description": "Simulate the GPS location of an iPhone directly on the device, for testing location-based apps.", "url": "https://locsim.rockykln.com/", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "sameAs": "https://github.com/Rockykln/locsim", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## LocSim：位置模拟器\n直接在 iPhone 本机上模拟 GPS 位置。测试版通过 TestFlight 提供。"},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"LocSim：位置模拟器"}]},{"type":1,"components":[{"type":2,"style":5,"label":"加入测试版","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"Setup guide","url":"https://locsim.rockykln.com/setup/"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header wrap">
+<a class="brand" href="/zh/" aria-label="LocSim"><img src="/brand-light.svg" alt="" width="34" height="32"><span>LocSim</span></a>
+<nav class="site-nav" aria-label="主导航"><a href="/zh/" aria-current="page">首页</a><a href="/zh/support/">支持</a><a href="/zh/faq/">常见问题</a><a href="/zh/privacy/">隐私</a><details class="lang-menu"><summary title="语言" aria-label="语言：简体中文"><img src="/flags/cn.svg" alt="" width="24" height="16"></summary><ul><li><a href="/" hreflang="en" lang="en"><img src="/flags/gb.svg" alt="" width="24" height="16">English</a></li><li><a href="/de/" hreflang="de" lang="de"><img src="/flags/de.svg" alt="" width="24" height="16">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr"><img src="/flags/fr.svg" alt="" width="24" height="16">Français</a></li><li><a href="/es/" hreflang="es" lang="es"><img src="/flags/es.svg" alt="" width="24" height="16">Español</a></li><li><a href="/it/" hreflang="it" lang="it"><img src="/flags/it.svg" alt="" width="24" height="16">Italiano</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR"><img src="/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</a></li><li><a href="/nl/" hreflang="nl" lang="nl"><img src="/flags/nl.svg" alt="" width="24" height="16">Nederlands</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><img src="/flags/cn.svg" alt="" width="24" height="16">简体中文</a></li></ul></details><button class="theme-toggle" type="button" hidden data-labels="{&quot;title&quot;: &quot;外观&quot;, &quot;auto&quot;: &quot;自动&quot;, &quot;light&quot;: &quot;浅色&quot;, &quot;dark&quot;: &quot;深色&quot;}"><svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg></button></nav>
+</header>
+<main id="main">
+<section class="sky hero wrap">
+<div class="hero-copy">
+<p class="eyebrow">开源 · TestFlight 测试版</p>
+<h1>设定任意位置。<br>就在 iPhone 上。</h1>
+<p class="lead">模拟 GPS 定位，测试基于位置的 App。只需配置一次，之后无需 Mac、数据线或调试会话。</p>
+<div class="actions"><a class="button" href="https://testflight.apple.com/join/vyrbctky" data-beta><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.9 17.9A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.7-3.1L14 9.2V3"/><path d="M7.3 15h9.4"/></svg>加入测试版</a><a class="button secondary" href="https://github.com/Rockykln/locsim"><svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>源代码</a></div>
+</div>
+<div class="hero-phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/phone-1-map-en-dark.webp" data-theme-source><img src="/img/phone-1-map-en-light.webp" alt="LocSim 地图上显示正在生效的模拟位置" width="900" height="1884" fetchpriority="high" decoding="async"></picture></div>
+</section>
+<section class="section wrap">
+<div class="showcase"><div class="showcase-copy"><h2>沿路线移动，而不只是跳到一个点。</h2><p>从模拟地点移动到大头针处，可以走直线，也可以按驾车或步行沿道路移动，速度由你选择。实时活动会显示进度。</p></div><div><img class="only-light" src="/img/phone-6-route-en-light.webp" alt="LocSim 正在阿姆斯特丹沿路线移动位置" width="900" height="1884" loading="lazy" decoding="async"><img class="only-dark" src="/img/phone-6-route-en-dark.webp" alt="LocSim 正在阿姆斯特丹沿路线移动位置" width="900" height="1884" loading="lazy" decoding="async"></div></div>
+<div class="showcase flip"><div class="showcase-copy"><h2>搜索地点或粘贴坐标。</h2><p>长按地图、搜索地点，或以十进制度或度分秒格式输入坐标。</p></div><div><img class="only-light" src="/img/phone-2-search-en-light.webp" alt="LocSim 地点搜索及搜索建议" width="900" height="1884" loading="lazy" decoding="async"><img class="only-dark" src="/img/phone-2-search-en-dark.webp" alt="LocSim 地点搜索及搜索建议" width="900" height="1884" loading="lazy" decoding="async"></div></div>
+<div class="showcase"><div class="showcase-copy"><h2>常用测试位置，轻点即可设定。</h2><p>保存最常测试的地点，并可重新命名和调整顺序。</p></div><div><img class="only-light" src="/img/phone-5-favorites-en-light.webp" alt="LocSim 个人收藏列表" width="900" height="1884" loading="lazy" decoding="async"><img class="only-dark" src="/img/phone-5-favorites-en-dark.webp" alt="LocSim 个人收藏列表" width="900" height="1884" loading="lazy" decoding="async"></div></div>
+</section>
+<section class="section alt wrap">
+<div class="section-head"><h2>为测试而打造</h2><p>日常使用基于位置的 App 所需的核心功能。</p></div>
+<div class="grid three"><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.2 3.2v4.2H16"/></svg><h3>持续生效</h3><p>只要 LocSim 在后台保持运行，使用其他 App 时模拟位置也会一直保持。</p></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><circle cx="12" cy="16.5" r="1.2"/></svg><h3>外出也能用</h3><p>在任意无线局域网中建立连接后，只要 LocSim 保持连接，使用蜂窝网络时也能继续更改位置。</p></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><h3>无账户，无跟踪</h3><p>没有账户、分析或跟踪。LocSim 绝不会将配对文件发送到任何地方。</p></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="16" height="7" rx="1.6"/></svg><h3>小组件</h3><p>“位置状态”小组件在主屏幕和锁屏上显示当前是否在模拟位置以及模拟的是哪里。中号小组件还会列出最多三个收藏地点（最常用的或由你选择），轻点一个即可在 LocSim 中设定它。</p></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="2.6"/></svg><h3>控制中心和 App 图标</h3><p>在 iOS 18 或更高版本上，“设定上一个位置”和“清除位置”可用作控制项。按住 App 图标可使用“清除位置”或“设定上一个位置”、两个最常用的收藏地点以及“搜索”。</p></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.5H11l-1 7.5 7.5-10.5H12l1-7.5Z"/></svg><h3>快捷指令</h3><p>“将位置设为地点”接受地点名称、地址、坐标或地图链接。其他操作可以设定收藏地点或清除位置，也可通过 Siri 使用。自动化可以检查当前是否在模拟位置，以及模拟的是哪个位置。</p></div></div>
+</section>
+<section class="section wrap">
+<div class="section-head"><h2>使用方法</h2></div>
+<ol class="steps grid four"><li class="step"><span class="step-number">1</span><h3>配置一次</h3><p>启用开发者模式，并用电脑创建配对文件。<a href="/zh/setup/">配置指南</a></p></li><li class="step"><span class="step-number">2</span><h3>连接</h3><p>接入任意无线局域网并打开 LocSim。设定位置时它会建立连接。</p></li><li class="step"><span class="step-number">3</span><h3>设定位置</h3><p>选择一个地点，然后轻点“设定位置”。其他 App 会立即获得这个位置。</p></li><li class="step"><span class="step-number">4</span><h3>清除</h3><p>轻点“清除”或关闭 LocSim，即可恢复真实位置。</p></li></ol>
+</section>
+<section class="section alt wrap">
+<div class="split"><div><h2>LocSim 与 Xcode</h2><p class="muted">LocSim 使用与 Xcode 相同的位置模拟服务，并通过设备上的本地隧道访问该服务。</p></div><div><table role="table" class="compare"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Xcode</th><th role="columnheader" scope="col">LocSim</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">测试时需要电脑</th><td role="cell" data-label="Xcode">需连接 Mac</td><td role="cell" data-label="LocSim">不需要</td></tr><tr role="row"><th role="rowheader" scope="row">调试会话</th><td role="cell" data-label="Xcode">需要</td><td role="cell" data-label="LocSim">不需要</td></tr><tr role="row"><th role="rowheader" scope="row">使用蜂窝网络</th><td role="cell" data-label="Xcode">不支持</td><td role="cell" data-label="LocSim">支持（建立连接后）</td></tr><tr role="row"><th role="rowheader" scope="row">配置</th><td role="cell" data-label="Xcode">Mac 上的 Xcode</td><td role="cell" data-label="LocSim">使用 Mac、Windows 或 Linux 进行一次性配对</td></tr></tbody></table></div></div>
+</section>
+<section class="section wrap">
+<div class="split"><div><h2>系统要求</h2><ul><li>装有 iOS 17.4 或更高版本的 iPhone，并已启用开发者模式</li><li>iPad：以 iPhone App 的形式运行，未经充分测试</li><li>支持竖排和横排。在 iPhone Duo 上，支持合上时的外屏，以及展开后带边栏的布局。</li><li>使用 Mac、Windows 或 Linux 电脑和 USB 线进行一次性配置（<a href="/zh/setup/">指南</a>）</li><li>LocSim 每次建立连接时都需要无线局域网，任意网络均可。只有在需要安装开发者磁盘映像时才需要互联网。</li></ul></div><div><h2>常见问题</h2><div class="faq"><details><summary>LocSim 免费吗？</summary><p>是的。LocSim 免费且开源，采用 MIT 许可证。</p></details><details><summary>需要越狱吗？</summary><p>不需要。LocSim 使用的是启用开发者模式后 iOS 提供的开发者功能。</p></details><details><summary>在哪里获取？</summary><p>可以通过 TestFlight 上的<a href="/zh/#beta" data-beta>公开测试版或抢先体验</a>获取，也可以用 Xcode 自行构建（需要付费的 Apple 开发者计划会员资格）。</p></details><details><summary>为什么 iOS 会显示 VPN？</summary><p>LocSim 通过本地隧道访问设备自身的开发者服务，iOS 会将这条隧道列为 VPN 配置。隧道只路由地址 10.7.0.1，并把这部分流量送回设备本身。它会随 LocSim 一起停止，或在 LocSim 关闭几分钟后自行停止。其他流量不受影响，但 iOS 同一时间只允许使用一个 VPN：LocSim 建立连接时，其他 VPN 会被关闭，直到你在“设置”中重新选择它。如果 StosVPN 或 LocalDevVPN 已连接，LocSim 会使用它并让它保持开启。不会有任何内容发送到服务器，也不会收集任何数据。</p></details></div><p class="faq-all"><a href="/zh/faq/">所有问题 →</a></p></div></div>
+</section>
+<section class="sky section cta wrap">
+<h2>加入测试版</h2>
+<p>LocSim 免费且开源，采用 MIT 许可证。你可以立即加入公开测试版，也可以通过抢先体验率先获得新功能。</p>
+<div class="actions"><a class="button" href="https://testflight.apple.com/join/vyrbctky" data-beta><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.9 17.9A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.7-3.1L14 9.2V3"/><path d="M7.3 15h9.4"/></svg>加入测试版</a></div>
+</section>
+<dialog class="beta-dialog" id="beta" data-start="choice" aria-labelledby="beta-title">
+<section data-step="choice">
+<div class="beta-head"><h2 id="beta-title" tabindex="-1">加入测试版</h2><button class="beta-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="beta-options">
+<div class="beta-option"><h3>公开测试版</h3><p>通过公开的 TestFlight 链接获取稳定的测试版本，一分钟内即可加入。</p><p class="beta-note">10,000 个名额中已有 6,500 个被占用。</p><a class="button" href="https://testflight.apple.com/join/vyrbctky">在 TestFlight 中打开</a></div>
+<div class="beta-option"><h3>抢先体验 <span class="badge">最新功能</span></h3><p>新功能会先在这里推出，之后才进入公开测试版。请通过电子邮件申请个人邀请。</p><button class="button secondary" type="button" data-go="form">申请抢先体验</button></div>
+</div>
+</section>
+<section data-step="form" hidden>
+<div class="beta-top"><button class="beta-back" type="button" data-go="choice"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>返回</button><button class="beta-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="beta-head"><h2 tabindex="-1">申请抢先体验</h2></div>
+<form data-to="locsim@rockykln.com" data-subject="LocSim 抢先体验申请" data-intro="你好：&#10;&#10;我想通过 TestFlight 加入 LocSim 抢先体验。" data-outro="谢谢">
+<div class="field"><label for="beta-email">Apple 账户电子邮件地址</label><input id="beta-email" aria-describedby="beta-email-hint" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required data-label="Apple 账户电子邮件地址"><small id="beta-email-hint">邀请会发送到此地址。</small></div>
+<div class="field"><label for="beta-name">姓名</label><input id="beta-name" name="name" maxlength="80" autocomplete="name" required data-label="姓名"></div>
+<div class="field-row">
+<div class="field"><label for="beta-device">设备</label><span class="select"><select id="beta-device" name="device" required data-label="设备"><option value="" disabled selected hidden>请选择</option><optgroup label="iPhone Duo"><option>iPhone Duo</option></optgroup><optgroup label="iPhone 18"><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option></optgroup><optgroup label="iPhone Air"><option>iPhone Air</option></optgroup><optgroup label="iPhone 17"><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone 17</option><option>iPhone 17e</option></optgroup><optgroup label="iPhone 16"><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option></optgroup><optgroup label="iPhone 15"><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option></optgroup><optgroup label="iPhone 14"><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option></optgroup><optgroup label="iPhone 13"><option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option></optgroup><optgroup label="iPhone 12"><option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option></optgroup><optgroup label="iPhone 11"><option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option></optgroup><optgroup label="iPhone SE / XS / XR"><option>iPhone SE（第三代）</option><option>iPhone SE（第二代）</option><option>iPhone XS Max</option><option>iPhone XS</option><option>iPhone XR</option></optgroup><option>iPad</option><option>其他</option></select></span></div>
+<div class="field"><label for="beta-ios">iOS 版本</label><span class="select"><select id="beta-ios" name="ios" required data-label="iOS 版本"><option value="" disabled selected hidden>请选择</option><optgroup label="iOS 27"><option>27.3 Beta</option><option>27.2</option><option>27.1</option><option>27.0</option></optgroup><optgroup label="iOS 26"><option>26.6</option><option>26.5</option><option>26.4</option><option>26.3</option><option>26.2</option><option>26.1</option><option>26.0</option></optgroup><optgroup label="iOS 18"><option>18.7</option><option>18.6</option><option>18.5</option><option>18.4</option><option>18.3</option><option>18.2</option><option>18.1</option><option>18.0</option></optgroup><optgroup label="iOS 17"><option>17.7</option><option>17.6</option><option>17.5</option><option>17.4</option></optgroup><option>更新的版本</option></select></span><small id="beta-ios-hint">“设置”&gt;“通用”&gt;“关于本机”</small></div>
+</div>
+<div class="field"><label for="beta-use">你想测试什么？<span>（可选）</span></label><textarea id="beta-use" name="use" rows="3" maxlength="500" data-label="你想测试什么？"></textarea><small class="count" data-count-for="beta-use">0 / 500</small></div>
+<fieldset class="checks"><legend>开始之前</legend><label><input type="checkbox" data-label="已启用开发者模式">已启用开发者模式</label><label><input type="checkbox" data-label="已安装 TestFlight App">已安装 TestFlight App</label><label><input type="checkbox" data-label="我可以用 Mac、Windows 或 Linux 电脑创建配对文件">我可以用 Mac、Windows 或 Linux 电脑创建配对文件</label></fieldset>
+<div class="actions"><button class="button" type="submit">生成邮件</button></div>
+</form>
+</section>
+<section data-step="done" hidden>
+<div class="beta-top"><button class="beta-back" type="button" data-go="form"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>编辑</button><button class="beta-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="beta-head"><h2 tabindex="-1">邮件已准备好</h2></div>
+<p>请在邮件 App 中打开并发送。申请获批后，邀请会发送至 <strong data-email></strong>。</p>
+<p class="long-note" data-long hidden>文本太长，无法直接放入链接。请拷贝文本，然后粘贴到打开的邮件中。</p>
+<div class="actions"><a class="button" href="mailto:locsim@rockykln.com" data-mail>打开邮件</a><button class="button secondary" type="button" data-copy data-idle="拷贝文本" data-done="已拷贝">拷贝文本</button></div>
+<p>没有邮件 App？请将文本发送至 <a href="mailto:locsim@rockykln.com">locsim@rockykln.com</a>。</p>
+</section>
+</dialog>
+</main>
+<footer class="site-footer wrap">
+<p class="footer-note">© 2026 rockykln · 与 Apple 无关联。使用模拟位置可能违反其他 App 和服务的条款，你需要对自己如何使用 LocSim 负责。</p>
+<nav aria-label="页脚"><a class="with-icon" href="https://github.com/Rockykln/locsim"><svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="/zh/setup/">配置</a><a href="/zh/imprint/">法律声明</a><a href="/zh/privacy/">隐私</a></nav>
+</footer>
+</body>
+</html>
