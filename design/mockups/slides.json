@@ -10,7 +10,8 @@
     "es": { "title": "Cualquier ubicación.\nEn el propio iPhone.", "subtitle": "Simula el GPS para probar apps basadas en ubicación." },
     "it": { "title": "Qualsiasi posizione.\nSul dispositivo.", "subtitle": "Simula il GPS per testare le app basate sulla posizione." },
     "pt-BR": { "title": "Qualquer lugar.\nNo próprio iPhone.", "subtitle": "Simule o GPS para testar apps baseados em localização." },
-    "nl": { "title": "Elke locatie.\nDirect op je iPhone.", "subtitle": "Simuleer GPS om locatiegebaseerde apps te testen." }
+    "nl": { "title": "Elke locatie.\nDirect op je iPhone.", "subtitle": "Simuleer GPS om locatiegebaseerde apps te testen." },
+    "zh-Hans": { "title": "设定任意位置。\n就在设备上。", "subtitle": "模拟 GPS 定位，测试基于位置的 App。" }
   },
   {
     "id": "6-route",
@@ -22,7 +23,8 @@
     "es": { "title": "Sigue una ruta.\nEn coche o a pie.", "subtitle": "En línea recta o por carretera, a la velocidad que elijas." },
     "it": { "title": "Lungo un percorso.\nIn auto o a piedi.", "subtitle": "In linea retta o lungo le strade, alla velocità che scegli." },
     "pt-BR": { "title": "Siga uma rota.\nDe carro ou a pé.", "subtitle": "Em linha reta ou pelas ruas, na velocidade que escolher." },
-    "nl": { "title": "Volg een route.\nMet de auto of te voet.", "subtitle": "Recht of langs wegen, op de snelheid die je kiest." }
+    "nl": { "title": "Volg een route.\nMet de auto of te voet.", "subtitle": "Recht of langs wegen, op de snelheid die je kiest." },
+    "zh-Hans": { "title": "沿路线移动。\n驾车或步行。", "subtitle": "走直线或沿道路，速度由你选择。" }
   },
   {
     "id": "2-search",
@@ -34,7 +36,8 @@
     "es": { "title": "Busca lugares\no coordenadas.", "subtitle": "Decimales o grados, minutos y segundos." },
     "it": { "title": "Cerca luoghi o\ninserisci coordinate.", "subtitle": "Decimali o gradi, minuti, secondi." },
     "pt-BR": { "title": "Busque lugares ou\ndigite coordenadas.", "subtitle": "Decimais ou graus, minutos, segundos." },
-    "nl": { "title": "Zoek plaatsen of\nvoer coördinaten in.", "subtitle": "Decimaal of graden, minuten, seconden." }
+    "nl": { "title": "Zoek plaatsen of\nvoer coördinaten in.", "subtitle": "Decimaal of graden, minuten, seconden." },
+    "zh-Hans": { "title": "搜索地点，\n或输入坐标。", "subtitle": "十进制度，或度分秒。" }
   },
   {
     "id": "3-recents",
@@ -46,7 +49,8 @@
     "es": { "title": "Pega un enlace.\nO vuelve atrás.", "subtitle": "Enlaces de Mapas y Google Maps, los cinco últimos lugares." },
     "it": { "title": "Incolla un link.\nO torna indietro.", "subtitle": "Link di Mappe e Google Maps, gli ultimi cinque luoghi." },
     "pt-BR": { "title": "Cole um link.\nOu volte atrás.", "subtitle": "Links do Mapas e do Google Maps, os cinco últimos lugares." },
-    "nl": { "title": "Plak een link.\nOf ga terug.", "subtitle": "Links uit Kaarten en Google Maps, je laatste vijf plaatsen." }
+    "nl": { "title": "Plak een link.\nOf ga terug.", "subtitle": "Links uit Kaarten en Google Maps, je laatste vijf plaatsen." },
+    "zh-Hans": { "title": "粘贴链接。\n或回到用过的地点。", "subtitle": "Apple 地图和 Google 地图链接，以及最近使用的五个地点。" }
   },
   {
     "id": "4-live",
@@ -58,7 +62,8 @@
     "es": { "title": "Siempre marcado\ncomo simulado.", "subtitle": "Actividad en directo en la pantalla bloqueada, restablecer con un toque." },
     "it": { "title": "Sempre indicato\ncome simulato.", "subtitle": "Attività in tempo reale sulla schermata di blocco, ripristino con un tocco." },
     "pt-BR": { "title": "Sempre marcado\ncomo simulado.", "subtitle": "Atividade ao Vivo na Tela de Bloqueio, redefinir com um toque." },
-    "nl": { "title": "Altijd gemarkeerd\nals gesimuleerd.", "subtitle": "Live Activity op het toegangsscherm, met één tik terug." }
+    "nl": { "title": "Altijd gemarkeerd\nals gesimuleerd.", "subtitle": "Live Activity op het toegangsscherm, met één tik terug." },
+    "zh-Hans": { "title": "模拟状态，\n一目了然。", "subtitle": "锁屏上的实时活动，轻点一下即可清除。" }
   },
   {
     "id": "7-route-live",
@@ -69,7 +74,8 @@
     "es": { "title": "La ruta en la\npantalla bloqueada.", "subtitle": "Llegada, distancia restante y velocidad en la actividad en directo." },
     "it": { "title": "Il percorso sulla\nschermata di blocco.", "subtitle": "Arrivo, distanza rimanente e velocità nell’attività in tempo reale." },
     "pt-BR": { "title": "A rota na\nTela Bloqueada.", "subtitle": "Chegada, distância restante e velocidade na Atividade ao Vivo." },
-    "nl": { "title": "De route op het\ntoegangsscherm.", "subtitle": "Aankomst, resterende afstand en snelheid in de live-activiteit." }
+    "nl": { "title": "De route op het\ntoegangsscherm.", "subtitle": "Aankomst, resterende afstand en snelheid in de live-activiteit." },
+    "zh-Hans": { "title": "路线进度，\n锁屏上也能看。", "subtitle": "实时活动显示到达时间、剩余距离和速度。" }
   },
   {
     "id": "5-favorites",
@@ -81,6 +87,7 @@
     "es": { "title": "Tus favoritos,\na un toque.", "subtitle": "Guarda, renombra y ordena favoritos. O pídeselo a Siri." },
     "it": { "title": "I tuoi luoghi di test,\na un tocco.", "subtitle": "Salva, rinomina e ordina i preferiti. Oppure chiedi a Siri." },
     "pt-BR": { "title": "Seus favoritos,\na um toque.", "subtitle": "Salve, renomeie e reordene favoritos. Ou peça à Siri." },
-    "nl": { "title": "Je testlocaties,\néén tik verwijderd.", "subtitle": "Bewaar, hernoem en sorteer favorieten. Of vraag het Siri." }
+    "nl": { "title": "Je testlocaties,\néén tik verwijderd.", "subtitle": "Bewaar, hernoem en sorteer favorieten. Of vraag het Siri." },
+    "zh-Hans": { "title": "常用测试位置，\n轻点即可设定。", "subtitle": "保存、重新命名和排序收藏地点。也可以使用 Siri。" }
   }
 ]
