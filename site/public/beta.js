@@ -128,10 +128,13 @@ document.addEventListener("DOMContentLoaded", function () {
     count();
     dialog.addEventListener("focusin", count, { once: true });
 
-    // "Device:" but not "What did you do?:"; French puts a space before the colon.
-    var colon = root.lang === "fr" ? "\u00a0:" : ":";
+    // "Device:" but not "What did you do?:"; French puts a space before the colon, Chinese
+    // uses a full-width one with no space after it.
+    var chinese = root.lang.indexOf("zh") === 0;
+    var colon = root.lang === "fr" ? "\u00a0:" : chinese ? "\uff1a" : ":";
+    var gap = chinese ? "" : " ";
     function heading(label) {
-      if (/[?:]$/.test(label)) return label;
+      if (/[?:\uff1f\uff1a]$/.test(label)) return label;
       return label + colon;
     }
 
@@ -151,14 +154,14 @@ document.addEventListener("DOMContentLoaded", function () {
           // Longer answers start on their own line, so the email stays readable.
           lines.push("", heading(label), value || "-", "");
         } else {
-          lines.push(heading(label) + " " + (value || "-"));
+          lines.push(heading(label) + gap + (value || "-"));
         }
       });
       lines.push("", form.getAttribute("data-outro"));
       body = lines.join("\n").replace(/\n{3,}/g, "\n\n");
       var subject = form.getAttribute("data-subject");
       var key = form.getAttribute("data-subject-field");
-      if (key && form.elements[key].value.trim()) subject += colon + " " + form.elements[key].value.trim();
+      if (key && form.elements[key].value.trim()) subject += colon + gap + form.elements[key].value.trim();
       // Mail links take line breaks as CRLF. Some mail apps cut links after about 2000
       // characters; a longer text is copied instead and the link only fills in the subject.
       var href = "mailto:" + form.getAttribute("data-to") + "?subject=" + encodeURIComponent(subject);

@@ -40,10 +40,10 @@ FIREFOX = "firefox"
 FIREFOX_VERSION = ""
 PROFILE = None  # warmed-up profile, copied for every render (about 1 s faster per start)
 
-ALL_LANGS = ["en", "de", "fr", "es", "it", "pt-BR", "nl"]
+ALL_LANGS = ["en", "de", "fr", "es", "it", "pt-BR", "nl", "zh-Hans"]
 LANGS = list(ALL_LANGS)
 # Website image names follow the site's folders (/pt/), not the app's language codes.
-WEB_CODES = {"pt-BR": "pt"}
+WEB_CODES = {"pt-BR": "pt", "zh-Hans": "zh"}
 WIDTH, HEIGHT = 1320, 2868          # App Store, 6.9" iPhone: the reference layout
 TITLE_WIDTH = 1060
 TITLE_MAX = 124
@@ -107,6 +107,11 @@ THEMES = {
 SOCIAL_SKY = dict(THEMES["light"], sky=[(0, "#b8abef"), (0.3, "#ccb8f0"), (0.6, "#eeb9d8"), (0.85, "#ffc6ae"),
                                         (1, "#ffd9c0")], cloud_opacity=0.75, shade_opacity=0.45)
 
+# Inter has no Chinese: Chinese text falls back to the first of these the system has. They have
+# no italics, so Chinese titles stay upright.
+CJK_FONTS = ["PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC"]
+CJK_STACK = ", ".join(f'"{font}"' for font in CJK_FONTS)
+
 FONT_CSS = f"""
 @font-face {{ font-family: "Mock"; font-style: normal; font-weight: 100 900;
   src: url("{pathlib.Path(FONTS, 'Inter.ttf').as_uri()}"); }}
@@ -114,6 +119,8 @@ FONT_CSS = f"""
   src: url("{pathlib.Path(FONTS, 'Inter-Italic.ttf').as_uri()}"); }}
 .title {{ font-family: "Mock"; font-style: italic; font-weight: 900; font-variation-settings: "opsz" 28;
   text-transform: uppercase; letter-spacing: 0; word-spacing: 0.06em; line-height: 1.02; white-space: pre; }}
+.title:lang(zh), .subtitle:lang(zh) {{ font-family: "Mock", {CJK_STACK}; }}
+.title:lang(zh) {{ font-style: normal; }}
 """
 
 PAGE = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>
@@ -705,6 +712,17 @@ def check_tools():
     FIREFOX_VERSION = subprocess.run([FIREFOX, "--version"], capture_output=True, text=True).stdout.strip()
 
 
+def cjk_font():
+    """Whether Firefox finds one of CJK_FONTS; macOS always has PingFang SC."""
+    if sys.platform == "darwin":
+        return True
+    try:
+        families = subprocess.run(["fc-list", ":lang=zh", "family"], capture_output=True, text=True).stdout
+    except OSError:
+        return False
+    return any(font in families for font in CJK_FONTS)
+
+
 def main():
     global LANGS
     slides = json.load(open(os.path.join(HERE, "slides.json")))
@@ -734,6 +752,10 @@ def main():
     if args.readme_only and "en" not in LANGS:
         parser.error("--readme-only renders the English README image; include en in --lang")
     check_tools()
+    # Website phones and link previews have no Chinese text; the App Store images do.
+    if not (args.web_assets or args.social) and any(lang.startswith("zh") for lang in LANGS) and not cjk_font():
+        sys.exit("Chinese titles need one of these fonts: " + ", ".join(CJK_FONTS) +
+                 " (Debian: fonts-noto-cjk). Render the other languages with --lang, or on the Mac.")
     missing = [f"{s['id']} ({lang})" for s in slides for lang in LANGS if lang not in s]
     if missing:
         sys.exit(f"slides.json has no text for: {', '.join(missing)}")

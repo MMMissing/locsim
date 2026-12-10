@@ -1,0 +1,112 @@
+<!doctype html>
+<html data-copy="拷贝" data-copied="已拷贝" lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配置 – LocSim</title>
+<meta name="description" content="一次性配置 LocSim：开发者模式、Wi-Fi 连接和配对文件，使用 Mac、Windows 或 Linux 电脑完成。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://locsim.rockykln.com/zh/setup/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://locsim.rockykln.com/setup/">
+<link rel="alternate" hreflang="de" href="https://locsim.rockykln.com/de/setup/">
+<link rel="alternate" hreflang="fr" href="https://locsim.rockykln.com/fr/setup/">
+<link rel="alternate" hreflang="es" href="https://locsim.rockykln.com/es/setup/">
+<link rel="alternate" hreflang="it" href="https://locsim.rockykln.com/it/setup/">
+<link rel="alternate" hreflang="pt-BR" href="https://locsim.rockykln.com/pt/setup/">
+<link rel="alternate" hreflang="nl" href="https://locsim.rockykln.com/nl/setup/">
+<link rel="alternate" hreflang="zh-Hans" href="https://locsim.rockykln.com/zh/setup/">
+<link rel="alternate" hreflang="x-default" href="https://locsim.rockykln.com/setup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LocSim">
+<meta property="og:title" content="配置 – LocSim">
+<meta property="og:description" content="一次性配置 LocSim：开发者模式、Wi-Fi 连接和配对文件，使用 Mac、Windows 或 Linux 电脑完成。">
+<meta property="og:url" content="https://locsim.rockykln.com/zh/setup/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:image" content="https://locsim.rockykln.com/og.jpg?v=5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LocSim：位置模拟器">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<script src="/clipboard.js" defer></script>
+<script src="/copy.js" defer></script>
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":12102639,"components":[{"type":10,"content":"## 配置 – LocSim\n一次性配置 LocSim：开发者模式、Wi-Fi 连接和配对文件，使用 Mac、Windows 或 Linux 电脑完成。"},{"type":12,"items":[{"media":{"url":"https://locsim.rockykln.com/og.jpg?v=5"},"description":"配置 – LocSim"}]},{"type":1,"components":[{"type":2,"style":5,"label":"加入测试版","url":"https://testflight.apple.com/join/vyrbctky"},{"type":2,"style":5,"label":"GitHub","url":"https://github.com/Rockykln/locsim"}]}]}}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header wrap">
+<a class="brand" href="/zh/" aria-label="LocSim"><img src="/brand-light.svg" alt="" width="34" height="32"><span>LocSim</span></a>
+<nav class="site-nav" aria-label="主导航"><a href="/zh/">首页</a><a href="/zh/support/">支持</a><a href="/zh/faq/">常见问题</a><a href="/zh/privacy/">隐私</a><details class="lang-menu"><summary title="语言" aria-label="语言：简体中文"><img src="/flags/cn.svg" alt="" width="24" height="16"></summary><ul><li><a href="/setup/" hreflang="en" lang="en"><img src="/flags/gb.svg" alt="" width="24" height="16">English</a></li><li><a href="/de/setup/" hreflang="de" lang="de"><img src="/flags/de.svg" alt="" width="24" height="16">Deutsch</a></li><li><a href="/fr/setup/" hreflang="fr" lang="fr"><img src="/flags/fr.svg" alt="" width="24" height="16">Français</a></li><li><a href="/es/setup/" hreflang="es" lang="es"><img src="/flags/es.svg" alt="" width="24" height="16">Español</a></li><li><a href="/it/setup/" hreflang="it" lang="it"><img src="/flags/it.svg" alt="" width="24" height="16">Italiano</a></li><li><a href="/pt/setup/" hreflang="pt-BR" lang="pt-BR"><img src="/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</a></li><li><a href="/nl/setup/" hreflang="nl" lang="nl"><img src="/flags/nl.svg" alt="" width="24" height="16">Nederlands</a></li><li><a href="/zh/setup/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><img src="/flags/cn.svg" alt="" width="24" height="16">简体中文</a></li></ul></details><button class="theme-toggle" type="button" hidden data-labels="{&quot;title&quot;: &quot;外观&quot;, &quot;auto&quot;: &quot;自动&quot;, &quot;light&quot;: &quot;浅色&quot;, &quot;dark&quot;: &quot;深色&quot;}"><svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg></button></nav>
+</header>
+<main id="main">
+<div class="doc wrap"><article><h1>配置</h1>
+<p class="lead">这些步骤只需完成一次，需要一台 Mac、Windows 或 Linux 电脑和一根 USB 线。之后 LocSim 无需电脑即可使用。</p>
+<h2>开始之前</h2>
+<ul>
+<li>iPhone 上已安装 LocSim（iOS 17.4 或更高版本）。</li>
+<li>设备已通过 USB 连接电脑、已解锁，并且已信任此电脑。</li>
+</ul>
+<h2>1. 启用开发者模式</h2>
+<p>前往“设置”&gt;“隐私与安全”&gt;“开发者模式”，打开开关，按提示重启设备，然后确认打开。在 iOS 26 及更早版本中，“隐私与安全”名为“隐私与安全性”。</p>
+<p>只有在设备连接过 Xcode 之后，这个开关才会出现。没有 Xcode 时（例如在 Windows 或 Linux 上），可以用 <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a> 让它显示出来：</p>
+<pre><code>pymobiledevice3 amfi reveal-developer-mode</code></pre>
+<h2>2. 允许通过 Wi-Fi 连接</h2>
+<p>如果不打开此选项，设备不会在网络上提供配对。</p>
+<ul>
+<li><strong>Mac：</strong>在“访达”中选择设备，然后勾选“接入 Wi-Fi 时显示此 iPhone”。</li>
+<li><strong>Windows：</strong>在“Apple 设备”App 中勾选同一选项。</li>
+<li><strong>Linux：</strong><code>pymobiledevice3 lockdown wifi-connections on</code></li>
+</ul>
+<h2>3. 创建配对文件</h2>
+<p>脚本会下载 <code>idevice-tools</code>，验证其校验和，然后生成 <code>rppairing.plist</code>。你可以先<a href="https://github.com/Rockykln/locsim/tree/e17c08af42abb4d54602838de40e405aaf548a32/tools">阅读脚本</a>。</p>
+<h3>Mac 和 Linux</h3>
+<pre><code>curl -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.sh</code></pre>
+<p class="checksum">可选，运行前检查：<code>shasum -a 256 make-pairing.sh</code>（Linux：<code>sha256sum make-pairing.sh</code>）必须显示：<code data-sha="make-pairing.sh">edd555376e9df9b78a3576074d343d59d58bbcf304229631ec9a93ed1c2dae62</code></p>
+<pre><code>bash make-pairing.sh</code></pre>
+<p>Linux 还需要 x86_64 电脑、<code>usbmuxd</code> 和 glibc 2.38 或更高版本：Debian 13、Ubuntu 24.04、Fedora 39 或更高版本。</p>
+<h3>Windows</h3>
+<p>需要 64 位 Windows（ARM 电脑需要 Windows 11），以及“Apple 设备”App 或 iTunes。在 PowerShell 中运行：</p>
+<pre><code>curl.exe -fLO https://raw.githubusercontent.com/Rockykln/locsim/e17c08af42abb4d54602838de40e405aaf548a32/tools/make-pairing.ps1</code></pre>
+<p class="checksum">可选检查：<code>Get-FileHash make-pairing.ps1</code> 必须显示：<code data-sha="make-pairing.ps1">51A4365E596C21425292D80442C3355DA7936C7EA59DB35051A4058F92D830F5</code></p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File make-pairing.ps1</code></pre>
+<h2>4. 将文件导入 LocSim</h2>
+<ol>
+<li>如果已安装 LocSim，脚本会将文件拷贝到 App 中，并从电脑上删除。打开 LocSim，“设置”&gt;“配对”中会显示文件已导入。</li>
+<li>否则，请在“访达”或“Apple 设备”App 的“文件”标签页中，将 <code>rppairing.plist</code> 拷贝到 LocSim 文件夹；打开 LocSim 时，它会自动导入。也可以通过隔空投送将文件发送到设备，然后在 LocSim 的“设置”&gt;“配对”中导入。请勿使用云存储，完成后请从电脑上删除该文件，因为它可以用来访问设备。</li>
+</ol>
+<h2>5. 设定第一个位置</h2>
+<ol>
+<li>接入任意无线局域网并打开 LocSim。</li>
+<li>长按地图、搜索地点或输入坐标，然后轻点“设定位置”。</li>
+<li>iOS 询问时，请允许添加 VPN 配置、访问本地网络和访问位置。LocSim 只用 VPN 配置来访问这台 iPhone；如果选择了其他 VPN，iOS 会将其关闭。如果 StosVPN 或 LocalDevVPN 已连接，LocSim 会使用它并让它保持开启。</li>
+<li>如果 iOS 未提供开发者磁盘映像，LocSim 会询问一次是否从 GitHub 下载（约 16 MB）。LocSim 也可以不下载，而是使用装有 Xcode 的 Mac 上 <code>/Library/Developer/DeveloperDiskImages/iOS_DDI</code> 中的“Restore”文件夹：将该文件夹拷贝到 iPhone，然后在 LocSim 设置中通过“导入磁盘映像…”选取它。</li>
+</ol>
+<p>请让 LocSim 在后台保持运行：关闭 LocSim 会恢复真实位置，与“清除”的效果相同。</p>
+<h2>需要重复的步骤</h2>
+<ul>
+<li><strong>重启或更新 iOS 后：</strong>无需任何操作，LocSim 会在需要时自行建立连接。</li>
+<li><strong>清除受信任电脑或“还原位置与隐私”后：</strong>重新创建配对文件（第 3 步和第 4 步）。</li>
+<li><strong>抹掉 iPhone 后：</strong>从第 1 步开始重新配置。</li>
+</ul>
+<p>遇到问题？请查看<a href="/zh/support/">支持</a>页面。</p>
+</article></div>
+</main>
+<footer class="site-footer wrap">
+<p class="footer-note">© 2026 rockykln · 与 Apple 无关联。使用模拟位置可能违反其他 App 和服务的条款，你需要对自己如何使用 LocSim 负责。</p>
+<nav aria-label="页脚"><a class="with-icon" href="https://github.com/Rockykln/locsim"><svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="/zh/setup/">配置</a><a href="/zh/imprint/">法律声明</a><a href="/zh/privacy/">隐私</a></nav>
+</footer>
+</body>
+</html>
